@@ -91,14 +91,16 @@ This property can be set either by overriding the ``getInterruptionBehavior`` me
   ```
 
   ```python
-  non_interruptible = commands2.cmd.run(intake.activate, intake).with_interrupt_behavior(Command.InterruptBehavior.CANCEL_INCOMING)
+  non_interruptible = commands2.cmd.run(intake.activate, intake).with_interrupt_behavior(
+      commands2.Command.InterruptionBehavior.CANCEL_INCOMING
+  )
   ```
 
 As a rule, command compositions are ``kCancelIncoming`` if all their components are ``kCancelIncoming`` as well.
 
 ## Included Command Types
 
-The command-based library includes many pre-written command types. Through the use of :ref:`lambdas <docs/software/commandbased/commands-v2/index:Lambda Expressions (Java)>`, these commands can cover almost all use cases and teams should rarely need to write custom command classes. Many of these commands are provided via static factory functions in the ``Commands`` utility class (Java), in the ``wpi::cmd::cmd`` namespace defined in the ``Commands.h`` header (C++), or in the ``commands2.cmd`` namespace (Python). In Java and C++, classes inheriting from ``Subsystem`` also have instance methods that implicitly require ``this``.
+The command-based library includes many pre-written command types. Through the use of :ref:`lambdas <docs/software/commandbased/commands-v2/index:Lambda Expressions (Java)>`, these commands can cover almost all use cases and teams should rarely need to write custom command classes. Many of these commands are provided via static factory functions in the ``Commands`` utility class (Java), in the ``wpi::cmd::cmd`` namespace defined in the ``Commands.h`` header (C++), or in the ``commands2.cmd`` namespace (Python). In Java, C++, and Python, classes inheriting from ``Subsystem`` also have instance methods that implicitly require ``this`` (or ``self`` in Python).
 
 ### Running Actions
 
@@ -135,7 +137,7 @@ The ``runOnce`` factory, backed by the ``InstantCommand`` ([Java](https://github
   .. tab-item:: Python
       :sync: tabcode-python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot//HatchbotInlined/subsystems/hatchsubsystem.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/subsystems/hatchsubsystem.py
         :language: python
         :lines: 26-36
         :lineno-match:
@@ -168,11 +170,14 @@ The ``run`` factory, backed by the ``RunCommand`` ([Java](https://github.wpilib.
   ```python
   # A split-stick arcade command, with forward/backward controlled by the left
   # hand, and turning controlled by the right.
-  commands2.cmd.run(lambda: robot_drive.arcade_drive(
-      -driver_controller.get_left_y(),
-      driver_controller.get_right_x()),
-      robot_drive)
-      ```
+  commands2.cmd.run(
+      lambda: robot_drive.arcade_drive(
+          -driver_controller.get_left_y(),
+          driver_controller.get_right_x(),
+      ),
+      robot_drive,
+  )
+  ```
 
 The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/StartEndCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_start_end_command.html), :external:py:class:`Python <commands2.StartEndCommand>`) class, calls one lambda when scheduled, and then a second lambda when interrupted.
 
@@ -210,7 +215,7 @@ The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://gith
      shooter)
   ```
 
-``FunctionalCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/FunctionalCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_functional_command.html), :external:py:class:`Python <commands2.FunctionalCommand>`) accepts four lambdas that constitute the four command lifecycle methods: a ``Runnable``/``std::function<void()>/Callable`` for each of ``initialize()`` and ``execute()``, a ``BooleanConsumer``/``std::function<void(bool)>/Callable[bool,[]]`` for ``end()``, and a ``BooleanSupplier``/``std::function<bool()>/Callable[[],bool]`` for ``isFinished()``.
+``FunctionalCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/FunctionalCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_functional_command.html), :external:py:class:`Python <commands2.FunctionalCommand>`) accepts four lambdas that constitute the four command lifecycle methods: a ``Runnable``/``std::function<void()>``/``Callable[[], Any]`` for each of ``initialize()`` and ``execute()``, a ``BooleanConsumer``/``std::function<void(bool)>``/``Callable[[bool], Any]`` for ``end()``, and a ``BooleanSupplier``/``std::function<bool()>``/``Callable[[], bool]`` for ``isFinished()``.
 
 .. tab-set-code::
 
@@ -245,9 +250,9 @@ The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://gith
   ```
 
   ```python
-    commands2.cmd.functional_command(
+  commands2.FunctionalCommand(
       # Reset encoders on command start
-      lambda: robot_drive.reset_encoders(),
+      robot_drive.reset_encoders,
       # Start driving forward at the start of the command
       lambda: robot_drive.arcade_drive(ac.AUTO_DRIVE_SPEED, 0),
       # Stop driving at the end of the command
@@ -255,16 +260,17 @@ The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://gith
       # End the command when the robot's driven distance exceeds the desired value
       lambda: robot_drive.get_average_encoder_distance() >= ac.AUTO_DRIVE_DISTANCE_INCHES,
       # Require the drive subsystem
-      robot_drive)
+      robot_drive,
+  )
   ```
 
-To print a string and ending immediately, the library offers the ``Commands.print(String)``/``wpi::cmd::cmd::Print(std::string_view)``/``commands2.cmd.print(String)`` factory, backed by the ``PrintCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/PrintCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_print_command.html), :external:py:class:`Python <commands2.PrintCommand>`) subclass of ``InstantCommand``.
+To print a string and ending immediately, the library offers the ``Commands.print(String)``/``wpi::cmd::cmd::Print(std::string_view)``/``commands2.cmd.print_(str)`` factory, backed by the ``PrintCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/PrintCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_print_command.html), :external:py:class:`Python <commands2.PrintCommand>`) subclass of ``InstantCommand``.
 
 ### Waiting
 
 Waiting for a certain condition to happen or adding a delay can be useful to synchronize between different commands in a command composition or between other robot actions.
 
-To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::cmd::Wait(units::second_t)``/``commands2.cmd.wait(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
+To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::cmd::Wait(units::second_t)``/``commands2.cmd.wait_seconds(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
 
 .. tab-set-code::
 
@@ -280,10 +286,10 @@ To wait and end after a specified period of time elapses, the library offers the
 
   ```python
   # Ends 5 seconds after being scheduled
-  commands2.cmd.wait(5.0)
+  commands2.cmd.wait_seconds(5.0)
   ```
 
-To wait until a certain condition becomes ``true``, the library offers the ``Commands.waitUntil(BooleanSupplier)``/``wpi::cmd::cmd::WaitUntil(std::function<bool()>)`` factory, backed by the ``WaitUntilCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/WaitUntilCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_wait_until_command.html), :external:py:class:`Python <commands2.WaitUntilCommand>`).
+To wait until a certain condition becomes ``true``, the library offers the ``Commands.waitUntil(BooleanSupplier)``/``wpi::cmd::cmd::WaitUntil(std::function<bool()>)``/``commands2.cmd.wait_until(Callable[[], bool])`` factory, backed by the ``WaitUntilCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/WaitUntilCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_wait_until_command.html), :external:py:class:`Python <commands2.WaitUntilCommand>`).
 
 .. tab-set-code::
 
@@ -314,7 +320,7 @@ Users may also write custom command classes. As this is significantly more verbo
 
 .. note:: In the C++ API, a :term:`CRTP` is used to allow certain Command methods to work with the object ownership model.  Users should always extend the ``CommandHelper`` [class](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_helper.html) when defining their own command classes, as is shown below.
 
-To write a custom command class, subclass the abstract ``Command`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/Command.html)) or ``CommandHelper`` ([C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command.html)), as seen in the command-based template ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/commands/ExampleCommand.java), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2/include/commands/ExampleCommand.hpp)):
+To write a custom command class, subclass the abstract ``Command`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/Command.html), :external:py:class:`Python <commands2.Command>`) or ``CommandHelper`` ([C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command.html)), as seen in the command-based template ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/commands/ExampleCommand.java), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2/include/commands/ExampleCommand.hpp)):
 
 .. tab-set-code::
 
@@ -328,9 +334,28 @@ To write a custom command class, subclass the abstract ``Command`` class ([Java]
       :lines: 5-30
       :lineno-match:
 
+    ```python
+    import commands2
+    from subsystems.examplesubsystem import ExampleSubsystem
+
+
+    class ExampleCommand(commands2.Command):
+        """An example command that uses an example subsystem."""
+
+        def __init__(self, subsystem: ExampleSubsystem) -> None:
+            """Creates a new ExampleCommand.
+
+            :param subsystem: The subsystem used by this command.
+            """
+            super().__init__()
+            self.subsystem = subsystem
+            # Use add_requirements() here to declare subsystem dependencies.
+            self.add_requirements(subsystem)
+    ```
+
 ## Simple Command Example
 
-What might a functional command look like in practice? As before, below is a simple command from the HatchBot example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbottraditional), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional)) that uses the ``HatchSubsystem``:
+What might a functional command look like in practice? As before, below is a simple command from the HatchBot example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbottraditional), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional), [Python](https://github.com/robotpy/mostrobotpy/tree/2027.0.0a8/examples/robot/HatchbotTraditional)) that uses the ``HatchSubsystem``:
 
 .. tab-set::
 
@@ -361,7 +386,7 @@ What might a functional command look like in practice? As before, below is a sim
   .. tab-item:: Python
     :sync: tabcode-python
 
-    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot//HatchbotTraditional/commands/grabhatch.py
+    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotTraditional/commands/grabhatch.py
       :language: python
       :lines: 7-
       :lineno-match:
@@ -401,7 +426,7 @@ What about a more complicated case? Below is a drive command, from the same exam
   .. tab-item:: Python
     :sync: tabcode-python
 
-    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot//HatchbotTraditional/commands/defaultdrive.py
+    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotTraditional/commands/defaultdrive.py
       :language: python
       :lines: 7-
       :lineno-match:
@@ -420,7 +445,7 @@ And then usage:
     :lines: 28-31
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot//HatchbotTraditional/robotcontainer.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotTraditional/robotcontainer.py
     :language: python
     :lines: 68-75
     :lineno-match:
@@ -439,7 +464,7 @@ Notice that this command does not override ``isFinished()``, and thus will never
       :lines: 24-30
       :lineno-match:
 
-    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot//HatchbotInlined/robotcontainer.py
+    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robotcontainer.py
       :language: python
       :lines: 53-65
       :lineno-match:

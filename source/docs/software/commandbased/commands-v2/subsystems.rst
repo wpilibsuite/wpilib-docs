@@ -32,31 +32,36 @@ The recommended method to create a subsystem for most users is to subclass the a
       :sync: Python
 
       ```python
-      from commands2 import Command
-      from commands2 import Subsystem
+      from commands2 import Command, Subsystem
+
+
       class ExampleSubsystem(Subsystem):
-          def __init__(self):
+          def __init__(self) -> None:
               """Creates a new ExampleSubsystem."""
               super().__init__()
-          def exampleMethodCommand()->Command:
-              """
-              Example command factory method.
-               :return a command
+
+          def example_method_command(self) -> Command:
+              """Example command factory method.
+
+              :return: a command
               """
               return self.run_once(
-                  lambda: # one-time action goes here #
+                  lambda: None  # one-time action goes here
               )
-          def exampleCondition(self)->bool:
+
+          def example_condition(self) -> bool:
+              """An example method querying a boolean state of the subsystem (for example, a digital sensor).
+
+              :return: value of some boolean subsystem state, such as a digital sensor.
               """
-              An example method querying a boolean state of the subsystem (for example, a digital sensor).
-              :return value of some boolean subsystem state, such as a digital sensor.
-              """
-              #Query some boolean state, such as a digital sensor.
+              # Query some boolean state, such as a digital sensor.
               return False
-          def periodic(self):
+
+          def periodic(self) -> None:
               # This method will be called once per scheduler run
               pass
-          def simulation_periodic(self):
+
+          def simulation_periodic(self) -> None:
               # This method will be called once per scheduler run during simulation
               pass
       ```
@@ -67,7 +72,7 @@ Advanced users seeking more flexibility may simply create a class that implement
 
 ## Simple Subsystem Example
 
-What might a functional subsystem look like in practice? Below is a simple pneumatically-actuated hatch mechanism from the HatchBotTraditional example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbottraditional), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional), [Python](https://github.com/robotpy/mostrobotpy/tree/main/examples/robot/HatchbotTraditional)):
+What might a functional subsystem look like in practice? Below is a simple pneumatically-actuated hatch mechanism from the HatchBotTraditional example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbottraditional), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional), [Python](https://github.com/robotpy/mostrobotpy/tree/2027.0.0a8/examples/robot/HatchbotTraditional)):
 
 .. tab-set::
 
@@ -98,14 +103,14 @@ What might a functional subsystem look like in practice? Below is a simple pneum
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/d88ac48cd5f1d0f11ec03c493301dc2048bb314a/examples/robot//HatchbotTraditional/subsystems/hatchsubsystem.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotTraditional/subsystems/hatchsubsystem.py
          :language: python
          :lines: 7-
          :lineno-match:
 
 Notice that the subsystem hides the presence of the DoubleSolenoid from outside code (it is declared ``private``), and instead publicly exposes two higher-level, descriptive robot actions: ``grabHatch()`` and ``releaseHatch()``. It is extremely important that "implementation details" such as the double solenoid be "hidden" in this manner; this ensures that code outside the subsystem will never cause the solenoid to be in an unexpected state. It also allows the user to change the implementation (for instance, a motor could be used instead of a pneumatic) without any of the code outside of the subsystem having to change with it.
 
-Alternatively, instead of writing ``void`` public methods that are called from commands, we can define the public methods as factories that return a command. Consider the following from the HatchBotInlined example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotinlined), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotInlined), [Python](https://github.com/robotpy/mostrobotpy/tree/main/examples/robot/HatchbotInlined)):
+Alternatively, instead of writing ``void`` public methods that are called from commands, we can define the public methods as factories that return a command. Consider the following from the HatchBotInlined example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotinlined), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotInlined), [Python](https://github.com/robotpy/mostrobotpy/tree/2027.0.0a8/examples/robot/HatchbotInlined)):
 
 .. tab-set::
 
@@ -136,7 +141,7 @@ Alternatively, instead of writing ``void`` public methods that are called from c
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/d88ac48cd5f1d0f11ec03c493301dc2048bb314a/examples/robot//HatchbotInlined/subsystems/hatchsubsystem.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/subsystems/hatchsubsystem.py
          :language: python
          :lines: 7-
          :lineno-match:
@@ -180,13 +185,14 @@ Subsystems have a ``periodic`` method that is called once every scheduler iterat
       :sync: Python
 
       ```python
-      def periodic(self):
-          #Update the odometry in the periodic block
+      def periodic(self) -> None:
+          # Update the odometry in the periodic block
           self.odometry.update(
-              Rotation2d.from_degrees(getHeading()),
+              wpimath.Rotation2d.from_degrees(self.get_heading()),
               self.left_encoder.get_distance(),
-              self.right_encoder.get_distance())
-          self.field_sim.set_robot_pose(get_pose())
+              self.right_encoder.get_distance(),
+          )
+          self.field_sim.set_robot_pose(self.get_pose())
       ```
 
 There is also a ``simulationPeriodic()`` method that is similar to ``periodic()`` except that it is only run during :doc:`Simulation </docs/software/wpilib-tools/robot-simulation/introduction>` and can be used to update the state of the robot.
@@ -210,7 +216,9 @@ Setting a default command for a subsystem is very easy; one simply calls ``Comma
    ```
 
    ```python
-   CommandScheduler.get_instance().set_default_command(exampleSubsystem, exampleCommand)
+   commands2.CommandScheduler.get_instance().set_default_command(
+       example_subsystem, example_command
+   )
    ```
 
 .. tab-set-code::
@@ -224,7 +232,7 @@ Setting a default command for a subsystem is very easy; one simply calls ``Comma
    ```
 
    ```python
-   exampleSubsystem.set_default_command(exampleCommand)
+   example_subsystem.set_default_command(example_command)
    ```
 
 .. note:: A command that is assigned as the default command for a subsystem must require that subsystem.
