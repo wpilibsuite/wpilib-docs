@@ -59,7 +59,12 @@ In C++, this is not needed as RobotContainer is a value member and will be const
 
       .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robot.py
          :language: python
-         :lines: 16-22, 42-45
+         :lines: 16-22
+         :lineno-match:
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robot.py
+         :language: python
+         :lines: 42-45
          :lineno-match:
 
 The inclusion of the ``CommandScheduler.getInstance().run()`` call in the ``robotPeriodic()`` method is essential; without this call, the scheduler will not execute any scheduled commands. Since ``TimedRobot`` runs with a default main loop frequency of 50Hz, this is the frequency with which periodic command and subsystem methods will be called. It is not recommended for new users to call this method from anywhere else in their code. In Python, inheriting from :external:py:class:`TimedCommandRobot <commands2.TimedCommandRobot>` automatically calls ``CommandScheduler.get_instance().run()`` in ``super().robot_periodic()``.
