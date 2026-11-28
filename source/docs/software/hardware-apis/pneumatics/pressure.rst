@@ -100,7 +100,7 @@ The Pneumatic Hub also has methods for enabling compressor control using the REV
 
 ## Pressure Transducers
 
-A pressure transducer is a sensor where analog voltage is proportial to the measured pressure.
+A pressure transducer is a sensor where analog voltage is proportional to the measured pressure.
 
 ### Pneumatic Hub
 

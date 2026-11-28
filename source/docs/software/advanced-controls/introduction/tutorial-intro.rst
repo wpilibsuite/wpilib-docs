@@ -22,7 +22,7 @@ Leave the setting turned off at first to learn the system's ideal behavior. Late
 
 ## Be Systematic
 
-As seen in :ref:`the introduction to PID <docs/software/advanced-controls/introduction/introduction-to-pid:Introduction to PID>`, a PID controller has *three* tuned constants.Feedforward components will add even more. This means searching for the "correct" constants manually can be quite difficult - it is therefore necessary to approach the tuning procedure systematically.
+As seen in :ref:`the introduction to PID <docs/software/advanced-controls/introduction/introduction-to-pid:Introduction to PID>`, a PID controller has *three* tuned constants. Feedforward components will add even more. This means searching for the "correct" constants manually can be quite difficult - it is therefore necessary to approach the tuning procedure systematically.
 
 Follow the order of tuning presented in the tutorials - it will maximize your chances of success.
 
@@ -32,5 +32,5 @@ Furthermore, work from easy to difficult. The tutorials progress in complexity i
 
 #. :ref:`Flywheel Mechanisms <docs/software/advanced-controls/introduction/tuning-flywheel:Tuning a Flywheel Velocity Controller>`
 #. :ref:`Turret Mechanisms <docs/software/advanced-controls/introduction/tuning-turret:Tuning a Turret Position Controller>`
-#. :ref:`Vertical Arm Mechanisms<docs/software/advanced-controls/introduction/tuning-vertical-arm:Tuning a Vertical Arm Position Controller>`
+#. :ref:`Vertical Arm Mechanisms <docs/software/advanced-controls/introduction/tuning-vertical-arm:Tuning a Vertical Arm Position Controller>`
 #. :ref:`Vertical Elevator Mechanisms (with Motion Profiling) <docs/software/advanced-controls/introduction/tuning-elevator:Tuning a Vertical Elevator with Motion Profiling>`

@@ -79,7 +79,7 @@ The :code:`ADXL345_I2C` class ([Java](https://github.wpilib.org/allwpilib/docs/b
 
 ### BuiltInAccelerometer
 
-.. note:: Systemcore does not support the the roboRIO's BuiltInAccelerometer class. Use the OnboardIMU class.
+.. note:: Systemcore does not support the roboRIO's BuiltInAccelerometer class. Use the OnboardIMU class.
 
 .. todo:: Add OnboardIMU
 

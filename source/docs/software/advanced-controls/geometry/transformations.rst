@@ -16,7 +16,7 @@ Operations on a ``Translation2d`` perform operations to the vector represented b
 Transformations for ``Rotation2d`` are just arithmetic operations on the angle measure represented by the ``Rotation2d``.
 
 - ``plus`` (Java) or ``+`` (C++/Python): Adds the rotation component of ``other`` to this ``Rotation2d``'s rotation component
-- ``minus`` (Java) or binary ``-`` (C++/Python): Subtracts the rotation component of ``other`` to this ``Rotation2d``'s rotation component
+- ``minus`` (Java) or binary ``-`` (C++/Python): Subtracts the rotation component of ``other`` from this ``Rotation2d``'s rotation component
 - ``unaryMinus`` (Java) or unary ``-`` (C++/Python): Multiplies the rotation component by a scalar of -1.
 - ``times`` (Java) or ``*`` (C++/Python) : Multiplies the rotation component by a scalar.
 
@@ -24,7 +24,7 @@ Transformations for ``Rotation2d`` are just arithmetic operations on the angle m
 
 WPILib provides 2 classes, ``Transform2d`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.math/org/wpilib/math/geometry/Transform2d.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1math_1_1_transform2d.html), :external:py:class:`Python <wpimath.Transform2d>`), which represents a transformation to a pose, and ``Twist2d`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.math/org/wpilib/math/geometry/Twist2d.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/structwpi_1_1math_1_1_twist2d.html), :external:py:class:`Python <wpimath.Twist2d>`) which represents a movement along an arc. ``Transform2d`` and ``Twist2d`` all have x, y and :math:`\theta` components.
 
-``Transform2d`` represents a **relative** transformation. It has an translation and a rotation component. Transforming a ``Pose2d`` by a ``Transform2d`` rotates the translation component of the transform by the rotation of the pose, and then adds the rotated translation component and the rotation component to the pose. In other words, ``Pose2d.plus(Transform2d)`` returns :math:`\begin{bmatrix} x_p \\ y_p \\ \theta_p \end{bmatrix}+\begin{bmatrix} cos\theta_p & -sin\theta_p & 0 \\ sin\theta_p & cos\theta_p & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix}x_t \\ y_t \\ \theta_t \end{bmatrix}`
+``Transform2d`` represents a **relative** transformation. It has a translation and a rotation component. Transforming a ``Pose2d`` by a ``Transform2d`` rotates the translation component of the transform by the rotation of the pose, and then adds the rotated translation component and the rotation component to the pose. In other words, ``Pose2d.plus(Transform2d)`` returns :math:`\begin{bmatrix} x_p \\ y_p \\ \theta_p \end{bmatrix}+\begin{bmatrix} cos\theta_p & -sin\theta_p & 0 \\ sin\theta_p & cos\theta_p & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix}x_t \\ y_t \\ \theta_t \end{bmatrix}`
 
 ``Twist2d`` represents a change in distance along an arc. Usually, this class is used to represent the movement of a drivetrain, where the x component is the forward distance driven, the y component is the distance driven to the side (left positive), and the :math:`\theta` component is the change in heading. The underlying math behind finding the pose exponential (new pose after moving the pose forward along the curvature of the twist) can be found [here](https://file.tavsys.net/control/controls-engineering-in-frc.pdf) in chapter 10.
 

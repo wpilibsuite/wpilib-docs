@@ -28,7 +28,7 @@ dependencies {
 }
 ```
 
-Now you run a build and ensure the dependencies are downloaded. Intellisense may not work properly until a build is ran!
+Now you run a build and ensure the dependencies are downloaded. Intellisense may not work properly until a build is run!
 
 ## C++
 

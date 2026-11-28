@@ -2,7 +2,7 @@
 
 # Software Component Overview
 
-The FRC\ |reg| & FTC\ |reg| software consists of a wide variety of mandatory and optional components. These elements are designed to assist you in the design, development, and debugging of your robot code as well as assist with control robot operation and to provide feedback when troubleshooting. For each software component this document will provide a brief overview of its purpose, a link to the package download, if appropriate, and a link to further documentation where available.
+The FRC\ |reg| & FTC\ |reg| software consists of a wide variety of mandatory and optional components. These elements are designed to assist you in the design, development, and debugging of your robot code as well as assist with controlling robot operation and to provide feedback when troubleshooting. For each software component this document will provide a brief overview of its purpose, a link to the package download, if appropriate, and a link to further documentation where available.
 
 ## Operating System Compatibility
 
@@ -27,7 +27,7 @@ This is the only software allowed to be used for the purpose of controlling the 
 ### Glass
 
 .. image:: images/control-system-software/glass.png
-   :alt: Glass connected and showing NetworkTables, a Field2D window, and a plot of a couple signals.
+   :alt: Glass connected and showing NetworkTables, a Field2D window, and a plot of a couple of signals.
 
 :ref:`Glass <docs/software/dashboards/glass/index:Glass>` is a Dashboard focused on being a programmer's tool for debugging.  The primary advantages are the field view, pose visualization, and advanced signal plotting tools.
 

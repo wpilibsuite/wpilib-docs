@@ -334,7 +334,7 @@ When run, you'll see output that looks like this:
 
       Looking at the message, we see the error is described as ``Integer division by zero``. If you look at the two variables which are used on the right-hand side of the ``=`` operator on line 20, you might notice one of them has been initialized to zero. Looks like someone forgot to update it! Furthermore,  the zero-value variable is used in the denominator of a division operation. Hence, the divide by zero error happens.
 
-      Note that the error messages might look slightly different on the roboRIO, or on an operating system other than windows.
+      Note that the error messages might look slightly different on the roboRIO, or on an operating system other than Windows.
 
 
 

@@ -79,22 +79,22 @@ Locate the following control system components and tools
       - Very small flat head screwdriver (eyeglass repair size)
       - Wire cutters, strippers, and crimpers
       - 7/16" (11 mm may work if imperial is unavailable) box end wrench or nut driver
-      - Additional 7/16" wrench/nut driver or Philips head screw driver
+      - Additional 7/16" wrench/nut driver or Phillips head screwdriver
       - For CTR PDP only: 5 mm Hex key (3/16" may work if metric is unavailable)
       - For CTR PDP only: 1/16" Hex key
 
 ## Create the Base for the Control System
 
-For a test board, cut piece of 1/4" or 1/2" (6-12 mm) material (wood or plastic) approximately 24" x 16" (60 x 40 cm). For a Robot Quick Build control board see the supporting documentation for the proper size board for the chosen chassis configuration.
+For a test board, cut a piece of 1/4" or 1/2" (6-12 mm) material (wood or plastic) approximately 24" x 16" (60 x 40 cm). For a Robot Quick Build control board see the supporting documentation for the proper size board for the chosen chassis configuration.
 
-## Layout the Core Control System Components
+## Lay out the Core Control System Components
 .. tab-set::
 
    .. tab-item:: REV
       :sync: REV
 
       .. image:: images/how-to-wire-a-simple-robot/layout-REV.jpg
-        :alt: A basic wiring layout with CTR components.
+        :alt: A basic wiring layout with REV components.
 
    .. tab-item:: CTR
       :sync: CTR
@@ -104,7 +104,7 @@ For a test board, cut piece of 1/4" or 1/2" (6-12 mm) material (wood or plastic)
 
 Lay out the components on the board. An example layout is shown in the image above.
 
-.. note:: A Vivid-Hosting has a [guide](https://frc-radio.vivid-hosting.net/getting-started/usage/mounting-your-radio) for mounting the VH-109 radio.
+.. note:: Vivid-Hosting has a [guide](https://frc-radio.vivid-hosting.net/getting-started/usage/mounting-your-radio) for mounting the VH-109 radio.
 
 ## Fasten Components
 
@@ -289,7 +289,7 @@ Using the Dual Lock or hardware, fasten all components to the board. Note that i
 A number of the CAN and power connectors in the system use a Weidmuller LSF series wire-to-board connector. There are a few things to keep in mind when using this connector for best results:
 
 - Wire should be 16 AWG (1.5 :math:`mm^2`) to 24 AWG (0.25 :math:`mm^2`) (consult rules to verify required gauge for power wiring)
-- Wire ends should be stripped approximately 5/16 (~8 mm)"
+- Wire ends should be stripped approximately 5/16" (~8 mm)
 - A ferrule can be added to reinforce the connection and prevent splaying, as shown in the video above.
 - To insert or remove the wire, press down on the corresponding "button" to open the terminal
 
@@ -327,7 +327,7 @@ After making the connection check to be sure that it is clean and secure:
       Requires: 10A/20A mini fuses, Wire stripper, very small flat screwdriver, 18 AWG (1 :math:`mm^2`) Red and Black
 
       1. Insert the 10A and 20A mini fuses in the PDP in the locations shown on the silk screen (and in the image above)
-      2. Strip ~5/16" (~8 mm) on both the red and black 18 AWG (1 :math:`mm^2`) wire and connect to the "Vbat Controller PWR" terminals on the PDB
+      2. Strip ~5/16" (~8 mm) on both the red and black 18 AWG (1 :math:`mm^2`) wire and connect to the "Vbat Controller PWR" terminals on the PDP
       3. Measure the required length to reach the power input on the roboRIO. Take care to leave enough length to route the wires around any other components such as the battery and to allow for any strain relief or cable management.
       4. Cut and strip the wire.
       5. Using a very small flat screwdriver connect the wires to the power input connector of the roboRIO (red to V, black to C). Also make sure that the power connector is screwed down securely to the roboRIO.
@@ -449,7 +449,7 @@ Requires: an Ethernet cable
 
       1. Strip ~5/16" (~8 mm) off of each of the CAN wires.
       2. Insert the wires into the appropriate CAN terminals on the roboRIO (Yellow->YEL, Green->GRN).
-      3. Measure the length required to reach the CAN terminals of the PCM (either of the two available pairs). Cut and strip ~5/16" (~8 mm) off this end of the wires.
+      3. Measure the length required to reach the CAN terminals of the PH (either of the two available pairs). Cut and strip ~5/16" (~8 mm) off this end of the wires.
       4. Insert the wires into the appropriate color coded CAN terminals on the PH. You may use either of the Yellow/Green terminal pairs on the PH, there is no defined in or out.
 
    .. tab-item:: CTR
@@ -602,7 +602,7 @@ For each :term:`CIM` motor:
 
 For integrated wire controllers including SPARK MAX (top image):
 
-1. Strip the red and black wires (or white and green wires) from the controller (the SPARK MAX white wire is unused for brushed motors such as the CIM, it should be secured and the end should be insulated such with electrical tape or other insulation method).
+1. Strip the red and black wires (or white and green wires) from the controller (the SPARK MAX white wire is unused for brushed motors such as the CIM, it should be secured and the end should be insulated with electrical tape or other insulation method).
 2. Connect the motor wires to the matching controller output wires (for controllers with white/green, connect red to white and green to black). The images above show an example using quick disconnect terminals which are provided in the Rookie KOP.
 
 For the SPARK or other non-integrated-wire controllers (bottom image):
@@ -620,7 +620,7 @@ For the SPARK or other non-integrated-wire controllers (bottom image):
 - Start with the battery and verify that the red wire is connected to the positive terminal
 - Check that the red wire passes through the main breaker and to the + terminal of the PDP and that the black wire travels directly to the - terminal.
 - For each motor controller, verify that the red wire goes from the red PDP terminal to the V+ terminal on the motor controller (not M+!!!!)
-- For each non-motor controller device, verify that the red wire runs from a red terminal on the PD connects to a red terminal on the component.
+- For each non-motor controller device, verify that the red wire runs from a red terminal on the PDP connects to a red terminal on the component.
 
 .. tip:: It is also recommended to put the robot on blocks so the wheels are off the ground before proceeding. This will prevent any unexpected movement from becoming dangerous.
 

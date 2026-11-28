@@ -84,7 +84,7 @@ where :math:`u_k` is the :term:`control effort` at timestep :math:`k` and :math:
    u_k &= K_p (r_k - x_k) + K_d \left(\frac{r_k - r_{k-1}}{dt} -
      \frac{x_k - x_{k-1}}{dt}\right)
 
-Notice how :math:`\frac{r_k - r_{k-1}}{dt}` is the velocity of the :term:`setpoint`. By the same reason, :math:`\frac{x_k - x_{k-1}}{dt}` is the :term:`system's <system>` velocity at a given timestep. That means the :math:`K_d` term of the PD controller is driving the estimated velocity to the :term:`setpoint` velocity.
+Notice how :math:`\frac{r_k - r_{k-1}}{dt}` is the velocity of the :term:`setpoint`. For the same reason, :math:`\frac{x_k - x_{k-1}}{dt}` is the :term:`system's <system>` velocity at a given timestep. That means the :math:`K_d` term of the PD controller is driving the estimated velocity to the :term:`setpoint` velocity.
 
 If the :term:`setpoint` is constant, the implicit velocity :term:`setpoint` is zero, so the :math:`K_d` term slows the :term:`system` down if it's moving. This acts like a "software-defined damper". These are commonly seen on door closers, and their damping force increases linearly with velocity.
 
@@ -99,7 +99,7 @@ The *Integral* term attempts to drive the total accumulated error to zero by con
 
 where :math:`K_p` is the proportional gain, :math:`K_i` is the integral gain, :math:`e(t)` is the error at the current time :math:`t`, and :math:`\tau` is the integration variable.
 
-The Integral integrates from time :math:`0` to the current time :math:`t`. we use :math:`\tau` for the integration because we need a variable to take on multiple values throughout the integral, but we can't use :math:`t` because we already defined that as the current time.
+The Integral integrates from time :math:`0` to the current time :math:`t`. We use :math:`\tau` for the integration because we need a variable to take on multiple values throughout the integral, but we can't use :math:`t` because we already defined that as the current time.
 
 The below figure shows a block diagram for a :term:`system` controlled by a PI controller.
 
@@ -107,7 +107,7 @@ The below figure shows a block diagram for a :term:`system` controlled by a PI c
    :alt: Block diagram of a PI controller
    :align: center
 
-When the :term:`system` is close the :term:`setpoint` in steady-state, the proportional term may be too small to pull the :term:`output` all the way to the :term:`setpoint`, and the derivative term is zero. This can result in :term:`steady-state error` as shown in figure 2.4
+When the :term:`system` is close to the :term:`setpoint` in steady-state, the proportional term may be too small to pull the :term:`output` all the way to the :term:`setpoint`, and the derivative term is zero. This can result in :term:`steady-state error` as shown in figure 2.4
 
 .. image:: images/introduction-to-pid-pi-controller-steadystate.png
    :alt: PI controller with steady-state
@@ -116,7 +116,7 @@ When the :term:`system` is close the :term:`setpoint` in steady-state, the propo
 A common way of eliminating :term:`steady-state error` is to integrate the :term:`error` and add it to the :term:`control effort`. This increases the :term:`control effort` until the :term:`system` converges. Figure 2.4 shows an example of :term:`steady-state error` for a flywheel, and figure 2.5 shows how an integrator added to the flywheel controller eliminates it. However, too high of an integral gain can lead to overshoot, as shown in figure 2.6.
 
 .. image:: images/introduction-to-pid-pi-controller-overshoot.png
-   :alt: Figure 2.6 and 2.6 graphs
+   :alt: Figures 2.5 and 2.6 graphs
    :align: center
 
 ## Putting It All Together

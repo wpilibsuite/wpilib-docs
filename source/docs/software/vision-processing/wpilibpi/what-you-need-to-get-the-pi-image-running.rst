@@ -9,7 +9,7 @@ To start using the Raspberry Pi as a video or image coprocessor you need the fol
 -   An ethernet cable to connect the Pi to your roboRIO network
 -   A USB micro power cable to connect to the Voltage Regulator Module (VRM) on your robot. It is recommended to use the
     VRM connection for power rather than powering it from one of the roboRIO USB ports for higher reliability
--   A laptop that can write the MicroSD card, either using a USB dongle (preferred) or a SD to MicroSD adapter that ships with
+-   A laptop that can write the MicroSD card, either using a USB dongle (preferred) or an SD to MicroSD adapter that ships with
     most MicroSD cards
 
 .. figure:: images/what-you-need-to-get-the-pi-image-running/usb-dongle.png

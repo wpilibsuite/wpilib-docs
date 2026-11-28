@@ -53,7 +53,7 @@ public final class BuildConstants {
 }
 ```
 
-``DIRTY`` indicates whether there are uncommitted changes in the project. A value of 0 indicates a clean repository, a value of 1 indicates that there are uncommitted changes, and a value -1 indicates an error.
+``DIRTY`` indicates whether there are uncommitted changes in the project. A value of 0 indicates a clean repository, a value of 1 indicates that there are uncommitted changes, and a value of -1 indicates an error.
 
 ### Ignoring Generated Files with Git
 

@@ -107,7 +107,7 @@ The XRP has a push button (labeled USER) and a green LED onboard that are expose
 
 ### Line Following (Reflectance) Sensor
 
-When assembled according to the instructions, the XRP supports a line following sensor with 2 sensing elements. Each sensing element measures reflectance exposes these as AnalogInput channels to robot code. The returned values range from 0V (pure white) to 5V (pure black).
+When assembled according to the instructions, the XRP supports a line following sensor with 2 sensing elements. Each sensing element measures reflectance and exposes the readings as AnalogInput channels to robot code. The returned values range from 0V (pure white) to 5V (pure black).
 
 +---------------------+---------------------------+
 | AnalogInput Channel | XRP Hardware Component    |

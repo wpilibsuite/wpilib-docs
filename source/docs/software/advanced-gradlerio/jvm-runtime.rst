@@ -1,6 +1,6 @@
 # JVM Runtime error
 
-Programs compiled with Microsoft Visual C++ (MSVC) require a MSVC runtime that is equal to or newer then the newest library being executed. WPILib is compiled with a recent version of MSVC.
+Programs compiled with Microsoft Visual C++ (MSVC) require a MSVC runtime that is equal to or newer than the newest library being executed. WPILib is compiled with a recent version of MSVC.
 
 In the past, this hasn't really been used, but a change in the runtime in 2024 actually took advantage of this requirement.
 

@@ -6,7 +6,7 @@ Vision in FRC\ |reg| uses a camera connected to the robot in order to help teams
 
 ## Vision Methods
 
-There are two main method that most teams use for vision in FRC.
+There are two main methods that most teams use for vision in FRC.
 
 ### Streaming
 
