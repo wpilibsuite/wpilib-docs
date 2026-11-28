@@ -28,7 +28,7 @@ The purpose of this task is to test any newly developed or heavily modified feat
 Desired Feedback
 ----------------
 
-Please keep the following questions in mind as you complete the task and include this information, as appropriate, in your Task 4 report. If you competed with the robot at an offseason event, please mention that in your report (or write a separate short note if the event is after your main report)
+Please keep the following questions in mind as you complete the task and include this information, as appropriate, in your Task 3 report. If you competed with the robot at an offseason event, please mention that in your report (or write a separate short note if the event is after your main report)
 
 1. Describe what features you tested and how you tested them.
 2. Describe any bugs you encountered.

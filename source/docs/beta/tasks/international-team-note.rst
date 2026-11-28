@@ -1,7 +1,7 @@
 International Team Note
 =======================
 
-A number of our international teams may have access to computers with foreign language Operating Systems installed (Spanish, French, Hebrew, etc.). This note describes some additional feedback that would be helpful to us if you have access to such a machine to use as part of your Beta test effort.
+A number of our international teams may have access to computers with foreign language Operating Systems installed (Spanish, French, Hebrew, etc.) This note describes some additional feedback that would be helpful to us if you have access to such a machine to use as part of your Beta test effort.
 
 Tasks
 -----

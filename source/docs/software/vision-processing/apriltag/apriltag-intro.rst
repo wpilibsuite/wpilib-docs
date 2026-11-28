@@ -23,7 +23,7 @@ Starting in 2023, FIRST is providing a number of tags, scattered throughout the 
 
    Starting from 2024, FIRST has chosen the 36h11 family. This family of tags is made of a 6x6 grid of pixels, each representing one bit of information. An additional black and white border must be present around the outside of the bits.
 
-   While there are :math:`2^{36} = 68,719,476,736` theoretically possible tags, only 587 are actually used. These are chosen to:
+   While a 6x6 grid has :math:`2^{36} = 68,719,476,736` possible bit patterns, only 587 are used as tags. These are chosen to:
 
    1. Be robust against some bit flips (IE, issues where a bit has its color incorrectly identified).
    2. Not involve "simple" geometric patterns likely to be found on things which are not tags. (IE, squares, stripes, etc.)
