@@ -19,8 +19,8 @@ Most importantly, however, command compositions are themselves commands - they e
    ```
 
    ```python
-   # Will run fooCommand, and then a race between barCommand and bazCommand
-   button.on_true(fooCommand.and_then(barCommand.race_with(bazCommand)))
+   # Will run foo_command, and then a race between bar_command and baz_command
+   button.on_true(foo_command.and_then(bar_command.race_with(baz_command)))
    ```
 
 As a rule, command compositions require all subsystems their components require, may run when disabled if all their component set ``runsWhenDisabled`` as ``true``, and are ``kCancelIncoming`` if all their components are ``kCancelIncoming`` as well.
@@ -50,7 +50,7 @@ The ``repeatedly()`` decorator ([Java](https://github.wpilib.org/allwpilib/docs/
    ```
 
    ```python
-   # Will run forever unless externally interrupted, restarting every time command.IsFinished() returns true
+   # Will run forever unless externally interrupted, restarting every time command.is_finished() returns True
    repeats = command.repeatedly()
    ```
 
@@ -71,7 +71,7 @@ The ``andThen()`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpi
    ```
 
    ```python
-   fooCommand.and_then(barCommand)
+   foo_command.and_then(bar_command)
    ```
 
 ### Repeating Sequence
@@ -108,11 +108,11 @@ There are three types of parallel compositions, differing based on when the comp
 
    ```python
    # Will be a parallel command composition that ends after three seconds with all three commands running their full duration.
-   button.on_true(commands2.cmd.parallel(twoSecCommand, oneSecCommand, threeSecCommand))
+   button.on_true(commands2.cmd.parallel(two_sec_command, one_sec_command, three_sec_command))
    # Will be a parallel race composition that ends after one second with the two and three second commands getting interrupted.
-   button.on_true(commands2.cmd.race(twoSecCommand, oneSecCommand, threeSecCommand))
+   button.on_true(commands2.cmd.race(two_sec_command, one_sec_command, three_sec_command))
    # Will be a parallel deadline composition that ends after two seconds (the deadline) with the three second command getting interrupted (one second command already finished).
-   button.on_true(commands2.cmd.deadline(twoSecCommand, oneSecCommand, threeSecCommand))
+   button.on_true(commands2.cmd.deadline(two_sec_command, one_sec_command, three_sec_command))
    ```
 
 ### Adding Command End Conditions
@@ -132,8 +132,8 @@ The ``until()`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpili
    ```
 
    ```python
-   # Will be interrupted if limitSwitch.get() returns true
-   button.on_true(commands2.cmd.until(limitSwitch.get))
+   # Will be interrupted if limit_switch.get() returns True
+   button.on_true(command.until(limit_switch.get))
    ```
 
 The ``withTimeout()`` decorator ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/Command.html#withTimeout(double)), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command.html#a2f928d0d7416756110d6fb0d796f542c), :external:py:meth:`Python <commands2.Command.with_timeout>`) is a specialization of ``until`` that uses a timeout as the additional end condition.
@@ -152,7 +152,7 @@ The ``withTimeout()`` decorator ([Java](https://github.wpilib.org/allwpilib/docs
 
    ```python
    # Will time out 5 seconds after being scheduled, and be interrupted
-   button.on_true(commands2.cmd.with_timeout(5.0))
+   button.on_true(command.with_timeout(5.0))
    ```
 
 ### Adding End Behavior
@@ -185,6 +185,47 @@ The ``Select`` factory ([Java](https://github.wpilib.org/allwpilib/docs/beta/jav
          :lines: 26-44
          :lineno-match:
 
+   .. tab-item:: Python
+      :sync: Python
+
+      ```python
+      from enum import Enum, auto
+      import commands2
+
+
+      class RobotContainer:
+          # The enum used as keys for selecting the command to run.
+          class CommandSelector(Enum):
+              ONE = auto()
+              TWO = auto()
+              THREE = auto()
+
+          # An example selector method for the SelectCommand. Returns the selector that will select
+          # which command to run. Can base this choice on logical conditions evaluated at runtime.
+          def select(self) -> CommandSelector:
+              return self.CommandSelector.ONE
+
+          def __init__(self) -> None:
+              # An example SelectCommand. Will select from the three commands based on the value returned
+              # by the selector method at runtime. Note that SelectCommand works on any hashable key, so
+              # the selector does not have to be an enum; it could be any desired type (str, int, bool, ...)
+              self.example_select_command = commands2.SelectCommand(
+                  # Maps selector values to commands
+                  {
+                      self.CommandSelector.ONE: commands2.PrintCommand(
+                          "Command one was selected!"
+                      ),
+                      self.CommandSelector.TWO: commands2.PrintCommand(
+                          "Command two was selected!"
+                      ),
+                      self.CommandSelector.THREE: commands2.PrintCommand(
+                          "Command three was selected!"
+                      ),
+                  },
+                  self.select,
+              )
+      ```
+
 The ``Either`` factory ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/Commands.html#either(org.wpilib.command2.Command,org.wpilib.command2.Command,java.util.function.BooleanSupplier)), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/namespacewpi_1_1cmd.html#a7f8ee92e990d9785d30349267a1446c2), :external:py:func:`Python <commands2.cmd.either>`), backed by the ``ConditionalCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/ConditionalCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_conditional_command.html), :external:py:class:`Python <commands2.ConditionalCommand>`), is a specialization accepting two commands and a boolean selector function.
 
 .. tab-set-code::
@@ -200,11 +241,11 @@ The ``Either`` factory ([Java](https://github.wpilib.org/allwpilib/docs/beta/jav
    ```
 
    ```python
-   # Runs either commandOnTrue or commandOnFalse depending on the value of limitSwitch.get()
-   ConditionalCommand(commandOnTrue, commandOnFalse, limitSwitch.get)
+   # Runs either command_on_true or command_on_false depending on the value of limit_switch.get()
+   commands2.ConditionalCommand(command_on_true, command_on_false, limit_switch.get)
    ```
 
-The ``unless()`` decorator ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/Command.html#unless(java.util.function.BooleanSupplier)), [C++](hhttps://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_ptr.html#af3176fe33861c7da7cb73db6165b2611), :external:py:meth:`Python <commands2.Command.unless>`) composes a command with a condition that will prevent it from running.
+The ``unless()`` decorator ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/Command.html#unless(java.util.function.BooleanSupplier)), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_ptr.html#af3176fe33861c7da7cb73db6165b2611), :external:py:meth:`Python <commands2.Command.unless>`) composes a command with a condition that will prevent it from running.
 
 .. tab-set-code::
 
@@ -261,9 +302,9 @@ Command compositions inherit the union of their compoments' requirements and req
    ```python
    # composition requirements are indexer and shooter, intake still reserved during its command but not afterwards
    commands2.cmd.sequence(
-      intake.intakeGamePiece().as_proxy(), # we want to let the intake intake another game piece while we are processing this one
-      indexer.processGamePiece(),
-      shooter.aimAndShoot()
+       intake.intake_game_piece().as_proxy(),  # we want to let the intake intake another game piece while we are processing this one
+       indexer.process_game_piece(),
+       shooter.aim_and_shoot(),
    )
    ```
 
@@ -285,13 +326,14 @@ For cases that don't need to track the proxied command, ``ScheduleCommand`` ([Ja
 
    ```python
    # ScheduleCommand ends immediately, so the sequence continues
-   ScheduleCommand(commands2.cmd.wait_seconds(5.0))
-      .and_then(commands2.cmd.print("This will be printed immediately!"))
+   commands2.ScheduleCommand(commands2.cmd.wait_seconds(5.0)).and_then(
+       commands2.cmd.print_("This will be printed immediately!")
+   )
    ```
 
 ## Subclassing Compositions
 
-Command compositions can also be written as a constructor-only subclass of the most exterior composition type, passing the composition members to the superclass constructor. Consider the following from the Hatch Bot example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbottraditional), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional)):
+Command compositions can also be written as a constructor-only subclass of the most exterior composition type, passing the composition members to the superclass constructor. Consider the following from the Hatch Bot example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbottraditional), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional), [Python](https://github.com/robotpy/mostrobotpy/tree/2027.0.0a8/examples/robot/HatchbotTraditional)):
 
 .. tab-set::
 
@@ -322,7 +364,7 @@ Command compositions can also be written as a constructor-only subclass of the m
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot//HatchbotTraditional/commands/complexauto.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotTraditional/commands/complexauto.py
          :language: python
          :lines: 7-
          :lineno-match:
