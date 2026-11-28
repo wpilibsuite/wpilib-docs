@@ -14,7 +14,7 @@ To bind commands to conditions, we need a ``Trigger`` object. There are three wa
 
 .. todo:: Update for CommandGamepad
 
-The command-based HID classes contain factory methods returning a ``Trigger`` for a given button. ``CommandGenericHID`` has an index-based ``button(int)`` factory ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/button/CommandGenericHID.html#button(int)), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_generic_h_i_d.html#a5d8367128251961432905706b8060181), :external:py:class:`Python <commands2.button.CommandGenericHID>`), and its subclasses ``CommandGamepad`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/button/CommandGamepad.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_gamepad.html), :external:py:class:`Python <commands2.button.CommandGamepad>`), and ``CommandJoystick`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/button/CommandJoystick.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_joystick.html), :external:py:class:`Python <commands2.button.CommandJoystick>`) have named factory methods for each button.
+The command-based HID classes contain factory methods returning a ``Trigger`` for a given button. ``CommandGenericHID`` has an index-based ``button(int)`` factory ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/button/CommandGenericHID.html#button(int)), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_generic_h_i_d.html#a5d8367128251961432905706b8060181), :external:py:meth:`Python <commands2.button.CommandGenericHID.button>`), and its subclasses ``CommandGamepad`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/button/CommandGamepad.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_gamepad.html), :external:py:class:`Python <commands2.button.CommandGamepad>`), and ``CommandJoystick`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/button/CommandJoystick.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_joystick.html), :external:py:class:`Python <commands2.button.CommandJoystick>`) have named factory methods for each button.
 
 .. tab-set-code::
 
@@ -50,8 +50,8 @@ Alternatively, the :ref:`regular HID classes <docs/software/basic-programming/jo
   ```
 
   ```python
-  example_controller = wpilib.XboxController(2) # Creates an XboxController on port 2.
-  y_button = commands2.button.JoystickButton(example_controller, wpilib.XboxController.Button.kY) # Creates a new JoystickButton object for the `Y` button on example_controller
+  example_controller = wpilib.XboxController(2)  # Creates an XboxController on port 2.
+  y_button = commands2.button.JoystickButton(example_controller, wpilib.XboxController.Button.Y)  # Creates a new JoystickButton object for the `Y` button on example_controller
   ```
 
 ### Arbitrary Triggers
@@ -101,9 +101,9 @@ This binding schedules a command when a trigger changes from ``false`` to ``true
       :lines: 27-28
       :lineno-match:
 
-    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotInlined/robotcontainer.py
+    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/RapidReactCommandBot/rapidreactcommandbot.py
       :language: python
-      :lines: 50-51
+      :lines: 62-63
       :lineno-match:
 
 The ``onFalse`` binding is identical, only that it schedules on ``false`` instead of on ``true``.
@@ -124,9 +124,9 @@ This binding schedules a command when a trigger changes from ``false`` to ``true
     :lines: 26-28
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotInlined/robotcontainer.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotTraditional/robotcontainer.py
     :language: python
-    :lines: 44-46
+    :lines: 92-94
     :lineno-match:
 
 The ``whileFalse`` binding is identical, only that it schedules on ``false`` and cancels on ``true``.
@@ -147,9 +147,9 @@ This binding toggles a command, scheduling it when a trigger changes from ``fals
       :lines: 39-40
       :lineno-match:
 
-    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotTraditional/robotcontainer.py
+    .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/RapidReactCommandBot/rapidreactcommandbot.py
       :language: python
-      :lines: 41-42
+      :lines: 75-78
       :lineno-match:
 
 The ``toggleOnFalse`` binding is identical, only that it toggles on ``false`` instead of on ``true``.
@@ -177,16 +177,18 @@ It is useful to note that the command binding methods all return the trigger tha
   ```
 
   ```python
-  example_button \
+  (
+      example_button
       # Binds a FooCommand to be scheduled when the button is pressed
-      .onTrue(FooCommand()) \
+      .on_true(FooCommand())
       # Binds a BarCommand to be scheduled when that same button is released
-      .onFalse(BarCommand())
+      .on_false(BarCommand())
+  )
   ```
 
 ## Composing Triggers
 
-The ``Trigger`` class can be composed to create composite triggers through the ``and()``, ``or()``, and ``negate()`` methods (or, in C++, the ``&&``, ``||``, and ``!`` operators). For example:
+The ``Trigger`` class can be composed to create composite triggers through the ``and()`` (``and_()`` in Python), ``or()`` (``or_()`` in Python), and ``negate()`` methods (or, in C++, the ``&&``, ``||``, and ``!`` operators; in Python, the ``&``, ``|``, and ``~`` operators). For example:
 
 .. tab-set-code::
 
@@ -206,9 +208,9 @@ The ``Trigger`` class can be composed to create composite triggers through the `
 
   ```python
   # Binds an ExampleCommand to be scheduled when both the 'X' and 'Y' buttons of the driver gamepad are pressed
-  (example_command_controller.x()
-      .and_(example_command_controller.y())
-      .onTrue(ExampleCommand()))
+  (example_command_controller.x() & example_command_controller.y()).on_true(
+      ExampleCommand()
+  )
   ```
 
 ## Debouncing Triggers
@@ -233,8 +235,10 @@ To avoid rapid repeated activation, triggers (especially those originating from 
 
   ```python
   # debounces example_button with a 0.1s debounce time, rising edges only
-  example_button.debounce(0.1).onTrue(ExampleCommand())
+  example_button.debounce(0.1).on_true(ExampleCommand())
   # debounces example_button with a 0.1s debounce time, both rising and falling edges
-  example_button.debounce(0.1, wpimath.filter.Debouncer.DebounceType.kBoth).onTrue(ExampleCommand())
+  example_button.debounce(0.1, wpimath.Debouncer.DebounceType.BOTH).on_true(
+      ExampleCommand()
+  )
   ```
 

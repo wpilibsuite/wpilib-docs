@@ -38,7 +38,9 @@ The easiest and most expressive way to do this is with a ``StartEndCommand``:
   ```
 
   ```python
-  run_intake = commands2.cmd.startEnd(lambda: intake.set(1.0), lambda: intake.set(0.0), intake)
+  run_intake = commands2.cmd.start_end(
+      lambda: intake.set(1.0), lambda: intake.set(0.0), intake
+  )
   ```
 
 This is sufficient for commands that are only used once. However, for a command like this that might get used in many different autonomous routines and button bindings, inline commands everywhere means a lot of repetitive code:
@@ -70,12 +72,20 @@ This is sufficient for commands that are only used once. However, for a command 
 
   ```python
   # robotcontainer.py
-  intake_button.whileTrue(commands2.cmd.startEnd(lambda: intake.set(1.0), lambda: intake.set(0.0), intake))
-  intake_and_shoot = commands2.cmd.startEnd(lambda: intake.set(1.0), lambda: intake.set(0.0), intake).alongWith(RunShooter(shooter))
+  intake_button.while_true(
+      commands2.cmd.start_end(lambda: intake.set(1.0), lambda: intake.set(0.0), intake)
+  )
+  intake_and_shoot = commands2.cmd.start_end(
+      lambda: intake.set(1.0), lambda: intake.set(0.0), intake
+  ).along_with(RunShooter(shooter))
   autonomous_command = commands2.cmd.sequence(
-      commands2.cmd.startEnd(lambda: intake.set(1.0), lambda: intake.set(0.0), intake).withTimeout(5.0),
-      commands2.cmd.waitSeconds(3.0),
-      commands2.cmd.startEnd(lambda: intake.set(1.0), lambda: intake.set(0.0), intake).withTimeout(5.0),
+      commands2.cmd.start_end(
+          lambda: intake.set(1.0), lambda: intake.set(0.0), intake
+      ).with_timeout(5.0),
+      commands2.cmd.wait_seconds(3.0),
+      commands2.cmd.start_end(
+          lambda: intake.set(1.0), lambda: intake.set(0.0), intake
+      ).with_timeout(5.0),
   )
   ```
 
@@ -112,9 +122,9 @@ For example, a command like the intake-running command is conceptually related t
   ```python
   class Intake(commands2.Subsystem):
       # ...
-      def runIntakeCommand(self) -> commands2.Command:
+      def run_intake_command(self) -> commands2.Command:
           # implicitly requires `self`
-          return self.startEnd(lambda: self.set(1.0), lambda: self.set(0.0))
+          return self.start_end(lambda: self.set(1.0), lambda: self.set(0.0))
   ```
 
 Notice how since we are in the ``Intake`` class, we no longer refer to ``intake``; instead, we use the ``this`` keyword to refer to the current instance.
@@ -146,12 +156,12 @@ Using this new factory method in command groups and button bindings is highly ex
   ```
 
   ```python
-  intake_button.whileTrue(intake.runIntakeCommand())
-  intake_and_shoot = intake.runIntakeCommand().alongWith(RunShooter(shooter))
+  intake_button.while_true(intake.run_intake_command())
+  intake_and_shoot = intake.run_intake_command().along_with(RunShooter(shooter))
   autonomous_command = commands2.cmd.sequence(
-      intake.runIntakeCommand().withTimeout(5.0),
-      commands2.cmd.waitSeconds(3.0),
-      intake.runIntakeCommand().withTimeout(5.0),
+      intake.run_intake_command().with_timeout(5.0),
+      commands2.cmd.wait_seconds(3.0),
+      intake.run_intake_command().with_timeout(5.0),
   )
   ```
 
@@ -173,8 +183,9 @@ Adding a parameter to the ``runIntakeCommand`` method to provide the exact perce
   ```
 
   ```python
-  def runIntakeCommand(self, percent: float) -> commands2.Command:
-      return commands2.StartEndCommand(lambda: self.set(percent), lambda: self.set(0.0), self)
+  def run_intake_command(self, percent: float) -> commands2.Command:
+      # implicitly requires `self`
+      return self.start_end(lambda: self.set(percent), lambda: self.set(0.0))
   ```
 
 For instance, this code creates a command group that runs the intake forwards for two seconds, waits for two seconds, and then runs the intake backwards for five seconds.
@@ -195,10 +206,10 @@ For instance, this code creates a command group that runs the intake forwards fo
 
   ```python
   intake_run_sequence = (
-      intake.runIntakeCommand(1.0)
-      .withTimeout(2.0)
-      .andThen(commands2.cmd.waitSeconds(2.0))
-      .andThen(intake.runIntakeCommand(-1.0).withTimeout(5.0))
+      intake.run_intake_command(1.0)
+      .with_timeout(2.0)
+      .and_then(commands2.cmd.wait_seconds(2.0))
+      .and_then(intake.run_intake_command(-1.0).with_timeout(5.0))
   )
   ```
 
@@ -236,15 +247,15 @@ Instance factory methods work great for single-subsystem commands.  However, com
   ```python
   class AutoRoutines:
       @staticmethod
-      def driveAndIntake(drivetrain, intake) -> commands2.Command:
+      def drive_and_intake(drivetrain, intake) -> commands2.Command:
           return commands2.cmd.sequence(
               commands2.cmd.parallel(
-                  drivetrain.driveCommand(0.5, 0.5),
-                  intake.runIntakeCommand(1.0),
-              ).withTimeout(5.0),
+                  drivetrain.drive_command(0.5, 0.5),
+                  intake.run_intake_command(1.0),
+              ).with_timeout(5.0),
               commands2.cmd.parallel(
-                  drivetrain.stopCommand(),
-                  intake.stopCommand(),
+                  drivetrain.stop_command(),
+                  intake.stop_command(),
               ),
           )
   ```
@@ -291,6 +302,33 @@ If we want to avoid the verbosity of adding required subsystems as parameters to
   // TODO
   ```
 
+  ```python
+  class AutoRoutines:
+      def __init__(self, drivetrain, intake) -> None:
+          self.drivetrain = drivetrain
+          self.intake = intake
+
+      def drive_and_intake(self) -> commands2.Command:
+          return commands2.cmd.sequence(
+              commands2.cmd.parallel(
+                  self.drivetrain.drive_command(0.5, 0.5),
+                  self.intake.run_intake_command(1.0),
+              ).with_timeout(5.0),
+              commands2.cmd.parallel(
+                  self.drivetrain.stop_command(),
+                  self.intake.stop_command(),
+              ),
+          )
+
+      def drive_then_intake(self) -> commands2.Command:
+          return commands2.cmd.sequence(
+              self.drivetrain.drive_command(0.5, 0.5).with_timeout(5.0),
+              self.drivetrain.stop_command(),
+              self.intake.run_intake_command(1.0).with_timeout(5.0),
+              self.intake.stop_command(),
+          )
+  ```
+
 .. todo:: implement C++ version of the above code
 
 Then, elsewhere in our code, we can instantiate an single instance of this class and use it to produce several commands:
@@ -309,6 +347,16 @@ Then, elsewhere in our code, we can instantiate an single instance of this class
 
   ```c++
   // TODO
+  ```
+
+  ```python
+  auto_routines = AutoRoutines(self.drivetrain, self.intake)
+  drive_and_intake = auto_routines.drive_and_intake()
+  drive_then_intake = auto_routines.drive_then_intake()
+  driving_and_intaking_sequence = commands2.cmd.sequence(
+      auto_routines.drive_and_intake(),
+      auto_routines.drive_then_intake(),
+  )
   ```
 
 .. todo:: implement C++ version of the above code
@@ -338,6 +386,24 @@ However, it is still possible to ergonomically write a stateful command composit
 
   ```c++
   // TODO
+  ```
+
+  ```python
+  def turn_to_angle(self, target_degrees: float) -> commands2.Command:
+      # Create a controller for the inline command to capture
+      controller = wpimath.PIDController(constants.TURN_TO_ANGLE_P, 0.0, 0.0)
+      # We can do whatever configuration we want on the created state before returning from the factory
+      controller.set_tolerance(constants.TURN_TO_ANGLE_TOLERANCE)
+      # Try to turn at a rate proportional to the heading error until we're at the setpoint, then stop
+      return (
+          self.run(
+              lambda: self.arcade_drive(
+                  0, -controller.calculate(self.gyro.get_heading(), target_degrees)
+              )
+          )
+          .until(controller.at_setpoint)
+          .and_then(self.run_once(lambda: self.arcade_drive(0, 0)))
+      )
   ```
 
 .. todo:: implement C++ version of the above code
@@ -383,7 +449,7 @@ Returning to our simple intake command from earlier, we could do this by creatin
       def __init__(self, intake: Intake) -> None:
           super().__init__()
           self.intake = intake
-          self.addRequirements(intake)
+          self.add_requirements(intake)
 
       def initialize(self) -> None:
           self.intake.set(1.0)
@@ -425,9 +491,9 @@ If we wish to write composite commands as their own classes, we may write a cons
   class IntakeThenOuttake(commands2.SequentialCommandGroup):
       def __init__(self, intake: Intake) -> None:
           super().__init__(
-              intake.runIntakeCommand(1.0).withTimeout(2.0),
+              intake.run_intake_command(1.0).with_timeout(2.0),
               commands2.WaitCommand(2.0),
-              intake.runIntakeCommand(-1.0).withTimeout(5.0),
+              intake.run_intake_command(-1.0).with_timeout(5.0),
           )
   ```
 

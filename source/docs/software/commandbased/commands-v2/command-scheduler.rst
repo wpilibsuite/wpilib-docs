@@ -49,11 +49,24 @@ This method walks through the following steps:
          :lines: 114-159
          :lineno-match:
 
+   .. tab-item:: Python
+      :sync: tabcode-python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/subprojects/robotpy-commands-v2/commands2/commandscheduler.py
+         :language: python
+         :lines: 173-219
+         :lineno-match:
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/subprojects/robotpy-commands-v2/commands2/commandscheduler.py
+         :language: python
+         :lines: 143-156
+         :lineno-match:
+
 ## The Scheduler Run Sequence
 
 .. note:: The ``initialize()`` method of each ``Command`` is called when the command is scheduled, which is not necessarily when the scheduler runs (unless that command is bound to a button).
 
-What does a single iteration of the scheduler's ``run()`` method ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/CommandScheduler.html#run()), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_scheduler.html#a772858c58eac2875eac7898002f78003), :external:py:meth:`Python <commands2.CommandScheduler.run>`) actually do?  The following section walks through the logic of a scheduler iteration. For the full implementation, see the source code ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2024.3.2/wpilibNewCommands/src/main/java/edu/wpi/first/wpilibj2/command/CommandScheduler.java#L252-L331), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2024.3.2/wpilibNewCommands/src/main/native/cpp/frc2/command/CommandScheduler.cpp#L173-L253)).
+What does a single iteration of the scheduler's ``run()`` method ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/CommandScheduler.html#run()), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_scheduler.html#a772858c58eac2875eac7898002f78003), :external:py:meth:`Python <commands2.CommandScheduler.run>`) actually do?  The following section walks through the logic of a scheduler iteration. For the full implementation, see the source code ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2024.3.2/wpilibNewCommands/src/main/java/edu/wpi/first/wpilibj2/command/CommandScheduler.java#L252-L331), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2024.3.2/wpilibNewCommands/src/main/native/cpp/frc2/command/CommandScheduler.cpp#L173-L253), [Python](https://github.com/robotpy/mostrobotpy/blob/2027.0.0a8/subprojects/robotpy-commands-v2/commands2/commandscheduler.py#L221-L293)).
 
 ### Step 1: Run Subsystem Periodic Methods
 
@@ -75,6 +88,14 @@ First, the scheduler runs the ``periodic()`` method of each registered ``Subsyst
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2023.4.3/wpilibNewCommands/src/main/native/cpp/frc2/command/CommandScheduler.cpp
          :language: c++
          :lines: 183-190
+         :lineno-match:
+
+   .. tab-item:: Python
+      :sync: tabcode-python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/subprojects/robotpy-commands-v2/commands2/commandscheduler.py
+         :language: python
+         :lines: 236-241
          :lineno-match:
 
 ### Step 2: Poll Command Scheduling Triggers
@@ -103,6 +124,14 @@ Secondly, the scheduler polls the state of all registered triggers to see if any
          :lines: 195-197
          :lineno-match:
 
+   .. tab-item:: Python
+      :sync: tabcode-python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/subprojects/robotpy-commands-v2/commands2/commandscheduler.py
+         :language: python
+         :lines: 243-248
+         :lineno-match:
+
 ### Step 3: Run/Finish Scheduled Commands
 
 Thirdly, the scheduler calls the ``execute()`` method of each currently-scheduled command, and then checks whether the command has finished by calling the ``isFinished()`` method.  If the command has finished, the ``end()`` method is also called, and the command is de-scheduled and its required subsystems are freed.
@@ -129,6 +158,15 @@ Note that this sequence of calls is done in order for each command - thus, one c
          :lineno-match:
          :emphasize-lines: 7,13-14
 
+   .. tab-item:: Python
+      :sync: tabcode-python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/subprojects/robotpy-commands-v2/commands2/commandscheduler.py
+         :language: python
+         :lines: 253-272
+         :lineno-match:
+         :emphasize-lines: 7,11,13
+
 ### Step 4: Schedule Default Commands
 
 Finally, any registered ``Subsystem`` has its default command scheduled (if it has one).  Note that the ``initialize()`` method of the default command will be called at this time.
@@ -149,6 +187,14 @@ Finally, any registered ``Subsystem`` has its default command scheduled (if it h
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2023.4.3/wpilibNewCommands/src/main/native/cpp/frc2/command/CommandScheduler.cpp
          :language: c++
          :lines: 240-246
+         :lineno-match:
+
+   .. tab-item:: Python
+      :sync: tabcode-python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/subprojects/robotpy-commands-v2/commands2/commandscheduler.py
+         :language: python
+         :lines: 286-289
          :lineno-match:
 
 ## Disabling the Scheduler
@@ -192,7 +238,21 @@ A typical use-case for these methods is adding markers in an event log whenever 
    .. tab-item:: Python
       :sync: tabcode-python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotInlined/robotcontainer.py
-         :language: python
-         :lines: 60-70
-         :lineno-match:
+      ```python
+      # Set the scheduler to log events for command initialize, interrupt, finish
+      commands2.CommandScheduler.get_instance().on_command_initialize(
+          lambda command: wpilib.DataLogManager.log(
+              f"Command initialized: {command.get_name()}"
+          )
+      )
+      commands2.CommandScheduler.get_instance().on_command_interrupt(
+          lambda command: wpilib.DataLogManager.log(
+              f"Command interrupted: {command.get_name()}"
+          )
+      )
+      commands2.CommandScheduler.get_instance().on_command_finish(
+          lambda command: wpilib.DataLogManager.log(
+              f"Command finished: {command.get_name()}"
+          )
+      )
+      ```

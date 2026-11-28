@@ -27,9 +27,9 @@ As ``Robot`` ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alp
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotInlined/robot.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robot.py
          :language: python
-         :lines: 18-24
+         :lines: 26-35
          :lineno-match:
 
 In Java, an instance of ``RobotContainer`` should be constructed during the ``Robot`` constructor - this is important, as most of the declarative robot setup will be called from the ``RobotContainer`` constructor.
@@ -57,12 +57,12 @@ In C++, this is not needed as RobotContainer is a value member and will be const
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotInlined/robot.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robot.py
          :language: python
-         :lines: 25-33
+         :lines: 16-22, 42-45
          :lineno-match:
 
-The inclusion of the ``CommandScheduler.getInstance().run()`` call in the ``robotPeriodic()`` method is essential; without this call, the scheduler will not execute any scheduled commands. Since ``TimedRobot`` runs with a default main loop frequency of 50Hz, this is the frequency with which periodic command and subsystem methods will be called. It is not recommended for new users to call this method from anywhere else in their code.
+The inclusion of the ``CommandScheduler.getInstance().run()`` call in the ``robotPeriodic()`` method is essential; without this call, the scheduler will not execute any scheduled commands. Since ``TimedRobot`` runs with a default main loop frequency of 50Hz, this is the frequency with which periodic command and subsystem methods will be called. It is not recommended for new users to call this method from anywhere else in their code. In Python, inheriting from :external:py:class:`TimedCommandRobot <commands2.TimedCommandRobot>` automatically calls ``CommandScheduler.get_instance().run()`` in ``super().robot_periodic()``.
 
 .. tab-set::
 
@@ -85,9 +85,9 @@ The inclusion of the ``CommandScheduler.getInstance().run()`` call in the ``robo
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotInlined/robot.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robot.py
          :language: python
-         :lines: 38-48
+         :lines: 55-61
          :lineno-match:
 
 The ``autonomousInit()`` method schedules an autonomous command returned by the ``RobotContainer`` instance. The logic for selecting which autonomous command to run can be handled inside of ``RobotContainer``.
@@ -113,9 +113,9 @@ The ``autonomousInit()`` method schedules an autonomous command returned by the 
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a6/examples/robot/HatchbotInlined/robot.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robot.py
          :language: python
-         :lines: 50-58
+         :lines: 67-74
          :lineno-match:
 
 The ``teleopInit()`` method cancels any still-running autonomous commands. This is generally good practice.
@@ -144,6 +144,14 @@ This class ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha
          :lines: 31
          :lineno-match:
 
+   .. tab-item:: Python
+      :sync: Python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robotcontainer.py
+         :language: python
+         :lines: 31-33
+         :lineno-match:
+
 Notice that subsystems are declared as private fields in ``RobotContainer``. This is in stark contrast to the previous incarnation of the command-based framework, but is much more-aligned with agreed-upon object-oriented best-practices. If subsystems are declared as global variables, it allows the user to access them from anywhere in the code. While this can make certain things easier (for example, there would be no need to pass subsystems to commands in order for those commands to access them), it makes the control flow of the program much harder to keep track of as it is not immediately obvious which parts of the code can change or be changed by which other parts of the code. This also circumvents the ability of the resource-management system to do its job, as ease-of-access makes it easy for users to accidentally make conflicting calls to subsystem methods outside of the resource-managed commands.
 
 .. tab-set::
@@ -162,6 +170,14 @@ Notice that subsystems are declared as private fields in ``RobotContainer``. Thi
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2/cpp/RobotContainer.cpp
          :language: c++
          :lines: 33
+         :lineno-match:
+
+   .. tab-item:: Python
+      :sync: Python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robotcontainer.py
+         :language: python
+         :lines: 37-38
          :lineno-match:
 
 Since subsystems are declared as private members, they must be explicitly passed to commands (a pattern called "dependency injection") in order for those commands to call methods on them.  This is done here with ``ExampleCommand``, which is passed a pointer to an ``ExampleSubsystem``.
@@ -184,6 +200,14 @@ Since subsystems are declared as private members, they must be explicitly passed
          :lines: 18-29
          :lineno-match:
 
+   .. tab-item:: Python
+      :sync: Python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robotcontainer.py
+         :language: python
+         :lines: 77-95
+         :lineno-match:
+
 As mentioned before, the ``RobotContainer()`` constructor is where most of the declarative setup for the robot should take place, including button bindings, configuring autonomous selectors, etc. If the constructor gets too "busy," users are encouraged to migrate code into separate subroutines (such as the ``configureBindings()`` method included by default) which are called from the constructor.
 
 .. tab-set::
@@ -202,6 +226,14 @@ As mentioned before, the ``RobotContainer()`` constructor is where most of the d
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2/cpp/RobotContainer.cpp
          :language: c++
          :lines: 31-34
+         :lineno-match:
+
+   .. tab-item:: Python
+      :sync: Python
+
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/HatchbotInlined/robotcontainer.py
+         :language: python
+         :lines: 97-98
          :lineno-match:
 
 Finally, the ``getAutonomousCommand()`` method provides a convenient way for users to send their selected autonomous command to the main ``Robot`` class (which needs access to it to schedule it when autonomous starts).
@@ -231,7 +263,7 @@ In Java, it is recommended that the constants be used from other classes by stat
 
    ```python
    import constants
-   # Access via constants.OIConstants.kDriverControllerPort
+   # Access via constants.OIConstants.DRIVER_CONTROLLER_PORT
    ```
 
 ## Subsystems
