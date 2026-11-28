@@ -26,7 +26,7 @@ Keep in mind that voltage compensation cannot increase the voltage applied to th
 
 ## Actuator Saturation
 
-A controller calculates its output based on the error between the :term:`setpoint` and the current :term:`state`. Plants in the real world don't have unlimited control authority available for the controller to apply - that is to say, real mechanisms have some maximum achievable torque/acceleration and velocity.
+A controller calculates its output based on the error between the :term:`setpoint` and the current :term:`state`. :term:`Plants <plant>` in the real world don't have unlimited control authority available for the controller to apply - that is to say, real mechanisms have some maximum achievable torque/acceleration and velocity.
 
 If our control gains are too aggressive, our control algorithm might try to move the mechanism faster than it is capable of actually going.  In this case, the mechanism will "saturate", and behave as if the control gains were smaller than they are.  This might adversely affect control response (i.e., result in errors and instability).
 

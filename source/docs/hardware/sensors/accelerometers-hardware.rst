@@ -41,7 +41,7 @@ The roboRIO has a built-in accelerometer, which does not need any external conne
 .. image:: images/accelerometers-hardware/navx-imu-to-roborio-mxp.svg
   :alt: Show the NavX plugged in to the MXP port on the roboRIO.
 
-Several popular FRC devices (known as "inertial measurement units," or "IMUs") combine both an accelerometer and a gyroscope.  Popular FRC examples include:
+Several popular FRC devices (known as "inertial measurement units," or "IMUs") combine both an accelerometer and a gyroscope.  Popular FRC IMUs include:
 
 - [CTRE Pigeon IMU](https://store.ctr-electronics.com/gadgeteer-pigeon-imu/)
 - [Kauai Labs NavX](https://pdocs.kauailabs.com/navx-mxp/)

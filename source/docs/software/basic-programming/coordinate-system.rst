@@ -6,7 +6,7 @@ It is important to understand the basics of the coordinate system used throughou
 
 ## WPILib coordinate system
 
-In most cases, WPILib uses the NWU axes convention (North-West-Up as external reference in the world frame.) In the NWU axes convention, the positive X axis points ahead, the positive Y axis points left, and the positive Z axis points up, referenced from the floor. When viewed with each positive axis pointing toward you, counter-clockwise (CCW) is a positive value and clockwise (CW) is a negative value.
+In most cases, WPILib uses the NWU axes convention (North-West-Up as external reference in the world frame.) In the NWU axes convention, where the positive X axis points ahead, the positive Y axis points left, and the positive Z axis points up referenced from the floor. When viewed with each positive axis pointing toward you, counter-clockwise (CCW) is a positive value and clockwise (CW) is a negative value.
 
 .. figure:: images/coordinate-system/robot-3d.svg
    :scale: 200
@@ -64,7 +64,7 @@ You may have noticed, the coordinate system used by WPILib for the robot is not 
 
 ### Differential drivetrain example
 
-Differential drivetrains are non-holonomic, which means the robot drivetrain cannot move side-to-side (strafe). This type of drivetrain can move forward and backward along the X axis, and rotate around the Z axis. Consider a common arcade drive scheme using a single joystick where the driver pushes the joystick forward/backward for forward/backward robot movement, and pushes the joystick left/right to rotate the robot left/right.
+Differential drivetrains are non-holonomic, which means the robot drivetrain cannot move side-to-side (strafe). This type of drivetrain can move forward and backward along the X axis, and rotate around the Z axis. Consider a common arcade drive scheme using a single joystick where the driver pushes the joystick forward/backward for forward/backward robot movement, and push the joystick left/right to rotate the robot left/right.
 
 The code snippet below uses the ``DifferentialDrive`` and ``Joystick`` classes to drive the robot with the arcade scheme described above. ``DifferentialDrive`` uses the robot coordinate system defined above, and ``Joystick`` uses the joystick coordinate system.
 
@@ -330,7 +330,7 @@ Mecanum:
 
 #### Origin follows your alliance
 
-You may choose to define the origin of the field based on the alliance you are on. With this approach, the positive x-axis always points away from your alliance wall.
+You may choose to define the origin of the field based on the alliance you are one. With this approach, the positive x-axis always points away from your alliance wall.
 
 When you are on the blue alliance, your origin looks like this:
 
