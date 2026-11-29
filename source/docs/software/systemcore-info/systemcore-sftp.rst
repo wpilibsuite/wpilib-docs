@@ -1,6 +1,6 @@
 # Systemcore SFTP
 
-.. note:: The Systemcore has SFTP  enabled. This article describes how to use SFTP to access the systemcore file system.
+.. note:: The Systemcore has SFTP enabled. This article describes how to use SFTP to access the Systemcore file system.
 
 ## SFTP
 SFTP is the recommended way to access the Systemcore file system. Because you will be using the same account that your program will run under, files copied over should always have permissions compatible with your code.
@@ -26,5 +26,5 @@ To connect to your Systemcore:
 .. image:: images/systemcore-filesystem.png
    :alt: User will use the right pane to browse the Linux file system.
 
-After connecting to Systemcore, Filezilla will open to the ``\\home\\systemcore`` directory. The right pane is the remote system (the Systemcore), the left pane is the local system (your computer). The top section of each pane shows you the hierarchy to the current directory you are browsing, the bottom pane shows contents of the directory. To transfer files, simply click and drag from one side to the other. To create directories on Systemcore, right click and select "Create Directory".
+After connecting to Systemcore, FileZilla will open to the ``\\home\\systemcore`` directory. The right pane is the remote system (the Systemcore), the left pane is the local system (your computer). The top section of each pane shows you the hierarchy to the current directory you are browsing, the bottom pane shows contents of the directory. To transfer files, simply click and drag from one side to the other. To create directories on Systemcore, right click and select "Create Directory".
 

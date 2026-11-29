@@ -29,7 +29,7 @@
       A mathematical operation that calculates a weighted moving average of one function, with the weights assigned by a second function. A common way to "filter" sensor input is to apply a *convolution* to it, using a carefully-chosen filtering function. See [convolution](https://en.wikipedia.org/wiki/Convolution) on Wikipedia for more info.
 
    counter-electromotive force
-      A :term:`voltage` generated in a spinning motor. The voltage is a result of the fact that has a coil of wire rotating near a magnet. See [Counter-electromotive_force](https://en.wikipedia.org/wiki/Counter-electromotive_force) on Wikipedia for more info.
+      A :term:`voltage` generated in a spinning motor. The voltage is a result of the fact that it has a coil of wire rotating near a magnet. See [Counter-electromotive_force](https://en.wikipedia.org/wiki/Counter-electromotive_force) on Wikipedia for more info.
 
    current
       The flow of electrons through a conductor. Current is described with a unit of "Amps" (or simply "A"), and is measured at a single point in a circuit. One amp is equal to :math:`6241509074000000000` electrons moving past the measurement point in one second.
@@ -72,7 +72,7 @@
       A curve-fitting technique which picks a curve to minimize the *square* of the error between the fitted curve and the actual measured data. See [ordinary least-squares regression](https://en.wikipedia.org/wiki/Linear_regression) on Wikipedia for more info.
 
    LQR
-     Linear-Quadratic Regulator - A feedback control scheme which seeks to operate a system in a "most optimal" or "lowest cost" manner, in the sense of minimizing the square of some "cost function" that represents a combination of system error and control effort. This requires an accurate mathematical model of the system being controlled, and function describing the "cost" of any given system state. See [LQR](https://en.wikipedia.org/wiki/Linear%E2%80%93quadratic_regulator) on Wikipedia for more info.
+     Linear-Quadratic Regulator - A feedback control scheme which seeks to operate a system in a "most optimal" or "lowest cost" manner, in the sense of minimizing the square of some "cost function" that represents a combination of system error and control effort. This requires an accurate mathematical model of the system being controlled, and a function describing the "cost" of any given system state. See [LQR](https://en.wikipedia.org/wiki/Linear%E2%80%93quadratic_regulator) on Wikipedia for more info.
 
    measurement
       Measurements are :term:`outputs <output>` that are measured from a :term:`plant`, or physical system, using sensors.
@@ -88,8 +88,8 @@
 
    output
       Measurements from sensors. There can be more measurements than states. These outputs are used in the "correct" step of Kalman Filters.
-         - Ex. A flywheel might have 1 :term:`output` from a encoder that measures it's velocity.
-         - Ex. A drivetrain might use solvePNP and V-SLAM to find it's x/y/heading position on the field. It's fine that there are 6 measurements (solvePNP x/y/heading and V-SLAM x/y/heading) and 3 states (robot x/y/heading).
+         - Ex. A flywheel might have 1 :term:`output` from an encoder that measures its velocity.
+         - Ex. A drivetrain might use solvePNP and V-SLAM to find its x/y/heading position on the field. It's fine that there are 6 measurements (solvePNP x/y/heading and V-SLAM x/y/heading) and 3 states (robot x/y/heading).
 
       Outputs of a :term:`system` are often represented using the variable :math:`\mathbf{y}`, a column vector with one entry per :term:`output` (or thing we can measure). For example, if our :term:`system` had states for velocity and acceleration but our sensor could only measure velocity, our :term:`output` vector would only include the :term:`system`\'s velocity.
 

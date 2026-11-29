@@ -40,7 +40,7 @@ The RioLog view should appear in the top pane. The Riolog contains a number of c
 - **Discard/Accept Incoming** - This will toggle whether to accept new packets. When packets are being discarded the display will be paused and all packets received will be discarded. Clicking the button again will resume receiving packets.
 - **Clear** - This will clear the current contents of the display.
 - **Don't Show/Show Prints** - This shows or hides messages categorized as print statements
-- **Switch to Viewer** - This switches to viewer for saved log files
+- **Switch to Viewer** - This switches to the viewer for saved log files
 - **Don't Show/Show Warnings** - This shows or hides messages categorized as warnings
 - **Disconnect/Reconnect** - This disconnects or reconnects to the console stream
 - **Show/Don't Show Timestamps** - Shows or hides timestamps on messages in the window

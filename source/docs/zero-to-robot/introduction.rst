@@ -6,13 +6,13 @@ Welcome to the official documentation home for the *FIRST*\ |reg| Control System
 
 ## New to Programming?
 
-These pages cover the specifics of the WPILib libraries and the FIRST Control System and do not describe the basics of using the supported programming languages. If you would like resources on learning the supported programming languages check out the recommendations below:
+These pages cover the specifics of the WPILib libraries and the FIRST Control System and do not describe the basics of using the supported programming languages. If you would like resources on learning the supported programming languages, check out the recommendations below:
 
 .. note:: You can continue with this Zero-to-Robot section to get a functioning basic robot without knowledge of the programming language. To go beyond that, you will need to be familiar with the language you choose to program in.
 
 ### Java
 
-- [Code Academy](https://www.codecademy.com/learn/learn-java)
+- [Codecademy](https://www.codecademy.com/learn/learn-java)
 - [Head First Java 2nd Edition](https://www.amazon.com/dp/0596009208/) is a very beginner friendly introduction to programming in Java (ISBN-10: 0596009208).
 
 ### C++

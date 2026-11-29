@@ -23,7 +23,7 @@ Starting in 2023, FIRST is providing a number of tags, scattered throughout the 
 
    Starting from 2024, FIRST has chosen the 36h11 family. This family of tags is made of a 6x6 grid of pixels, each representing one bit of information. An additional black and white border must be present around the outside of the bits.
 
-   While there are :math:`2^{36} = 68,719,476,736` theoretical possible tags, only 587 are actually used. These are chosen to:
+   While a 6x6 grid has :math:`2^{36} = 68,719,476,736` possible bit patterns, only 587 are used as tags. These are chosen to:
 
    1. Be robust against some bit flips (IE, issues where a bit has its color incorrectly identified).
    2. Not involve "simple" geometric patterns likely to be found on things which are not tags. (IE, squares, stripes, etc.)
@@ -105,9 +105,9 @@ While most FRC teams should not have to implement their own code to identify Apr
       * Iterate through all possible combinations of corners, evaluating the fit each time
       * Pick the best-fit quadrilateral
 
-      Given the set of all quadralaterals, Identify a subset of quadrilaterals which is likely a tag.
+      Given the set of all quadrilaterals, identify a subset of quadrilaterals which is likely a tag.
 
-      A single large exterior quadrilateral with many interior quadrilateral is likely a good candidate.
+      A single large exterior quadrilateral with many interior quadrilaterals is likely a good candidate.
 
       If all has gone well so far, we are left with a four-sided region of pixels that is likely a valid tag.
 
@@ -148,7 +148,7 @@ While most FRC teams should not have to implement their own code to identify Apr
 
 ### 2D Alignment
 
-A simple strategy for using targets is to move the robot until the target is centered in the image. Assuming the field and robot are constructed such that the gamepiece, scoring location, vision target, and camera are all aligned, this method should proved a straightforward method to automatically align the robot to the scoring position.
+A simple strategy for using targets is to move the robot until the target is centered in the image. Assuming the field and robot are constructed such that the gamepiece, scoring location, vision target, and camera are all aligned, this method should provide a straightforward method to automatically align the robot to the scoring position.
 
 Using a camera, identify the *centroid* of the AprilTags in view. If the tag's ID is correct, apply drivetrain commands to rotate the robot left or right until the tag is centered in the camera image.
 
@@ -163,9 +163,9 @@ This method does not require calibrating the camera or performing the homography
 
 A more advanced usage of AprilTags is to use their corner locations to help perform :term:`pose estimation`.
 
-Each image is searched for AprilTags using the algorithm described on this page. Using assumptions about how the camera's lense distorts the 3d world onto the 2d array of pixels in the camera, an estimate of the camera's position relative to the tag is calculated. A good camera calibration is required for the assumptions about its lens behavior to be accurate.
+Each image is searched for AprilTags using the algorithm described on this page. Using assumptions about how the camera's lens distorts the 3d world onto the 2d array of pixels in the camera, an estimate of the camera's position relative to the tag is calculated. A good camera calibration is required for the assumptions about its lens behavior to be accurate.
 
-The tag's ID is also decoded. from the image. Given each tag's ID, the position of the tag on the field can be looked up.
+The tag's ID is also decoded from the image. Given each tag's ID, the position of the tag on the field can be looked up.
 
 Knowing the position of the tag on the field, and the position of the camera relative to the tag, the 3D geometry classes can be used to estimate the position of the camera on the field.
 

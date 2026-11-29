@@ -15,4 +15,4 @@ The capabilities of Elastic include:
 - Automatic IP retrieval from the FRC Driver Station
 
 .. image:: images/elastic.png
-   :alt: Screenshot of an Elastic showing field trajectory, match time, and several other widgets
+   :alt: Screenshot of an Elastic window showing field trajectory, match time, and several other widgets

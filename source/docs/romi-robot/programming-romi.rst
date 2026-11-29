@@ -18,7 +18,7 @@ Bring up the Visual Studio Code command palette with :kbd:`Ctrl+Shift+P`, and ty
 
 .. image:: /docs/software/vscode-overview/images/creating-robot-program/create-new-project.png
 
-This will bring up the "New Project Creator Window". From here, click on "Select a project type (Example or Template), and pick "Example" from the prompt that appears:
+This will bring up the "New Project Creator Window". From here, click on "Select a project type (Example or Template)", and pick "Example" from the prompt that appears:
 
 .. image:: images/programming-romi/vscode-select-example.png
 

@@ -533,7 +533,7 @@ Basic LED patterns can be combined with modifier effects to create new patterns 
    :alt: A discontinuous gradient, offset by 40 pixels
    :width: 900
 
-Offsets can be used to bias patterns forward of backward by a certain number of pixels. Offset patterns will wrap around the end of an LED strip; offset values can be positive (biasing *away* from the start of the strip) or negative (biasing *towards* the start of the strip).
+Offsets can be used to bias patterns forward or backward by a certain number of pixels. Offset patterns will wrap around the end of an LED strip; offset values can be positive (biasing *away* from the start of the strip) or negative (biasing *towards* the start of the strip).
 
 .. tab-set::
 

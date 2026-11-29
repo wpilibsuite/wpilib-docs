@@ -15,7 +15,7 @@ The Systemcore's built-in Smart Input/Output ports (or "Smart I/O") ports functi
 .. image:: images/systemcore/systemcore-smartio.png
    :alt: The Systemcore, with the location of the Smart I/O ports highlighted.
 
-The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.  Each port has three pins - signal, power ("3.3V"), and ground ("gnd").  The "power" and "ground" pins are used to power the peripheral sensors that connect to the analog input ports - there is a constant 3.3V potential difference between the "power" and the "ground" pins [2]_.  The signal pin is the pin on which the signal is actually measured.
+The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.  Each port has three pins - signal, power ("3.3V"), and ground ("gnd").  The "power" and "ground" pins are used to power the peripheral sensors that connect to the digital input ports - there is a constant 3.3V potential difference between the "power" and the "ground" pins [2]_.  The signal pin is the pin on which the signal is actually measured.
 
 All Smart I/O ports have built-in "pull-down" resistors between the power pins and the signal pins - these ensure that when the signal pin is "floating" (i.e. is not connected to any circuit), they consistently remain in a "low" state.
 
@@ -48,7 +48,7 @@ Many digital sensors (such as most no-contact proximity switches) require power 
 Some sensors (such as :doc:`quadrature encoders <encoders-hardware>`) may need to connect to multiple DIO ports in order to function.  In general, these sensors will only ever require a single power and a single ground pin - only the signal pin of the additional port(s) will be needed.
 
 .. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-roborio.svg
-   :alt: Connecting a E4T Optical Encoder to two different DIO ports of the roboRIO.
+   :alt: Connecting an E4T Optical Encoder to two different DIO ports of the roboRIO.
 
 .. todo:: Update above image to use the Systemcore Smart I/O ports.
 
