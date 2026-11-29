@@ -132,6 +132,8 @@ Shuffleboard includes a widget for displaying heading data from a gyro in the fo
         Shuffleboard.getTab("Example tab").add(self.gyro)
     ```
 
+.. todo:: update when snippets are available that use telemetry
+
 ### Stabilizing heading while driving
 
 A very common use for a gyro is to stabilize robot heading while driving, so that the robot drives straight.  This is especially important for holonomic drives such as mecanum and swerve, but is extremely useful for tank drives as well.
@@ -229,107 +231,27 @@ The following example shows how to stabilize heading using a simple P loop close
 
     ```
 
+.. todo:: Update when snippets are available
+
 More-advanced implementations can use a more-complicated control loop.  When closing the loop on the turn rate for heading stabilization, PI loops are particularly effective.
 
-#### Example: Tank drive stabilization using heading
+#### Example: Heading stabilization with the WPILib Gyro example
 
-The following example shows how to stabilize heading using a simple P loop closed on the heading.  Unlike in the turn rate example, we will need to set the setpoint to the current heading before starting motion, making this method slightly more-complicated.
+The WPILib Gyro example drives with a joystick while a proportional control loop holds the robot at a fixed heading.  The heading error from the :code:`OnboardIMU` is used as the arcade-drive turning command, so pushing the joystick forward makes the robot drive straight.  This example uses a heading setpoint of 0 degrees; if the robot does not start at that heading, set the setpoint to the starting heading or reset the IMU yaw before driving.
 
 .. tab-set-code::
 
-    ```java
-    // Use gyro declaration from above here
-    // The gain for a simple P loop
-    double kP = 1;
-    // The heading of the robot when starting the motion
-    double heading;
-    // Initialize motor controllers and drive
-    Spark left1 = new Spark(0);
-    Spark left2 = new Spark(1);
-    Spark right1 = new Spark(2);
-    Spark right2 = new Spark(3);
-    MotorControllerGroup leftMotors = new MotorControllerGroup(left1, left2);
-    MotorControllerGroup rightMotors = new MotorControllerGroup(right1, right2);
-    DifferentialDrive drive = new DifferentialDrive(leftMotors, rightMotors);
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/gyro/Robot.java
+      :language: java
+      :lines: 18-51
 
-    public Robot() {
-        rightMotors.setInverted(true);
-    }
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/Gyro/cpp/Robot.cpp
+      :language: c++
+      :lines: 18-56
 
-    @Override
-    public void autonomousInit() {
-        // Set setpoint to current heading at start of auto
-        heading = gyro.getAngle();
-    }
-
-    @Override
-    public void autonomousPeriodic() {
-        double error = heading - gyro.getAngle();
-        // Drives forward continuously at half speed, using the gyro to stabilize the heading
-        drive.tankDrive(.5 + kP * error, .5 - kP * error);
-    }
-    ```
-
-    ```c++
-    // Use gyro declaration from above here
-    // The gain for a simple P loop
-    double kP = 1;
-    // The heading of the robot when starting the motion
-    double heading;
-    // Initialize motor controllers and drive
-    wpi::Spark left1{0};
-    wpi::Spark left2{1};
-    wpi::Spark right1{2};
-    wpi::Spark right2{3};
-    wpi::MotorControllerGroup leftMotors{left1, left2};
-    wpi::MotorControllerGroup rightMotors{right1, right2};
-    wpi::DifferentialDrive drive{leftMotors, rightMotors};
-    Robot::Robot() {
-      rightMotors.SetInverted(true);
-    }
-    void Robot::AutonomousInit() {
-        // Set setpoint to current heading at start of auto
-        heading = gyro.GetAngle();
-    }
-    void Robot::AutonomousPeriodic() {
-        double error = heading - gyro.GetAngle();
-        // Drives forward continuously at half speed, using the gyro to stabilize the heading
-        drive.TankDrive(.5 + kP * error, .5 - kP * error);
-    }
-    ```
-
-    ```python
-    from wpilib import Spark
-    from wpilib.drive import DifferentialDrive
-
-
-    def __init__(self):
-        super().__init__()
-        # Use gyro declaration from above here
-        # The gain for a simple P loop
-        self.kP = 1
-        # Initialize motor controllers and drive
-        left_leader = Spark(0)
-        left_follower = Spark(1)
-        right_leader = Spark(2)
-        right_follower = Spark(3)
-        left_leader.add_follower(left_follower)
-        right_leader.add_follower(right_follower)
-        self.drive = DifferentialDrive(left_leader, right_leader)
-        right_leader.set_inverted(True)
-
-
-    def autonomous_init(self):
-        # Set setpoint to current heading at start of auto
-        self.heading = self.gyro.get_angle()
-
-
-    def autonomous_periodic(self):
-        error = self.heading - self.gyro.get_angle()
-        # Drives forward continuously at half speed, using the gyro to stabilize the heading
-        self.drive.tank_drive(0.5 + self.kP * error, 0.5 - self.kP * error)
-
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/Gyro/robot.py
+      :language: python
+      :lines: 8-11, 14-51
 
 More-advanced implementations can use a more-complicated control loop.  When closing the loop on the heading for heading stabilization, PD loops are particularly effective.
 
