@@ -154,7 +154,7 @@ Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/a
 
 **While an opmode is selected but the robot is disabled**, ``disabledPeriodic()`` is called periodically at ``OpModeRobot#getPeriod()`` (default 20 ms). This is useful for updating dashboard displays, reading sensors, or previewing what the opmode is about to do. The library guarantees that ``disabledPeriodic()`` will be called at least once before the robot transitions to enabled, so any initialization logic placed here is guaranteed to run.
 
-.. note:: Both ``OpMode`` and ``OpModeRobot`` have ``disabledPeriodic()`` methods that can be overridden. The ``OpModeRobot#disabledPeriodic()`` method is called when the robot is disabled no matter which OpMode is selected, and the ``OpMode#disabledPeriodic()`` method is called when the robot is selected and that specific opmode is selected.
+.. note:: Both ``OpMode`` and ``OpModeRobot`` have ``disabledPeriodic()`` methods that can be overridden. The ``OpModeRobot#disabledPeriodic()`` method is called when the robot is disabled no matter which OpMode is selected, and the ``OpMode#disabledPeriodic()`` method is called when the robot is disabled and that specific opmode is selected.
 
 **When the robot transitions from disabled to enabled**, ``start()`` is called exactly once. Use it to start timers, reset accumulators, or prepare anything that needs to be fresh at the start of each enable. ``start()`` should return quickly and not have any blocking actions; ongoing work belongs in ``periodic()``.
 
