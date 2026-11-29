@@ -4,13 +4,41 @@
 
 .. note:: This section covers gyros in software.  For a hardware guide to gyros, see :ref:`docs/hardware/sensors/gyros-hardware:Gyroscopes - Hardware`.
 
-A gyroscope, or "gyro," is an angular rate sensor typically used in robotics to measure and/or stabilize robot headings.  WPILib natively provides specific support for the ADXRS450 gyro available in the kit of parts, as well as more general support for a wider variety of analog gyros through the `AnalogGyro`_ class.
+A gyroscope, or "gyro," is an angular rate sensor typically used in robotics to measure and/or stabilize robot headings.  WPILib natively provides support for the :term:`IMU` built-in to the Systemcore.
+
+Gyros measure rate rather than position. Position is inferred by integrating (adding up) the rate signal to get the total change in angle.  Thus, gyro angle measurements are always relative to some arbitrary zero angle (determined by the angle of the gyro when either the robot was turned on or a zeroing method was called), and are also subject to accumulated errors (called "drift") that increase in magnitude the longer the gyro is used.  The amount of drift varies with the type of gyro.
 
 There are getters for the current angular rate and heading and functions for zeroing the current heading and calibrating the gyro.
 
 .. note:: It is crucial that the robot remain stationary while calibrating a gyro.
 
-.. todo:: Add OnboardIMU
+## OnboardIMU
+
+Systemcore has an onboard :term:`IMU` that is used through the :code:`OnboardIMU` class.  The mounting orientation of the IMU is specified when the object is created.
+
+The OnboardIMU constructor takes a Mount Orientation. ``FLAT`` means the Systemcore is mounted parallel to the ground. ``PORTRAIT`` means the narrower end of the Systemcore is pointed to the ground. ``LANDSCAPE`` means the longer end of the Systemcore is pointed to the ground.
+
+The following examples create an :code:`OnboardIMU` object and read its current angles:
+
+.. tab-set-code::
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/onboardimu/Robot.java
+      :language: java
+      :lines: 17, 31-39
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/OnboardIMU/cpp/Robot.cpp
+      :language: c++
+      :lines: 25-33, 36-38
+
+   ```python
+   import wpilib
+
+   imu = wpilib.OnboardIMU(wpilib.OnboardIMU.MountOrientation.FLAT)
+   yaw = imu.get_rotation2d().degrees()  # yaw in degrees
+   angle_z = imu.get_angle_z()  # angle about the Z axis in radians
+   ```
+
+.. todo:: Replace the inline Python example above with a remote literal include once an OnboardIMU snippet is available in mostrobotpy.
 
 ## ADIS16448
 
@@ -52,30 +80,24 @@ The navX uses the :code:`AHRS` class.  See the [navX documentation](https://pdoc
 
 ## Pigeon 2
 
-The Pigeon should use the :code:`Pigeon2` class.  The Pigeon can either be connected with CAN or by data cable to a TalonSRX.  The [Pigeon IMU User's Guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) contains full details on using the Pigeon.
+The Pigeon 2 uses the :code:`Pigeon2` class and connects over CAN.  The [Pigeon 2 User's Guide](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf) contains full details on using the Pigeon.
 
 .. tab-set-code::
 
     ```java
-    private final Pigeon2 pidgey = new Pigeon2(1, "rio"); // Pigeon is on roboRIO CAN Bus with device ID 1
+    private final Pigeon2 pidgey = new Pigeon2(1); // Pigeon 2 is on CAN bus with device ID 1
     ```
 
     ```c++
-    ctre::phoenix6::hardware::Pigeon2 pidgey{1, "rio"}; // Pigeon is on roboRIO CAN Bus with device ID 1
+    ctre::phoenix6::hardware::Pigeon2 pidgey{1}; // Pigeon 2 is on CAN bus with device ID 1
     ```
 
     ```python
-    import phoenix5
-    import ctre.sensors
-    self.gyro = ctre.WPI_PigeonIMU(0); # Pigeon is on CAN Bus with device ID 0
-    # OR (choose one or the other based on your connection)
-    talon = ctre.TalonSRX(0); # TalonSRX is on CAN Bus with device ID 0
-    self.gyro = ctre.WPI_PigeonIMU(talon) # Pigeon uses the talon created above
+    import phoenix6
+    self.gyro = phoenix6.hardware.Pigeon2(1)  # Pigeon 2 is on CAN bus with device ID 1
     ```
 
 ## Using gyros in code
-
-.. note:: As gyros measure rate rather than position, position is inferred by integrating (adding up) the rate signal to get the total change in angle.  Thus, gyro angle measurements are always relative to some arbitrary zero angle (determined by the angle of the gyro when either the robot was turned on or a zeroing method was called), and are also subject to accumulated errors (called "drift") that increase in magnitude the longer the gyro is used.  The amount of drift varies with the type of gyro.
 
 Gyros are extremely useful in FRC for both measuring and controlling robot heading.  Since FRC matches are generally short, total gyro drift over the course of an FRC match tends to be manageably small (on the order of a couple of degrees for a good-quality gyro).  Moreover, not all useful gyro applications require the absolute heading measurement to remain accurate over the course of the entire match.
 
@@ -136,10 +158,6 @@ The following example shows how to stabilize heading using a simple P loop close
     DifferentialDrive drive = new DifferentialDrive(leftLeader::set, rightLeader::set);
 
     public Robot() {
-        // Configures the encoder's distance-per-pulse
-        // The robot moves forward 1 foot per encoder rotation
-        // There are 256 pulses per encoder rotation
-        encoder.setDistancePerPulse(1./256.);
         // Invert the right side of the drivetrain. You might have to invert the other side
         rightLeader.setInverted(true);
         // Configure the followers to follow the leaders
@@ -297,7 +315,7 @@ The following example shows how to stabilize heading using a simple P loop close
         right_follower = Spark(3)
         left_leader.add_follower(left_follower)
         right_leader.add_follower(right_follower)
-        self.drive = DifferentialDrive(left_leader, left_follower)
+        self.drive = DifferentialDrive(left_leader, right_leader)
         right_leader.set_inverted(True)
 
 
