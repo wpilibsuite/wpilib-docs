@@ -11,7 +11,7 @@ Scopes are used to manage several resources:
 *   **Trigger Bindings**: Trigger bindings created in a scope will be deactivated when the scope exits, and any running commands bound to the trigger will be canceled.
 *   **Default Commands**: Setting a mechanism's default command in a scope will only be applied during that scope.
 
-When the library needs to create a scope, it chooses the narrowest one available: code running inside a command gets the command scope, code running inside an OpMode, but not inside a command, gets the OpMode scope, and code running outside a command and with no OpMode selected
+When the library needs to create a scope, it chooses the narrowest one available: code running inside a command gets the command scope, code running inside an OpMode, but not inside a command, gets the OpMode scope, and code running outside a command and with no OpMode selected gets the Global scope.
 
 The framework has three hierarchical scopes, from narrowest to widest:
 
@@ -36,6 +36,8 @@ public Command sweepAndScore(Robot robot) {
 }
 ```
 
+.. todo:: Replace with an RLI when a WPILib snippet is available.
+
 ## The OpMode Scope
 
 The OpMode scope is tied to the current robot mode (e.g., Autonomous, Teleop, Utility). Resources created while an OpMode is active are scoped to that mode.
@@ -44,24 +46,9 @@ When the robot transitions to a different mode, all commands and bindings scoped
 
 OpMode scope is where mode-specific setup belongs. Autonomous path commands, autonomous-only safety bindings, and autonomous default commands can be created in an autonomous OpMode without needing manual cleanup in teleop.
 
-```java
-import org.wpilib.command3.Command;
-import org.wpilib.command3.Trigger;
-import org.wpilib.command3.button.RobotModeTriggers;
-
-@Autonomous
-public class SweepAuto implements OpMode {
-  public SweepAuto(Robot robot) {
-    // Start the intake stowed
-    robot.intake.setDefaultCommand(robot.intake.stow());
-
-    // Once the robot is enabled, start following a sweep path through the
-    // left trench, into the neutral zone, then back over the bump.
-    // When we return to the alliance zone, aim at the hub and start shooting.
-    RobotModeTriggers.enabled().onTrue(sweepAndScore(robot));
-  }
-}
-```
+.. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/rebuiltcmdv3/opmodes/auto/SweepAuto.java
+   :language: java
+   :lines: 7-10, 12-17, 25-27, 33-37
 
 ## The Global Scope
 
@@ -86,3 +73,5 @@ public class Robot extends TimedRobot {
   }
 }
 ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.

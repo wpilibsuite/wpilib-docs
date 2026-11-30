@@ -31,20 +31,15 @@ The callbacks can either be created in-place via Lambda expressions or can be th
 
 .. tab-set-code::
 
-  ```java
-  // Creates a SysIdRoutine
-  SysIdRoutine routine = new SysIdRoutine(
-      new SysIdRoutine.Config(),
-      new SysIdRoutine.Mechanism(this::voltageDrive, this::logMotors, this)
-  );
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
+     :language: java
+     :lines: 36-56
+     :lineno-match:
 
-  ```python
-  routine =  commands2.sysid.SysIdRoutine(
-      commands2.sysid.SysIdRoutine.Config(),
-      commands2.sysid.SysIdRoutine.Mechanism(self.voltageDrive, self.logMotors, self),
-  )
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/SysId/subsystems/shooter.py
+     :language: python
+     :lines: 41-55
+     :lineno-match:
 
 ### Mechanism Callbacks
 
@@ -62,22 +57,12 @@ To be able to run the tests, SysIdRoutine exposes test "factories", or functions
 
 .. tab-set-code::
 
-  ```java
-  public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return routine.quasistatic(direction);
-  }
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
+     :language: java
+     :lines: 97-99, 106-108
 
-  public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return routine.dynamic(direction);
-  }
-  ```
-
-  ```python
-  def sys_id_quasistatic(self, direction:commands2.sysid.SysIdRoutine.Direction) -> commands2.Command:
-    return commands2.sysid.SysIdRoutine.quasistatic(direction)
-
-  def sys_id_dynamic(self, direction:commands2.sysid.SysIdRoutine.Direction) -> commands2.Command:
-    return commands2.sysid.SysIdRoutine.dynamic(direction)
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/SysId/subsystems/shooter.py
+     :language: python
+     :lines: 107, 113, 115, 121
 
 Either bind the factory methods to either controller buttons or create an autonomous routine with them. It is recommended to bind them to buttons that the user must hold down for the duration of the test so that the user can stop the routine quickly if it exceeds safe limits.
