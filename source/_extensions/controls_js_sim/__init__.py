@@ -172,6 +172,7 @@ STANDALONE_TEMPLATE = dedent("""\
           .side {{ flex: none; }}
           #sim_viz {{ flex: none; height: 260px; }}
         }}
+        readthedocs-flyout {{ display: none; }}
       </style>
       <script src="../_static/pid-tune.js"></script>
     </head>
