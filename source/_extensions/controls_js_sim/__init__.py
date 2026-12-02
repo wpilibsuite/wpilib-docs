@@ -190,14 +190,6 @@ STANDALONE_TEMPLATE = dedent("""\
       <script>
         addEventListener("load", () => {{
           window.sim = new {js_class}({args});
-          // Charts only re-measure when redrawn; redraw after the frame
-          // resizes so they also fit once the simulation has stopped.
-          addEventListener("resize", () => {{
-            sim.procVarPlot.drawDataToChart();
-            sim.voltsPlot.drawDataToChart();
-          }});
-          // The visualization is sized before the controls table is added,
-          // which shrinks its box; re-measure now that layout is final.
           dispatchEvent(new Event("resize"));
         }});
       </script>
