@@ -250,4 +250,4 @@ If the ``System watchdog`` flag is set, motor controllers are enabled. If 100 ms
 
 Note that all fields except ``Enabled``, ``Autonomous mode``, ``Test mode``, ``FTC Motor Override`` and ``System watchdog`` will contain invalid values until an arbitrary time after the Driver Station connects.
 
-The ``FTC Motor Override`` flag is set when the a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.
+The ``FTC Motor Override`` flag is set when a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.

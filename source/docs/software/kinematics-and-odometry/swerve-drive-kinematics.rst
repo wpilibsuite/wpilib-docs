@@ -10,7 +10,7 @@ The ``SwerveModuleState`` class contains information about the velocity and angl
 .. note:: An angle of 0 corresponds to the modules facing forward.
 
 ## Constructing the kinematics object
-The ``SwerveDriveKinematics`` class accepts a variable number of constructor arguments, with each argument being the location of a swerve module relative to the robot center (as a ``Translation2d``. The number of constructor arguments corresponds to the number of swerve modules.
+The ``SwerveDriveKinematics`` class accepts a variable number of constructor arguments, with each argument being the location of a swerve module relative to the robot center (as a ``Translation2d``). The number of constructor arguments corresponds to the number of swerve modules.
 
 .. note:: A swerve drive must have 2 or more modules.
 
@@ -60,7 +60,7 @@ The locations for the modules must be relative to the center of the robot. Posit
    ```
 
 ## Converting chassis speeds to module states
-The ``toSwerveModuleStates(ChassisSpeeds speeds)`` (Java / Python) / ``ToSwerveModuleStates(ChassisSpeeds speeds)`` (C++) method should be used to convert a ``ChassisSpeeds`` object to a an array of ``SwerveModuleState`` objects. This is useful in situations where you have to convert a forward velocity, sideways velocity, and an angular velocity into individual module states.
+The ``toSwerveModuleStates(ChassisSpeeds speeds)`` (Java / Python) / ``ToSwerveModuleStates(ChassisSpeeds speeds)`` (C++) method should be used to convert a ``ChassisSpeeds`` object to an array of ``SwerveModuleState`` objects. This is useful in situations where you have to convert a forward velocity, sideways velocity, and an angular velocity into individual module states.
 
 The elements in the array that is returned by this method are the same order in which the kinematics object was constructed. For example, if the kinematics object was constructed with the front left module location, front right module location, back left module location, and the back right module location in that order, the elements in the array would be the front left module state, front right module state, back left module state, and back right module state in that order.
 

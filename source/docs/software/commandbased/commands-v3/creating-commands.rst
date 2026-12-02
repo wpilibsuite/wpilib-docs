@@ -102,7 +102,7 @@ public Command stop() {
 }
 ```
 
-Use ``runRepeatedly`` for simple "do this every scheduler cycle" behavior, such as a default command that continuously applies joystick drive output or holds a motor at zero volts. Use ``run`` when the command has a beginning, a middle, and an end: start the motor, wait for a condition, then stop the motor. If a loop appears in a ``run`` command, that loop must include a call to a yielding method; otherwise, it's a greedy loop and will lock up the robot program. WPILib will report compilation errors any any non-yielding ``while`` loops in command code.
+Use ``runRepeatedly`` for simple "do this every scheduler cycle" behavior, such as a default command that continuously applies joystick drive output or holds a motor at zero volts. Use ``run`` when the command has a beginning, a middle, and an end: start the motor, wait for a condition, then stop the motor. If a loop appears in a ``run`` command, that loop must include a call to a yielding method; otherwise, it's a greedy loop and will lock up the robot program. WPILib will report compilation errors for any non-yielding ``while`` loops in command code.
 
 ### Waiting for Conditions
 
@@ -143,7 +143,7 @@ public Command safeElevatorUp() {
 }
 ```
 
-Timeouts are most useful around physical state changes: elevators reaching a height, arms hitting a limit, flywheels reaching speed, or drivetrains arriving at a pose. A timeout should normally lead to an explicit fallback such as stopping the mechanism, retrying a safer action, or exiting the larger routine early. It may be dangerous to ignore a timeout
+Timeouts are most useful around physical state changes: elevators reaching a height, arms hitting a limit, flywheels reaching speed, or drivetrains arriving at a pose. A timeout should normally lead to an explicit fallback such as stopping the mechanism, retrying a safer action, or exiting the larger routine early. It may be dangerous to ignore a timeout.
 
 ## One-Shot Commands
 

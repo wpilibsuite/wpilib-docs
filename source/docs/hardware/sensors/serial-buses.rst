@@ -34,7 +34,7 @@ One of the USB ports on the roboRIO is a USB-B, or USB client port.  This can be
 .. image:: images/systemcore/roborio-usb-host.svg
    :alt: Location of the two USB ports on the roboRIO at top center.
 
-Two of the USB ports on the roboRIO is a USB-A, or USB host port.  These can be connected to devices, such as cameras or sensors, with a standard USB cable.
+Two of the USB ports on the roboRIO are USB-A, or USB host ports.  These can be connected to devices, such as cameras or sensors, with a standard USB cable.
 
 ## CAN Bus
 

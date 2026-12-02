@@ -19,7 +19,8 @@ import sys
 import os
 
 sys.path.append(os.path.abspath("."))
-sys.path.append(os.path.abspath("./frc-docs/source"))
+# Translations builds exec this conf from the repo root with the docs submodule checked out.
+sys.path.append(os.path.abspath("./wpilib-docs/source"))
 
 # -- Project information -----------------------------------------------------
 
@@ -42,9 +43,9 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinxcontrib.rsvgconverter",
     "sphinxcontrib.video",
+    "sphinxcontrib.youtube",
     "sphinxext.delta",
     "sphinxext.opengraph",
-    "sphinxext.photofinish",
     "sphinxext.rediraffe",
     "sphinxext.remoteliteralinclude",
     "sphinxext.toptranslators",
@@ -70,6 +71,9 @@ local_extensions = [
 
 if os.getenv("READTHEDOCS") == "True":
     extensions.append("sphinx_build_compatibility.extension")
+
+if os.getenv("PHOTOFINISH_DISABLED") != "True":
+    extensions.append("sphinxext.photofinish")
 
 extensions += local_extensions
 

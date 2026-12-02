@@ -67,7 +67,7 @@ spotless {
 
 ### Running Spotless
 
-Spotless can be ran using ``./gradlew spotlessApply`` which will apply all formatting options. You can also specify a specific task by just adding the name of formatter. An example is ``./gradlew spotlessmiscApply``.
+Spotless can be run using ``./gradlew spotlessApply`` which will apply all formatting options. You can also specify a specific task by just adding the name of formatter. An example is ``./gradlew spotlessmiscApply``.
 
 In addition to formatting code, Spotless can also ensure the code is correctly formatted; this can be used by running ``./gradlew spotlessCheck``. Thus, Spotless can be used as a :doc:`CI check <robot-code-ci>`, as shown in the following GitHub Actions workflow:
 
@@ -145,7 +145,7 @@ public void myWeirdFunction() {
 
 In the ``groovyGradle`` block, there is a ``greclipse`` option. This is the formatter that spotless uses to format gradle files.
 
-Additionally, there is a ``eclipseWtp`` option in the ``xml`` block. This stands for "Gradle Web Tools Platform" and is the formatter to format ``xml`` files. Teams not using any XML files may wish to not include this configuration.
+Additionally, there is an ``eclipseWtp`` option in the ``xml`` block. This stands for "Gradle Web Tools Platform" and is the formatter to format ``xml`` files. Teams not using any XML files may wish to not include this configuration.
 
 .. note:: A full list of configurations is available on the [Spotless README](https://github.com/diffplug/spotless)
 
@@ -170,7 +170,7 @@ You can install [wpiformat](https://github.com/wpilibsuite/styleguide/blob/main/
 
 ### Usage
 
-wpiformat can be ran by typing ``wpiformat`` in a console. This will format with ``clang-format``. There are three configuration files one can place in the project root: ``.clang-format`` (optional), ``.wpiformat`` (optional), and ``.wpiformat-license`` (required).
+wpiformat can be run by typing ``wpiformat`` in a console. This will format with ``clang-format``. There are three configuration files one can place in the project root: ``.clang-format`` (optional), ``.wpiformat`` (optional), and ``.wpiformat-license`` (required).
 
 - ``.clang-format`` [style option docs](https://clang.llvm.org/docs/ClangFormatStyleOptions.html)
 - ``.wpiformat`` [configuration docs](https://github.com/wpilibsuite/styleguide/tree/main/wpiformat#wpiformat-1)

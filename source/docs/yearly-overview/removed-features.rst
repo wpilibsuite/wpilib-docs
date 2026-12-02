@@ -79,7 +79,7 @@ Support removed because per https://community.firstinspires.org/more-reefscape-b
 ## RamseteController/RamseteCommand
 Use LTV Unicycle Controller, which has more intuitive tuning.
 
-## Control commands/subsytems
+## Control commands/subsystems
 PIDCommand, ProfiledPIDCommand, TrapezoidProfileCommand, and their subsystem counterparts have been removed for being poor abstractions. Instead, use PIDController/ProfiledPIDController/TrapezoidProfile themselves in commands/subsystems.
 
 ## Mutable Java units

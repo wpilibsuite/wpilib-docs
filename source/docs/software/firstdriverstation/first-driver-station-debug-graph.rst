@@ -1,6 +1,6 @@
 # Driver Station Debug Graph
 
-The FIRST Driver Station has a a new window to help diagnose robot control issues.
+The FIRST Driver Station has a new window to help diagnose robot control issues.
 
 ## Opening Debug Graph
 

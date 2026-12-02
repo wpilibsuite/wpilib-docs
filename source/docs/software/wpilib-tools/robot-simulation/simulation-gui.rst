@@ -55,7 +55,7 @@ The following items can be added from the Hardware menu, but are not shown by de
 
 ### Adding a System Joystick to Joysticks
 
-To add a joystick from the list of system joysticks, simply click and drag a shown joystick under the "System Joysticks" menu to the "Joysticks" menu".
+To add a joystick from the list of system joysticks, simply click and drag a shown joystick under the "System Joysticks" menu to the "Joysticks" menu.
 
 .. image:: images/sim-gui-dragging-joysticks.png
    :alt: Dragging a joystick from System Joysticks to Joysticks
@@ -71,7 +71,7 @@ You add a keyboard to the list of system joysticks by clicking and dragging one 
 
 ### Modifying ADXRS450 Inputs
 
-Using the ADXRS450 object is a fantastic way to test gyro based outputs. This will show up in the "Other Devices" menu. A drop down menu is then exposed that shows various options such as "Connected", "Angle", and "Rate". All of these values are values that you can change, and that your robot code and use on-the-fly.
+Using the ADXRS450 object is a fantastic way to test gyro based outputs. This will show up in the "Other Devices" menu. A drop down menu is then exposed that shows various options such as "Connected", "Angle", and "Rate". All of these values are values that you can change, and that your robot code can use on-the-fly.
 
 .. image:: images/sim-gui-using-gyro.png
 

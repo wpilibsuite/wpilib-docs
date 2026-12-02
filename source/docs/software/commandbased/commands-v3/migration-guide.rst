@@ -732,7 +732,7 @@ public Command aimAndShootWhenReady() {
 }
 ```
 
-New in v3 are the ``retryWhileTrue`` and ``retryWhileFalse`` bindings. A retry binding restarts its command if the command finishes while the trigger signal is still active, unlike ``whileTrue`` or ``whileFalse`` which will not restart the the command if it finishes or is interrupted before the trigger condition changes. They act similar to a v2-style ``whileTrue(command.repeatedly())`` binding.
+New in v3 are the ``retryWhileTrue`` and ``retryWhileFalse`` bindings. A retry binding restarts its command if the command finishes while the trigger signal is still active, unlike ``whileTrue`` or ``whileFalse`` which will not restart the command if it finishes or is interrupted before the trigger condition changes. They act similarly to a v2-style ``whileTrue(command.repeatedly())`` binding.
 
 ## Cancellation And Interruption
 

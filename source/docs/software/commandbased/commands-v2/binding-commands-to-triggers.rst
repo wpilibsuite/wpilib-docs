@@ -70,7 +70,7 @@ There are a number of bindings available for the ``Trigger`` class. All of these
 
 ### onTrue
 
-This binding schedules a command when a trigger changes from ``false`` to ``true`` (or, accordingly, when a button changes is initially pressed). The command will be scheduled on the iteration when the state changes, and will not be scheduled again unless the trigger becomes ``false`` and then ``true`` again (or the button is released and then re-pressed).
+This binding schedules a command when a trigger changes from ``false`` to ``true`` (or, accordingly, when a button is initially pressed). The command will be scheduled on the iteration when the state changes, and will not be scheduled again unless the trigger becomes ``false`` and then ``true`` again (or the button is released and then re-pressed).
 
 .. tab-set-code::
 
@@ -108,7 +108,7 @@ The ``whileFalse`` binding is identical, only that it schedules on ``false`` and
 
 ### toggleOnTrue
 
-This binding toggles a command, scheduling it when a trigger changes from ``false`` to ``true`` (or a button is initially pressed), and canceling it under the same condition if the command is currently running. Note that while this functionality is supported, toggles are not a highly-recommended option for user control, as they require the driver to keep track of the robot state.  The preferred method is to use two buttons; one to turn on and another to turn off.  Using a [StartEndCommand](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/StartEndCommand.html) or a [ConditionalCommand](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/ConditionalCommand.html) is a good way to specify the commands that you want to be want to be toggled between.
+This binding toggles a command, scheduling it when a trigger changes from ``false`` to ``true`` (or a button is initially pressed), and canceling it under the same condition if the command is currently running. Note that while this functionality is supported, toggles are not a highly-recommended option for user control, as they require the driver to keep track of the robot state.  The preferred method is to use two buttons; one to turn on and another to turn off.  Using a [StartEndCommand](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/StartEndCommand.html) or a [ConditionalCommand](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/ConditionalCommand.html) is a good way to specify the commands that you want to be toggled between.
 
 .. tab-set-code::
 

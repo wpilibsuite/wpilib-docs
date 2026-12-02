@@ -147,7 +147,7 @@ To calculate the feedforward, simply call the ``calculate()`` method with the de
 
 The ``ElevatorFeedforward`` class calculates feedforwards for elevators that consist of permanent-magnet DC motors loaded by friction, inertia, and the mass of the elevator.  This is an accurate model of most elevators in FRC.
 
-To create a ``ElevatorFeedforward``, simply construct it with the required gains:
+To create an ``ElevatorFeedforward``, simply construct it with the required gains:
 
 .. note:: The ``kA`` gain can be omitted, and if it is, will default to a value of zero.  For many mechanisms, especially those with little inertia, it is not necessary.
 
