@@ -154,7 +154,7 @@ STANDALONE_TEMPLATE = dedent("""\
       <link rel="stylesheet" href="../_static/pid-tune.css">
       <style>
         html, body {{ margin: 0; padding: 0; background: #fff; color: #404040;
-          font-family: "Lato", "proxima-nova", "Helvetica Neue", Arial, sans-serif; }}
+          font-family: Arial, sans-serif; }}
         .viz-div {{ margin: 0; border-width: 0; }}
         .controlTable td {{ padding: 2px 6px; }}
         .controlTable input[type=text] {{ width: 6em; }}
