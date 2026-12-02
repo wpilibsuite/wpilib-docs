@@ -151,30 +151,53 @@ STANDALONE_TEMPLATE = dedent("""\
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta name="robots" content="noindex">
       <title>{title}</title>
-      <link rel="stylesheet" href="../_static/pid-tune.css">
       <style>
         html, body {{ margin: 0; padding: 0; background: #fff; color: #404040;
-          font-family: Arial, sans-serif; }}
-        .viz-div {{ margin: 0; border-width: 0; }}
+          font-family: Arial, sans-serif; font-size: 14px; }}
+        #sim_container {{ display: flex; gap: 8px; box-sizing: border-box;
+          height: 100vh; min-height: 420px; padding: 8px; }}
+        .charts {{ flex: 1 1 auto; min-width: 0; display: flex;
+          flex-direction: column; gap: 4px; }}
+        .charts > div {{ flex: 1 1 0; min-height: 0; overflow: hidden; }}
+        .side {{ flex: 0 0 clamp(220px, 32%, 360px); min-height: 0;
+          display: flex; flex-direction: column; gap: 8px; }}
+        #sim_viz {{ flex: 1 1 0; min-height: 150px; overflow: hidden; }}
+        #sim_ctrls {{ flex: 0 1 auto; overflow: auto; }}
+        canvas {{ display: block; }}
         .controlTable td {{ padding: 2px 6px; }}
         .controlTable input[type=text] {{ width: 6em; }}
+        @media (max-width: 599px) {{
+          #sim_container {{ flex-direction: column; height: auto; }}
+          .charts > div {{ flex: none; height: 220px; }}
+          .side {{ flex: none; }}
+          #sim_viz {{ flex: none; height: 260px; }}
+        }}
       </style>
       <script src="../_static/pid-tune.js"></script>
     </head>
     <body>
-      <div class="viz-div" id="sim_container">
-        <div>
-          <div class="col" id="sim_plotVals"></div>
-          <div class="col" id="sim_plotVolts"></div>
+      <div id="sim_container">
+        <div class="charts">
+          <div id="sim_plotVals"></div>
+          <div id="sim_plotVolts"></div>
         </div>
-        <div class="flex-grid">
-          <div class="col" id="sim_viz"></div>
+        <div class="side">
+          <div id="sim_viz"></div>
           <div id="sim_ctrls"></div>
         </div>
       </div>
       <script>
         addEventListener("load", () => {{
           window.sim = new {js_class}({args});
+          // Charts only re-measure when redrawn; redraw after the frame
+          // resizes so they also fit once the simulation has stopped.
+          addEventListener("resize", () => {{
+            sim.procVarPlot.drawDataToChart();
+            sim.voltsPlot.drawDataToChart();
+          }});
+          // The visualization is sized before the controls table is added,
+          // which shrinks its box; re-measure now that layout is final.
+          dispatchEvent(new Event("resize"));
         }});
       </script>
     </body>
