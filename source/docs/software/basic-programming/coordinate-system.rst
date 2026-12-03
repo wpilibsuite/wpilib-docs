@@ -6,7 +6,7 @@ It is important to understand the basics of the coordinate system used throughou
 
 ## WPILib coordinate system
 
-In most cases, WPILib uses the NWU axes convention (North-West-Up as external reference in the world frame.) In the NWU axes convention, where the positive X axis points ahead, the positive Y axis points left, and the positive Z axis points up referenced from the floor. When viewed with each positive axis pointing toward you, counter-clockwise (CCW) is a positive value and clockwise (CW) is a negative value.
+In most cases, WPILib uses the NWU axes convention (North-West-Up as external reference in the world frame.) In the NWU axes convention, the positive X axis points ahead, the positive Y axis points left, and the positive Z axis points up referenced from the floor. When viewed with each positive axis pointing toward you, counter-clockwise (CCW) is a positive value and clockwise (CW) is a negative value.
 
 .. figure:: images/coordinate-system/robot-3d.svg
    :scale: 200
@@ -64,7 +64,7 @@ You may have noticed, the coordinate system used by WPILib for the robot is not 
 
 ### Differential drivetrain example
 
-Differential drivetrains are non-holonomic, which means the robot drivetrain cannot move side-to-side (strafe). This type of drivetrain can move forward and backward along the X axis, and rotate around the Z axis. Consider a common arcade drive scheme using a single joystick where the driver pushes the joystick forward/backward for forward/backward robot movement, and push the joystick left/right to rotate the robot left/right.
+Differential drivetrains are non-holonomic, which means the robot drivetrain cannot move side-to-side (strafe). This type of drivetrain can move forward and backward along the X axis, and rotate around the Z axis. Consider a common arcade drive scheme using a single joystick where the driver pushes the joystick forward/backward for forward/backward robot movement, and pushes the joystick left/right to rotate the robot left/right.
 
 The code snippet below uses the ``DifferentialDrive`` and ``Joystick`` classes to drive the robot with the arcade scheme described above. ``DifferentialDrive`` uses the robot coordinate system defined above, and ``Joystick`` uses the joystick coordinate system.
 
@@ -227,16 +227,18 @@ The built-in field and AprilTag layouts provided by WPILib, for both FRC and FTC
 .. warning:: This is a change from earlier conventions in both programs. Poses published to NetworkTables or logged to a DataLog do not record which coordinate system they use, so dashboards, tools, and code that were written for earlier seasons need to be updated.
 
    - **FRC (2026 and prior seasons):** The origin was at the right-hand corner of the blue alliance wall (when facing the field) and the positive X axis pointed away from the blue alliance wall. Field-relative X and Y values and headings are rotated 180° from the new convention.
-   - **FTC (2026 and prior seasons):** The origin was already at the center of the field, but the axes were defined relative to the Red Wall. Positive Y ran away from the Red Wall (toward the blue alliance in a square field), and positive X ran parallel to the Red Wall, increasing to the right when viewed from the Red Wall. Field-relative values are rotated 90° from the new convention.
-
-.. note:: To convert a field-relative pose from the previous convention to the new convention:
-
-   - **FRC**, with field length L and field width W: ``x = L/2 - oldX``, ``y = W/2 - oldY``, and ``heading = oldHeading + 180°``.
-   - **FTC**: ``x = oldY``, ``y = -oldX``, and ``heading = oldHeading - 90°``.
-
-   Field-relative velocities and accelerations are converted the same way as positions (without the offsets), and angular velocity is unchanged. Robot-relative geometry, such as the translations from the center of the robot to the wheels or the transform from the robot to a camera, does not change.
+   - **FTC (2026-2027 and prior seasons):** The origin was already at the center of the field, but the axes were defined relative to the Red Wall. Positive Y ran away from the Red Wall (toward the blue alliance in a square field), and positive X ran parallel to the Red Wall, increasing to the right when viewed from the Red Wall. Field-relative values are rotated 90° from the new convention.
 
 When initializing a pose estimator or odometry, the initial pose must be in this coordinate system. This is especially important when using AprilTag vision-based pose estimators, as the AprilTag layouts also use this system.
+
+### Converting from the previous convention
+
+To convert a field-relative pose from the previous convention to the new convention:
+
+- **FRC**, with field length L and field width W: ``x = L/2 - oldX``, ``y = W/2 - oldY``, and ``heading = oldHeading + 180°``.
+- **FTC**: ``x = oldY``, ``y = -oldX``, and ``heading = oldHeading - 90°``.
+
+Field-relative velocities and accelerations are converted the same way as positions (without the offsets), and angular velocity is unchanged. Robot-relative geometry, such as the translations from the center of the robot to the wheels or the transform from the robot to a camera, does not change.
 
 ### Mirrored field vs. rotated field
 
@@ -276,15 +278,17 @@ The FTC DECODE field below is also mirrored. The red and blue alliance goals and
 
 Because the field coordinate system doesn't change with your alliance, AprilTags and other field elements are always at the same coordinates, and pose estimation needs no special logic for your alliance. Many of the tools and libraries used in FRC, such as Glass and the Field2d widget, use the same convention.
 
-.. warning:: There are cases where your alliance may change (or appear to change) after the code is initialized. When you are not connected to the :term:`FMS` at a competition, you can change your alliance station in the Driver Station application at any time. Even when you are at a competition, your robot will usually initialize before connecting to the FMS so you will not have alliance information.
+.. warning:: There are cases where your alliance may change (or appear to change) after the code is initialized. When you are not connected to the :term:`FMS` at an FRC competition, you can change your alliance station in the Driver Station application at any time. At an FRC competition, your robot will usually initialize before you connect to the FMS, so the alliance state will not load until FMS is connected.
 
-.. note:: At competition events, the FMS will automatically report your Team Station and alliance color. When you are not connected to an FMS, you can choose your Team Station and alliance color on the Driver Station :ref:`docs/software/firstdriverstation/first-driver-station-introduction:Settings Tab`.
+.. note:: At FRC competition events, the FMS will automatically report your Team Station and alliance color. When you are not connected to an FMS, you can choose your Team Station and alliance color on the Driver Station :ref:`docs/software/firstdriverstation/first-driver-station-introduction:Settings Tab`.
 
 Field oriented driving needs to consider the alliance color, because the driver's perspective changes. The blue alliance wall is at positive X. When your alliance is red and the driver is standing behind the red alliance wall, they will want the robot to move downfield toward the blue alliance wall, which is the positive X direction. However, when your alliance is blue, the driver will want the robot to go downfield toward the red alliance wall, which is the negative X direction.
 
 A simple way to deal with field oriented driving is to check the alliance color reported by the ``MatchState`` class, and invert the driver's controls when your alliance is blue. As noted above, your alliance color can change so it needs to be checked on every robot iteration.
 
 Similarly, the robot's starting orientation depends on the alliance. A robot that starts a match facing the opposing alliance wall faces positive X (0°) on the red alliance and negative X (180°) on the blue alliance, so the starting pose and gyro reset need to take this into account.
+
+The examples below expect ``xSpeed``, ``ySpeed``, and ``zRotation`` to already be mapped from joystick input to field-relative translation and rotation, as described in the sections above. ``gyroAngle`` must be the robot's heading in the field coordinate system: CCW positive, with 0° facing positive X (toward the blue alliance wall) regardless of your alliance. This is not the same as a gyro that was zeroed in whatever direction the robot happened to be facing at startup. For example, a robot on the blue alliance that starts facing the red alliance wall must report 180°, not 0°. If the heading is not in the field coordinate system, the robot drives in the wrong direction relative to the field even though the alliance inversion is correct. Seed the gyro angle (or add an offset) from your starting pose, or use the heading from your pose estimator.
 
 Swerve:
 
