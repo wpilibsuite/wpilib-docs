@@ -4,14 +4,14 @@
 
 A joystick can be used with the Driver Station program to control the robot.  Almost any "controller" that can be recognized by Windows can be used as a joystick.  Joysticks are accessed using the ``GenericHID`` class.  This class has three relevant subclasses for preconfigured joysticks.  You may also implement your own for other controllers by extending ``GenericHID``.  The first is ``Joystick`` which is useful for standard flight joysticks.  The second is ``XboxController`` which works for the Xbox 360, Xbox One, or Logitech F310 (in XInput mode).  Finally, the ``PS4Controller`` class is ideal for using that controller.  Each axis of the controller ranges from -1 to 1.
 
-The command based way to use the these classes is detailed in :ref:`docs/software/commandbased/commands-v2/binding-commands-to-triggers:Binding Commands to Triggers` (for Commands v2) and :ref:`docs/software/commandbased/commands-v3/triggers:Game Controller Triggers` (for Commands v3).
+The command based way to use these classes is detailed in :ref:`docs/software/commandbased/commands-v2/binding-commands-to-triggers:Binding Commands to Triggers` (for Commands v2) and :ref:`docs/software/commandbased/commands-v3/triggers:Game Controller Triggers` (for Commands v3).
 
 ## Driver Station Joysticks
 
 .. image:: /docs/software/firstdriverstation/images/driver-station/gamepad-tab.png
    :alt: The 2nd tab down on the left hand side is the gamepad tab.
 
-The :ref:`Gasmepad Tab <docs/software/firstdriverstation/first-driver-station-introduction:Gamepad Tab>` of the Driver Station is used to setup and configure the joystick for use with the robot.  Pressing a button on a gamepad select that gamepad.  Selecting the joystick will show the a representation of axes, buttons, and the POV that can be used to determine the mapping between physical joystick features and the name and axis or button numbers.
+The :ref:`Gamepad Tab <docs/software/firstdriverstation/first-driver-station-introduction:Gamepad Tab>` of the Driver Station is used to setup and configure the joystick for use with the robot.  Pressing a button on a gamepad selects that gamepad.  Selecting the joystick will show a representation of axes, buttons, and the POV that can be used to determine the mapping between physical joystick features and the name and axis or button numbers.
 
 .. image:: /docs/software/firstdriverstation/images/driver-station/gamepad-locking.png
    :alt: On the gamepad tab the indicators light up to show what is currently being pressed.

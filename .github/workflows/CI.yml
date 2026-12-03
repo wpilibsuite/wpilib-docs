@@ -61,13 +61,13 @@ jobs:
     steps:
     - uses: actions/checkout@v6
       with:
-        repository: wpilibsuite/frc-docs-translations
+        repository: wpilibsuite/wpilib-docs-translations
     - name: Delete old submodule
       run: |
-        rm -rf ./frc-docs
+        rm -rf ./wpilib-docs
     - uses: actions/checkout@v6
       with:
-        path: frc-docs
+        path: wpilib-docs
         fetch-depth: 0
     - uses: actions/setup-python@v6
       with:
@@ -80,7 +80,7 @@ jobs:
         sudo apt-get install -y librsvg2-bin
     - name: Build HTML
       run: |
-        uv run --project frc-docs sphinx-build -D language=es -b html . _build/html
+        uv run --project wpilib-docs sphinx-build -D language=es -b html . _build/html
 
   #link-check-diff:
   #  # This job is sourced from https://github.com/aiven/devportal/blob/main/.github/workflows/linkcheck-changed-files.yaml

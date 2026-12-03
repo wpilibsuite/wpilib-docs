@@ -58,7 +58,7 @@ The Status Pane of the Driver Station is located in the center of the display an
    - The "Gamepad Connection Status" indicator shows if at least one gamepad is plugged in and recognized by the DS
 
 2. Battery Voltage - If the DS is connected and communicating with the robot, this displays current battery voltage
-3. Status String - The Status String provides an overall status message indicating the state of the robot. Some examples are "No Robot Communication", "No Robot Code", "Emergency Stopped", and "TeleOperated Enabled". When the Systemcore brownout is triggered this will display "Voltage Brownout"
+3. Status String - The Status String provides an overall status message indicating the state of the robot. Some examples are "No Robot Communication", "No Robot Code", "Emergency Stopped", and "TeleOperated Enabled". When the Systemcore brownout is triggered, this will display "Voltage Brownout"
 
 ## Operation Tab
 

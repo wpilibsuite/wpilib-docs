@@ -3,7 +3,7 @@ This document contains a complete list of the commands provided by the WPILib VS
 
 To access these commands, press Ctrl+Shift+P to open the Command Palette, then begin typing the command name as shown here to filter the list of commands. Click on the command name to execute it.
 
-- **WPILib: Build Robot Code** - Builds open project using GradleRIO
+- **WPILib: Build Robot Code** - Builds the open project using GradleRIO
 - **WPILib: Create a new project** - Create a new robot project
 - **WPILib C++: Refresh C++ Intellisense** - Force an update to the C++ Intellisense configuration.
 - **WPILib C++: Select Current C++ Toolchain** - Select the toolchain to use for Intellisense (i.e. desktop vs. roboRIO vs...). This is the same as clicking the current mode in the bottom right status bar.
@@ -14,8 +14,8 @@ To access these commands, press Ctrl+Shift+P to open the Command Palette, then b
 - **WPILib: Check for WPILib Updates** - Check for an update to the WPILib GradleRIO version for the project. This does not update the Visual Studio Code extension, tools, or offline dependencies. Users are strongly recommended to use the :doc:`offline wpilib installer </docs/zero-to-robot/step-2/wpilib-setup>`
 - **WPILib: Debug Robot Code** - Build and deploy robot code to roboRIO in debug mode and start debugging
 - **WPILib: Deploy Robot Code** - Build and deploy robot code to roboRIO
-- **WPILib: Hardware Sim Robot Code** - This builds the current robot code project on your PC and starts it running in simulation using hardware attached to the comupter rather then pure software simulation. Requires vendor support.
-- **WPILib: Import a WPILib 2020-202r Gradle Project** - Open a wizard to help you create a new project from a existing VS Code Gradle project from 2020-2022. Further documentation is at :doc:`importing gradle project </docs/software/vscode-overview/importing-last-years-robot-code>`
+- **WPILib: Hardware Sim Robot Code** - This builds the current robot code project on your PC and starts it running in simulation using hardware attached to the computer rather than pure software simulation. Requires vendor support.
+- **WPILib: Import a WPILib 2020-2022 Gradle Project** - Open a wizard to help you create a new project from an existing VS Code Gradle project from 2020-2022. Further documentation is at :doc:`importing gradle project </docs/software/vscode-overview/importing-last-years-robot-code>`
 - **WPILib: Install tools from GradleRIO** - Install the WPILib Java tools (e.g. Glass, OutlineViewer, etc.). Note that this is done by default by the offline installer
 - **WPILib: Manage Vendor Libraries** - Install/update 3rd party libraries
 - **WPILib: Open API Documentation** - Opens either the WPILib Javadocs or C++ Doxygen documentation

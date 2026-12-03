@@ -8,7 +8,7 @@ Systemcore uses dynamic IP addresses (:term:`DHCP`) for network connectivity. Th
 
 ## Ping Systemcore using mDNS
 
-The first step to identifying Systemcore networking issues is to isolate if it is an application issue or a general network issue. To do this, click **Start -> type cmd -> press Enter** to open the command prompt. Type ``ping robot.local`` and press enter. If the ping succeeds, the issue is likely with the specific application, verify your connection configuration in the application, and check your firewall configuration.
+The first step to identifying Systemcore networking issues is to isolate if it is an application issue or a general network issue. To do this, click **Start -> type cmd -> press Enter** to open the command prompt. Type ``ping robot.local`` and press enter. If the ping succeeds, the issue is likely with the specific application. Verify your connection configuration in the application, and check your firewall configuration.
 
 ## Ping the Systemcore IP Address
 
@@ -37,7 +37,7 @@ If this ping succeeds, but the .local ping fails, it is likely that either the S
 .. image:: images/roborio-troubleshooting/roborio-ip-address.png
    :alt: The IP address from the roboRIO webdashboard.
 
-If you are troubleshooting an Ethernet connection, it may be helpful to first make sure that you can connect to Systemcore using the USB connection. Using the USB connection, open the :ref:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard:Systemcore Web Dashboard>` and verify that Systemcore has an IP address on the Ethernet interface. If you are tethering to Systemcore directly this should be a self-assigned ``169.*.*.*`` address, if you are connected to the VH-109 radio, it should be ``10.TE.AM.2`` where TEAM is your five digit FRC team number(:ref:`TE.AM IP Notation <docs/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`). If the only IP address here is the USB address, verify the physical Systemcore ethernet connection.
+If you are troubleshooting an Ethernet connection, it may be helpful to first make sure that you can connect to Systemcore using the USB connection. Using the USB connection, open the :ref:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard:Systemcore Web Dashboard>` and verify that Systemcore has an IP address on the Ethernet interface. If you are tethering to Systemcore directly this should be a self-assigned ``169.*.*.*`` address, if you are connected to the VH-109 radio, it should be ``10.TE.AM.2`` where TEAM is your five-digit FRC team number (:ref:`TE.AM IP Notation <docs/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`). If the only IP address here is the USB address, verify the physical Systemcore ethernet connection.
 
 ## Disabling Network Adapters
 

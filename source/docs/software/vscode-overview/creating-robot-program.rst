@@ -138,7 +138,7 @@ Once we've decided on a base class, we can create our new robot project.  Bring 
 .. image:: images/creating-robot-program/create-new-project.png
    :alt: Highlights the "WPILib: Create a new project" command.
 
-This will bring up the "WPILIb New Project Creator"
+This will bring up the "WPILib New Project Creator"
 
 .. image:: images/creating-robot-program/new-project-creator.png
    :alt: The project type selector of the WPILib New Project Creator

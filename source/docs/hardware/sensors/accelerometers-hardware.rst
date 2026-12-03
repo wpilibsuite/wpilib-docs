@@ -4,7 +4,7 @@
 
 Accelerometers are common sensors used to measure acceleration.
 
-In principle, precise measurements of acceleration can be double-integrated and used to track position (similarly to how the measurement of turn rate from a gyroscope can be integrated to determine heading) - however, in practice, accelerometers that are available within the legal FRC\ |reg| price range are not nearly accurate for this use.  However, accelerometers are still useful for a number of tasks in FRC.
+In principle, precise measurements of acceleration can be double-integrated and used to track position (similarly to how the measurement of turn rate from a gyroscope can be integrated to determine heading) - however, in practice, accelerometers that are available within the legal FRC\ |reg| price range are not nearly accurate enough for this use.  However, accelerometers are still useful for a number of tasks in FRC.
 
 The roboRIO comes with a :ref:`built-in three-axis accelerometer <docs/software/hardware-apis/sensors/accelerometers-software:BuiltInAccelerometer>` that all teams can use, however teams seeking more-precise measurements may purchase and use a peripheral accelerometer, as well.
 
@@ -27,7 +27,7 @@ As per their name, single-axis accelerometers measure acceleration along a singl
 
 Multi-axis accelerometers measure acceleration along multiple spatial axes.  The roboRIO's built-in accelerometer is a three-axis accelerometer.
 
-Peripheral multi-axis accelerometers may simply output multiple analog voltages (and thus connect to the :ref:`analog input ports <docs/hardware/sensors/analog-inputs-hardware:Connecting a sensor to multiple analog input ports>`, or (more commonly) they may communicate with one of the roboRIO's :doc:`serial buses <serial-buses>`.
+Peripheral multi-axis accelerometers may simply output multiple analog voltages (and thus connect to the :ref:`analog input ports <docs/hardware/sensors/analog-inputs-hardware:Connecting a sensor to multiple analog input ports>`), or (more commonly) they may communicate with one of the roboRIO's :doc:`serial buses <serial-buses>`.
 
 #### roboRIO built-in accelerometer
 
@@ -41,7 +41,7 @@ The roboRIO has a built-in accelerometer, which does not need any external conne
 .. image:: images/accelerometers-hardware/navx-imu-to-roborio-mxp.svg
   :alt: Show the NavX plugged in to the MXP port on the roboRIO.
 
-Several popular FRC devices (known as "inertial measurement units," or "IMUs") combine both an accelerometer and a gyroscope.  Popular FRC example include:
+Several popular FRC devices (known as "inertial measurement units," or "IMUs") combine both an accelerometer and a gyroscope.  Popular FRC IMUs include:
 
 - [CTRE Pigeon IMU](https://store.ctr-electronics.com/gadgeteer-pigeon-imu/)
 - [Kauai Labs NavX](https://pdocs.kauailabs.com/navx-mxp/)
