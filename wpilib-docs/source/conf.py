@@ -135,7 +135,7 @@ ogp_custom_meta_tags = [
 ]
 
 # Set location of pages to be indexed by delta
-delta_doc_path = "source"
+delta_doc_path = "wpilib-docs/source"
 
 # Enable hover content on glossary term
 hoverxref_roles = ["term"]
@@ -319,7 +319,7 @@ html_context = {
     "github_user": "wpilibsuite",  # Username
     "github_repo": "wpilib-docs",  # Repo name
     "github_version": "main",  # Version
-    "conf_py_path": "/source/",  # Path in the checkout to the docs root
+    "conf_py_path": "/wpilib-docs/source/",  # Path in the checkout to the docs root
 }
 
 # -- Options for latex generation --------------------------------------------

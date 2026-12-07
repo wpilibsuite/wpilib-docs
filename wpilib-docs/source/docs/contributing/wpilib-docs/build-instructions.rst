@@ -6,6 +6,8 @@ This document contains information on how to build the HTML, PDF, and EPUB versi
 
 Ensure that [Git](https://git-scm.com/) is installed and that the wpilib-docs repository is cloned by using ``git clone https://github.com/wpilibsuite/wpilib-docs.git``.
 
+Run the build commands below from the ``wpilib-docs/`` subdirectory inside the checkout.
+
 You will need to install [uv](https://docs.astral.sh/uv/), a Python package and project manager. Follow the [installation instructions](https://docs.astral.sh/uv/getting-started/installation/) for your operating system.
 
 ### Text Editors / IDE

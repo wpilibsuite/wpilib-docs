@@ -22,4 +22,4 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@v8.1.0
     - name: Check Links
-      run: uv run make linkcheck
+      run: uv run --directory wpilib-docs make linkcheck
