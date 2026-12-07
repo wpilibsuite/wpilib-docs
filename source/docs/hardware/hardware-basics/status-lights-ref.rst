@@ -2,7 +2,7 @@
 
 # Status Light Quick Reference
 
-Many of the components of the FRC\ |reg| Control System have indicator lights that can be used to quickly diagnose problems with your robot. This guide shows each of the hardware components and describes the meaning of the indicators. Photos and information from Innovation FIRST and Cross the Road Electronics.
+Many of the components of the FRC\ |reg| Control System have indicator lights that can be used to quickly diagnose problems with your robot. This guide shows each of the hardware components and describes the meaning of the indicators. Photos and information from various sources, including Ken and Jay Schenke's CSABuddy (Systemcore status light info), LimeLight, Cross the Road Electronics and Innovation FIRST.
 
 A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Status-Light-Reference.pdf>`_ is available.
 
@@ -17,52 +17,35 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 +----------+----------------------------------------------------------+
 | Blinking | Robot On and Enabled                                     |
 +----------+----------------------------------------------------------+
-| Off      | Robot Off, roboRIO not powered or RSL not wired properly |
+| Off      | Robot Off, Systemcore not powered or RSL not wired properly |
 +----------+----------------------------------------------------------+
 
-## roboRIO
+## Systemcore
 
-.. image:: images/status-lights/roborio-status-lights.svg
-  :alt: roboRIO status lights highlighted.
+.. image:: images/status-lights/systemcore-status-lights.svg
+  :alt: Systemcore status lights highlighted.
   :width: 400
 
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Power**  | Green          | Power is good                                                                     |
+| **PWR**  | Solid Green          | Power is good                                                                    |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Amber          | Brownout protection tripped, outputs disabled                                     |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Red            | Power fault, check user rails for short circuit                                   |
+|            | Off       | No power/reverse polarity           |
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Status** | On while the controller is booting, then should turn off                                           |
+| **Mode**   | Solid Orange         | Robot on and Disabled                           |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | 2 blinks       | Software error, reimage roboRIO                                                   |
+|            | Blinking Orange         | Robot on and Enabled                                                         |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | 3 blinks       | Safe Mode, restart roboRIO, reimage if not resolved                               |
+|            | Off         | RT Subsystem Disabled                                                                 |
++------------+----------------+-----------------------------------------------------------------------------------+
+| **Status**
+|            | Solid Red    | Uncleared hardware fault, brownout protection enabled                                                   |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | 4 blinks       | Software crashed twice without rebooting, reboot roboRIO, reimage if not resolved |
+|            | Blinking Red (blinking slowly)       | Display hardware fault                               |
+|            +----------------+-----------------------------------------------------------------------------------+
+|            | Blinking Red (blinking fast)       | CAN Bus Fault (a CAN bus is either unavailable or available and down; check the CAN bus health display for more information) |
 |            +----------------+---------------------------+-------------------------------------------------------+
-|            | Constant flash or stays solid on           | Unrecoverable error                                   |
-+------------+--------------------------------------------+-------------------------------------------------------+
-| **Radio**  | Not currently implemented                                                                          |
+|            | Off           | No faults                                   |
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Comm**   | Off            | No Communication                                                                  |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Red Solid      | Communication with DS, but no user code running                                   |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Red Blinking   | E-stop triggered                                                                  |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Green Solid    | Good communications with DS                                                       |
-+------------+----------------+-----------------------------------------------------------------------------------+
-| **Mode**   | Off            | Outputs disabled (robot in Disabled, brown-out, etc.)                             |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Orange         | Autonomous Enabled                                                                |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Green          | Teleop Enabled                                                                    |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Red            | Test Enabled                                                                      |
-+------------+----------------+-----------------------------------------------------------------------------------+
-| **RSL**    | `See above <#robot-signal-light-rsl>`_                                                             |
-+------------+----------------------------------------------------------------------------------------------------+
 
 ## Vivid-Hosting VH-109 Radio
 
