@@ -34,7 +34,7 @@ Ensure that Python is in your Path by selecting the **Add Python to PATH** toggl
 .. image:: images/python-path.png
     :alt: Showing where to click the box to add Python to PATH.
 
-Install the missing MikTex packages by navigating to the wpilib-docs directory, then running the following command from Powershell: ``miktex --verbose packages require --package-id-file miktex-packages.txt``
+Install the missing MiKTeX packages by navigating to the wpilib-docs directory, then running the following command from Powershell: ``miktex --verbose packages require --package-id-file miktex-packages.txt``
 
 ### Linux (Ubuntu)
 
@@ -84,7 +84,7 @@ The redirect writer will automatically add renamed/moved files to the redirects 
 
 .. note:: if a file is both moved and substantially changed, the redirect writer will not add it to the ``redirects.txt`` file, and the ``redirects.txt`` file will need to be manually updated.
 
-The redirect checker makes sure that there are valid redirects for all files. This **will** fail CI if it does not pass. To check, run ``uv run .\make.bat rediraffecheckdiff`` to verify all files are redirected. Additionally, an HTML build may need to be ran to ensure that all files redirect properly.
+The redirect checker makes sure that there are valid redirects for all files. This **will** fail CI if it does not pass. To check, run ``uv run .\make.bat rediraffecheckdiff`` to verify all files are redirected. Additionally, an HTML build may need to be run to ensure that all files redirect properly.
 
 ### Building HTML
 

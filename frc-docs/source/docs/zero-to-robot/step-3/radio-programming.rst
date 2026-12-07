@@ -123,7 +123,7 @@ You can power the access point radio with a 12V wall plug connecting wires to th
 
 ### No Radio Heatsink
 
-The access point radio will get hot after being on for a longer than a full match.  This will cause latency to increase.
+The access point radio will get hot after being on for longer than a full match.  This will cause latency to increase.
 
 ## Troubleshooting
 

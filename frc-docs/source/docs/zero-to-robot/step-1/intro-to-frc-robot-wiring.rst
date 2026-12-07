@@ -43,9 +43,9 @@ Locate the following control system components and tools
 - Tools Required:
 
   - Very small flat head screwdriver (eyeglass repair size)
-  - Wire cutters, wire stripper (6, 10, 18, 22 AWGs), and terminal crimper (6AWG terminal) or vice
+  - Wire cutters, wire stripper (6, 10, 18, 22 AWGs), and terminal crimper (6AWG terminal) or vise
   - 7/16" (11 mm may work if imperial is unavailable) box end wrench or nut driver
-  - Additional 7/16" wrench/nut driver or Philips head screw driver
+  - Additional 7/16" wrench/nut driver or Phillips head screwdriver
   - Scissors
   - Drill with 1/4" (6mm) bit
 
@@ -53,13 +53,13 @@ Locate the following control system components and tools
 
 The instructions below heavily rely on the wiring pre-attached to components. The layout provided is designed around using a pair of matching 19.75 in x 6.5 in. (500mm x 165mm) boards which mount to the top of the inner rails of the AM14U chassis. Teams are welcome to modify this design and layout but note that additional connectors and wire may be required.
 
-## Layout the Core Control System Components
+## Lay out the Core Control System Components
 
 .. image:: images/how-to-wire-a-simple-robot/layout-kitbot.jpg
     :alt: A basic wiring layout of the components on the Kitbot boards
 
 
-Lay out the components on the board. An example layout is shown in the image above. If you are wiring the boards before installing on the Kitbot, note that the boards should be spaced approximately 4 in. apart (~100mm). The radio and RSL will be mounted directly to the Kitbot superstructure. The instructions below recommend wiring the SPARK MAX controllers before securing components to the board. This will insure that the pre-attached wiring reaches each component as needed, but will make securing the components a little trickier.
+Lay out the components on the board. An example layout is shown in the image above. If you are wiring the boards before installing on the Kitbot, note that the boards should be spaced approximately 4 in. apart (~100mm). The radio and RSL will be mounted directly to the Kitbot superstructure. The instructions below recommend wiring the SPARK MAX controllers before securing components to the board. This will ensure that the pre-attached wiring reaches each component as needed, but will make securing the components a little trickier.
 
 .. tip:: The layout and subsequent images show 6 Spark MAX controllers. The Kitbot design only utilizes 5 controllers, you can wire the extra controller to facilitate future additions or omit it.
 
@@ -70,7 +70,7 @@ Lay out the components on the board. An example layout is shown in the image abo
 
 Requires: Wire Stripper
 
-Connect each motor controller's input power (red/black side with no white) to the PDHs high current output channels.
+Connect each motor controller's input power (red/black side with no white) to the PDH's high current output channels.
 
 .. collapse:: Details
 
@@ -103,7 +103,7 @@ Cable ties plus reclosable fastener make a great pair for securing robot electro
   2. Mark hole locations for drilling ziptie holes
 
      - SPARK MAX: 2x holes centered between each SPARK MAX (1 aligned with each ziptie notch) plus 2x just outside each outer controller. 2 cable ties will pass through each hole.
-     - PDH: 1 hole directly underneath each device mounting hole (4x total), 1 holes just outside the device footprint near each mounting hole (4x total)
+     - PDH: 1 hole directly underneath each device mounting hole (4x total), 1 hole just outside the device footprint near each mounting hole (4x total)
      - roboRIO: 1 hole directly underneath each ziptie notch (4x total), 1 hole just outside the device footprint near each mounting hole (4x total)
      - 120A breaker: 1 hole directly underneath each device mounting hole (2x total), 1 hole just outside the device footprint near each mounting hole (2x total)
 
@@ -272,7 +272,7 @@ Using the 2 Pin Molex cable, connect the roboRIO RSL port to 2 terminals of the 
 .. collapse:: Details
 
   1. Using a small flat screwdriver, ensure the terminals of the RSL wiring connector are open.
-  #. Take the loose end of the 2 pin cable (or cut off one connector if both ends have connectors) and Insert the black wire into the center, "N" terminal and tighten the terminal.
+  #. Take the loose end of the 2 pin cable (or cut off one connector if both ends have connectors) and insert the black wire into the center, "N" terminal and tighten the terminal.
   #. Strip the 18 AWG (1 :math:`mm^2`) red wire and insert into the "La" terminal and tighten the terminal.
   #. Cut and strip the other end of the 18 AWG (1 :math:`mm^2`) wire to insert into the "Lb" terminal
   #. Insert the red wire from the two pin cable into the "Lb" terminal with the 18 AWG (1 :math:`mm^2`) red wire and tighten the terminal.
@@ -301,10 +301,10 @@ For each motor, use the Wago 221 terminals to connect the output of the motor co
 .. collapse:: Details
 
   1. Using the print on the side of the 221 connector (upper left image) as a guide, strip 11mm from the end of one wire.
-  #. Lift the orange lever fo the 221 connector until it latches up, then insert the wire fully into the terminal. Flip the lever back down.
+  #. Lift the orange lever of the 221 connector until it latches up, then insert the wire fully into the terminal. Flip the lever back down.
   #. Using the inspection window on the bottom of the connector, check that the wire is fully inserted by verifying the wire is visible beyond the metal funnel of the terminal.
   #. Repeat this process to connect each drivetrain CIM motor to a motor controller output, red-to-red, black-to-black.
-  #. For the roller motor, it is recommend to use 12AWG wire as an extension. Attach 12AWG wire to the motor wires, then run the wire along robot components until you reach the motor contoller. Cut and strip the 12AWG extension wire and secure to the motor controller output.
+  #. For the roller motor, it is recommended to use 12AWG wire as an extension. Attach 12AWG wire to the motor wires, then run the wire along robot components until you reach the motor controller. Cut and strip the 12AWG extension wire and secure to the motor controller output.
 
 
 ## STOP
@@ -315,8 +315,8 @@ For each motor, use the Wago 221 terminals to connect the output of the motor co
 .. danger:: Before plugging in the battery, make sure all connections have been made with the proper polarity. Ideally have someone that did not wire the robot check to make sure all connections are correct.
 
 - Start with the battery and verify that the red wire is connected to the positive terminal
-- Check that the red wire passes through the main breaker and to the + terminal of the PDP and that the black wire travels directly to the - terminal.
-- For each motor controller, verify that the red wire goes from the red PDP terminal to the V+ terminal on the motor controller (not M+!!!!)
+- Check that the red wire passes through the main breaker and to the + terminal of the PDH and that the black wire travels directly to the - terminal.
+- For each motor controller, verify that the red wire goes from the red PDH terminal to the V+ terminal on the motor controller (not M+!!!!)
 - For each non-motor controller device, verify that the red wire runs from a red terminal on the PD and connects to a red terminal or terminal labeled + or V on the component.
 
 .. tip:: It is also recommended to put the robot on blocks so the wheels are off the ground before proceeding. This will prevent any unexpected movement from becoming dangerous.

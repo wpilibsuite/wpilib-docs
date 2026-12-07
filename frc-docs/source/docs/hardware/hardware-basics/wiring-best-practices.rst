@@ -44,7 +44,7 @@ Labeling is a great way to supplement the wiring documentation described above. 
 
 After all wiring on the robot is complete, make sure to check each connection, pulling on each, to ensure that everything is secure. Additionally, ensure that no stray wire "whiskers" are sticking out of any connection point and that no uninsulated connections are exposed. If any connections come loose while testing, or any "whiskers" are discovered, re-make the connection and make sure to have a second person check it when complete.
 
-A common source of poor connections is screw-type or nut-and-bolt fasteners. For any connections of this type on the robot (e.g. battery connections, main breaker, PDP, roboRIO), make sure the fasteners are tight. For nut-and-bolt style connections, ensure that the wire/terminal cannot be rotate by hand; if you can rotate your battery wire or main breaker connection by grasping the terminal and twisting, the connection is not tight enough.
+A common source of poor connections is screw-type or nut-and-bolt fasteners. For any connections of this type on the robot (e.g. battery connections, main breaker, PDP, roboRIO), make sure the fasteners are tight. For nut-and-bolt style connections, ensure that the wire/terminal cannot be rotated by hand; if you can rotate your battery wire or main breaker connection by grasping the terminal and twisting, the connection is not tight enough.
 
 Another common source of failures is the fuses at the end of the PDP. Ensure these fuses are completely seated; you may need to apply more force than you expect to seat them completely. If the fuses are seated properly they will likely be difficult or impossible to remove by hand.
 
@@ -59,7 +59,7 @@ Create a checklist for re-checking electrical connections on a regular basis. As
 ## Battery Maintenance
 
 Take good care of your batteries! A bad battery can easily cause a robot to
-functional poorly, or not at all, during a match. Label all of your batteries
+function poorly, or not at all, during a match. Label all of your batteries
 to help keep track of usage during the event. Many teams also include
 information such as the age of the battery on this label.
 

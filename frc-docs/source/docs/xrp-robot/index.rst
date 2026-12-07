@@ -6,7 +6,7 @@ The XRP, powered by [Worcester Polytechnic Institute](http://wpi.edu), is a smal
 
 .. tip:: A course that teaches programming using the XRP Robot is available via [FIRST Training](https://training.firstinspires.org/catalog?labels=%5B%22Topics%22%5D&values=%5B%22Programming%22%5D). [Part 1](https://training.firstinspires.org/courses/java-programming-part-1) takes users through setup of the hardware and software, methods, objects, conditionals, variables, and equations. [Part 2](https://training.firstinspires.org/courses/java-programming-part-2) covers command based programming, driving and inputs, advanced conditionals and logical operators, command groups, arrays and loops, and errors and troubleshooting.
 
-The XRP provides a similar use case as the :doc:`Romi </docs/romi-robot/index>` with similar functionality, albeit using a lower power processor and is overall lower in cost.
+The XRP provides a similar use case as the :doc:`Romi </docs/romi-robot/index>` with similar functionality, using a lower-power processor and costing less overall.
 
 .. image:: images/xrp25.png
    :alt: XRP Robot

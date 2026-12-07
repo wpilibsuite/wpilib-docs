@@ -13,12 +13,12 @@ Several popular FRC\ |reg| devices known as :ref:`IMUs <docs/hardware/sensors/ac
 
 The most common type of Gyros used in FRC are three-axis gyros, commonly included in IMUs.
 
-Three-axis gyros measure rotation rate around all three spatial axes (typically labeled x, y, and z). The motion around these axis is called pitch, yaw, and roll.
+Three-axis gyros measure rotation rate around all three spatial axes (typically labeled x, y, and z). The motion around these axes is called pitch, yaw, and roll.
 
 .. image:: images/gyros-hardware/drive-yaw-pitch-roll.svg
   :alt: The 3 axis: yaw, pitch, and roll, and how they relate to robot movement.
   :width: 400
 
-.. note:: The coordinate system shown above is often used for three axis gyros, as it is a convention in avionics. Note that other coordinate systems are used in mathematics and referenced throughout WPILib. Please refer to the `Drive class axis diagram <https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html>`__ for axis referenced in software.
+.. note:: The coordinate system shown above is often used for three axis gyros, as it is a convention in avionics. Note that other coordinate systems are used in mathematics and referenced throughout WPILib. Please refer to the `Drive class axis diagram <https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html>`__ for the axes referenced in software.
 
 Peripheral three-axis gyros typically communicate over the :ref:`CAN Bus <docs/hardware/sensors/serial-buses:CAN Bus>` to send data.

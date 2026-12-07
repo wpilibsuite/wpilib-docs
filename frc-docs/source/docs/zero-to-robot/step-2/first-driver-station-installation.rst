@@ -1,10 +1,10 @@
 # Installing the FIRST Driver Station
 
-This guide will walk you though installing the FIRST Driver Station on your computer.
+This guide will walk you through installing the FIRST Driver Station on your computer.
 
 ## Downloading Install Files
 
-Navigate to the [First Drive Station Releases Page](https://github.com/wpilibsuite/FirstDriverStation-Public/releases/latest). On macOS platforms download the correct ``.pkg`` file and on Windows platforms download the correct ``.exe`` file for your device. For Linux devices, only the archive files are provided.
+Navigate to the [FIRST Driver Station Releases Page](https://github.com/wpilibsuite/FirstDriverStation-Public/releases/latest). On macOS platforms download the correct ``.pkg`` file and on Windows platforms download the correct ``.exe`` file for your device. For Linux devices, only the archive files are provided.
 
 ## Per Platform Setup
 
@@ -56,7 +56,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 ## macOS Permissions
 
-macOS requires both Input Monitoring and Local Network access for the Driver Station to function correctly. If you decline one of these prompt, first try re-enabling access in System Settings->Privacy & Security. If the Driver Station still cannot access the local network, you can add macOS local network exceptions from Terminal for both Ethernet and Wi-Fi. The following commands allow access to any ``10.x.x.x`` address and any ``172.16.x.x`` through ``172.31.x.x`` address:
+macOS requires both Input Monitoring and Local Network access for the Driver Station to function correctly. If you decline one of these prompts, first try re-enabling access in System Settings->Privacy & Security. If the Driver Station still cannot access the local network, you can add macOS local network exceptions from Terminal for both Ethernet and Wi-Fi. The following commands allow access to any ``10.x.x.x`` address and any ``172.16.x.x`` through ``172.31.x.x`` address:
 
 ```bash
 sudo defaults write com.apple.network.local-network AllowedEthernetLocalNetworkAddresses -array "10.0.0.0/8"
@@ -67,6 +67,6 @@ sudo defaults write com.apple.network.local-network AllowedWiFiLocalNetworkAddre
 
 After running these commands, reboot macOS before starting the Driver Station again.
 
-.. warning:: This also allows any program to access any network with the address in the range of ``10.x.x.x``, which may be undesirable if you connect to other networks in that range beside's the robot's network. If you only access a robot with a single team number, you can substitute ``10.TE.AM.0/24``` (`TE.AM IP Notation <https://docs.wpilib.org/en/stable/docs/networking/networking-introduction/ip-configurations.html#te-am-ip-address-notation>`__). If you only access the robot's network over Ethernet or WiFi, you can only run the appropriate command.
+.. warning:: This also allows any program to access any network with the address in the range of ``10.x.x.x``, which may be undesirable if you connect to other networks in that range besides the robot's network. If you only access a robot with a single team number, you can substitute ``10.TE.AM.0/24`` (`TE.AM IP Notation <https://docs.wpilib.org/en/stable/docs/networking/networking-introduction/ip-configurations.html#te-am-ip-address-notation>`__). If you only access the robot's network over Ethernet or WiFi, you can only run the appropriate command.
 
 .. note:: For more information, see Apple's documentation on [understanding local network privacy](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy#macOS-considerations)

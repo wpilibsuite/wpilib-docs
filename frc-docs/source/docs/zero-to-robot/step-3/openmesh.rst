@@ -121,7 +121,7 @@ A prompt may appear about allowing the configuration utility to make changes to 
 .. image:: /docs/zero-to-robot/step-3/images/radio-programming/openmesh/select-network-connection.png
   :alt: Each of the Parts of the Network Interfaces selection pop up.
 
-Use the pop-up window to select the which ethernet interface the configuration utility will use to communicate with the wireless bridge. On Windows machines, ethernet interfaces are typically named "Local Area Connection". The configuration utility can not program a bridge over a wireless connection.
+Use the pop-up window to select which ethernet interface the configuration utility will use to communicate with the wireless bridge. On Windows machines, ethernet interfaces are typically named "Local Area Connection". The configuration utility can not program a bridge over a wireless connection.
 
 1. If no ethernet interfaces are listed, click :guilabel:`Refresh` to re-scan for available interfaces.
 2. Select the interface you want to use from the drop-down list.
@@ -151,7 +151,7 @@ If you need to load the FRC firmware (or reset the radio), you can do so using t
 
 .. warning:: If you see an error about NPF name, try disabling all adapters other than the one being used to program the radio. If only one adapter is found, the tool should attempt to use that one. See the steps in `Disabling Network Adapters <https://docs.wpilib.org/en/stable/docs/networking/networking-introduction/systemcore-network-troubleshooting.html#disabling-network-adapters>`__ for more info.
 
-   Teams may also see this error with Operating Systems configured for languages other than US English. If you experience issues loading firmware or programming on a foreign language OS, try using an English OS, such as on the KOP provided PC or setting the Locale setting to "en_us" as described on [this page] (https://www.java.com/en/download/help/locale.html).
+   Teams may also see this error with Operating Systems configured for languages other than US English. If you experience issues loading firmware or programming on a foreign language OS, try using an English OS, such as on the KOP provided PC or setting the Locale setting to "en_us" as described on [this page](https://www.java.com/en/download/help/locale.html).
 
 ## Select Radio and Operating Mode
 
@@ -206,7 +206,7 @@ Once the configuration is complete:
 ## Configuration Errors
 
 .. image:: /docs/zero-to-robot/step-3/images/radio-programming/openmesh/config-errors.png
-  :alt: A error dialog pop up.
+  :alt: An error dialog pop up.
 
 If an error occurs during the configuration process, follow the instructions in the error message to correct the problem.
 

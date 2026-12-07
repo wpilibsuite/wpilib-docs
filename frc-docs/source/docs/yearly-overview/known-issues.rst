@@ -19,7 +19,7 @@ sudo defaults write com.apple.network.local-network AllowedEthernetLocalNetworkA
 sudo defaults write com.apple.network.local-network AllowedWiFiLocalNetworkAddresses -array "10.0.0.0/8"
 ```
 
-.. warning:: This also allows any program to access any network with the address in the range of ``10.x.x.x``, which may be undesirable if you connect to other networks in that range beside's the robot's network. If you only access a robot with a single team number, you can substitute ``10.TE.AM.0/24``` (`TE.AM IP Notation <https://docs.wpilib.org/en/stable/docs/networking/networking-introduction/ip-configurations.html#te-am-ip-address-notation>`__). If you only access the robot's network over eithernet or WiFi, you can only run the appropriate command.
+.. warning:: This also allows any program to access any network with the address in the range of ``10.x.x.x``, which may be undesirable if you connect to other networks in that range besides the robot's network. If you only access a robot with a single team number, you can substitute ``10.TE.AM.0/24`` (`TE.AM IP Notation <https://docs.wpilib.org/en/stable/docs/networking/networking-introduction/ip-configurations.html#te-am-ip-address-notation>`__). If you only access the robot's network over Ethernet or WiFi, you can only run the appropriate command.
 
 ### Driver Station randomly disabled
 
@@ -85,7 +85,7 @@ Delete your Gradle cache located under ``~$USER_HOME/.gradle``. Windows machines
 **Issue:** WPILib code using CSCore (dashboards and simulated robot code) will have issues on Education N editions of Windows.
 
 - Shuffleboard will run, but not load cameras
-- Smartdashbard will crash on start-up
+- SmartDashboard will crash on start-up
 - Robot Simulation will crash on start-up
 
 **Solution:** Install the [Media Feature Pack](https://support.microsoft.com/en-us/topic/media-feature-pack-list-for-windows-n-editions-c1c6fffa-d052-8338-7a79-a4bb980a700a)
@@ -102,10 +102,10 @@ Attempting to call DutyCycle.getOutput() or DutyCycleEncoder.get() without calli
 
 Use DutyCycle.getHighTime() or DutyCycleEncoder.setAssumedFrequency(), and use the value specified in the datasheet of the sensor to compute a percentage output.
 
-## Fixed in VH-109 fimware version 2.0.0
+## Fixed in VH-109 firmware version 2.0.0
 
 ### Systemcore won't get 10.TE.AM.2 address from Radio.
 
 Due to the change in Hostname, the radio will not hand out .2 to Systemcore. Use the IP address displayed on the Systemcore screen if you need to know the IP address.
 
-Generally, everything should work in this configuration. But if you run into issues where the DS cannot connect (And you're sure the team number is set, it's required to connect the DS and can be verified on the screen), you can manually type the IP address into the team number selector in the DS.
+Generally, everything should work in this configuration. But if you run into issues where the DS cannot connect (and you're sure the team number is set, it's required to connect the DS and can be verified on the screen), you can manually type the IP address into the team number selector in the DS.

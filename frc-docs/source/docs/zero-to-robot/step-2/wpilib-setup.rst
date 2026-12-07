@@ -105,7 +105,7 @@ You will notice two buttons, :guilabel:`Install for this User` and :guilabel:`In
 
 .. note:: If you select Install for all Users, Windows will prompt for administrator access through UAC during installation.
 
-Select the option that is appropriate for you, and you'll presented with the following installation screen.
+Select the option that is appropriate for you, and you'll be presented with the following installation screen.
 
 This next screen involves downloading VS Code. Unfortunately, due to licensing reasons, VS Code can not be bundled with the installer.
 
@@ -140,7 +140,7 @@ After installation is complete, you will be presented with the finished screen.
 .. image:: images/wpilib-setup/installer-finish.png
    :alt: Installer finished screen.
 
-.. important:: WPILib installs a separate version of VS Code. It does not use an already existing installation. Each year has it's own copy of the tools appended with the year. IE: ``2027 WPILib VS Code``. Please launch the WPILib VS Code and not a system installed copy!
+.. important:: WPILib installs a separate version of VS Code. It does not use an already existing installation. Each year has its own copy of the tools appended with the year. IE: ``2027 WPILib VS Code``. Please launch the WPILib VS Code and not a system installed copy!
 
 Congratulations, the WPILib development environment and tooling is now installed on your computer! Press Finish to exit the installer.
 
@@ -182,7 +182,7 @@ Some operating systems require some final action to complete installation.
 
 ## Additional C++ Installation for Simulation
 
-C++ robot simulation requires that a native compiler to be installed. For Windows, this would be [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) (**not** VS Code), macOS requires [Xcode 15.3 or later](https://apps.apple.com/us/app/xcode/id497799835), and Linux requires GCC 14, on Ubuntu/Debian it is provided by the ``g++-14`` package.
+C++ robot simulation requires a native compiler to be installed. For Windows, this would be [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) (**not** VS Code), macOS requires [Xcode 15.3 or later](https://apps.apple.com/us/app/xcode/id497799835), and Linux requires GCC 14, on Ubuntu/Debian it is provided by the ``g++-14`` package.
 
 Ensure the :guilabel:`Desktop Development with C++` option is checked in the Visual Studio installer for simulation support.
 
