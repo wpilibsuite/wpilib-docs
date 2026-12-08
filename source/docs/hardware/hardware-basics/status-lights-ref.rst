@@ -17,7 +17,7 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 +----------+----------------------------------------------------------+
 | Blinking | Robot On and Enabled                                     |
 +----------+----------------------------------------------------------+
-| Off      | Robot Off, or Systemcore or RSL not wired properly       |
+| Off      | Robot Off, or Systemcore/RSL not wired properly          |
 +----------+----------------------------------------------------------+
 
 ## Systemcore
@@ -31,9 +31,9 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 |            +----------------+-----------------------------------------------------------------------------------+
 |            | Off             | No power/reverse polarity                                                        |
 +------------+----------------+-----------------------------------------------------------------------------------+
-|**Mode**    | Solid Orange    | Robot is on and disabled                                                         |
+|**Mode**    | Solid Orange    | Robot is on and disabled, `see RSL section above <#robot-signal-light-rsl>`_     |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Blinking Orange | Robot is on and enabled                                                          |
+|            | Blinking Orange | Robot is on and enabled, `see RSL section above <#robot-signal-light-rsl>`_      |
 |            +----------------+-----------------------------------------------------------------------------------+
 |            | Off             | RT subsystem disabled                                                            |
 +------------+----------------+-----------------------------------------------------------------------------------+
