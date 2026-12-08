@@ -22,7 +22,7 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 
 ## Systemcore
 
-.. image:: images/status-lights/systemcore-status-lights.svg
+.. image:: images/status-lights/systemcore-status-lights.png
   :alt: Systemcore status lights highlighted.
   :width: 400
 
