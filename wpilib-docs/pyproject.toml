@@ -25,7 +25,7 @@ dependencies = [
     "sphinxcontrib-svg2pdfconverter==2.1.0",
     "sphinxcontrib-video==0.4.2",
     "sphinx_contributors==0.3.0",
-    "sphinxext-delta==0.4.1",
+    "sphinxext-delta",
     "sphinxext-mimic==0.1.1",
     "sphinxext-opengraph==0.13.0",
     "sphinxext-photofinish==0.1.13",
@@ -42,5 +42,6 @@ dependencies = [
 fork-strategy = "fewest"
 
 [tool.uv.sources]
+sphinxext-delta = { git = "https://github.com/arbessette/sphinxext-delta", rev = "26b9885c2b64b616c14f5195717d26d6e0d05932" }
 sphinx-build-compatibility = { git = "https://github.com/readthedocs/sphinx-build-compatibility", rev = "4f304bd4562cdc96316f4fec82b264ca379d23e0" }
 

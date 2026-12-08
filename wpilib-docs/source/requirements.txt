@@ -1116,9 +1116,7 @@ sphinxcontrib-youtube==1.5.0 \
     --hash=sha256:541b5880096e0a8759f49711f45087c91d6992ff45f03c178e974c66c8f5e326 \
     --hash=sha256:58d92bec536fbf029b642de3c9bbd32c7de307e0e13686015a0c0e91b7dfe3b8
     # via wpilib-docs
-sphinxext-delta==0.4.1 \
-    --hash=sha256:9a2c377c7459f83510acdd96d687ed9e0fb01bc873f30f4d4db1471e61cdaffe \
-    --hash=sha256:edd12e1c9036e6bd59c42e91c34884d4d3cbaa28e4bc5beb170820e5f1b56614
+sphinxext-delta @ git+https://github.com/arbessette/sphinxext-delta@26b9885c2b64b616c14f5195717d26d6e0d05932
     # via wpilib-docs
 sphinxext-mimic==0.1.1 \
     --hash=sha256:08f0840a59c58ca71db1378fd5aeeba6149579de583b885658f9ddb59299a8c9 \

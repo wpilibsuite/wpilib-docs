@@ -1711,16 +1711,12 @@ wheels = [
 
 [[package]]
 name = "sphinxext-delta"
-version = "0.4.1"
-source = { registry = "https://pypi.org/simple" }
+version = "9999"
+source = { git = "https://github.com/arbessette/sphinxext-delta?rev=26b9885c2b64b616c14f5195717d26d6e0d05932#26b9885c2b64b616c14f5195717d26d6e0d05932" }
 dependencies = [
     { name = "requests" },
     { name = "six" },
     { name = "sphinx" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/87/ac/f754400a815c80af51852086d114ed4603f4e31a00a35eff19a6d6ffd648/sphinxext_delta-0.4.1.tar.gz", hash = "sha256:9a2c377c7459f83510acdd96d687ed9e0fb01bc873f30f4d4db1471e61cdaffe", size = 4792, upload-time = "2026-05-18T01:08:24.76Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/11/62/f2579bc3b573fca607c850269f9a798e50b9e7809aae3fa7d47119149887/sphinxext_delta-0.4.1-py3-none-any.whl", hash = "sha256:edd12e1c9036e6bd59c42e91c34884d4d3cbaa28e4bc5beb170820e5f1b56614", size = 4629, upload-time = "2026-05-18T01:08:23.45Z" },
 ]
 
 [[package]]
@@ -1930,7 +1926,7 @@ requires-dist = [
     { name = "sphinxcontrib-svg2pdfconverter", specifier = "==2.1.0" },
     { name = "sphinxcontrib-video", specifier = "==0.4.2" },
     { name = "sphinxcontrib-youtube", specifier = "==1.5.0" },
-    { name = "sphinxext-delta", specifier = "==0.4.1" },
+    { name = "sphinxext-delta", git = "https://github.com/arbessette/sphinxext-delta?rev=26b9885c2b64b616c14f5195717d26d6e0d05932" },
     { name = "sphinxext-mimic", specifier = "==0.1.1" },
     { name = "sphinxext-opengraph", specifier = "==0.13.0" },
     { name = "sphinxext-photofinish", specifier = "==0.1.13" },
