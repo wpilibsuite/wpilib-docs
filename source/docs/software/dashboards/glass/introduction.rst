@@ -26,4 +26,6 @@ Application data for Glass, including widget sizes and positions as well as othe
 - On macOS, the configuration file is located in ``~/Library/Preferences``.
 - On Linux, the configuration file is located in ``$XDG_CONFIG_HOME`` or ``~/.config`` if the former does not exist.
 
+.. note:: In some instances the Glass window may not display a title bar and is locked in the center of the screen. This can be corrected by installing the Cairo window-decoration plugin for libdecor using the command: ``sudo apt update & sudo apt install libdecor-0-plugin-1-cairo``.
+
 The ``glass.ini`` configuration file can simply be deleted to restore Glass to a "clean slate".
