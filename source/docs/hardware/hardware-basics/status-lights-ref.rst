@@ -17,7 +17,7 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 +----------+----------------------------------------------------------+
 | Blinking | Robot On and Enabled                                     |
 +----------+----------------------------------------------------------+
-| Off      | Robot Off, Systemcore not powered or RSL not wired properly |
+| Off      | Robot Off, or Systemcore or RSL not wired properly       |
 +----------+----------------------------------------------------------+
 
 ## Systemcore
@@ -27,24 +27,25 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
   :width: 400
 
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **PWR**  | Solid Green          | Power is good                                                                    |
+|**PWR**     | Solid Green     | Power is good                                                                    |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Off       | No power/reverse polarity           |
+|            | Off             | No power/reverse polarity                                                        |
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Mode**   | Solid Orange         | Robot on and Disabled                           |
+|**Mode**    | Solid Orange    | Robot is on and disabled                                                         |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Blinking Orange         | Robot on and Enabled                                                         |
+|            | Blinking Orange | Robot is on and enabled                                                          |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Off         | RT Subsystem Disabled                                                                 |
+|            | Off             | RT subsystem disabled                                                            |
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Status**
-|            | Solid Red    | Uncleared hardware fault, brownout protection enabled                                                   |
+|**Status**  | Solid Red       | Uncleared hardware fault, brownout protection enabled                            |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Blinking Red (blinking slowly)       | Display hardware fault                               |
+|            | Blinking Red    | Display hardware fault                                                           |
+|            | (slow)          |                                                                                  |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Blinking Red (blinking fast)       | CAN Bus Fault (a CAN bus is either unavailable or available and down; check the CAN bus health display for more information) |
-|            +----------------+---------------------------+-------------------------------------------------------+
-|            | Off           | No faults                                   |
+|            | Blinking Red    | CAN bus fault                                                                    |
+|            | (fast)          | Check CAN bus health display for unavailable and/or down buses                   |
+|            +----------------+-----------------------------------------------------------------------------------+
+|            | Off             | No faults                                                                        |
 +------------+----------------+-----------------------------------------------------------------------------------+
 
 ## Vivid-Hosting VH-109 Radio
