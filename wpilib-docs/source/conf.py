@@ -18,6 +18,9 @@ from pathlib import Path
 import sys
 import os
 
+from sphinx.directives.other import TocTree
+from sphinx.util import docname_join
+
 sys.path.append(os.path.abspath("."))
 # Translations builds exec this conf from the repo root with the docs submodule checked out.
 sys.path.append(os.path.abspath("./wpilib-docs/source"))
@@ -289,7 +292,23 @@ user_options = [
 ]
 
 
+class ChangedFilesTocTree(TocTree):
+    def parse_content(self, toctree):
+        # Delta supplies relative .rst filenames. Sphinx has already applied
+        # the build's exclusions when populating found_docs.
+        for index in range(len(self.content) - 1, -1, -1):
+            docname = docname_join(
+                self.env.docname, self.content[index].removesuffix(".rst")
+            )
+            if docname not in self.env.found_docs:
+                del self.content[index]
+
+        super().parse_content(toctree)
+
+
 def setup(app):
+    app.add_directive("nowarningstoctree", ChangedFilesTocTree, override=True)
+
     app.add_css_file("css/wpilib-rtd.css")
 
     # Local Api Docs support
