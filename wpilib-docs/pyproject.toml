@@ -42,6 +42,6 @@ dependencies = [
 fork-strategy = "fewest"
 
 [tool.uv.sources]
-sphinxext-delta = { git = "https://github.com/arbessette/sphinxext-delta", rev = "26b9885c2b64b616c14f5195717d26d6e0d05932" }
+sphinxext-delta = { git = "https://github.com/arbessette/sphinxext-delta", rev = "0a1a94dab8d80f1287e7e1a4a1a8fa73bd42115d" }
 sphinx-build-compatibility = { git = "https://github.com/readthedocs/sphinx-build-compatibility", rev = "4f304bd4562cdc96316f4fec82b264ca379d23e0" }
 
