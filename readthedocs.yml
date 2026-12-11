@@ -2,13 +2,14 @@ version: 2
 
 sphinx:
   builder: html
-  configuration: source/conf.py
+  configuration: wpilib-docs/source/conf.py
   fail_on_warning: true
 
 python:
    install:
       - method: uv
         command: sync
+        path: wpilib-docs
 
 build:
   os: ubuntu-24.04
@@ -24,7 +25,7 @@ build:
         - mkdir --parents _readthedocs/htmlzip
         # Output to an intermediate directory because RTD doesn't like extra content in the directory. $READTHEDOCS_PROJECT is chosen so that frc-docs-latest is the root directory of the zip
         # Disable photofinish here to save installer size
-        - PHOTOFINISH_DISABLED=True uv run sphinx-build -T -W --keep-going -b html -d _build/doctrees -D language=$READTHEDOCS_LANGUAGE source $READTHEDOCS_OUTPUT/$READTHEDOCS_PROJECT
+        - PHOTOFINISH_DISABLED=True uv run --project wpilib-docs sphinx-build -T -W --keep-going -b html -d wpilib-docs/_build/doctrees -D language=$READTHEDOCS_LANGUAGE wpilib-docs/source $READTHEDOCS_OUTPUT/$READTHEDOCS_PROJECT
         - cd $READTHEDOCS_OUTPUT ; zip --recurse-path --symlinks htmlzip/$READTHEDOCS_PROJECT.zip $READTHEDOCS_PROJECT
 
  
