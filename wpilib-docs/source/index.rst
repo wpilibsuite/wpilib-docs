@@ -92,44 +92,25 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **New Teams**
+      **Zero to Motion**
 
       ^^^
 
-      The Zero-to-Robot tutorial will guide you through preparation, wiring, and programming a basic robot!
+      Set up Systemcore and prepare it to run robot code.
 
       +++
 
-      .. button-ref:: /docs/zero-to-robot/introduction
+      .. button-ref:: /docs/zero-to-motion/index
          :color: primary
          :shadow:
          :align: center
          :expand:
          :outline:
 
-         Go to Zero-to-Robot
+         Zero to Motion
 
 .. grid:: 1 2 2 2
    :gutter: 3
-
-   .. grid-item-card::
-      :class-header: sd-bg-info sd-text-white
-
-      **Hardware Overview**
-
-      ^^^
-
-      An overview of the hardware components available to teams.
-
-      +++
-
-      .. button-ref:: /docs/controls-overviews/control-system-hardware
-         :color: primary
-         :align: center
-         :expand:
-         :outline:
-
-         Go to Hardware Overview
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
@@ -186,26 +167,6 @@ Community translations can be found in a variety of languages in the menu toward
       +++
 
       .. button-ref:: stubs/advanced-programming-stub
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
-
-         View articles
-
-   .. grid-item-card::
-      :class-header: sd-bg-info sd-text-white
-
-      **Hardware**
-
-      ^^^
-
-      Hardware tutorials and content available for teams.
-
-      +++
-
-      .. button-ref:: stubs/hardware-stub
          :color: primary
          :shadow:
          :align: center
@@ -322,26 +283,6 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Status Light Quick Reference**
-
-      ^^^
-
-      Quick reference guide for the status lights on a variety of FRC hardware.
-
-      +++
-
-      .. button-ref:: docs/hardware/hardware-basics/status-lights-ref
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
-
-         View article
-
-   .. grid-item-card::
-      :class-header: sd-bg-info sd-text-white
-
       **3rd Party libraries**
 
       ^^^
@@ -362,21 +303,16 @@ Community translations can be found in a variety of languages in the menu toward
 .. toctree::
    :maxdepth: 1
    :titlesonly:
-   :caption: Zero to Robot
+   :caption: Zero to Motion
    :hidden:
 
-   docs/zero-to-robot/introduction
-   docs/zero-to-robot/step-1/index
-   docs/zero-to-robot/step-2/index
-   docs/zero-to-robot/step-3/index
-   docs/zero-to-robot/step-4/index
+   docs/zero-to-motion/index
 
 .. toctree::
    :maxdepth: 1
    :caption: Control System Overviews
    :hidden:
 
-   docs/controls-overviews/control-system-hardware
    docs/controls-overviews/control-system-software
 
 .. toctree::
@@ -437,15 +373,6 @@ Community translations can be found in a variety of languages in the menu toward
 
    docs/software/examples-tutorials/wpilib-examples
    docs/software/examples-tutorials/third-party-examples
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Hardware
-   :hidden:
-
-   docs/hardware/hardware-basics/index
-   docs/hardware/hardware-tutorials/index
-   docs/hardware/sensors/index
 
 .. toctree::
    :maxdepth: 1

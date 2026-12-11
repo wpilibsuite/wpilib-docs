@@ -30,7 +30,7 @@ For complete wiring instructions/diagrams, please see the :doc:`TRANSLATED TEXT 
 Another example is below
 
 ```text
-For complete wiring instructions/diagrams, please see the :ref:`TRANSLATED TEXT <docs/zero-to-robot/step-1/how-to-wire-a-simple-robot:How to Wire an FRC Robot>`
+For complete wiring instructions/diagrams, please see the TRANSLATED TEXT
 ```
 
 ## Publishing Translations

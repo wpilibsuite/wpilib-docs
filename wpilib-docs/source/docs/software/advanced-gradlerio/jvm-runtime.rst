@@ -31,7 +31,7 @@ FAILURE: Build failed with an exception.
 
 This is not necessary if using the WPILib VS Code, which is the supported way to run. The following methods may be used for other Windows users.
 
-Ensure you've :doc:`installed WPILib </docs/zero-to-robot/step-2/wpilib-setup>` before proceeding.
+Ensure you've installed WPILib before proceeding.
 
 ### Commandline Parameter
 

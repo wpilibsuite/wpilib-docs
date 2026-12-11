@@ -18,7 +18,7 @@ There are three types of accelerometers commonly-used in FRC: single-axis accele
 .. image:: images/accelerometers-hardware/adxl193-single-axis-accelerometer-to-roborio.svg
   :alt: The three wire connection from the Accelerometer to the Analog In port of the roboRIO.
 
-As per their name, single-axis accelerometers measure acceleration along a single axis.  This axis is generally specified on the physical device, and mounting the device in the proper orientation so that the desired axis is measured is highly important.  Single-axis accelerometers generally output an analog voltage corresponding to the measured acceleration, and so connect to the roboRIO's :doc:`analog input <analog-inputs-hardware>` ports.
+As per their name, single-axis accelerometers measure acceleration along a single axis.  This axis is generally specified on the physical device, and mounting the device in the proper orientation so that the desired axis is measured is highly important.  Single-axis accelerometers generally output an analog voltage corresponding to the measured acceleration, and so connect to the roboRIO's analog input ports.
 
 ### Multi-axis accelerometers
 
@@ -27,7 +27,7 @@ As per their name, single-axis accelerometers measure acceleration along a singl
 
 Multi-axis accelerometers measure acceleration along multiple spatial axes.  The roboRIO's built-in accelerometer is a three-axis accelerometer.
 
-Peripheral multi-axis accelerometers may simply output multiple analog voltages (and thus connect to the :ref:`analog input ports <docs/hardware/sensors/analog-inputs-hardware:Connecting a sensor to multiple analog input ports>`), or (more commonly) they may communicate with one of the roboRIO's :doc:`serial buses <serial-buses>`.
+Peripheral multi-axis accelerometers may simply output multiple analog voltages (and thus connect to the analog input ports), or (more commonly) they may communicate with one of the roboRIO's :doc:`serial buses <serial-buses>`.
 
 #### roboRIO built-in accelerometer
 

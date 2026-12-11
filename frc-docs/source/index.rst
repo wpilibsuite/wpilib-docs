@@ -22,7 +22,7 @@ Community translations can be found in a variety of languages in the menu toward
    :gutter: 3
 
    .. grid-item-card:: WPILib: Systemcore and Robot Programming
-      :link: https://docs.wpilib.org/en/latest/docs/zero-to-robot/introduction.html
+      :link: https://docs.wpilib.org/en/latest/
       :link-type: url
       :class-card: sw-card-shared
 
@@ -219,7 +219,7 @@ Community translations can be found in a variety of languages in the menu toward
    docs/zero-to-robot/step-1/index
    docs/zero-to-robot/step-2/index
    docs/zero-to-robot/step-3/index
-   Step 4: Programming your Robot <https://docs.wpilib.org/en/latest/docs/zero-to-robot/step-4/index.html>
+   docs/zero-to-robot/step-4/index
 
 .. toctree::
    :maxdepth: 1

@@ -15,7 +15,7 @@ The WPILib Mission is to enable FIRST Robotics Competition (FRC) and FIRST Tech 
 
 # Contributing to wpilib-docs
 
-The WPILib documentation project is in [`wpilib-docs/`](wpilib-docs/), and the FRC documentation project is in [`frc-docs/`](frc-docs/). Run each project's build commands from its directory.
+The [`wpilib-docs/`](wpilib-docs/) directory owns software and SystemCore documentation. The [`frc-docs/`](frc-docs/) directory owns FRC robot hardware documentation. Where a topic belongs to the other directory, link to its article. Run each documentation build from its source directory.
 
 We're happy to have you contributing to wpilib-docs, whether it's writing articles, fixing code, new extensions, or adding translations!
 

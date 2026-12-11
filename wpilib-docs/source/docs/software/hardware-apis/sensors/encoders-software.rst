@@ -2,7 +2,7 @@
 
 # Encoders - Software
 
-.. note:: This section covers encoders in software.  For a hardware guide to encoders, see :ref:`docs/hardware/sensors/encoders-hardware:Encoders - Hardware`.
+.. note:: This section covers encoders in software.
 
 Encoders are devices used to measure motion (usually, the rotation of a shaft).
 

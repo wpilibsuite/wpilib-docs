@@ -14,8 +14,5 @@ The XRP provides a similar use case as the :doc:`Romi </docs/romi-robot/index>` 
 .. toctree::
    :maxdepth: 1
 
-   hardware-and-imaging
-   getting-to-know-xrp
-   hardware-support
    web-ui
    programming-xrp

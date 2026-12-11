@@ -7,7 +7,7 @@ WPILib includes many classes to help make your robot get driving faster.
 ## Standard drivetrains
 
 ### Differential Drive Robots
-.. image:: /docs/zero-to-robot/step-1/images/how-to-wire-a-simple-robot/layout.jpg
+.. image:: images/drive-classes/control-system-layout.jpg
    :alt: The wiring of a simple differential drive robot.
    :width: 600
 

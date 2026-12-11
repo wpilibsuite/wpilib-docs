@@ -6,7 +6,7 @@ Writing a program for the Romi is very similar to writing a program for a regula
 
 ## Creating a Romi Program
 
-Creating a new program for a Romi is like creating a normal WPILib program, similar to the :doc:`Zero To Robot </docs/zero-to-robot/step-4/index>` programming steps.
+Creating a new program for a Romi is like creating a normal WPILib program, similar to the Zero To Robot programming steps.
 
 WPILib comes with two templates for Romi projects, including one based on TimedRobot, and a Command-Based project template. Additionally, an example project is provided which showcases some of the built-in functionality of the Romi. This article will walk through creating a project from this example.
 

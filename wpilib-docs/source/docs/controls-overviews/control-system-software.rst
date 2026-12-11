@@ -13,7 +13,7 @@ The WPILib tools for C++/Java/Python programming are also supported and tested o
 .. image:: images/control-system-software/visual-studio-code.png
    :alt: Welcome screen of Visual Studio Code.
 
-Visual Studio Code is the supported development environment for C++, Java.  A guide to getting started with WPILib programming for Java and C++, including the installation and configuration of Visual Studio Code can be found :ref:`here <docs/zero-to-robot/step-2/wpilib-setup:WPILib Installation Guide>`.
+Visual Studio Code is the supported development environment for C++, Java.
 
 ## FIRST Driver Station
 

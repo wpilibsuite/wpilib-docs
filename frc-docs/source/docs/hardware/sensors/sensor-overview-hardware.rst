@@ -39,8 +39,8 @@ Sensors can provide feedback on a variety of different aspects of the robot's st
 
 In order for a sensor to be useful, it must be able to "talk" to the roboRIO.  There are several main methods by which sensors can communicate their readings to the roboRIO:
 
-- :doc:`Analog input <analog-inputs-hardware>`
-- :doc:`Digital input <digital-inputs-hardware>`
+- Analog input
+- Digital input
 - :doc:`Serial bus <serial-buses>`
 
 In general, support for sensors that communicate via analog and digital inputs is straightforward, while communication over serial bus can be more complicated.

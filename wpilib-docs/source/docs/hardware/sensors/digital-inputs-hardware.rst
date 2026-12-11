@@ -23,7 +23,7 @@ All Smart I/O ports have built-in "pull-down" resistors between the power pins a
 
 ### Connecting a simple switch to a DIO port
 
-The simplest device that can be connected to a DIO port is a switch (such as a :ref:`limit switch <docs/hardware/sensors/proximity-switches:Mechanical proximity switches ("limit switches")>`).  When a switch is connected correctly to a DIO port, the port will read "low" when the circuit is open, and "high" when the circuit is closed.
+The simplest device that can be connected to a DIO port is a switch (such as a limit switch).  When a switch is connected correctly to a DIO port, the port will read "low" when the circuit is open, and "high" when the circuit is closed.
 
 A simple switch does not need to be powered, and thus only has two wires.  Switches should be wired between the *signal* and the *power* pins of the DIO port.  When the switch circuit is open, the signal pin will float, and the pull-down resistor will ensure that it reads "low."  When the switch circuit is closed, it will connect directly to the power rail, and thus read "high".
 
@@ -45,7 +45,7 @@ Many digital sensors (such as most no-contact proximity switches) require power 
 
 ### Connecting a sensor that uses multiple DIO ports
 
-Some sensors (such as :doc:`quadrature encoders <encoders-hardware>`) may need to connect to multiple DIO ports in order to function.  In general, these sensors will only ever require a single power and a single ground pin - only the signal pin of the additional port(s) will be needed.
+Some sensors (such as quadrature encoders) may need to connect to multiple DIO ports in order to function.  In general, these sensors will only ever require a single power and a single ground pin - only the signal pin of the additional port(s) will be needed.
 
 .. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-roborio.svg
    :alt: Connecting an E4T Optical Encoder to two different DIO ports of the roboRIO.

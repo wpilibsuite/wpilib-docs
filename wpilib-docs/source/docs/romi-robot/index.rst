@@ -12,9 +12,6 @@ The Romi is a small and inexpensive robot designed for learning about programmin
 .. toctree::
    :maxdepth: 1
 
-   hardware
    imaging-romi
-   getting-to-know-romi
-   hardware-support
    web-ui
    programming-romi

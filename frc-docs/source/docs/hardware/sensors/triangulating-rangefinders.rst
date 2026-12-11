@@ -14,7 +14,7 @@ Unlike :doc:`LIDAR <lidar>`, triangulating rangefinders do not measure the time 
 .. image:: images/triangulating-rangefinders/ir-proximity-sensor-to-roborio.svg
    :alt: Connecting the Sharp GP2Y0A21YK IR rangefinder to the analog in port of the roboRIO.
 
-IR Rangefinders generally output an analog voltage proportional to the distance to the target, and thus connect to the :doc:`analog input <analog-inputs-hardware>` ports on the RIO.
+IR Rangefinders generally output an analog voltage proportional to the distance to the target, and thus connect to the analog input ports on the RIO.
 
 ## Caveats
 

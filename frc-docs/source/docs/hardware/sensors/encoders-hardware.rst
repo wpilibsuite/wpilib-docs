@@ -76,7 +76,7 @@ The term "quadrature" refers to the method by which the motion is measured/encod
 
 Thus, across both channels, there are four total "edges" per period (hence "quad").  The use of two out-of-phase pulses allows the direction of motion to be unambiguously determined from which pulse "leads" the other.
 
-As each square wave pulse is a digital signal, quadrature encoders connect to the :doc:`digital input <digital-inputs-hardware>` ports on the roboRIO.
+As each square wave pulse is a digital signal, quadrature encoders connect to the digital input ports on the roboRIO.
 
 Examples of quadrature encoders:
 

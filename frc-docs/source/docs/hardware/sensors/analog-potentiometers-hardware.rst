@@ -10,7 +10,7 @@ Apart from :doc:`quadrature encoders <encoders-hardware>`, another common way of
 
 ## Wiring an analog potentiometer
 
-As suggested by the names, analog potentiometers connect to the roboRIO's :doc:`analog input <analog-inputs-hardware>` ports.  To understand how exactly to wire potentiometers, however, it is important to understand their internal circuitry.
+As suggested by the names, analog potentiometers connect to the roboRIO's analog input ports.  To understand how exactly to wire potentiometers, however, it is important to understand their internal circuitry.
 
 .. image:: images/analog-potentiometers-hardware/analog-potentiometer-to-roborio.svg
    :alt: Wiring a potentiometer to an analog input of the roboRIO.

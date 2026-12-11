@@ -3,6 +3,5 @@
 .. toctree::
    :maxdepth: 1
 
-   imaging-your-systemcore
    radio-programming
    openmesh

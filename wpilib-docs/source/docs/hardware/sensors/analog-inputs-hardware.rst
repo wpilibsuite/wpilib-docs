@@ -8,7 +8,7 @@ An [analog signal](https://en.wikipedia.org/wiki/Analog_signal) is a signal whos
 
 In practice, there is no way to measure a "true" analog signal with a digital device such as a computer (like the Systemcore).  Accordingly, the analog inputs are actually measured as a 12-bit digital signal - however, this is quite a high resolution [1]_.
 
-Analog inputs are typically used with sensors that produce continuously varying measurements. :doc:`Potentiometers <analog-potentiometers-hardware>` are a good example, as they can communicate by outputting a voltage proportional to their measurements.
+Analog inputs are typically used with sensors that produce continuously varying measurements. Potentiometers are a good example, as they can communicate by outputting a voltage proportional to their measurements.
 
 ## Connecting to Systemcore analog input ports
 
@@ -23,7 +23,7 @@ The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.
 
 ### Connecting a sensor to a single analog input port
 
-.. note:: Some sensors (such as :doc:`potentiometers <analog-potentiometers-hardware>`) may have interchangeable power and ground connections.
+.. note:: Some sensors (such as potentiometers) may have interchangeable power and ground connections.
 
 Most analog sensors will have three wires - signal, power, and ground - corresponding precisely to the three pins of the Smart I/O ports. They should be connected accordingly.
 

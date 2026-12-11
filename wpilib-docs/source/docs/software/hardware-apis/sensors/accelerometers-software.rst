@@ -2,7 +2,7 @@
 
 # Accelerometers - Software
 
-.. note:: This section covers accelerometers in software.  For a hardware guide to accelerometers, see :ref:`docs/hardware/sensors/accelerometers-hardware:Accelerometers - Hardware`.
+.. note:: This section covers accelerometers in software.
 
 An accelerometer is a device that measures acceleration.
 

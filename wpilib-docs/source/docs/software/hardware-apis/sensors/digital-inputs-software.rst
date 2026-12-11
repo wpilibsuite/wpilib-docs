@@ -2,7 +2,7 @@
 
 # Digital Inputs - Software
 
-.. note:: This section covers digital inputs in software.  For a hardware guide to digital inputs, see :ref:`docs/hardware/sensors/digital-inputs-hardware:Digital Inputs - Hardware`.
+.. note:: This section covers digital inputs in software.
 
 The Systemcore's Smart I/O supports up to 6 digital input channels.
 

@@ -7,7 +7,7 @@ Task: Choose, acquire, and install the software required for developing FRC\ |re
 
 Overview
 --------
-Documentation for installation can be found on the :ref:`docs/zero-to-robot/step-2/index:Step 2: Installing Software` page.
+Follow Step 2, Installing Software, in Zero to Robot.
 
 .. note:: For this task, use the files in the README of the [Beta GitHub project](https://github.com/wpilibsuite/2025Beta) instead of the files linked in the installation documentation.
 

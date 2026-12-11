@@ -213,3 +213,9 @@
 "docs/zero-to-robot/step-3/imaging-your-roborio.rst" "docs/zero-to-robot/step-3/imaging-your-systemcore.rst"
 "docs/zero-to-robot/step-3/roborio2-imaging.rst" "docs/zero-to-robot/step-3/imaging-your-systemcore.rst"
 "docs/zero-to-robot/step-2/first-driver-station.rst" "docs/zero-to-robot/step-2/first-driver-station-installation.rst"
+
+# Retired duplicate pages
+"docs/hardware/sensors/analog-inputs-hardware.rst" "index.rst"
+"docs/hardware/sensors/digital-inputs-hardware.rst" "index.rst"
+
+"docs/zero-to-robot/step-3/imaging-your-systemcore.rst" "index.rst"

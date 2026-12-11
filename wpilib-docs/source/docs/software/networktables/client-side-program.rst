@@ -190,4 +190,4 @@ Example build.gradle files are provided in the [StandaloneAppSamples Repository]
 
 ### Building Python
 
-For Python, refer to the :doc:`RobotPy install documentation </docs/zero-to-robot/step-2/python-setup>`.
+For Python, refer to the RobotPy install documentation.

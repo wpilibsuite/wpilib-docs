@@ -4,8 +4,6 @@
 
 This article describes the use and features of the FIRST\ |reg| Driver Station.
 
-For information on installing the Driver Station software see :doc:`/docs/zero-to-robot/step-2/first-driver-station-installation`.
-
 ## Starting the FIRST Driver Station
 
 .. image:: images/driver-station/first-ds-icon.png

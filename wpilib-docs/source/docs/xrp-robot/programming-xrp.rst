@@ -6,7 +6,7 @@ Writing a program for the XRP is very similar to writing a program for a regular
 
 ## Creating an XRP Program
 
-Creating a new program for an XRP is like creating a normal WPILib program, similar to the :doc:`Zero To Robot </docs/zero-to-robot/step-4/index>` programming steps.
+Creating a new program for an XRP is like creating a normal WPILib program, similar to the Zero To Robot programming steps.
 
 [WPILib](http://wpilib.org), created by [Worcester Polytechnic Institute](http://wpi.edu), comes with two templates for XRP projects, including one based on TimedRobot, and a Command-Based project template. Additionally, an example project is provided which showcases some of the built-in functionality of the XRP, and shows how to use the vendordep exposed XRP classes. This article will walk through creating a project from this example.
 
