@@ -4,6 +4,7 @@
    :maxdepth: 1
 
    first-driver-station-introduction
+   custom-button-board
    first-driver-station-best-practices
    first-driver-station-log-viewer
    first-driver-station-errors-warnings
