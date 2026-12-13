@@ -34,7 +34,7 @@ Ensure that Python is in your Path by selecting the **Add Python to PATH** toggl
 .. image:: images/python-path.png
     :alt: Showing where to click the box to add Python to PATH.
 
-Install the missing MiKTeX packages by navigating to the wpilib-docs directory, then running the following command from Powershell: ``miktex --verbose packages require --package-id-file miktex-packages.txt``
+Install the missing MiKTeX packages by navigating to the wpilib-docs directory, then running the following command from Powershell: ``miktex --verbose packages require --package-id-file miktex-packages.txt``.
 
 ### Linux (Ubuntu)
 
@@ -45,6 +45,8 @@ $ sudo apt install -y texlive-latex-recommended texlive-fonts-recommended texliv
 ```
 
 ## Building
+
+.. note:: If you are on Linux, replace ``uv run .\make.bat`` with ``uv run make``.
 
 Open up a Powershell Window or terminal and navigate to the wpilib-docs directory that was cloned.
 
@@ -66,11 +68,11 @@ PS C:\Users\Example\Documents\wpilib-docs>
 
 .. note:: Lint Check will not check line endings on Windows due to a bug with line endings. See [this issue](https://bugs.launchpad.net/doc8/+bug/1756704) for more information.
 
-It's encouraged to check any changes you make with the linter. This **will** fail CI if it does not pass. To check, run ``uv run .\make.bat lint``
+It's encouraged to check any changes you make with the linter. This **will** fail CI if it does not pass. To check, run ``uv run .\make.bat lint``.
 
 ### Link Check
 
-The link checker makes sure that all links in the documentation resolve. This **will** fail CI if it does not pass. To check, run ``uv run .\make.bat linkcheck``
+The link checker makes sure that all links in the documentation resolve. This **will** fail CI if it does not pass. To check, run ``uv run .\make.bat linkcheck``.
 
 ### Image Size Check
 
