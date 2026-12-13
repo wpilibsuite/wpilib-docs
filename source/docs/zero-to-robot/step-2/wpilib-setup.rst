@@ -2,6 +2,28 @@
 
 This guide will walk you through installing the WPILib development environment on your computer. This includes the WPILib tools, Visual Studio Code, and all dependencies needed to develop and deploy code to the Systemcore. WPILib Installation is required for Java and C++ teams. Python teams can do a full install per these instructions to get a Visual Studio Code environment with some python extensions, or do a tools only installation to install dashboards such as AdvantageScope and Elastic. Python teams additionally need to follow the :doc:`python-setup`.
 
+## What is Installed?
+
+The Offline Installer installs the following components:
+
+- **Visual Studio Code** - The supported IDE for 2019 and later robot code development. The offline installer sets up a separate copy of VS Code for WPILib development, even if you already have VS Code on your machine. This is done because some of the settings that make the WPILib setup work may break existing workflows if you use VS Code for other projects.
+
+- **C++ Compiler** - The toolchains for building C++ code for the Systemcore
+
+- **Gradle** - The specific version of Gradle used for building/deploying C++ or Java robot code
+
+- **Java JDK/JRE** - A specific version of the Java JDK/JRE that is used to build Java robot code and to run any of the Java based Tools (Dashboards, etc.). This exists side by side with any existing JDK installs and does not overwrite the JAVA_HOME variable
+
+- **WPILib Tools** - :doc:`OutlineViewer </docs/software/wpilib-tools/outlineviewer/index>`, :doc:`Glass </docs/software/dashboards/glass/index>`, :doc:`SysId </docs/software/advanced-controls/system-identification/index>`, :ref:`Data Log Tool <docs/software/telemetry/datalog-download:Managing Data Logs with the DataLogTool>`, :doc:`AdvantageScope </docs/software/dashboards/advantagescope>`, :doc:`Elastic </docs/software/dashboards/elastic>`, :doc:`WPIcal </docs/software/wpilib-tools/wpical/index>`
+
+- **WPILib Dependencies** - OpenCV, etc.
+
+- **VS Code Extensions** - WPILib and Java/C++/Python extensions for robot code development in VS Code
+
+- **Documentation** - Offline copies of this wpilib-docs documentation and Java/C++/Python APIs
+
+.. note:: It's not recommended to use the VS Code Backup and Settings Sync feature to sync settings between a regular VS Code installation and the WPILib VS Code installation. This could lead to either installation being broken.
+
 ## Prerequisites
 
 Supported Operating Systems and Architectures:
@@ -188,29 +210,6 @@ Ensure the :guilabel:`Desktop Development with C++` option is checked in the Vis
 
 .. image:: /docs/software/wpilib-tools/robot-simulation/images/vs-build-tools.png
    :alt: Screenshot of the Visual Studio build tools option
-
-## What is Installed?
-
-The Offline Installer installs the following components:
-
-- **Visual Studio Code** - The supported IDE for 2019 and later robot code development. The offline installer sets up a separate copy of VS Code for WPILib development, even if you already have VS Code on your machine. This is done because some of the settings that make the WPILib setup work may break existing workflows if you use VS Code for other projects.
-
-- **C++ Compiler** - The toolchains for building C++ code for the Systemcore
-
-- **Gradle** - The specific version of Gradle used for building/deploying C++ or Java robot code
-
-- **Java JDK/JRE** - A specific version of the Java JDK/JRE that is used to build Java robot code and to run any of the Java based Tools (Dashboards, etc.). This exists side by side with any existing JDK installs and does not overwrite the JAVA_HOME variable
-
-- **WPILib Tools** - :doc:`OutlineViewer </docs/software/wpilib-tools/outlineviewer/index>`, :doc:`Glass </docs/software/dashboards/glass/index>`, :doc:`SysId </docs/software/advanced-controls/system-identification/index>`, :ref:`Data Log Tool <docs/software/telemetry/datalog-download:Managing Data Logs with the DataLogTool>`, :doc:`AdvantageScope </docs/software/dashboards/advantagescope>`, :doc:`Elastic </docs/software/dashboards/elastic>`, :doc:`WPIcal </docs/software/wpilib-tools/wpical/index>`
-
-- **WPILib Dependencies** - OpenCV, etc.
-
-- **VS Code Extensions** - WPILib and Java/C++/Python extensions for robot code development in VS Code
-
-- **Documentation** - Offline copies of this wpilib-docs documentation and Java/C++/Python APIs
-
-.. note:: It's not recommended to use the VS Code Backup and Settings Sync feature to sync settings between a regular VS Code installation and the WPILib VS Code installation. This could lead to either installation being broken.
-
 
 ## Uninstalling
 
