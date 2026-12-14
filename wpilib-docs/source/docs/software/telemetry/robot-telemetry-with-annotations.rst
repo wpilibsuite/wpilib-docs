@@ -6,7 +6,7 @@ At its most basic, telemetry with annotations can be accomplished with only a fe
 #. Add the ``@Logged`` annotation to your main robot class and to the classes it references, like subsystems
 #. Bind the logger to the robot in the constructor to start logging
 
-This is enough to start logging data to NetworkTables for display and capture on a desktop application like a dashboard or AdvantageScope. Optionally, you can start the data log manager to capture the NetworkTables-logged data and save it to a log file on the roboRIO.
+This is enough to start logging data to NetworkTables for display and capture on a desktop application like a dashboard or AdvantageScope. Optionally, you can start the data log manager to capture the NetworkTables-logged data and save it to a log file on Systemcore.
 
 .. tab-set-code::
 
@@ -35,7 +35,7 @@ This is enough to start logging data to NetworkTables for display and capture on
     }
     ```
 
-The ``@Logged`` annotation, when placed on a class, tells the Java compiler to run WPILib's code generator to write custom logging code that will log everything it can in your class. The generated code will exist in the ``build/generated/sources/annotationProcessor`` folder in your robot project, and your code can reference and use that generated code. The ``Epilogue`` class is, in fact, one of those generated files - it is responsible for tracking all of the custom class-specific loggers created by the code generator and is the entry point for configuring and starting automatic logging. Placing the ``@Logged`` annotation on individual fields and methods will let you control how they appear in log files or networktables; placing ``@NotLogged`` on a field or method will explicitly exclude it from being logged, regardless of how its enclosing class is configured.
+The ``@Logged`` annotation, when placed on a class, tells the Java compiler to run WPILib's code generator to write custom logging code that will log everything it can in your class. The generated code will exist in the ``build/generated/sources/annotationProcessor`` folder in your robot project, and your code can reference and use that generated code. The ``Epilogue`` class is the entry point for configuring and starting automatic logging; at runtime, it finds the logger generated for your robot class. Placing the ``@Logged`` annotation on individual fields and methods will let you control how they appear in log files or networktables; placing ``@NotLogged`` on a field or method will explicitly exclude it from being logged, regardless of how its enclosing class is configured.
 
 Annotation logging will detect all public and private fields and all public methods in an annotated class, as long as those fields and methods return a known loggable type. Placing an ``@Logged`` annotation on any non-loggable field or method will result in a compilation error. Static fields and methods cannot be logged, nor can non-public methods or methods that accept arguments.
 
@@ -46,13 +46,12 @@ Currently, annotation logging supports the following data types:
 * All primitive types (``byte``, ``char``, ``short``, ``int``, ``long``, ``float``, ``double``, and ``boolean``) (note: this excludes wrapper types like ``Byte``, ``Integer``, and ``Boolean``)
 * Strings
 * Any type that inherits from ``StructSerializable``, such as WPILib math types or custom user-defined types
-* Any ``edu.wpi.first.units.Measure`` (logged as a double in terms of the base unit)
+* Any ``org.wpilib.units.Measure`` (logged as a double in terms of the base unit)
 * ``byte[]``, ``int[]``, ``long[]``, ``float[]``, ``double[]``, and ``boolean[]`` primitive arrays
 * ``String[]`` arrays
 * Arrays of anything that inherits from ``StructSerializable``, such as ``Rotation2d[]`` or ``SwerveModuleState[]``
 * Java collections, like ``List`` and ``Set``, of ``String`` or ``StructSerializable`` objects, such as ``Set<String>`` or ``List<SwerveModuleState>``
-* Any ``Sendable`` object, like a ``DigitalInput`` (note: commands and subsystems are excluded and will not be logged using their sendable implementation)
-  * ``Mechanism2D`` objects will not be logged as they do not implement the ``Sendable`` interface in a way that is compatible with annotation logging.
+* Any ``TelemetryLoggable`` object, like a ``DigitalInput`` or ``Mechanism2d``
 * Any ``BooleanSupplier``, ``IntSupplier``, ``LongSupplier``, or ``DoubleSupplier`` (note: this includes command triggers!)
 
 
@@ -197,9 +196,23 @@ The names of log entries can be changed using the ``name`` configuration option 
 The Epilogue Class
 ------------------
 
-``Epilogue`` is a special class that is created by the code generator. Its responsibility is to keep track of all the custom logger files and serve as the main entry point for configuring and starting automatic data logging.
+``Epilogue`` is the main entry point for configuring and starting automatic data logging. At runtime, it finds the logger that the code generator created for your robot class.
 
-If your main robot class inherits from ``TimedRobot``, the generated ``Epilogue`` class will have an additional ``bind()`` method that can be used to add a periodic logging call to the robot. The logging call will run at the same frequency as the main robot loop (typically 50Hz), but offset by half a phase to avoid extra CPU overhead while control loops are running. Keep in mind that, depending on your code structure, this means that logged data may be slightly out of sync with the data that the control loops operate on.
+If your main robot class inherits from ``TimedRobot``, ``Epilogue`` has a ``bind()`` method that can be used to add a periodic logging call to the robot. The logging call will run at the same frequency as the main robot loop (typically 50Hz), but offset by half a phase to avoid extra CPU overhead while control loops are running. Keep in mind that, depending on your code structure, this means that logged data may be slightly out of sync with the data that the control loops operate on.
+
+Instead of ``bind()``, you can call ``Epilogue.update()`` yourself in a periodic method like ``robotPeriodic()``. This gives you control over when data is logged, with no phase offset. ``update()`` works with any robot class, so it is also how to use Epilogue with the :doc:`OpMode framework </docs/software/basic-programming/opmodes>`, which does not support ``bind()``.
+
+.. tab-set-code::
+
+    ```java
+    @Logged
+    public class Robot extends TimedRobot {
+      @Override
+      public void robotPeriodic() {
+        Epilogue.update(this);
+      }
+    }
+    ```
 
 .. list-table:: Logging Configurations
     :header-rows: 1
@@ -207,11 +220,11 @@ If your main robot class inherits from ``TimedRobot``, the generated ``Epilogue`
     * - Configuration
       - Description
       - Default Value
-    * - Data Logger
-      - The data logging implementation to use to save logged data.
-      - NetworkTables-based logging, which the DataLogManager can read and save to a file on disk
+    * - Telemetry Table
+      - The telemetry table that logged data is sent to.
+      - The root telemetry table, which is published to NetworkTables under ``/Telemetry`` (the DataLogManager can read and save it to a file on disk)
     * - Root Data Entry
-      - The root entry that logged data will appear under. Used for both NetworkTables-based and DataLog-based logging. Can be set to any string.
+      - The root entry, within the telemetry table, that logged data will appear under. Can be set to any string.
       - ``"Robot"``
     * - Minimum Importance Level
       - The minimum importance level of data for it to be logged. Any logged data marked with a lower priority will be excluded from telemetry.
@@ -219,6 +232,8 @@ If your main robot class inherits from ``TimedRobot``, the generated ``Epilogue`
     * - Error handler
       - Catches and responds to errors encountered while logging data. Error handlers are used to prevent any errors encountered during logging from crashing the entire robot program.
       - Errors are caught and printed to the console
+
+The telemetry table controls where logged data is sent. By default, all telemetry data is sent to NetworkTables. If you register a different backend for a name like ``/FileOnly``, then anything logged under ``/FileOnly`` goes to that backend instead, while everything else still goes to NetworkTables. To log only to disk, register a ``DataLogTelemetryBackend`` for a new prefix with ``TelemetryRegistry.registerBackend()``, then set ``config.table`` to the table at that prefix, as shown below.
 
 .. tab-set-code::
 
@@ -229,7 +244,9 @@ If your main robot class inherits from ``TimedRobot``, the generated ``Epilogue`
         Epilogue.configure(config -> {
           // Log only to disk, instead of the default NetworkTables logging
           // Note that this means data cannot be analyzed in realtime by a dashboard
-          config.backend = new FileBackend(DataLogManager.getLog());
+          TelemetryRegistry.registerBackend(
+              "/FileOnly", new DataLogTelemetryBackend(DataLogManager.getLog(), ""));
+          config.table = TelemetryRegistry.getTable("/FileOnly");
 
           if (isSimulation()) {
             // If running in simulation, then we'd want to re-throw any errors that
@@ -276,13 +293,13 @@ Custom loggers can be declared in any package, and only need to have the ``@Cust
       }
 
       @Override
-      public void update(EpilogueBackend backend, VendorMotor motor) {
+      public void update(TelemetryTable table, VendorMotor motor) {
         if (Epilogue.shouldLog(Logged.Importance.DEBUG)) {
-          backend.log("Faults", motor.getFaults());
+          table.log("Faults", motor.getFaults());
         }
-        backend.log("Requested Speed (Duty Cycle)", motor.get());
-        backend.log("Motor Voltage (V)", motor.getAppliedVoltage());
-        backend.log("Input Current (A)", motor.getInputCurrent());
+        table.log("Requested Speed (Duty Cycle)", motor.get());
+        table.log("Motor Voltage (V)", motor.getAppliedVoltage());
+        table.log("Input Current (A)", motor.getInputCurrent());
       }
     }
     ```
@@ -294,6 +311,6 @@ Because the logging code generation runs at compile time, information only avail
 
 Null values are unrepresentable in log data and therefore cannot be logged. If a logged field is set to ``null`` or is uninitialized, or if a logged method returns ``null``, then the logging code will throw a ``NullPointerException`` to be handled by the configured error handler.
 
-Data logging increases CPU load on the roboRIO and can lead to loop overruns. The CPU load is not caused by the logging itself, but from calling expensive methods to read data. This is most often seen when querying information from devices on a CAN bus. If your code frequently sees loop overruns caused by logging, consider reducing the number of logged fields or restructure your code to periodically read and cache data from connected devices and log the cached data instead of logging methods that needlessly re-query it.
+Data logging increases CPU load on Systemcore and can lead to loop overruns. The CPU load is not caused by the logging itself, but from calling expensive methods to read data. This is most often seen when querying information from devices on a CAN bus. If your code frequently sees loop overruns caused by logging, consider reducing the number of logged fields or restructure your code to periodically read and cache data from connected devices and log the cached data instead of logging methods that needlessly re-query it.
 
-.. note:: Time spent on logging in each loop will be logged to ``/Epilogue/Stats/Last Run`` in NetworkTables and can be analyzed in a tool like AdvantageScope.
+.. note:: Time spent on logging in each loop will be logged to ``/Telemetry/Epilogue/Stats/Last Run`` in NetworkTables and can be analyzed in a tool like AdvantageScope.
