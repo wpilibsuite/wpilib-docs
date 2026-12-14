@@ -147,16 +147,16 @@ void AddCommands(Types&&... commands) {
 
 .. note:: This is a secondary constructor for ``SequentialCommandGroup`` in addition to the vector constructor that we described above.
 
-However, when we make a templated function, its definition must be declared inline. This means that we will need to instantiate the ``SequentialCommandGroup`` in the ``Command.h`` header, which poses a problem. ``SequentialCommandGroup.h`` includes ``Command.h``. If we include ``SequentialCommandGroup.h`` inside of ``Command.h``, we have a circular dependency. How do we do it now then?
+However, when we make a templated function, its definition must be declared inline. This means that we will need to instantiate the ``SequentialCommandGroup`` in the ``Command.hpp`` header, which poses a problem. ``SequentialCommandGroup.hpp`` includes ``Command.hpp``. If we include ``SequentialCommandGroup.hpp`` inside of ``Command.hpp``, we have a circular dependency. How do we do it now then?
 
-We use a forward declaration at the top of ``Command.h``:
+We use a forward declaration at the top of ``Command.hpp``:
 
 ```c++
 class SequentialCommandGroup;
 class Command { ... };
 ```
 
-And then we include ``SequentialCommandGroup.h`` in ``Command.cpp``. If these decorator functions were templated however, we cannot write definitions in the ``.cpp`` files, resulting in a circular dependency.
+And then we include ``SequentialCommandGroup.hpp`` in ``Command.cpp``. If these decorator functions were templated however, we cannot write definitions in the ``.cpp`` files, resulting in a circular dependency.
 
 ### Java vs C++ Syntax
 These decorators usually save more verbosity in Java (because Java requires raw ``new`` calls) than in C++, so in general, it does not make much of a syntactic difference in C++ if you create the command group manually in user code.
@@ -183,13 +183,13 @@ In addition to decorators, ``CommandPtr`` instances also define utility methods 
 
 There are multiple ways to get a ``CommandPtr`` instance:
 
-- ``CommandPtr``-returning factories are present in the ``wpi::cmd::cmd`` namespace in the ``Commands.h`` header for almost all command types. For multi-command compositions, there is a vector-taking overload as well as a variadic-templated overload for multiple ``CommandPtr`` instances.
+- ``CommandPtr``-returning factories are present in the ``wpi::cmd::cmd`` namespace in the ``Commands.hpp`` header for almost all command types. For multi-command compositions, there is a vector-taking overload as well as a variadic-templated overload for multiple ``CommandPtr`` instances.
 
 - All decorators, including those defined on ``Command``, return ``CommandPtr``. This has allowed defining almost all decorators on ``Command``, so a decorator chain can start from a ``Command``.
 
 - A ``ToPtr()`` method has been added to the CRTP, akin to ``TransferOwnership``. This is useful especially for user-defined command classes, as well as other command classes that don't have factories.
 
-For instance, consider the following from the [HatchbotInlined example project](https://github.com/wpilibsuite/allwpilib/blob/v2023.2.1/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/):
+For instance, consider the following from the [HatchbotInlined example project](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/):
 
 .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/cpp/commands/Autos.cpp
    :language: c++

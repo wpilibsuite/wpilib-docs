@@ -73,7 +73,7 @@ The ``autonomousStart()`` method schedules an autonomous command returned by the
    .. tab-item:: Java
       :sync: Java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/Robot.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/Robot.java
          :language: java
          :lines: 69-78
          :lineno-match:
@@ -81,12 +81,12 @@ The ``autonomousStart()`` method schedules an autonomous command returned by the
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/templates/commandv2/cpp/Robot.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2/cpp/Robot.cpp
          :language: c++
          :lines: 47-55
          :lineno-match:
 
-The ``teleopStart()`` method cancels any still-running autonomous commands. This is generally good practice.
+The ``autonomousEnd()`` method cancels any still-running autonomous commands when autonomous ends. This is generally good practice.
 
 Advanced users are free to add additional code to the various init and periodic methods as they see fit; however, it should be noted that including large amounts of imperative robot code in ``Robot.java`` is contrary to the declarative design philosophy of the command-based paradigm, and can result in confusingly-structured/disorganized code.
 
@@ -121,7 +121,7 @@ Notice that subsystems are declared as private fields in ``RobotContainer``. Thi
 
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/RobotContainer.java
          :language: java
-         :lines: 58
+         :lines: 57
          :lineno-match:
 
    .. tab-item:: C++ (Source)
@@ -139,7 +139,7 @@ Since subsystems are declared as private members, they must be explicitly passed
    .. tab-item:: Java
       :sync: Java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/RobotContainer.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/RobotContainer.java
          :language: java
          :lines: 34-48
          :lineno-match:
@@ -147,7 +147,7 @@ Since subsystems are declared as private members, they must be explicitly passed
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/wpilibcExamples/src/main/cpp/templates/commandv2/cpp/RobotContainer.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2/cpp/RobotContainer.cpp
          :language: c++
          :lines: 18-29
          :lineno-match:
@@ -190,11 +190,11 @@ In Java, it is recommended that the constants be used from other classes by stat
 .. tab-set-code::
 
    ```java
-   import static edu.wpi.first.wpilibj.templates.commandbased.Constants.OIConstants.*;
+   import static org.wpilib.templates.commandv2.Constants.OperatorConstants.*;
    ```
 
    ```c++
-   using namespace OIConstants;
+   using namespace OperatorConstants;
    ```
 
 ## Subsystems
