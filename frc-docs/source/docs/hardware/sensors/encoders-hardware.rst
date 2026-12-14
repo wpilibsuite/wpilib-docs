@@ -76,7 +76,7 @@ The term "quadrature" refers to the method by which the motion is measured/encod
 
 Thus, across both channels, there are four total "edges" per period (hence "quad").  The use of two out-of-phase pulses allows the direction of motion to be unambiguously determined from which pulse "leads" the other.
 
-As each square wave pulse is a digital signal, quadrature encoders connect to the digital input ports on the roboRIO.
+As each square wave pulse is a digital signal, quadrature encoders connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`digital inputs <docs/hardware/sensors/digital-inputs-hardware>`.
 
 Examples of quadrature encoders:
 
@@ -93,7 +93,7 @@ Examples of quadrature encoders:
   :alt: Wiring the E4T Optical Encoder to two DIO ports.
   :width: 400
 
-Quadrature Encoders, such as the [E4T OEM Miniature Optical Encoder](https://www.andymark.com/products/e4t-oem-miniature-optical-encoder-kit), can be wired to two digital input ports as shown above.
+Quadrature Encoders, such as the [E4T OEM Miniature Optical Encoder](https://www.andymark.com/products/e4t-oem-miniature-optical-encoder-kit), can be wired to two digital input ports as shown above.  On Systemcore, encoder channels must be paired as 0/1, 2/3, or 4/5, with the lower channel as A, so up to three quadrature encoders can be connected.
 
 #### Index
 
@@ -118,7 +118,7 @@ In general, the resolution of your encoder in edges-per-revolution should be som
 .. image:: /docs/software/hardware-apis/sensors/images/encoders-software/encoding-direction.png
   :alt: The PWM signal pattern for minimum and maximum angles.
 
-Duty cycle encoders connect to a single digital input on the roboRIO. They output a pulse where the length of a pulse is proportional to the absolute position of the encoder.
+Duty cycle encoders connect to a single Smart I/O port on Systemcore. They output a pulse where the length of a pulse is proportional to the absolute position of the encoder.
 
 Examples of duty cycle encoders:
 
@@ -133,7 +133,7 @@ Examples of duty cycle encoders:
 .. image:: images/encoders-hardware/absolute-encoder-to-roborio.svg
   :alt: The connection of a US Digital MA3 Analog encoder to the roboRIO analog input.
 
-Analog encoders connect to an analog input on the roboRIO. They output a voltage proportional to the absolute position of the encoder.
+Analog encoders connect to a Smart I/O port on Systemcore as an analog input. They output a voltage proportional to the absolute position of the encoder.  Systemcore's analog inputs accept up to 3.3V, so check the encoder's output voltage range before connecting it.
 
 Examples of analog encoders:
 
