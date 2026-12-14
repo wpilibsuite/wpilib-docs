@@ -17,20 +17,19 @@ The Systemcore's built-in Smart Input/Output ports (or "Smart I/O") ports functi
 
 The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.  Each port has three pins - signal, power ("3.3V"), and ground ("gnd").  The "power" and "ground" pins are used to power the peripheral sensors that connect to the digital input ports - there is a constant 3.3V potential difference between the "power" and the "ground" pins [2]_.  The signal pin is the pin on which the signal is actually measured.
 
-All Smart I/O ports have built-in "pull-down" resistors between the power pins and the signal pins - these ensure that when the signal pin is "floating" (i.e. is not connected to any circuit), they consistently remain in a "low" state.
+All Smart I/O ports have built-in "pull-up" resistors between the power pins and the signal pins - these ensure that when the signal pin is "floating" (i.e. is not connected to any circuit), they consistently remain in a "high" state.
 
-.. warning:: The roboRIO had pull-up resistors instead of pull-down resistors, so the behavior of the Smart I/O ports is different from that of the roboRIO's digital input ports.  This means that sensors designed for the roboRIO's digital input ports may have different wiring for the Smart I/O ports.
 
 ### Connecting a simple switch to a DIO port
 
-The simplest device that can be connected to a DIO port is a switch (such as a limit switch).  When a switch is connected correctly to a DIO port, the port will read "low" when the circuit is open, and "high" when the circuit is closed.
+The simplest device that can be connected to a DIO port is a switch (such as a `limit switch <https://frcdocs.wpilib.org/en/latest/docs/hardware/sensors/proximity-switches.html>`__).  When a switch is connected correctly to a DIO port, the port will read "high" when the circuit is open, and "low" when the circuit is closed.
 
-A simple switch does not need to be powered, and thus only has two wires.  Switches should be wired between the *signal* and the *power* pins of the DIO port.  When the switch circuit is open, the signal pin will float, and the pull-down resistor will ensure that it reads "low."  When the switch circuit is closed, it will connect directly to the power rail, and thus read "high".
+A simple switch does not need to be powered, and thus only has two wires.  Switches should be wired between the *signal* and the *ground* pins of the DIO port.  When the switch circuit is open, the signal pin will float, and the pull-up resistor will ensure that it reads "high."  When the switch circuit is closed, it will connect directly to the ground rail, and thus read "low."
 
 .. image:: images/digital-inputs-hardware/limit-switch-to-roborio.svg
    :alt: Connecting a normally open limit switch to a DIO channel of the roboRIO.
 
-.. todo:: Update above image to use the Systemcore Smart I/O ports and wiring for pull-down resistors.
+.. todo:: Update above image to use the Systemcore Smart I/O ports.
 
 ### Connecting a powered sensor to a DIO port
 
