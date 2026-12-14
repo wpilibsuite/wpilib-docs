@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 
-import edu.wpi.first.wpilibj.geometry.Pose2d;
-import edu.wpi.first.wpilibj.geometry.Rotation2d;
-import edu.wpi.first.wpilibj.geometry.Translation2d;
-import edu.wpi.first.wpilibj.trajectory.TrajectoryConfig;
-import edu.wpi.first.wpilibj.trajectory.TrajectoryGenerator;
-import edu.wpi.first.wpilibj.util.Units;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.trajectory.DrivetrainSplineTrajectoryGenerator;
+import org.wpilib.math.trajectory.TrajectoryConfig;
+import org.wpilib.math.util.Units;
 
 class ExampleTrajectory {
   public void generateTrajectory() {
@@ -23,7 +23,7 @@ class ExampleTrajectory {
     TrajectoryConfig config = new TrajectoryConfig(Units.feetToMeters(12), Units.feetToMeters(12));
     config.setReversed(true);
 
-    var trajectory = TrajectoryGenerator.generateTrajectory(
+    var trajectory = DrivetrainSplineTrajectoryGenerator.generate(
         sideStart,
         interiorWaypoints,
         crossScale,

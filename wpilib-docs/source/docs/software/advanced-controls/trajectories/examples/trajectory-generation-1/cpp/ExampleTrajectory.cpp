@@ -1,22 +1,22 @@
 #include <vector>
 
-#include "frc/geometry/Pose2d.h"
-#include "frc/geometry/Translation2d.h"
-#include "frc/trajectory/TrajectoryConfig.h"
-#include "frc/trajectory/TrajectoryGenerator.h"
+#include "wpi/math/geometry/Pose2d.hpp"
+#include "wpi/math/geometry/Translation2d.hpp"
+#include "wpi/math/trajectory/DrivetrainSplineTrajectoryGenerator.hpp"
+#include "wpi/math/trajectory/TrajectoryConfig.hpp"
 
 void GenerateTrajectory() {
   // 2018 cross scale auto waypoints
-  const frc::Pose2d sideStart{1.54_ft, 23.23_ft, frc::Rotation2d(180_deg)};
-  const frc::Pose2d crossScale{23.7_ft, 6.8_ft, frc::Rotation2d(-160_deg)};
+  const wpi::math::Pose2d sideStart{1.54_ft, 23.23_ft, wpi::math::Rotation2d(180_deg)};
+  const wpi::math::Pose2d crossScale{23.7_ft, 6.8_ft, wpi::math::Rotation2d(-160_deg)};
 
-  std::vector<frc::Translation2d> interiorWaypoints{
-      frc::Translation2d{14.54_ft, 23.23_ft},
-      frc::Translation2d{21.04_ft, 18.23_ft}};
+  std::vector<wpi::math::Translation2d> interiorWaypoints{
+      wpi::math::Translation2d{14.54_ft, 23.23_ft},
+      wpi::math::Translation2d{21.04_ft, 18.23_ft}};
 
-  frc::TrajectoryConfig config{12_fps, 12_fps_sq};
+  wpi::math::TrajectoryConfig config{12_fps, 12_fps_sq};
   config.SetReversed(true);
 
-  auto trajectory = frc::TrajectoryGenerator::GenerateTrajectory(
+  auto trajectory = wpi::math::DrivetrainSplineTrajectoryGenerator::Generate(
       sideStart, interiorWaypoints, crossScale, config);
 }
