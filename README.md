@@ -15,7 +15,9 @@ The WPILib Mission is to enable FIRST Robotics Competition (FRC) and FIRST Tech 
 
 # Contributing to wpilib-docs
 
-The [`wpilib-docs/`](wpilib-docs/) directory owns software and Systemcore documentation. The [`frc-docs/`](frc-docs/) directory owns FRC robot hardware documentation. Where a topic belongs to the other directory, link to its article. Run each documentation build from its source directory.
+The [`wpilib-docs/`](wpilib-docs/) directory owns software and Systemcore documentation. The [`frc-docs/`](frc-docs/) directory owns FRC robot hardware documentation. Run each documentation build from its source directory.
+
+The FIRST Tech Challenge documentation is maintained in the [FTC Docs repository](https://github.com/FIRST-Tech-Challenge/ftcdocs).
 
 We're happy to have you contributing to wpilib-docs, whether it's writing articles, fixing code, new extensions, or adding translations!
 
