@@ -90,6 +90,8 @@ The Gamepad Tab includes information about all of the Gamepads connected to the 
 1. Connected Devices - Shows the list of connected Gamepads/devices, there is an option to lock a device to a specific slot. The DS will save the slot assignment and use in future connections (this can be unreliable if the gamepad is not **uniquely identifiable**).
 2. Gamepad Mapping - Built-in button mappings for common controllers using [SDL](https://www.libsdl.org/).
 
+For instructions on building a custom USB controller, see :doc:`custom-button-board`.
+
 ### Re-Arranging and Locking Devices
 
 .. image:: images/driver-station/gamepad-locking.png
