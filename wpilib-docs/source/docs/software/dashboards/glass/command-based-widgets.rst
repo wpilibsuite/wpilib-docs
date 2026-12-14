@@ -4,25 +4,25 @@ Glass also has several widgets that are specific to the :ref:`command-based fram
 
 ## Command Selector Widget
 
-The :guilabel:`Command Selector`  widget allows you to start and cancel a specific instance of a command (sent over NetworkTables) from Glass. For example, you can create an instance of ``MyCommand`` and send it to SmartDashboard:
+The :guilabel:`Command Selector`  widget allows you to start and cancel a specific instance of a command (sent over NetworkTables) from Glass. For example, you can create an instance of ``MyCommand`` and publish it with ``Tunables``:
 
 .. tab-set-code::
    ```java
    MyCommand command = new MyCommand(...);
-   SmartDashboard.putData("My Command", command);
+   Tunables.publish("My Command", command);
    ```
 
    ```c++
-   #include <frc/smartdashboard/SmartDashboard.h>
+   #include "wpi/tunables/Tunables.hpp"
    ...
    MyCommand command{...};
-   wpi::SmartDashboard::PutData("My Command", &command);
+   wpi::tunables::Publish("My Command", command);
    ```
 
    ```python
-   from wpilib import SmartDashboard
+   import tunables
    command = MyCommand(...)
-   SmartDashboard.put_data("My Command", command)
+   tunables.publish("My Command", command)
    ```
 
 .. image:: images/command-selector.png
@@ -32,7 +32,7 @@ The widget has two states. When the command is not running, a :guilabel:`Run` bu
 
 ## Subsystem Widget
 
-The :guilabel:`Subsystem` widget can be used to see the default command and the currently scheduled command on a specific subsystem. If you are using the ``SubsystemBase`` base class, your subsystem will be automatically sent to NetworkTables over LiveWindow. To view this widget, look under the :guilabel:`LiveWindow` main table name in the :guilabel:`NetworkTables` menu.
+The :guilabel:`Subsystem` widget can be used to see the default command and the currently scheduled command on a specific subsystem. If you are using the ``SubsystemBase`` base class, log your subsystem with ``Telemetry`` (for example, ``Telemetry.log("Drive", m_drive)``). To view this widget, look under the :guilabel:`Telemetry` main table name in the :guilabel:`NetworkTables` menu.
 
 .. image:: images/subsystem.png
    :alt: Subsystem widget showing the state of "DriveSubsystem". Default Command: "DefaultDrive". Current Command: "DriveDistance"
@@ -44,4 +44,4 @@ The :guilabel:`Command Scheduler` widget allows you to see all currently schedul
 .. image:: images/scheduler.png
    :alt: Scheduler widget. Scheduled commands are "DriveDistance" and "MyCommand". Both have the option to cancel.
 
-The ``CommandScheduler`` instance is automatically sent to NetworkTables over LiveWindow. To view this widget, look under the :guilabel:`LiveWindow` main table name in the :guilabel:`NetworkTables` menu.
+To use this widget, publish the ``CommandScheduler`` instance with ``Tunables`` (for example, ``Tunables.publish("Scheduler", CommandScheduler.getInstance())``). To view this widget, look under the :guilabel:`Tunables` main table name in the :guilabel:`NetworkTables` menu.
