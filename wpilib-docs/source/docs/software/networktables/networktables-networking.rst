@@ -18,7 +18,7 @@ The advantage of the robot program being the server is that it's at a known netw
         :sync: C++
 
         ```c++
-        nt::NetworkTableInstance inst = nt::NetworkTableInstance::GetDefault();
+        wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::GetDefault();
         inst.StartServer();
         ```
 
@@ -26,16 +26,8 @@ The advantage of the robot program being the server is that it's at a known netw
         :sync: C++ (Handle-based)
 
         ```c++
-        NT_Inst inst = nt::GetDefaultInstance();
-        nt::StartServer(inst, "networktables.json", "", NT_DEFAULT_PORT3, NT_DEFAULT_PORT4);
-        ```
-
-    .. tab-item:: C
-        :sync: C
-
-        ```c
-        NT_Inst inst = NT_GetDefaultInstance();
-        NT_StartServer(inst, "networktables.json", "", NT_DEFAULT_PORT3, NT_DEFAULT_PORT4);
+        NT_Inst inst = wpi::nt::GetDefaultInstance();
+        wpi::nt::StartServer(inst, "networktables.json", "", "", NT_DEFAULT_PORT);
         ```
 
     .. tab-item:: Python
@@ -58,58 +50,43 @@ The advantage of the robot program being the server is that it's at a known netw
         ```java
         NetworkTableInstance inst = NetworkTableInstance.getDefault();
         // start a NT4 client
-        inst.startClient4("example client");
-        // connect to a roboRIO with team number TEAM
+        inst.startClient("example client");
+        // connect to Systemcore with team number TEAM (a string, e.g. "190")
         inst.setServerTeam(TEAM);
-        // starting a DS client will try to get the roboRIO address from the DS application
+        // starting a DS client will try to get the Systemcore address from the DS application
         inst.startDSClient();
         // connect to a specific host/port
-        inst.setServer("host", NetworkTableInstance.kDefaultPort4)
+        inst.setServer("host", NetworkTableInstance.DEFAULT_PORT);
         ```
 
     .. tab-item:: C++
         :sync: C++
 
         ```c++
-        nt::NetworkTableInstance inst = nt::NetworkTableInstance::GetDefault();
+        wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::GetDefault();
         // start a NT4 client
-        inst.StartClient4("example client");
-        // connect to a roboRIO with team number TEAM
+        inst.StartClient("example client");
+        // connect to Systemcore with team number TEAM (a string, e.g. "190")
         inst.SetServerTeam(TEAM);
-        // starting a DS client will try to get the roboRIO address from the DS application
+        // starting a DS client will try to get the Systemcore address from the DS application
         inst.StartDSClient();
         // connect to a specific host/port
-        inst.SetServer("host", NT_DEFAULT_PORT4)
+        inst.SetServer("host", NT_DEFAULT_PORT);
         ```
 
     .. tab-item:: C++ (Handle-based)
         :sync: C++ (Handle-based)
 
         ```c++
-        NT_Inst inst = nt::GetDefaultInstance();
+        NT_Inst inst = wpi::nt::GetDefaultInstance();
         // start a NT4 client
-        nt::StartClient4(inst, "example client");
-        // connect to a roboRIO with team number TEAM
-        nt::SetServerTeam(inst, TEAM);
-        // starting a DS client will try to get the roboRIO address from the DS application
-        nt::StartDSClient(inst);
+        wpi::nt::StartClient(inst, "example client");
+        // connect to Systemcore with team number TEAM (a string, e.g. "190")
+        wpi::nt::SetServerTeam(inst, TEAM, 0);
+        // starting a DS client will try to get the Systemcore address from the DS application
+        wpi::nt::StartDSClient(inst, 0);
         // connect to a specific host/port
-        nt::SetServer(inst, "host", NT_DEFAULT_PORT4)
-        ```
-
-    .. tab-item:: C
-        :sync: C
-
-        ```c
-        NT_Inst inst = NT_GetDefaultInstance();
-        // start a NT4 client
-        NT_StartClient4(inst, "example client");
-        // connect to a roboRIO with team number TEAM
-        NT_SetServerTeam(inst, TEAM);
-        // starting a DS client will try to get the roboRIO address from the DS application
-        NT_StartDSClient(inst);
-        // connect to a specific host/port
-        NT_SetServer(inst, "host", NT_DEFAULT_PORT4)
+        wpi::nt::SetServer(inst, "host", NT_DEFAULT_PORT);
         ```
 
     .. tab-item:: Python
@@ -120,12 +97,12 @@ The advantage of the robot program being the server is that it's at a known netw
         import ntcore
         inst = ntcore.NetworkTableInstance.get_default()
         # start a NT4 client
-        inst.start_client4("example client")
-        # connect to a roboRIO with team number TEAM
+        inst.start_client("example client")
+        # connect to Systemcore with team number TEAM (a string, e.g. "190")
         inst.set_server_team(TEAM)
-        # starting a DS client will try to get the roboRIO address from the DS application
-        inst.startDSClient()
+        # starting a DS client will try to get the Systemcore address from the DS application
+        inst.start_ds_client()
         # connect to a specific host/port
-        inst.set_server("host", ntcore.NetworkTableInstance.kDefaultPort4)
+        inst.set_server("host", ntcore.NetworkTableInstance.DEFAULT_PORT)
         ```
 
