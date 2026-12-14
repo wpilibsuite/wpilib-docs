@@ -1,6 +1,6 @@
 # Unit Testing
 
-Unit testing is a method of testing code by dividing the code into the smallest "units" possible and testing each unit. In robot code, this can mean testing the code for each subsystem individually. There are many unit testing frameworks for most languages. Java robot projects have [JUnit 5](https://junit.org/) available by default, and C++ robot projects have [Google Test](https://github.com/google/googletest/blob/main/docs/primer.md).
+Unit testing is a method of testing code by dividing the code into the smallest "units" possible and testing each unit. In robot code, this can mean testing the code for each subsystem individually. There are many unit testing frameworks for most languages. Java robot projects have [JUnit 5](https://junit.org/) available by default, and C++ robot projects have [Catch2](https://github.com/catchorg/Catch2/blob/devel/docs/tutorial.md).
 
 ### Writing Testable Code
 
@@ -39,11 +39,11 @@ To provide a "clean slate" for each test, we need to have a function to destroy 
 
 .. important:: Tests are placed inside the ``test`` source set: ``/src/test/java/`` and ``/src/test/cpp/`` for Java and C++ tests, respectively. Files outside that source root do not have access to the test framework - this will fail compilation due to unresolved references.
 
-In Java, each test class contains at least one test method marked with ``@org.junit.jupiter.api.Test``, each method representing a test case. Additional methods for opening resources (such as our ``Intake`` object) before each test and closing them after are respectively marked with ``@org.junit.jupiter.api.BeforeEach`` and ``@org.junit.jupiter.api.AfterEach``. In C++, test fixture classes inheriting from ``testing::Test`` contain our subsystem and simulation hardware objects, and test methods are written using the ``TEST_F(testfixture, testname)`` macro. The ``SetUp()`` and ``TearDown()`` methods can be overridden in the test fixture class and will be run respectively before and after each test.
+In Java, each test class contains at least one test method marked with ``@org.junit.jupiter.api.Test``, each method representing a test case. Additional methods for opening resources (such as our ``Intake`` object) before each test and closing them after are respectively marked with ``@org.junit.jupiter.api.BeforeEach`` and ``@org.junit.jupiter.api.AfterEach``. In C++, a test fixture class contains our subsystem and simulation hardware objects, and test methods are written using the ``TEST_CASE_METHOD(testfixture, "test name", "[tags]")`` macro. A new fixture object is constructed before each test and destroyed after it, so the fixture's constructor and destructor take the place of setup and teardown methods.
 
-Each test method should contain at least one *assertion* (``assert*()`` in Java or ``EXPECT_*()`` in C++). These assertions verify a condition at runtime and fail the test if the condition isn't met. If there is more than one assertion in a test method, the first failed assertion will crash the test - execution won't reach the later assertions.
+Each test method should contain at least one *assertion* (``assert*()`` in Java or ``CHECK()``/``REQUIRE()`` in C++). These assertions verify a condition at runtime and fail the test if the condition isn't met. In Java (and with ``REQUIRE()`` in C++), the first failed assertion stops the test - execution won't reach the later assertions. A failed ``CHECK()`` in C++ marks the test as failed but keeps running the rest of it.
 
-Both JUnit and GoogleTest have multiple assertion types; the most common is equality: ``assertEquals(expected, actual)``/``EXPECT_EQ(expected, actual)``. When comparing numbers, a third parameter - ``delta``, the acceptable error, can be given. In JUnit (Java), these assertions are static methods and can be used without qualification by adding the static star import ``import static org.junit.jupiter.api.Assertions.*``. In Google Test (C++), assertions are macros from the ``<gtest/gtest.h>`` header.
+In JUnit (Java), the most common assertion is equality: ``assertEquals(expected, actual)``. When comparing numbers, a third parameter - ``delta``, the acceptable error, can be given. These assertions are static methods and can be used without qualification by adding the static star import ``import static org.junit.jupiter.api.Assertions.*``. In Catch2 (C++), assertions are macros from the ``<catch2/catch_test_macros.hpp>`` header: ``CHECK(expected == actual)`` checks any condition, and ``CHECK_THAT(actual, matcher)`` uses a matcher such as ``Catch::Matchers::WithinAbs(expected, delta)`` from ``<catch2/matchers/catch_matchers_floating_point.hpp>`` to compare floating-point values.
 
 .. note:: Comparison of floating-point values isn't accurate, so comparing them should be done with an acceptable error parameter (``DELTA``).
 
@@ -62,7 +62,7 @@ Both JUnit and GoogleTest have multiple assertion types; the most common is equa
          :language: c++
          :lines: 5-
 
-For more advanced usage of JUnit and Google Test, see the framework docs.
+For more advanced usage of JUnit and Catch2, see the framework docs.
 
 ### Running Tests
 
