@@ -70,7 +70,9 @@ Vertos Robotics       17
 SWYFT Robotics        18
 Lumyn Labs            19
 Brushland Labs        20
-Reserved              21-255
+Larkspur Industries   21
+Melonbotics           22
+Reserved              23-255
 ===================== ==========
 
 #### API/Message Identifier
