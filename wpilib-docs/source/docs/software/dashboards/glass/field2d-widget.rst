@@ -39,30 +39,81 @@ Visualizing your trajectory is a great debugging step for verifying that your tr
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/ramsetecontroller/Robot.java
-      :language: java
-      :lines: 44-61
-      :lineno-match:
+   ```java
+   private final Field2d m_field = new Field2d();
+   private final DrivetrainSplineTrajectory m_trajectory;
 
-   .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpilibcExamples/src/main/cpp/examples/RamseteController/cpp/Robot.cpp
-      :language: c++
-      :lines: 18-30
-      :lineno-match:
+   public Robot() {
+     // Create the trajectory to follow in autonomous. It is best to initialize
+     // trajectories here to avoid wasting time in autonomous.
+     m_trajectory =
+         DrivetrainSplineTrajectoryGenerator.generate(
+             new Pose2d(0, 0, Rotation2d.ZERO),
+             List.of(new Translation2d(1, 1), new Translation2d(2, -1)),
+             new Pose2d(3, 0, Rotation2d.ZERO),
+             new TrajectoryConfig(Units.feetToMeters(3.0), Units.feetToMeters(3.0)));
 
-   .. rli:: https://raw.githubusercontent.com/robotpy/examples/2024.0.0b4/RamseteController/robot.py
-      :language: python
-      :lines: 19,26-39,46-53
+     // Push the trajectory to Field2d.
+     m_field.getObject("traj").setTrajectory(m_trajectory);
+   }
+
+   @Override
+   public void robotPeriodic() {
+     Telemetry.log("Field", m_field);
+   }
+   ```
+
+   ```c++
+   wpi::Field2d m_field;
+   wpi::math::DrivetrainSplineTrajectory m_trajectory;
+
+   Robot() {
+     // Create the trajectory to follow in autonomous. It is best to initialize
+     // trajectories here to avoid wasting time in autonomous.
+     m_trajectory = wpi::math::DrivetrainSplineTrajectoryGenerator::Generate(
+         wpi::math::Pose2d{0_m, 0_m, 0_deg},
+         {wpi::math::Translation2d{1_m, 1_m}, wpi::math::Translation2d{2_m, -1_m}},
+         wpi::math::Pose2d{3_m, 0_m, 0_deg},
+         wpi::math::TrajectoryConfig(3_fps, 3_fps_sq));
+
+     // Push the trajectory to Field2d.
+     m_field.GetObject("traj")->SetTrajectory(m_trajectory);
+   }
+
+   void RobotPeriodic() override {
+     wpi::telemetry::Log("Field", m_field);
+   }
+   ```
+
+   ```python
+   def __init__(self) -> None:
+       super().__init__()
+       # Create the trajectory to follow in autonomous. It is best to initialize
+       # trajectories here to avoid wasting time in autonomous.
+       self.trajectory = wpimath.DrivetrainSplineTrajectoryGenerator.generate(
+           wpimath.Pose2d(0, 0, wpimath.Rotation2d.from_degrees(0)),
+           [wpimath.Translation2d(1, 1), wpimath.Translation2d(2, -1)],
+           wpimath.Pose2d(3, 0, wpimath.Rotation2d.from_degrees(0)),
+           wpimath.TrajectoryConfig.from_fps(3.0, 3.0),
+       )
+
+       self.field = wpilib.Field2d()
+
+       # Push the trajectory to Field2d.
+       self.field.get_object("traj").set_trajectory(self.trajectory)
+
+   def robotPeriodic(self) -> None:
+       telemetry.log("Field", self.field)
+   ```
 
 .. todo:: The snippets above are pinned to older examples. ``robotInit()`` / ``robotInit`` was removed in 2027. Use the ``Robot()`` constructor (``__init__`` in Python) for one-time initialization. ``AutonomousInit()`` hook was renamed to ``AutonomousStart()`` in 2027;
 
 ## Viewing Trajectories with Glass
 
-The sent trajectory can be viewed with :ref:`Glass <docs/software/dashboards/glass/index:Glass>` through the dropdown :guilabel:`NetworkTables` -> :guilabel:`SmartDashboard` -> :guilabel:`Field2d`.
+The sent trajectory can be viewed with :ref:`Glass <docs/software/dashboards/glass/index:Glass>` through the dropdown :guilabel:`NetworkTables` -> :guilabel:`Telemetry` -> :guilabel:`Field`.
 
 .. image:: images/sent-trajectory.png
    :alt: Picture containing Field2d and the generated trajectory
-
-.. note:: The above example which uses the RamseteController ([Java](https://github.com/wpilibsuite/allwpilib/blob/a610379965680a8f9214d5f0db3a8e1bc20d4712/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/ramsetecontroller/Robot.java) / [C++](https://github.com/wpilibsuite/allwpilib/blob/a610379965680a8f9214d5f0db3a8e1bc20d4712/wpilibcExamples/src/main/cpp/examples/RamseteController/cpp/Robot.cpp) / [Python](https://github.com/robotpy/examples/tree/2024.0.0b4/RamseteController)) will not show the sent trajectory until autonomous is enabled at least once.
 
 ## Viewing the Robot Pose in Glass
 
