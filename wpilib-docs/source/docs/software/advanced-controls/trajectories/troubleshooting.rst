@@ -50,7 +50,7 @@ Because it can be so hard to locate the layer of the trajectory generator and fo
 .. note:: The below examples put diagnostic values onto :term:`NetworkTables`. The easiest way to graph these values is to :doc:`use AdvantageScope's graphing capabilities </docs/software/dashboards/advantagescope>`.
 
 ### Verify Odometry
-If your odometry is bad, then your Ramsete controller may misbehave, because it modifies your robot's target velocities based on where your odometry thinks the robot is.
+If your odometry is bad, then your LTV controller may misbehave, because it modifies your robot's target velocities based on where your odometry thinks the robot is.
 
 .. note:: :doc:`Sending your robot pose and trajectory to field2d </docs/software/dashboards/glass/field2d-widget>` can help verify that your robot is driving correctly relative to the robot trajectory.
 
@@ -59,30 +59,25 @@ If your odometry is bad, then your Ramsete controller may misbehave, because it 
 .. tab-set-code::
 
    ```java
-   NetworkTableEntry m_xEntry = NetworkTableInstance.getDefault().getTable("troubleshooting").getEntry("X");
-   NetworkTableEntry m_yEntry = NetworkTableInstance.getDefault().getTable("troubleshooting").getEntry("Y");
-   @Override
    public void periodic() {
        // Update the odometry in the periodic block
-       m_odometry.update(Rotation2d.fromDegrees(getHeading()), m_leftEncoder.getDistance(),
+       m_odometry.update(m_imu.getRotation2d(), m_leftEncoder.getDistance(),
            m_rightEncoder.getDistance());
-       var translation = m_odometry.getPoseMeters().getTranslation();
-       m_xEntry.setNumber(translation.getX());
-       m_yEntry.setNumber(translation.getY());
+       var translation = m_odometry.getPose().getTranslation();
+       Telemetry.log("troubleshooting/X", translation.getX());
+       Telemetry.log("troubleshooting/Y", translation.getY());
    }
    ```
 
    ```c++
-   NetworkTableEntry m_xEntry = nt::NetworkTableInstance::GetDefault().GetTable("troubleshooting")->GetEntry("X");
-   NetworkTableEntry m_yEntry = nt::NetworkTableInstance::GetDefault().GetTable("troubleshooting")->GetEntry("Y");
-   void DriveSubsystem::Periodic() {
-       // Implementation of subsystem periodic method goes here.
-       m_odometry.Update(wpi::math::Rotation2d(units::degree_t(GetHeading())),
-                           units::meter_t(m_leftEncoder.GetDistance()),
-                           units::meter_t(m_rightEncoder.GetDistance()));
+   void Drivetrain::Periodic() {
+       // Update the odometry in the periodic block
+       m_odometry.Update(m_imu.GetRotation2d(),
+                         wpi::units::meter_t{m_leftEncoder.GetDistance()},
+                         wpi::units::meter_t{m_rightEncoder.GetDistance()});
        auto translation = m_odometry.GetPose().Translation();
-       m_xEntry.SetDouble(translation.X().value());
-       m_yEntry.SetDouble(translation.Y().value());
+       wpi::telemetry::Log("troubleshooting/X", translation.X().value());
+       wpi::telemetry::Log("troubleshooting/Y", translation.Y().value());
    }
    ```
 
@@ -91,50 +86,34 @@ If your odometry is bad, then your Ramsete controller may misbehave, because it 
 
 ### Verify Feedforward
 
-.. todo:: Migrate from RAMSETE to LTV
-
 If your feedforwards are bad then the P controllers for each side of the robot will not track as well, and your ``DifferentialDriveVoltageConstraint`` will not limit your robot's acceleration accurately. We mostly want to turn off the wheel P controllers so that we can isolate and test the feedforwards.
 
-1. First, we must disable the P controller for each wheel. Set the ``P`` gain to 0 for every controller. In the ``RamseteCommand`` example, you would set ``kPDriveVel`` to 0:
+The code below is based on the SimpleDifferentialDriveSimulation example ([Java](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/simpledifferentialdrivesimulation), [C++](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation)), which follows a trajectory with an ``LTVUnicycleController`` and drives each side of the drivetrain with a feedforward plus a velocity P controller.
 
-.. tab-set-code::
-
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/ramsetecommand/RobotContainer.java
-    :language: java
-    :lines: 123-124
-    :lineno-match:
-
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpilibcExamples/src/main/cpp/examples/RamseteCommand/cpp/RobotContainer.cpp
-    :language: c++
-    :lines: 79-80
-    :lineno-match:
-
-1. Next, we want to disable the Ramsete controller to make it easier to isolate our problematic behavior. To do so, simply call ``setEnabled(false)`` on the ``RamseteController`` passed into your ``RamseteCommand``:
+1. First, we must disable the P controller for each wheel. Set the ``P`` gain to 0 for every controller:
 
 .. tab-set-code::
 
    ```java
-   RamseteController m_disabledRamsete = new RamseteController();
-   m_disabledRamsete.setEnabled(false);
-   // Be sure to pass your new disabledRamsete variable
-   RamseteCommand ramseteCommand = new RamseteCommand(
-       exampleTrajectory,
-       m_robotDrive::getPose,
-       m_disabledRamsete,
-       ...
-   );
+   private final PIDController leftPIDController = new PIDController(0, 0, 0);
+   private final PIDController rightPIDController = new PIDController(0, 0, 0);
    ```
 
    ```c++
-   wpi::RamseteController m_disabledRamsete;
-   m_disabledRamsete.SetEnabled(false);
-   // Be sure to pass your new disabledRamsete variable
-   wpi::cmd::RamseteCommand ramseteCommand(
-     exampleTrajectory,
-     [this]() { return m_drive.GetPose(); },
-     m_disabledRamsete,
-     ...
-   );
+   wpi::math::PIDController leftPIDController{0.0, 0.0, 0.0};
+   wpi::math::PIDController rightPIDController{0.0, 0.0, 0.0};
+   ```
+
+2. Next, we want to disable the LTV controller to make it easier to isolate our problematic behavior. To do so, simply call ``setEnabled(false)`` on the ``LTVUnicycleController``. When disabled, it passes the trajectory's velocities through unchanged:
+
+.. tab-set-code::
+
+   ```java
+   feedback.setEnabled(false);
+   ```
+
+   ```c++
+   feedback.SetEnabled(false);
    ```
 
 3. Finally, we need to log desired wheel velocity and actual wheel velocity (you should put actual and desired velocities on the same graph if you're using AdvantageScope, or if your graphing software has that capability):
@@ -142,78 +121,54 @@ If your feedforwards are bad then the P controllers for each side of the robot w
 .. tab-set-code::
 
    ```java
-   var table = NetworkTableInstance.getDefault().getTable("troubleshooting");
-   var leftReference = table.getEntry("left_reference");
-   var leftMeasurement = table.getEntry("left_measurement");
-   var rightReference = table.getEntry("right_reference");
-   var rightMeasurement = table.getEntry("right_measurement");
-   var leftController = new PIDController(kPDriveVel, 0, 0);
-   var rightController = new PIDController(kPDriveVel, 0, 0);
-   RamseteCommand ramseteCommand = new RamseteCommand(
-       exampleTrajectory,
-       m_robotDrive::getPose,
-       disabledRamsete, // Pass in disabledRamsete here
-       new SimpleMotorFeedforward(ksVolts, kvVoltSecondsPerMeter, kaVoltSecondsSquaredPerMeter),
-       kDriveKinematics,
-       m_robotDrive::getWheelSpeeds,
-       leftController,
-       rightController,
-       // RamseteCommand passes volts to the callback
-       (leftVolts, rightVolts) -> {
-           m_robotDrive.tankDriveVolts(leftVolts, rightVolts);
-           leftMeasurement.setNumber(m_robotDrive.getWheelSpeeds().leftMetersPerSecond);
-           leftReference.setNumber(leftController.getSetpoint());
-           rightMeasurement.setNumber(m_robotDrive.getWheelSpeeds().rightMetersPerSecond);
-           rightReference.setNumber(rightController.getSetpoint());
-       },
-       m_robotDrive
-   );
+   public void setVelocities(DifferentialDriveWheelVelocities velocities) {
+       final double leftFeedforward = feedforward.calculate(velocities.left);
+       final double rightFeedforward = feedforward.calculate(velocities.right);
+       double leftOutput = leftPIDController.calculate(leftEncoder.getRate(), velocities.left);
+       double rightOutput = rightPIDController.calculate(rightEncoder.getRate(), velocities.right);
+
+       leftLeader.setVoltage(leftOutput + leftFeedforward);
+       rightLeader.setVoltage(rightOutput + rightFeedforward);
+
+       Telemetry.log("troubleshooting/left_reference", velocities.left);
+       Telemetry.log("troubleshooting/left_measurement", leftEncoder.getRate());
+       Telemetry.log("troubleshooting/right_reference", velocities.right);
+       Telemetry.log("troubleshooting/right_measurement", rightEncoder.getRate());
+   }
    ```
 
    ```c++
-   auto table =
-       nt::NetworkTableInstance::GetDefault().GetTable("troubleshooting");
-   auto leftRef = table->GetEntry("left_reference");
-   auto leftMeas = table->GetEntry("left_measurement");
-   auto rightRef = table->GetEntry("right_reference");
-   auto rightMeas = table->GetEntry("right_measurement");
-   wpi::math::PIDController leftController(DriveConstants::kPDriveVel, 0, 0);
-   wpi::math::PIDController rightController(DriveConstants::kPDriveVel, 0, 0);
-   wpi::cmd::RamseteCommand ramseteCommand(
-       exampleTrajectory, [this]() { return m_drive.GetPose(); },
-       wpi::RamseteController(AutoConstants::kRamseteB,
-                               AutoConstants::kRamseteZeta),
-       wpi::math::SimpleMotorfeedforward<units::meters>(
-           DriveConstants::ks, DriveConstants::kv, DriveConstants::ka),
-       DriveConstants::kDriveKinematics,
-       [this] { return m_drive.GetWheelSpeeds(); }, leftController,
-       rightController,
-       [=](auto left, auto right) {
-           auto leftReference = leftRef;
-           auto leftMeasurement = leftMeas;
-           auto rightReference = rightRef;
-           auto rightMeasurement = rightMeas;
-           m_drive.TankDriveVolts(left, right);
-           leftMeasurement.SetDouble(m_drive.GetWheelSpeeds().left.value());
-           leftReference.SetDouble(leftController.GetSetpoint());
-           rightMeasurement.SetDouble(m_drive.GetWheelSpeeds().right.value());
-           rightReference.SetDouble(rightController.GetSetpoint());
-       },
-       {&m_drive});
+   void Drivetrain::SetVelocities(
+       const wpi::math::DifferentialDriveWheelVelocities& velocities) {
+     auto leftFeedforward = feedforward.Calculate(velocities.left);
+     auto rightFeedforward = feedforward.Calculate(velocities.right);
+     double leftOutput = leftPIDController.Calculate(leftEncoder.GetRate(),
+                                                     velocities.left.value());
+     double rightOutput = rightPIDController.Calculate(rightEncoder.GetRate(),
+                                                       velocities.right.value());
+
+     leftLeader.SetVoltage(wpi::units::volt_t{leftOutput} + leftFeedforward);
+     rightLeader.SetVoltage(wpi::units::volt_t{rightOutput} + rightFeedforward);
+
+     wpi::telemetry::Log("troubleshooting/left_reference", velocities.left.value());
+     wpi::telemetry::Log("troubleshooting/left_measurement", leftEncoder.GetRate());
+     wpi::telemetry::Log("troubleshooting/right_reference", velocities.right.value());
+     wpi::telemetry::Log("troubleshooting/right_measurement", rightEncoder.GetRate());
+   }
    ```
 
 4. Run the robot on a variety of trajectories (curved and straight line), and check to see if the actual velocity tracks the desired velocity by looking at graphs from NetworkTables.
 5. If the desired and actual are off by *a lot* then you should check if the wheel diameter and ``encoderEPR`` you used for system identification were correct. If you've verified that your units and conversions are correct, then you should try recharacterizing on the same floor that you're testing on to see if you can get better data.
 
 ### Verify P Gain
-If you completed the previous step and the problem went away then your problem can probably be found in one of the next steps. In this step we're going to verify that your wheel P controllers are well-tuned. If you're using Java then we want to turn off Ramsete so that we can just view our PF controllers on their own.
+If you completed the previous step and the problem went away then your problem can probably be found in one of the next steps. In this step we're going to verify that your wheel P controllers are well-tuned. We still want the LTV controller turned off so that we can just view our PF controllers on their own.
 
-1. You must reuse all the code from the previous step that logs actual vs. desired velocity (and the code that disables Ramsete, if you're using Java), except that **the P gain must be set back to its previous nonzero value.**
+1. You must reuse all the code from the previous step that logs actual vs. desired velocity (and the code that disables the LTV controller), except that **the P gain must be set back to its previous nonzero value.**
 2. Run the robot again on a variety of trajectories, and check that your actual vs. desired graphs look good.
 3. If the graphs do not look good (i.e. the actual velocity is very different from the desired) then you should try tuning your P gain and rerunning your test trajectories.
 
 ### Check Constraints
-.. note:: Make sure that your P gain is nonzero for this step and that you still have the logging code added in the previous steps. If you're using Java then you should remove the code to disable Ramsete.
+.. note:: Make sure that your P gain is nonzero for this step and that you still have the logging code added in the previous steps. You should also remove the code that disables the LTV controller.
 
 If your accuracy issue persisted through all of the previous steps then you might have an issue with your constraints. Below are a list of symptoms that the different available constraints will exhibit when poorly tuned.
 
