@@ -2,7 +2,7 @@
 
 # Creating a Client-side Program
 
-If all you need to do is have your robot program communicate with a :term:`COTS` coprocessor or a dashboard running on the Driver Station laptop, then the previous examples of writing robot programs are sufficient. But if you would like to write some custom client code that would run on the driver station or on a coprocessor then you need to know how to build :term:`NetworkTables` programs for those (non-roboRIO) platforms.
+If all you need to do is have your robot program communicate with a :term:`COTS` coprocessor or a dashboard running on the Driver Station laptop, then the previous examples of writing robot programs are sufficient. But if you would like to write some custom client code that would run on the driver station or on a coprocessor then you need to know how to build :term:`NetworkTables` programs for those (non-Systemcore) platforms.
 
 A basic client program looks like the following example.
 
@@ -12,23 +12,13 @@ A basic client program looks like the following example.
         :sync: Java
 
         ```java
-        import edu.wpi.first.networktables.DoubleSubscriber;
-        import edu.wpi.first.networktables.NetworkTable;
-        import edu.wpi.first.networktables.NetworkTableInstance;
-        import edu.wpi.first.networktables.NetworkTablesJNI;
-        import edu.wpi.first.util.CombinedRuntimeLoader;
-        import java.io.IOException;
-        import edu.wpi.first.cscore.CameraServerJNI;
-        import edu.wpi.first.math.WPIMathJNI;
-        import edu.wpi.first.util.WPIUtilJNI;
+        import org.wpilib.networktables.DoubleSubscriber;
+        import org.wpilib.networktables.NetworkTable;
+        import org.wpilib.networktables.NetworkTableInstance;
         public class Program {
-            public static void main(String[] args) throws IOException {
-                NetworkTablesJNI.Helper.setExtractOnStaticLoad(false);
-                WPIUtilJNI.Helper.setExtractOnStaticLoad(false);
-                WPIMathJNI.Helper.setExtractOnStaticLoad(false);
-                CameraServerJNI.Helper.setExtractOnStaticLoad(false);
-                CombinedRuntimeLoader.loadLibraries(Program.class, "wpiutiljni", "wpimathjni", "ntcorejni",
-                    Core.NATIVE_LIBRARY_NAME, "cscorejni");
+            public static void main(String[] args) {
+                // the NetworkTables native library is loaded automatically; it must be
+                // on the java.library.path
                 new Program().run();
             }
             public void run() {
@@ -36,8 +26,8 @@ A basic client program looks like the following example.
                 NetworkTable table = inst.getTable("datatable");
                 DoubleSubscriber xSub = table.getDoubleTopic("x").subscribe(0.0);
                 DoubleSubscriber ySub = table.getDoubleTopic("y").subscribe(0.0);
-                inst.startClient4("example client");
-                inst.setServerTeam(TEAM); // where TEAM=190, 294, etc, or use inst.setServer("hostname") or similar
+                inst.startClient("example client");
+                inst.setServerTeam(TEAM); // where TEAM="190", "294", etc, or use inst.setServer("hostname") or similar
                 inst.startDSClient(); // recommended if running on DS computer; this gets the robot IP from the DS
                 while (true) {
                     try {
@@ -60,24 +50,24 @@ A basic client program looks like the following example.
         ```c++
         #include <chrono>
         #include <thread>
-        #include <fmt/format.h>
-        #include <networktables/NetworkTableInstance.h>
-        #include <networktables/NetworkTable.h>
-        #include <networktables/DoubleTopic.h>
+        #include <wpi/nt/NetworkTableInstance.hpp>
+        #include <wpi/nt/NetworkTable.hpp>
+        #include <wpi/nt/DoubleTopic.hpp>
+        #include <wpi/util/print.hpp>
         int main() {
-          auto inst = nt::NetworkTableInstance::GetDefault();
+          auto inst = wpi::nt::NetworkTableInstance::GetDefault();
           auto table = inst.GetTable("datatable");
           auto xSub = table->GetDoubleTopic("x").Subscribe(0.0);
           auto ySub = table->GetDoubleTopic("y").Subscribe(0.0);
-          inst.StartClient4("example client");
-          inst.SetServerTeam(TEAM);  // where TEAM=190, 294, etc, or use inst.setServer("hostname") or similar
+          inst.StartClient("example client");
+          inst.SetServerTeam(TEAM);  // where TEAM="190", "294", etc, or use inst.SetServer("hostname") or similar
           inst.StartDSClient();  // recommended if running on DS computer; this gets the robot IP from the DS
           while (true) {
             using namespace std::chrono_literals;
             std::this_thread::sleep_for(1s);
             double x = xSub.Get();
             double y = ySub.Get();
-            fmt::print("X: {} Y: {}\n", x, y);
+            wpi::util::print("X: {} Y: {}\n", x, y);
           }
         }
         ```
@@ -88,49 +78,23 @@ A basic client program looks like the following example.
         ```c++
         #include <chrono>
         #include <thread>
-        #include <fmt/format.h>
         #include <wpi/nt/ntcore_cpp.hpp>
+        #include <wpi/util/print.hpp>
         int main() {
-          NT_Inst inst = nt::GetDefaultInstance();
+          NT_Inst inst = wpi::nt::GetDefaultInstance();
           NT_Subscriber xSub =
-              nt::Subscribe(nt::GetTopic(inst, "/datatable/x"), NT_DOUBLE, "double");
+              wpi::nt::Subscribe(wpi::nt::GetTopic(inst, "/datatable/x"), NT_DOUBLE, "double");
           NT_Subscriber ySub =
-              nt::Subscribe(nt::GetTopic(inst, "/datatable/y"), NT_DOUBLE, "double");
-          nt::StartClient4(inst, "example client");
-          nt::SetServerTeam(inst, TEAM, 0);  // where TEAM=190, 294, etc, or use inst.setServer("hostname") or similar
-          nt::StartDSClient(inst, 0);  // recommended if running on DS computer; this gets the robot IP from the DS
+              wpi::nt::Subscribe(wpi::nt::GetTopic(inst, "/datatable/y"), NT_DOUBLE, "double");
+          wpi::nt::StartClient(inst, "example client");
+          wpi::nt::SetServerTeam(inst, TEAM, 0);  // where TEAM="190", "294", etc, or use wpi::nt::SetServer(inst, "hostname", 0) or similar
+          wpi::nt::StartDSClient(inst, 0);  // recommended if running on DS computer; this gets the robot IP from the DS
           while (true) {
             using namespace std::chrono_literals;
             std::this_thread::sleep_for(1s);
-            double x = nt::GetDouble(xSub, 0.0);
-            double y = nt::GetDouble(ySub, 0.0);
-            fmt::print("X: {} Y: {}\n", x, y);
-          }
-        }
-        ```
-
-    .. tab-item:: C
-        :sync: C
-
-        ```c
-        #include <stdio.h>
-        #include <threads.h>
-        #include <time.h>
-        #include <networktables/wpi/nt/ntcore.h>
-        int main() {
-          NT_Instance inst = NT_GetDefaultInstance();
-          NT_Subscriber xSub =
-              NT_Subscribe(NT_GetTopic(inst, "/datatable/x"), NT_DOUBLE, "double", NULL, 0);
-          NT_Subscriber ySub =
-              NT_Subscribe(NT_GetTopic(inst, "/datatable/y"), NT_DOUBLE, "double", NULL, 0);
-          NT_StartClient4(inst, "example client");
-          NT_SetServerTeam(inst, TEAM);  // where TEAM=190, 294, etc, or use inst.setServer("hostname") or similar
-          NT_StartDSClient(inst);  // recommended if running on DS computer; this gets the robot IP from the DS
-          while (true) {
-            thrd_sleep(&(struct timespec){.tv_sec=1}, NULL);
-            double x = NT_GetDouble(xSub, 0.0);
-            double y = NT_GetDouble(ySub, 0.0);
-            printf("X: %f Y: %f\n", x, y);
+            double x = wpi::nt::GetDouble(xSub, 0.0);
+            double y = wpi::nt::GetDouble(ySub, 0.0);
+            wpi::util::print("X: {} Y: {}\n", x, y);
           }
         }
         ```
@@ -148,9 +112,9 @@ A basic client program looks like the following example.
             table = inst.get_table("datatable")
             x_sub = table.get_double_topic("x").subscribe(0)
             y_sub = table.get_double_topic("y").subscribe(0)
-            inst.start_client4("example client")
-            inst.set_server_team(TEAM) # where TEAM=190, 294, etc, or use inst.set_server("hostname") or similar
-            inst.startDSClient() # recommended if running on DS computer; this gets the robot IP from the DS
+            inst.start_client("example client")
+            inst.set_server_team(TEAM) # where TEAM="190", "294", etc, or use inst.set_server("hostname") or similar
+            inst.start_ds_client() # recommended if running on DS computer; this gets the robot IP from the DS
             while True:
                 time.sleep(1)
                 x = x_sub.get()
@@ -160,7 +124,7 @@ A basic client program looks like the following example.
 
 In this example an instance of NetworkTables is created and subscribers are created to reference the values of "x" and "y" from a table called "datatable".
 
-Then this instance is started as a NetworkTables client with the team number (the roboRIO is always the server). Additionally, if the program is running on the Driver Station computer, by using the startDSClient() method, NetworkTables will get the robot IP address from the Driver Station.
+Then this instance is started as a NetworkTables client with the team number (Systemcore is always the server). Additionally, if the program is running on the Driver Station computer, by using the startDSClient() method, NetworkTables will get the robot IP address from the Driver Station.
 
 Then this sample program simply loops once a second and gets the values for x and y and prints them on the console. In a more realistic program, the client might be processing or generating values for the robot to consume.
 
