@@ -8,6 +8,14 @@ env:
 jobs:
   build-pdf:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - project: wpilib-docs
+          pdf: wpilib.pdf
+        - project: frc-docs
+          pdf: frc-docs.pdf
     steps:
     - uses: actions/checkout@v6
       with:
@@ -23,16 +31,20 @@ jobs:
         sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
     - name: Build PDF
       run: |
-        uv run --directory wpilib-docs make latexpdf
+        uv run --directory ${{ matrix.project }} make latexpdf
     - name: Archive PDF
       uses: actions/upload-artifact@v7
       with:
-        name: wpilib-docs-pdf
-        path: wpilib-docs/build/latex/wpilib.pdf
+        name: ${{ matrix.project }}-pdf
+        path: ${{ matrix.project }}/build/latex/${{ matrix.pdf }}
         if-no-files-found: error
         
   build-html:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
       with:
@@ -48,12 +60,12 @@ jobs:
         sudo apt-get install -y librsvg2-bin
     - name: Build HTML
       run: |
-        uv run --directory wpilib-docs make html
+        uv run --directory ${{ matrix.project }} make html
     - name: Archive HTML
       uses: actions/upload-artifact@v7
       with:
-        name: wpilib-docs-html
-        path: wpilib-docs/build/html/
+        name: ${{ matrix.project }}-html
+        path: ${{ matrix.project }}/build/html/
         if-no-files-found: error
         
   build-html-translation:
@@ -119,6 +131,10 @@ jobs:
         
   check-linting:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
     - uses: actions/setup-python@v6
@@ -128,13 +144,17 @@ jobs:
       uses: astral-sh/setup-uv@v8.1.0
     - name: Install Dependencies
       run: |
-        uv sync --project wpilib-docs
+        uv sync --project ${{ matrix.project }}
     - name: Check Lint
       run: |
-        uv run --directory wpilib-docs make lint
+        uv run --directory ${{ matrix.project }} make lint
         
   check-image-size:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
     - uses: actions/setup-python@v6
@@ -144,10 +164,10 @@ jobs:
       uses: astral-sh/setup-uv@v8.1.0
     - name: Install Dependencies
       run: |
-        uv sync --project wpilib-docs
+        uv sync --project ${{ matrix.project }}
     - name: Check Image Size
       run: |
-        uv run --directory wpilib-docs make sizecheck
+        uv run --directory ${{ matrix.project }} make sizecheck
         
   check-spelling:
     runs-on: ubuntu-24.04
@@ -202,6 +222,10 @@ jobs:
         
   check-dependencies:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
     - uses: actions/setup-python@v6
@@ -211,14 +235,14 @@ jobs:
       uses: astral-sh/setup-uv@v8.1.0
     - name: Check lockfile
       run: |
-        uv lock --project wpilib-docs --check
+        uv lock --project ${{ matrix.project }} --check
     - name: Export requirements
-      working-directory: wpilib-docs
+      working-directory: ${{ matrix.project }}
       run: |
         uv export --frozen --no-dev --no-editable -o source/requirements.txt
     - name: Check for changes
       run: |
-        if ! git diff --exit-code wpilib-docs/source/requirements.txt; then
+        if ! git diff --exit-code ${{ matrix.project }}/source/requirements.txt; then
           echo "Error: source/requirements.txt is out of date. Please run 'uv export --frozen --no-dev --no-editable -o source/requirements.txt' and commit the changes."
           exit 1
         fi
