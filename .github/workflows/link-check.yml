@@ -12,6 +12,10 @@ jobs:
   check-links:
     if: github.repository_owner == 'wpilibsuite'
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
       with:
@@ -22,4 +26,4 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@v8.1.0
     - name: Check Links
-      run: uv run --directory wpilib-docs make linkcheck
+      run: uv run --directory ${{ matrix.project }} make linkcheck
