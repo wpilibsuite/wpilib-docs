@@ -2,7 +2,7 @@
 
 .. note:: This section covers analog inputs in software.
 
-The Systemcore's Smart I/O supports up to 6 analog input channels that can be used to read the value of an analog voltage from a sensor.  Analog inputs may be used for any sensor that outputs a simple voltage.
+Systemcore's Smart I/O supports up to 6 analog input channels that can be used to read the value of an analog voltage from a sensor.  Analog inputs may be used for any sensor that outputs a simple voltage.
 
 Analog inputs return a 12-bit integer proportional to the voltage, from 0 to 3.3 volts.
 
