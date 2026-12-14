@@ -46,7 +46,7 @@ $ sudo apt install -y texlive-latex-recommended texlive-fonts-recommended texliv
 
 ## Building
 
-.. note:: If you are on Linux, replace ``uv run .\make.bat`` with ``uv run make``.
+.. note:: If you are on Linux, replace ``uv run .\make.bat`` with ``uv run make``
 
 Open up a Powershell Window or terminal and navigate to the wpilib-docs directory that was cloned.
 
