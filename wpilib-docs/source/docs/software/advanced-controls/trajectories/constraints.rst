@@ -24,26 +24,23 @@ Users can create their own constraint by implementing the ``TrajectoryConstraint
 
    ```java
    @Override
-   public double getMaxVelocityMetersPerSecond(Pose2d poseMeters, double curvatureRadPerMeter,
-                                               double velocityMetersPerSecond) {
+   public double getMaxVelocity(Pose2d pose, double curvature, double velocity) {
      // code here
    }
       @Override
-   public MinMax getMinMaxAccelerationMetersPerSecondSq(Pose2d poseMeters,
-                                                        double curvatureRadPerMeter,
-                                                        double velocityMetersPerSecond) {
+   public MinMax getMinMaxAcceleration(Pose2d pose, double curvature, double velocity) {
      // code here
    }
    ```
 
    ```c++
-   units::meters_per_second_t MaxVelocity(
-   const Pose2d& pose, units::curvature_t curvature,
-   units::meters_per_second_t velocity) override {
+   wpi::units::meters_per_second_t MaxVelocity(
+   const Pose2d& pose, wpi::units::curvature_t curvature,
+   wpi::units::meters_per_second_t velocity) const override {
      // code here
    }
-   MinMax MinMaxAcceleration(const Pose2d& pose, units::curvature_t curvature,
-                         units::meters_per_second_t speed) override {
+   MinMax MinMaxAcceleration(const Pose2d& pose, wpi::units::curvature_t curvature,
+                         wpi::units::meters_per_second_t velocity) const override {
      // code here
    }
    ```
@@ -53,14 +50,14 @@ Users can create their own constraint by implementing the ``TrajectoryConstraint
    from wpimath.geometry import Pose2d
    from wpimath.trajectory.constraint import TrajectoryConstraint
    class MyConstraint(TrajectoryConstraint):
-       def maxVelocity(
+       def max_velocity(
            self,
            pose: Pose2d,
            curvature: units.radians_per_meter,
            velocity: units.meters_per_second,
        ) -> units.meters_per_second:
            ...
-       def minMaxAcceleration(
+       def min_max_acceleration(
            self,
            pose: Pose2d,
            curvature: units.radians_per_meter,
@@ -71,4 +68,4 @@ Users can create their own constraint by implementing the ``TrajectoryConstraint
 
 The ``MaxVelocity`` method should return the maximum allowed velocity for the given pose, curvature, and original velocity of the trajectory without any constraints. The ``MinMaxAcceleration`` method should return the minimum and maximum allowed acceleration for the given pose, curvature, and constrained velocity.
 
-See the source code ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpimath/src/main/java/org/wpilib/math/trajectory/constraint), [C++] (https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-2/wpimath/src/main/native/include/frc/trajectory/constraint)) for the WPILib-provided constraints for more examples on how to write your own custom trajectory constraints.
+See the source code ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpimath/src/main/java/org/wpilib/math/trajectory/constraint), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpimath/src/main/native/include/wpi/math/trajectory/constraint)) for the WPILib-provided constraints for more examples on how to write your own custom trajectory constraints.

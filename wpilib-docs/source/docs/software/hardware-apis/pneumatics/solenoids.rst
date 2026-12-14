@@ -8,7 +8,7 @@ Single acting solenoids apply or vent pressure from a single output port. They a
 
 ## Single Solenoids in WPILib
 
-Single solenoids in WPILib are controlled using the ``Solenoid`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/pneumatic/Solenoid.html) / [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_solenoid.html)). To construct a Solenoid object, simply pass the CAN bus, pneumatics module type, and port number (assumes default CAN ID), or the CAN bus, CAN ID, pneumatics module type, and port number to the constructor. The CAN bus is a ``CANPort`` value (``CAN_S0`` through ``CAN_S4``) that selects which of the Systemcore's CAN buses the pneumatics module is connected to. To set the value of the solenoid call ``set(true)`` to enable or ``set(false)`` to disable the solenoid output.
+Single solenoids in WPILib are controlled using the ``Solenoid`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/pneumatic/Solenoid.html) / [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_solenoid.html)). To construct a Solenoid object, simply pass the CAN bus, pneumatics module type, and port number (assumes default CAN ID), or the CAN bus, CAN ID, pneumatics module type, and port number to the constructor. The CAN bus is a ``CANPort`` value (``CAN_S0`` through ``CAN_S4``) that selects which of Systemcore's CAN buses the pneumatics module is connected to. To set the value of the solenoid call ``set(true)`` to enable or ``set(false)`` to disable the solenoid output.
 
 .. tab-set::
 
