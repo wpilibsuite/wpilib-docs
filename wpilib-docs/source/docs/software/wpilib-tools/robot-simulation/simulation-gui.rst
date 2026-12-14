@@ -38,18 +38,19 @@ The following items are shown on the simulation GUI by default:
 1. **Robot State** - This is the robot's current state or "mode". You can click on the labels to change mode as you would on the normal Driver Station.
 2. **Timing** - Shows the values of the Robot's timers and allows the timing to be manipulated.
 3. **System Joysticks** - This is a list of joysticks connected to your system currently.
-4. **FMS** - This is used for simulating many of the common :term:`FMS` systems.
+4. **DS** - This is used for simulating information from the Driver Station and the :term:`FMS`, such as whether the FMS is attached, the alliance station, the match time, and game data.
 5. **NetworkTables** - This shows the data that has been published to NetworkTables.
 6. **Joysticks** - This is joysticks that the robot code can directly pull from.
-7. **Other Devices** - This includes devices that do not fall into any of the other categories, such as the ADXRS450 gyro that is included in the Kit of Parts or third party devices that support simulation.
+7. **Other Devices** - This includes devices that do not fall into any of the other categories, such as third party devices that support simulation.
+8. **Display** - This shows the text that the robot program writes to the Driver Station display.
 
 The following items can be added from the Hardware menu, but are not shown by default.
 
 1. **Addressable LEDs** - This shows LEDs controlled by the ``AddressableLED`` Class.
-2. **Analog Inputs** - This includes any devices that would normally use the **ANALOG IN** connector on the roboRIO, such as any Analog based gyros.
-3. **DIO** - (Digital Input Output) This includes any devices that use the **DIO** connector on the roboRIO.
+2. **Analog Inputs** - This includes any devices that use a Systemcore Smart I/O port as an analog input.
+3. **DIO** - (Digital Input Output) This includes any devices that use a Systemcore Smart I/O port as a digital input or output.
 4. **Encoders** - This will show any instantiated devices that extend or use the ``Encoder`` class.
-5. **PDPs** - This shows the Power Distribution Panel object.
+5. **PowerDistributions** - This shows Power Distribution objects.
 6. **PWM Outputs** - This is a list of instantiated :term:`PWM` devices. This will appear as many devices as you instantiate in robot code, as well as their outputs.
 7. **Solenoids** - This is a list of "connected" solenoids. When you create a solenoid object and push outputs, these are shown here.
 
@@ -60,7 +61,7 @@ To add a joystick from the list of system joysticks, simply click and drag a sho
 .. image:: images/sim-gui-dragging-joysticks.png
    :alt: Dragging a joystick from System Joysticks to Joysticks
 
-.. note:: The FRC\ |reg| Driver Station does special mapping to gamepads connected and the WPILib simulator does not "map" these by default. You can turn on this behavior by pressing the "Map gamepad" toggle underneath the "Joysticks" menu.
+.. note:: Like the FRC\ |reg| Driver Station, the WPILib simulator automatically maps recognized gamepads to the standard gamepad layout. Joysticks that were mapped show ``Gamepad: Yes`` in the "Joysticks" menu.
 
 ### Using the Keyboard as a Joystick
 
@@ -69,11 +70,9 @@ You add a keyboard to the list of system joysticks by clicking and dragging one 
 .. image:: images/xboxkeyboard.png
    :alt: How to configure the keyboard so it acts similar to an Xbox controller.
 
-### Modifying ADXRS450 Inputs
+### Modifying Other Devices Inputs
 
-Using the ADXRS450 object is a fantastic way to test gyro based outputs. This will show up in the "Other Devices" menu. A drop down menu is then exposed that shows various options such as "Connected", "Angle", and "Rate". All of these values are values that you can change, and that your robot code can use on-the-fly.
-
-.. image:: images/sim-gui-using-gyro.png
+Devices that support simulation, such as many third party devices, show up in the "Other Devices" menu. A drop down menu is then exposed for each device that shows its simulated values. Many of these values can be changed, and your robot code can use them on-the-fly.
 
 ## Determining Simulation from Robot Code
 
@@ -104,6 +103,6 @@ An example of the ``Dark`` style setting is below:
 
 ## Clearing Application Data
 
-Application data for the Simulation GUI, including widget sizes and positions as well as other custom information for widgets is stored in a ``imgui.ini`` file. This file is stored in the root of the project directory that the simulation is run from.
+Application data for the Simulation GUI, including widget sizes and positions as well as other custom information for widgets is stored in the ``simgui.json``, ``simgui-window.json``, and ``simgui-ds.json`` files. These files are stored in the root of the project directory that the simulation is run from.
 
-The ``imgui.ini`` configuration file can simply be deleted to restore the Simulation GUI to a "clean slate".
+These configuration files can simply be deleted to restore the Simulation GUI to a "clean slate".
