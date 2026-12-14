@@ -38,12 +38,12 @@ Both of the following examples are extremely simplified programs that just illus
    ```
 
    ```c++
-   nt::DoubleArraySubscriber areasSub;
+   wpi::nt::DoubleArraySubscriber areasSub;
    Robot::Robot() {
-     auto table = nt::NetworkTableInstance::GetDefault().GetTable("GRIP/myContoursReport");
+     auto table = wpi::nt::NetworkTableInstance::GetDefault().GetTable("GRIP/myContoursReport");
      areasSub = table->GetDoubleArrayTopic("area").Subscribe({});
    }
-   void Robot::TeleopPeriodic() override {
+   void Robot::TeleopPeriodic() {
      std::cout << "Areas: ";
      std::vector<double> arr = areasSub.Get();
      for (double val : arr) {
