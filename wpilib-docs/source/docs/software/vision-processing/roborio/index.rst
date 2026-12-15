@@ -1,4 +1,4 @@
-# Vision on the RoboRIO
+# Vision on Systemcore
 
 .. toctree::
    :maxdepth: 1
