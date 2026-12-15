@@ -138,7 +138,7 @@ To create code tabs in an article, you can use the ``.. tab-set-code::`` directi
    // Send Field2d to Telemetry.
    wpi::telemetry::Log("Field", m_field);
    // Reset the drivetrain's odometry to the starting pose of the trajectory.
-   m_drive.ResetOdometry(m_trajectory.InitialPose());
+   m_drive.ResetOdometry(m_trajectory.Start().pose);
    // Send our generated trajectory to Field2d.
    m_field.GetObject("traj")->SetTrajectory(m_trajectory);
    ```
