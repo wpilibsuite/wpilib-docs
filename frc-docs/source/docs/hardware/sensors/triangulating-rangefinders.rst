@@ -11,10 +11,12 @@ Unlike :doc:`LIDAR <lidar>`, triangulating rangefinders do not measure the time 
 
 ## Using IR rangefinders
 
-.. image:: images/triangulating-rangefinders/ir-proximity-sensor-to-roborio.svg
-   :alt: Connecting the Sharp GP2Y0A21YK IR rangefinder to the analog in port of the roboRIO.
+.. image:: images/triangulating-rangefinders/ir-proximity-sensor-to-systemcore.svg
+   :alt: Connecting the Sharp GP2Y0A21YK IR rangefinder to a Smart I/O port of Systemcore.
 
-IR Rangefinders generally output an analog voltage proportional to the distance to the target, and thus connect to the analog input ports on the RIO.
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
+
+IR Rangefinders generally output an analog voltage proportional to the distance to the target, and thus connect to the `analog input <https://docs.wpilib.org/en/stable/docs/hardware/sensors/analog-inputs-hardware.html>`__ ports on Systemcore.
 
 ## Caveats
 

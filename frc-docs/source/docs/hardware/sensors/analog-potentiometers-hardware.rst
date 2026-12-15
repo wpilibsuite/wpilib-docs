@@ -12,10 +12,12 @@ Apart from :doc:`quadrature encoders <encoders-hardware>`, another common way of
 
 As suggested by the names, analog potentiometers connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`analog inputs <docs/hardware/sensors/analog-inputs-hardware>`.  To understand how exactly to wire potentiometers, however, it is important to understand their internal circuitry.
 
-.. image:: images/analog-potentiometers-hardware/analog-potentiometer-to-roborio.svg
-   :alt: Wiring a potentiometer to an analog input of the roboRIO.
+.. image:: images/analog-potentiometers-hardware/analog-potentiometer-to-systemcore.svg
+   :alt: Wiring a potentiometer to a Smart I/O port of Systemcore.
 
-The picture above on the left shows a typical potentiometer.  There are three pins, just as there are on the RIO's analog inputs.  The middle pin is the signal pin, while the outer pins can both be *either* power or ground.
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
+
+The picture above on the left shows a typical potentiometer.  There are three pins, just as there are on Systemcore's Smart I/O ports.  The middle pin is the signal pin, while the outer pins can both be *either* power or ground.
 
 As mentioned before, a potentiometer is a voltage divider, as shown in the circuit diagram on the right.  As the potentiometer shaft turns, the resistances R1 and R2 change; however, their sum remains constant [1]_.  Thus, the voltage across the entire potentiometer remains constant (for Systemcore, this would be 3.3 volts), but the voltage between the signal pin and either the voltage or ground pin varies linearly as the shaft turns.
 

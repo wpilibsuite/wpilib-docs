@@ -15,15 +15,17 @@ There are three types of accelerometers commonly-used in FRC: single-axis accele
 
 ### Single-axis accelerometers
 
-.. image:: images/accelerometers-hardware/adxl193-single-axis-accelerometer-to-roborio.svg
-  :alt: The three wire connection from the Accelerometer to the Analog In port of the roboRIO.
+.. image:: images/accelerometers-hardware/adxl193-single-axis-accelerometer-to-systemcore.svg
+  :alt: The three wire connection from the Accelerometer to a Smart I/O port of Systemcore.
+
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 As per their name, single-axis accelerometers measure acceleration along a single axis.  This axis is generally specified on the physical device, and mounting the device in the proper orientation so that the desired axis is measured is highly important.  Single-axis accelerometers generally output an analog voltage corresponding to the measured acceleration, and so connect to Systemcore's :external+wpilib:doc:`analog input <docs/hardware/sensors/analog-inputs-hardware>` ports, which accept up to 3.3V.
 
 ### Multi-axis accelerometers
 
-.. image:: images/analog-inputs-hardware/triple-axis-accelerometer-to-roborio.svg
-  :alt: The triple axis accelerometer hooked up to three different Analog In channels.
+.. image:: images/analog-inputs-hardware/triple-axis-accelerometer-to-systemcore.svg
+  :alt: The triple axis accelerometer hooked up to three different Smart I/O ports.
 
 Multi-axis accelerometers measure acceleration along multiple spatial axes.  Systemcore's onboard IMU includes a three-axis accelerometer.
 

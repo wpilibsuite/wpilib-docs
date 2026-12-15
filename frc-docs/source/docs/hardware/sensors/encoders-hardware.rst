@@ -132,8 +132,8 @@ Examples of duty cycle encoders:
 
 ### Analog Encoders
 
-.. image:: images/encoders-hardware/absolute-encoder-to-roborio.svg
-  :alt: The connection of a US Digital MA3 Analog encoder to the roboRIO analog input.
+.. image:: images/encoders-hardware/absolute-encoder-to-systemcore.svg
+  :alt: The connection of a US Digital MA3 Analog encoder to a Smart I/O port of Systemcore.
 
 Analog encoders connect to a Smart I/O port on Systemcore as an analog input. They output a voltage proportional to the absolute position of the encoder.  Systemcore's analog inputs accept up to 3.3V, so check the encoder's output voltage range before connecting it.
 

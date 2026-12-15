@@ -1,3 +1,5 @@
+.. include:: <isonum.txt>
+
 # Analog Inputs - Hardware
 
 .. note:: This section covers analog input hardware.  For a software guide to analog inputs, see :ref:`docs/software/hardware-apis/sensors/analog-inputs-software:Analog Inputs - Software`.
@@ -27,19 +29,17 @@ The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.
 
 Most analog sensors will have three wires - signal, power, and ground - corresponding precisely to the three pins of the Smart I/O ports. They should be connected accordingly.
 
-.. image:: images/accelerometers-hardware/adxl193-single-axis-accelerometer-to-roborio.svg
-   :alt: Hooking a ADXL193 single axis accelerometer to an analog input on the roboRIO.
+.. image:: images/accelerometers-hardware/adxl193-single-axis-accelerometer-to-systemcore.svg
+   :alt: Hooking a ADXL193 single axis accelerometer to a Smart I/O port on Systemcore.
 
-.. todo:: Update above image to use the Systemcore Smart I/O ports.
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 ### Connecting a sensor to multiple analog input ports
 
 Some sensors may need to connect to multiple analog input ports in order to function.  In general, these sensors will only ever require a single power and a single ground pin - only the signal pin of the additional port(s) will be needed. The image below shows an analog accelerometer that requires three analog input ports, but similar wiring can be used for analog sensors requiring two analog input ports.
 
-.. image:: images/analog-inputs-hardware/triple-axis-accelerometer-to-roborio.svg
-   :alt: Hooking a triple axis accelerometer to three different analog input channels of the roboRIO.
-
-.. todo:: Update above image to use the Systemcore Smart I/O ports.
+.. image:: images/analog-inputs-hardware/triple-axis-accelerometer-to-systemcore.svg
+   :alt: Hooking a triple axis accelerometer to three different Smart I/O ports of Systemcore.
 
 ## Footnotes
 
