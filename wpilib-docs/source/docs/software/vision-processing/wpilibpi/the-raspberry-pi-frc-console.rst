@@ -46,13 +46,13 @@ average and the other a 5 second average. Shown is:
 Allows monitoring of the task which is running the camera code in the rPI, either one of the default programs or your own
 program in Java, C++, or Python. You can also enable and view the console output to see messages coming from the background
 camera service. In this case there are a number of messages about being unable to connect to :term:`NetworkTables` (NT: connect())
-because in this example the rPI is simply connected to a laptop with no NetworkTables server running (usually the roboRIO.)
+because in this example the rPI is simply connected to a laptop with no NetworkTables server running (usually Systemcore.)
 
 ## Network Settings
 
 The rPI network settings have options to connect to the PI:
 
--   :term:`DHCP` - the default name resolution usually used by the roboRIO. The default name is wpilibpi.local.
+-   :term:`DHCP` - the default name resolution usually used by Systemcore. The default name is wpilibpi.local.
 -   Static - where a fixed IP address, network mask, and router settings are filled in explicitly
 -   DHCP with Static Fallback - the PI will try to get an IP address via DHCP, but if it can't find a
     DHCP server, it will use the provided static IP address and parameters
@@ -67,8 +67,8 @@ regardless of the options selected above.
 .. figure:: images/the-raspberry-pi-frc-console/vision-settings-1.png
 
 The Vision Settings are to set the parameters for each camera and whether the rPI should be a NetworkTables client or server.
-There can only be one server on the network and the roboRIO is always a server. Therefore when connected to a roboRIO, the rPI
-should always be in client mode with the team number filled in. If testing on a desktop setup with no roboRIO or anything acting
+There can only be one server on the network and Systemcore is always a server. Therefore when connected to Systemcore, the rPI
+should always be in client mode with the team number filled in. If testing on a desktop setup with no Systemcore or anything acting
 as a server then it should be set to Server (Client switch is off).
 
 To view and manipulate all the camera settings click on the camera in question. In this case the camera is called "Camera rPi
@@ -105,7 +105,7 @@ capture and stream video from the rPi. In addition, the samples have some minima
 replace the provided OpenCV sample code with the code needed for the robot application. The rPi Application tab supports a number
 of programming workflows:
 
--   Stream one or more cameras from the rPi for consumption on the driver station computer and displayed using ShuffleBoard
+-   Stream one or more cameras from the rPi for consumption on the driver station computer and displayed using Elastic
 -   Edit and build one of the sample programs (one for each language: Java, C++ or Python) on the rPi using the included
     toolchains
 -   Download a sample program for the chosen language and edit and build it on your development computer. Then upload that

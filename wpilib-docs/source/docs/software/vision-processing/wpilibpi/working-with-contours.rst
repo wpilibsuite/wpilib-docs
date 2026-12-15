@@ -65,7 +65,7 @@ For more information on how you can use these values, see :ref:`docs/software/vi
 
 ## Publishing to NetworkTables
 
-You can use NetworkTables to send these properties to the Driver Station and the RoboRIO. Additional processing could be done on the Raspberry Pi, or the RoboRIO itself.
+You can use NetworkTables to send these properties to the Driver Station and Systemcore. Additional processing could be done on the Raspberry Pi, or Systemcore itself.
 
 .. tab-set-code::
 
