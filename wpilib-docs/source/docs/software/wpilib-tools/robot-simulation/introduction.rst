@@ -61,7 +61,7 @@ Often a team may want to test their code without having an actual robot availabl
          .. image:: images/vscode-run-bad.png
             :alt: Run button to the left of the WPIlib Button
 
-      .. note:: Simulation can also be run outside of VS Code using ``./gradlew runa`` for Java or ``./gradlew simulateNative`` for C++.
+      .. note:: Simulation can also be run outside of VS Code using ``./gradlew run`` for Java or ``./gradlew simulateNative`` for C++.
 
       .. note:: Some vendors support attaching hardware to your PC and using the hardware in desktop simulation (e.g. CANivore). See :doc:`vendor documentation </docs/software/vscode-overview/wpilib-commands-vscode>` for more information about the command `WPILib: Hardware Sim Robot Code`.
 

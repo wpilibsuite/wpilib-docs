@@ -11,7 +11,7 @@ For the JDK shipped with WPILib, the newest runtime is installed to ensure this 
 The following error will be seen if a JDK with an incompatible MSVC runtime is used. This only affects Windows users.
 
 ```console
-> Task :simulateJavaRelease FAILED
+> Task :run FAILED
 If you receive errors loading the JNI dependencies, make sure you have the latest Visual Studio C++ Redstributable installed.
 That can be found at https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads
 Exception in thread "main" org.wpilib.util.runtime.MsvcRuntimeException: Invalid MSVC Runtime Detected.

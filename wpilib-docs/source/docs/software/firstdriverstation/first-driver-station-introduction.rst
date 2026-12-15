@@ -180,8 +180,6 @@ Addtionally, a link to the Driver Station web server and the API key needed for 
 .. image:: images/driver-station/graph-tab.png
   :alt: This is the first tab from the top on the right hand side.
 
-.. todo:: Update screenshot to show graph tab in FIRST Driver Station in Alpha 7 or later
-
 The Graph tab plots and displays advanced indicators of robot status to help teams diagnose robot issues:
 
 1. The yellow line displays battery voltage.

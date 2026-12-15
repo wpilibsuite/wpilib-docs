@@ -29,9 +29,9 @@ This article aims to highlight the gradle commands supported by the WPILib team 
 
 ``./gradlew simulateExternalNativeRelease`` - Simulate External Task for native executable. Exports a JSON file for use by editors / tools
 
-``./gradlew simulateExternalJavaRelease`` - Simulate External Task for Java/Kotlin/JVM. Exports a JSON file for use by editors / tools
+``./gradlew simulateExternalJava`` - Simulate External Task for Java/Kotlin/JVM. Exports a JSON file for use by editors / tools
 
-``./gradlew simulateJava`` - Launches simulation for the Java projects
+``./gradlew run`` - Launches simulation for Java projects (replaces ``simulateJava``, which was removed)
 
 ``./gradlew simulateNative`` - Launches simulation for C++ projects
 

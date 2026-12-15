@@ -12,7 +12,7 @@ Glass indicates if it is connected or not in the title bar. It shows the IP addr
 ## Recognizing AdvantageScope Connectivity
 
 .. image:: images/troubleshooting-dashboard-connectivity/advantagescope-connection.png
-   :alt: The titlebar of AdvantageScope showing a connection to 172.22.11.2
+   :alt: The titlebar of AdvantageScope showing a connection to 172.26.0.1
 
 AdvantageScope indicates if it is connected or not in the title bar. It shows the IP address it is connected to, or else the IP address it is attempting to connect to. See the [AdvantageScope Documentation](https://docs.advantagescope.org/getting-started/connect-live) for more on configuring the connection.
 
