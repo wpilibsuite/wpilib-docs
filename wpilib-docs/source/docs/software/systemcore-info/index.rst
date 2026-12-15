@@ -10,4 +10,4 @@
    systemcore-web-dashboard
    systemcore-sftp
    systemcore-ssh
-   roborio-brownouts
+   systemcore-brownouts

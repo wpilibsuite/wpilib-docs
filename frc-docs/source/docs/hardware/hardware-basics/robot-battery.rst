@@ -147,7 +147,7 @@ Batteries need to be kept away from both extreme heat and cold. This generally m
 
 ## Battery Best Practices
 
-- Only use a charged battery for competition matches. If you are in a situation where you have run out of charged batteries, please ask a veteran team for help! Nobody wants to see a robot dead on the field (:external+wpilib:doc:`brownout <docs/software/systemcore-info/roborio-brownouts>`) due to a bad or uncharged battery.
+- Only use a charged battery for competition matches. If you are in a situation where you have run out of charged batteries, please ask a veteran team for help! Nobody wants to see a robot dead on the field (:external+wpilib:doc:`brownout <docs/software/systemcore-info/systemcore-brownouts>`) due to a bad or uncharged battery.
 
 - Teams are strongly recommended to use properly rated tools and stringent quality control practices for crimping processes (ask local veteran teams or a commercial electrician for help), or use vendor-made Battery Leads.
 

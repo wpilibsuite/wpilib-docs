@@ -1,49 +1,39 @@
 .. include:: <isonum.txt>
 
-# roboRIO Brownout and Understanding Current Draw
+# Systemcore Brownout and Understanding Current Draw
 
-In order to help maintain battery voltage to preserve itself and other control system components such as the radio during high current draw events, the roboRIO contains a staged brownout protection scheme. This article describes this scheme, provides information about proactively planning for system current draw, and describes how to use the new functionality of the PDP as well as the DS Log File Viewer to understand brownout events if they do happen on your robot.
+In order to help maintain battery voltage to preserve itself and other control system components such as the radio during high current draw events, Systemcore contains a brownout protection scheme. This article describes this scheme, provides information about proactively planning for system current draw, and describes how to use the new functionality of the PDP as well as the DS Log File Viewer to understand brownout events if they do happen on your robot.
 
-## roboRIO Brownout Protection
+## Systemcore Brownout Protection
 
-The roboRIO uses a staged brownout protection scheme to attempt to preserve the input voltage to itself and other control system components in order to prevent device resets in the event of large current draws pulling the battery voltage dangerously low.
+Systemcore uses a brownout protection scheme to attempt to preserve the input voltage to itself and other control system components in order to prevent device resets in the event of large current draws pulling the battery voltage dangerously low.
 
-#### Stage 1 - 6v output drop
+#### Output Disable
 
-**Voltage Trigger - 6.8V**
+**Default Voltage Trigger - 6.75V**
 
-When the voltage drops below 6.8V, the 6V output on the :term:`PWM` pins will start to drop.
+When the voltage drops below the brownout voltage, the controller will enter the brownout protection state. The following indicators will show that this condition has occurred:
 
-#### Stage 2 - Output Disable
-
-**Voltage Trigger - 6.3V**
-
-When the voltage drops below 6.3V, the controller will enter the brownout protection state. The following indicators will show that this condition has occurred:
-
--  Power LED on the roboRIO will turn Amber
+-  The bottom LED of the three status LEDs on Systemcore will flash red
 -  Background of the voltage display on the Driver Station will turn red
 -  Mode display on the Driver Station will change to Voltage Brownout
--  The CAN/Power tab of the DS will increment the 12V fault counter by 1.
 -  The DS will record a brownout event in the DS log.
 
 The controller will take the following steps to attempt to preserve the battery voltage:
 
--  PWM outputs will be disabled. For PWM outputs which have set their neutral value (all motor controllers in WPILib) a single neutral pulse will be sent before the output is disabled.
--  6V, 5V, 3.3V User Rails disabled (This includes the 6V outputs on the PWM pins, the 5V pins in the DIO connector bank, the 5V pins in the Analog bank, the 3.3V pins in the SPI and I2C bank and the 5V and 3.3V pins in the MXP bank)
--  GPIO configured as outputs go to High-Z
--  Relay Outputs are disabled (driven low)
+-  :term:`PWM` outputs will be disabled.
 -  CAN-based motor controllers are sent an explicit disable command
 -  Pneumatic Devices such as the CTRE Pneumatics Control Module and REV Pneumatic Hub are disabled
 
-**The controller will remain in this state until the voltage rises to greater than 7.5V or drops below the trigger for the next stage of the brownout**
+**The controller will remain in this state until the voltage rises above the recovery voltage (7.5V by default) or drops below the blackout voltage**
 
-#### Stage 3 - Device Blackout
+#### Device Blackout
 
 **Voltage Trigger - 4.5V**
 
 Below 4.5V the device may blackout. The exact voltage may be lower than this and depends on the load on the device.
 
-**The controller will remain in this state until the voltage rises above 4.65V when the device will begin the normal boot sequence.**
+**When the voltage rises again, the device will begin the normal boot sequence.**
 
 ## Avoiding Brownout - Proactive Current Draw Planning
 
@@ -60,23 +50,25 @@ The key to avoiding a brownout condition is to proactively plan for the current 
 
 ## Settable Brownout
 
-The NI roboRIO 1.0 does not support custom brownout voltages. It is fixed at 6.3V as mentioned in Stage 2 above.
-
-The NI roboRIO 2.0 adds the option for a software settable brownout level.  The default brownout level (Stage 2) of the roboRIO 2.0 is 6.75V.
+The brownout and recovery voltages can be set in software. The brownout voltage must be between 5V and 8V. The recovery voltage must be at least 0.5V above the brownout voltage and no higher than 8.5V. The defaults are 6.75V and 7.5V.
 
 .. tab-set-code::
 
   ```java
-  RobotController.setBrownoutVoltage(7.0);
+  RobotController.setBrownoutVoltages(7.0, 7.5);
   ```
 
   ```c++
-  wpi::RobotController::SetBrownoutVoltage(7_V);
+  wpi::RobotController::SetBrownoutVoltages(7_V, 7.5_V);
+  ```
+
+  ```python
+  wpilib.RobotController.setBrownoutVoltages(7.0, 7.5)
   ```
 
 ## Measuring Current Draw using the PDP/PDH
 
-The FIRST\ |reg| Driver Station works in conjunction with the roboRIO and PDP/PDH to extract logged data from the PDP/PDH and log it on your DS PC which is visible in the :doc:`Log Viewer </docs/software/firstdriverstation/first-driver-station-log-viewer>`
+The FIRST\ |reg| Driver Station works in conjunction with Systemcore and the PDP/PDH to extract logged data from the PDP/PDH and log it on your DS PC which is visible in the :doc:`Log Viewer </docs/software/firstdriverstation/first-driver-station-log-viewer>`
 
 In the meantime, teams can use their robot code and manual logging or AdvantageScope to visualize current draw on their robot as mechanisms are developed. For C++ and Java teams, use the PowerDistribution class as described in the :doc:`Power Distribution </docs/software/can-devices/power-distribution-module>` article. Plotting this information over time (easiest with AdvantageScope's Line Graph tab) can provide information to compare against and update your power budget or can locate mechanisms which do not seem to be performing as expected (due to incorrect load calculation, incorrect efficiency assumptions, or mechanism issues such as binding).
 
@@ -84,7 +76,4 @@ In the meantime, teams can use their robot code and manual logging or AdvantageS
 
 ## Identifying Brownouts
 
-.. figure:: images/identifying-brownouts.png
-   :alt:
-
-The easiest way to identify a brownout is by clicking on the CAN\\Power tab of the DS and checking the 12V fault count. Alternately, you can review the Driver Station Log after the fact using the Driver Station Log Viewer. The log will identify brownouts with a bright orange line, such as in the image above (note that these brownouts were induced with a benchtop supply and may not reflect the duration and behavior of brownouts on a typical FRC robot).
+The easiest way to identify a brownout is to review the Driver Station Log after the fact using the Driver Station Log Viewer.

@@ -71,7 +71,7 @@ Also if you squeeze the red and black wires together, sometimes you can catch th
   :alt: Tug test on the connectors at the bottom of the PDP.
   :width: 350
 
-The Weidmuller contacts for power, compressor output, roboRIO power connector, and radio power are important to verify by tugging on the connections as shown.  Make sure that none of the connections pull out.
+The Weidmuller contacts for power, compressor output, and radio power, as well as the Systemcore power connector, are important to verify by tugging on the connections as shown.  Make sure that none of the connections pull out.
 
 Look for possible or impending shorts with Weidmuller connections that are close to each other, and have too-long wire-lead lengths (wires that are stripped extra long).
 
@@ -93,13 +93,13 @@ Be sure to place the 20A fuse (yellow) on the left and the 10A fuse (red) on the
 
 If you can remove the blade fuses by hand then they are not in completely. Make sure that they are completely seated in the PDP so that they don't pop out during robot operation.
 
-## roboRIO swarf
+## Systemcore swarf
 
-Swarf is fine chips or filings of stone, metal, or other material produced by a machining operation. Often modifications must be made to a robot while the control system parts are in place. The circuit board for the roboRIO is conformally coated, but that doesn't absolutely guarantee that metal chips won't short out traces or components inside the case. In this case, you must exercise care in making sure that none of the chips end up in the roboRIO or any of the other components. In particular, the exposed 3 pin headers are a place where chips can enter the case. A quick sweep through each of the four sides with a flashlight is usually sufficient to find the really bad areas of infiltration.
+Swarf is fine chips or filings of stone, metal, or other material produced by a machining operation. Often modifications must be made to a robot while the control system parts are in place. Systemcore's ports are better protected against swarf than the roboRIO's were, but metal chips can still get inside and short out components. Exercise care in making sure that none of the chips end up in Systemcore or any of the other components. A quick sweep around each side with a flashlight is usually sufficient to find the really bad areas of infiltration.
 
 ## Ethernet Cable
 
-If the RIO to radio ethernet cable is missing the clip that locks the connector in, get another cable.  This is a common problem that will happen several times in every competition. Make sure that your cables are secure. The clip often breaks off, especially when pulling it through a tight path, it snags on something then breaks.
+If the Systemcore to radio ethernet cable is missing the clip that locks the connector in, get another cable.  This is a common problem that will happen several times in every competition. Make sure that your cables are secure. The clip often breaks off, especially when pulling it through a tight path, it snags on something then breaks.
 
 ## Loose Cables
 
