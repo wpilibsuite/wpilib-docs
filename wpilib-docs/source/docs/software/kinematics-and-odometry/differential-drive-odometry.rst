@@ -29,17 +29,15 @@ The optional argument is the starting pose of your robot on the field (as a ``Po
    // Creating my odometry object. Here,
    // our starting pose is 5 meters along the long end of the field and in the
    // center of the field along the short end, facing forward.
-   wpi::DifferentialDriveOdometry m_odometry{
+   wpi::math::DifferentialDriveOdometry m_odometry{
      m_gyro.GetRotation2d(),
-     units::meter_t{m_leftEncoder.GetDistance()},
-     units::meter_t{m_rightEncoder.GetDistance()},
+     wpi::units::meter_t{m_leftEncoder.GetDistance()},
+     wpi::units::meter_t{m_rightEncoder.GetDistance()},
      wpi::math::Pose2d{5_m, 13.5_m, 0_rad}};
    ```
 
    ```python
-   from wpimath.kinematics import DifferentialDriveOdometry
-   from wpimath.geometry import Pose2d
-   from wpimath.geometry import Rotation2d
+   from wpimath import DifferentialDriveOdometry, Pose2d, Rotation2d
    # Creating my odometry object. Here,
    # our starting pose is 5 meters along the long end of the field and in the
    # center of the field along the short end, facing forward.
@@ -74,8 +72,8 @@ The ``update`` method can be used to update the robot's position on the field. T
      wpi::math::Rotation2d gyroAngle = m_gyro.GetRotation2d();
      // Update the pose
      m_pose = m_odometry.Update(gyroAngle,
-       units::meter_t{m_leftEncoder.GetDistance()},
-       units::meter_t{m_rightEncoder.GetDistance()});
+       wpi::units::meter_t{m_leftEncoder.GetDistance()},
+       wpi::units::meter_t{m_rightEncoder.GetDistance()});
    }
    ```
 
@@ -90,10 +88,10 @@ The ``update`` method can be used to update the robot's position on the field. T
    ```
 
 ## Resetting the Robot Pose
-The robot pose can be reset via the ``resetPosition`` method. This method accepts four arguments: the current gyro angle, the left and right wheel positions, and the new field-relative pose.
+The robot pose can be reset via the ``resetPosition`` (Java) / ``reset_position`` (Python) / ``ResetPosition`` (C++) method. This method accepts four arguments: the current gyro angle, the left and right wheel positions, and the new field-relative pose.
 
 .. important:: If at any time, you decide to reset your gyroscope or encoders, the ``resetPosition`` method MUST be called with the new gyro angle and wheel distances.
 
 .. note:: A full example of a differential drive robot with odometry is available here: [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/DifferentialDriveBot) / [Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/differentialdrivebot) / [Python](https://github.com/robotpy/mostrobotpy/tree/main/examples/robot/DifferentialDriveBot)
 
-In addition, the ``GetPose`` (C++) / ``getPoseMeters`` (Java / Python) methods can be used to retrieve the current robot pose without an update.
+In addition, the ``getPose`` (Java) / ``get_pose`` (Python) / ``GetPose`` (C++) methods can be used to retrieve the current robot pose without an update.

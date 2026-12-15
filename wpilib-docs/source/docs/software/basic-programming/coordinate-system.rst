@@ -90,10 +90,10 @@ The code snippet below uses the ``DifferentialDrive`` and ``Joystick`` classes t
         self.myDrive.arcade_drive(-self.driveStick.get_y(), -self.driveStick.get_x())
     ```
 
-The code calls the ``DifferentialDrive.arcadeDrive(xSpeed, zRotation)`` method, with values it gets from the ``Joystick`` class:
+The code calls the ``DifferentialDrive.arcadeDrive(xVelocity, zRotation)`` method, with values it gets from the ``Joystick`` class:
 
-- The first argument is ``xSpeed``
-   - Robot: ``xSpeed`` is the speed along the robot's X axis, which is forward/backward.
+- The first argument is ``xVelocity``
+   - Robot: ``xVelocity`` is the velocity along the robot's X axis, which is forward/backward.
    - Joystick: The driver sets forward/backward speed by rotating the joystick along its Y axis, which is pushing the joystick forward/backward.
    - Code: Moving the joystick forward is negative Y rotation, whereas moving the robot forward is along the positive X axis. This means the joystick value needs to be inverted by placing a - (minus sign) in front of the value.
 
@@ -128,16 +128,16 @@ Mecanum drivetrains are holonomic, meaning they have the ability to move side-to
         self.robot_drive.drive_cartesian(-self.stick.get_y(), -self.stick.get_x(), -self.stick.get_z())
     ```
 
-The code calls the ``MecanumDrive.driveCartesian(xSpeed, ySpeed, zRotation)`` method, with values it gets from the ``Joystick`` class:
+The code calls the ``MecanumDrive.driveCartesian(xVelocity, yVelocity, zRotation)`` method, with values it gets from the ``Joystick`` class:
 
-- The first argument is ``xSpeed``
-   - Robot: ``xSpeed`` is the speed along the robot's X axis, which is forward/backward.
+- The first argument is ``xVelocity``
+   - Robot: ``xVelocity`` is the velocity along the robot's X axis, which is forward/backward.
    - Joystick: The driver sets forward/backward speed by rotating the joystick along its Y axis, which is pushing the joystick forward/backward.
    - Code: Moving the joystick forward is negative Y rotation, whereas robot forward is along the positive X axis. This means the joystick value needs to be inverted by placing a - (minus sign) in front of the value.
 
 
-- The second argument is ``ySpeed``
-   - Robot: ``ySpeed`` is the speed along the robot's Y axis, which is left/right.
+- The second argument is ``yVelocity``
+   - Robot: ``yVelocity`` is the velocity along the robot's Y axis, which is left/right.
    - Joystick: The driver sets left/right speed by rotating the joystick along its X axis, which is pushing the joystick left/right.
    - Code: Moving the joystick to the right is positive X rotation, whereas robot right is along the negative Y axis. This means the joystick value needs to be inverted by placing a - (minus sign) in front of the value.
 
@@ -159,7 +159,10 @@ Like mecanum drivetrains, swerve drivetrains are holonomic and have the ability 
 
    ```c++
    // Drive using the X, Y, and Z axes of the joystick.
-   wpi::math::ChassisVelocities velocities{-m_stick.GetY(), -m_stick.GetX(), -m_stick.GetZ()};
+   wpi::math::ChassisVelocities velocities{
+       wpi::units::meters_per_second_t{-m_stick.GetY()},
+       wpi::units::meters_per_second_t{-m_stick.GetX()},
+       wpi::units::radians_per_second_t{-m_stick.GetZ()}};
    ```
 
    ```python
@@ -167,7 +170,7 @@ Like mecanum drivetrains, swerve drivetrains are holonomic and have the ability 
    velocities = ChassisVelocities(-self.stick.get_y(), -self.stick.get_x(), -self.stick.get_z())
    ```
 
-The three arguments to the ``ChassisVelocities`` constructor are the same as ``driveCartesian`` in the mecanum section above; ``xSpeed``, ``ySpeed``, and ``zRotation``. See the description of the arguments, and their joystick input in the section above.
+The three arguments to the ``ChassisVelocities`` constructor are the same as ``driveCartesian`` in the mecanum section above; ``xVelocity``, ``yVelocity``, and ``zRotation``. See the description of the arguments, and their joystick input in the section above.
 
 ## Robot drive kinematics
 

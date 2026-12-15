@@ -44,37 +44,34 @@ The fourth optional argument is the starting pose of your robot on the field (as
 
    ```c++
    // Locations of the wheels relative to the robot center.
-   wpi::Translation2d m_frontLeftLocation{0.381_m, 0.381_m};
-   wpi::Translation2d m_frontRightLocation{0.381_m, -0.381_m};
-   wpi::Translation2d m_backLeftLocation{-0.381_m, 0.381_m};
-   wpi::Translation2d m_backRightLocation{-0.381_m, -0.381_m};
+   wpi::math::Translation2d m_frontLeftLocation{0.381_m, 0.381_m};
+   wpi::math::Translation2d m_frontRightLocation{0.381_m, -0.381_m};
+   wpi::math::Translation2d m_backLeftLocation{-0.381_m, 0.381_m};
+   wpi::math::Translation2d m_backRightLocation{-0.381_m, -0.381_m};
    // Creating my kinematics object using the wheel locations.
-   wpi::MecanumDriveKinematics m_kinematics{
+   wpi::math::MecanumDriveKinematics m_kinematics{
      m_frontLeftLocation, m_frontRightLocation,
      m_backLeftLocation, m_backRightLocation
    };
    // Creating my odometry object from the kinematics object. Here,
    // our starting pose is 5 meters along the long end of the field and in the
    // center of the field along the short end, facing forward.
-   wpi::MecanumDriveOdometry m_odometry{
+   wpi::math::MecanumDriveOdometry m_odometry{
      m_kinematics,
      m_gyro.GetRotation2d(),
-     wpi::MecanumDriveWheelPositions{
-       units::meter_t{m_frontLeftEncoder.GetDistance()},
-       units::meter_t{m_frontRightEncoder.GetDistance()},
-       units::meter_t{m_backLeftEncoder.GetDistance()},
-       units::meter_t{m_backRightEncoder.GetDistance()}
+     wpi::math::MecanumDriveWheelPositions{
+       wpi::units::meter_t{m_frontLeftEncoder.GetDistance()},
+       wpi::units::meter_t{m_frontRightEncoder.GetDistance()},
+       wpi::units::meter_t{m_backLeftEncoder.GetDistance()},
+       wpi::units::meter_t{m_backRightEncoder.GetDistance()}
      },
      wpi::math::Pose2d{5_m, 13.5_m, 0_rad}};
    ```
 
    ```python
-   from wpimath.geometry import Translation2d
-   from wpimath.kinematics import MecanumDriveKinematics
-   from wpimath.kinematics import MecanumDriveOdometry
-   from wpimath.kinematics import MecanumDriveWheelPositions
-   from wpimath.geometry import Pose2d
-   from wpimath.geometry import Rotation2d
+   from wpimath import (
+     MecanumDriveKinematics, MecanumDriveOdometry, MecanumDriveWheelPositions,
+     Pose2d, Rotation2d, Translation2d)
    # Locations of the wheels relative to the robot center.
    front_left_location = Translation2d(0.381, 0.381)
    front_right_location = Translation2d(0.381, -0.381)
@@ -120,11 +117,11 @@ The ``update`` method of the odometry class updates the robot position on the fi
    ```c++
    void Periodic() override {
      // Get my wheel positions
-     wpi::MecanumDriveWheelPositions wheelPositions{
-       units::meter_t{m_frontLeftEncoder.GetDistance()},
-       units::meter_t{m_frontRightEncoder.GetDistance()},
-       units::meter_t{m_backLeftEncoder.GetDistance()},
-       units::meter_t{m_backRightEncoder.GetDistance()}};
+     wpi::math::MecanumDriveWheelPositions wheelPositions{
+       wpi::units::meter_t{m_frontLeftEncoder.GetDistance()},
+       wpi::units::meter_t{m_frontRightEncoder.GetDistance()},
+       wpi::units::meter_t{m_backLeftEncoder.GetDistance()},
+       wpi::units::meter_t{m_backRightEncoder.GetDistance()}};
      // Get the rotation of the robot from the gyro.
      wpi::math::Rotation2d gyroAngle = m_gyro.GetRotation2d();
      // Update the pose
@@ -133,23 +130,23 @@ The ``update`` method of the odometry class updates the robot position on the fi
    ```
 
    ```python
-   from wpimath.kinematics import MecanumDriveWheelPositions
-      def periodic(self):
+   from wpimath import MecanumDriveWheelPositions
+   def periodic(self):
      # Get my wheel positions
      wheel_positions = MecanumDriveWheelPositions(
        self.front_left_encoder.get_distance(), self.front_right_encoder.get_distance(),
        self.back_left_encoder.get_distance(), self.back_right_encoder.get_distance())
      # Get the rotation of the robot from the gyro.
-     gyro_angle = gyro.get_rotation2d()
+     gyro_angle = self.gyro.get_rotation2d()
      # Update the pose
-     self.pose = odometry.update(gyro_angle, wheel_positions)
+     self.pose = self.odometry.update(gyro_angle, wheel_positions)
    ```
 
 ## Resetting the Robot Pose
-The robot pose can be reset via the ``resetPosition`` method. This method accepts three arguments: the current gyro angle, the current wheel positions, and the new field-relative pose.
+The robot pose can be reset via the ``resetPosition`` (Java) / ``reset_position`` (Python) / ``ResetPosition`` (C++) method. This method accepts three arguments: the current gyro angle, the current wheel positions, and the new field-relative pose.
 
 .. important:: If at any time, you decide to reset your gyroscope or encoders, the ``resetPosition`` method MUST be called with the new gyro angle and wheel positions.
 
 .. note:: A full example of a mecanum drive robot with odometry is available here: [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/MecanumBot) / [Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/mecanumbot) / [Python](https://github.com/robotpy/mostrobotpy/tree/main/examples/robot/MecanumBot)
 
-In addition, the ``GetPose`` (C++) / ``getPoseMeters`` (Java / Python) methods can be used to retrieve the current robot pose without an update.
+In addition, the ``getPose`` (Java) / ``get_pose`` (Python) / ``GetPose`` (C++) methods can be used to retrieve the current robot pose without an update.
