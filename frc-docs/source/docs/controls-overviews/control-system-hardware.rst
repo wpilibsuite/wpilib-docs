@@ -118,7 +118,9 @@ The [CTRE Power Distribution Panel Breakers](https://store.ctr-electronics.com/p
 
 ## Thrifty Breakers
 
-.. todo:: Add an image of the Thrifty Breakers.
+.. image:: images/control-system-hardware/thrifty-breaker.jpg
+  :alt: Thrifty Breaker
+  :width: 400
 
 The [Thrifty Breakers](https://www.thethriftybot.com/products/breakers) from The Thrifty Bot are ATO-sized circuit breakers that fit standard ATO channels and are compatible with all currently released power distribution devices. They come in 40A, 30A, 20A, and 10A variants.
 
@@ -263,7 +265,9 @@ The [Koors 40 Brushed DC Motor Controller](https://www.andymark.com/products/koo
 
 ### SPARK Lite Motor Controller
 
-.. todo:: Add an image of the SPARK Lite.
+.. image:: images/control-system-hardware/spark-lite.jpg
+  :alt: SPARK Lite Motor Controller
+  :width: 400
 
 The [SPARK Lite Motor Controller](https://www.revrobotics.com/rev-11-3350/) from REV Robotics is a low-cost motor controller designed to provide the essential features needed to drive high-powered motors. It can drive any standalone FRC brushless or brushed motor. Its 1/2in grid mounting holes make the compact controller compatible with many standard FRC building systems.
 
@@ -285,13 +289,17 @@ The Servo Power Module from Rev Robotics is capable of powering servos. The Serv
 
 ## goBILDA 6V Servo Power Injector
 
-.. todo:: Add an image of the goBILDA 6V Servo Power Injector.
+.. image:: images/control-system-hardware/gobilda-servo-power-injector.jpg
+  :alt: goBILDA 6V Servo Power Injector
+  :width: 300
 
 The [goBILDA 6V Servo Power Injector](https://www.gobilda.com/6v-servo-power-injector-6-channel-8-15v-input/) (PN: 3125-0001-0001) is capable of powering servos. It provides 6V power to 6 channels from an 8-15V input.
 
 ## Studica Servo Power Block
 
-.. todo:: Add an image of the Studica Servo Power Block.
+.. image:: images/control-system-hardware/studica-servo-power-block.jpg
+  :alt: Studica Servo Power Block
+  :width: 300
 
 The [Studica Servo Power Block](https://www.studica.com/servo-power-block) (PN: 75006) is capable of powering servos.
 
