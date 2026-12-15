@@ -2,7 +2,7 @@
 
 # Hardware APIs
 
-This section discusses the control of motors and pneumatics through motor controllers, solenoids, and pneumatics, and their interface with Java and C++ WPILib.
+This section discusses control of motors and pneumatics using motor controllers and solenoids, and their interface with Java and C++ WPILib.
 
 .. toctree::
    :maxdepth: 1
@@ -14,7 +14,7 @@ This section discusses the control of motors and pneumatics through motor contro
 
 ## Motor Controllers
 
-A motor controller is responsible on your robot for making motors move. For brushed DC motors such as the :term:`CIM` or 775, the motor controller regulates the voltage that the motor receives, much like a light bulb. For brushless motor controllers such as the Spark MAX, the controller regulates the power delivered to each "phase" of the motor.
+A motor controller is responsible for making motors move on your robot. For brushed DC motors such as the :term:`CIM` or 775, the motor controller regulates the voltage that the motor receives, much like a light bulb. For brushless motor controllers such as the Spark MAX, the controller regulates the power delivered to each "phase" of the motor.
 
 .. note:: Another name for a motor controller is a speed controller.
 

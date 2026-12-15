@@ -4,7 +4,7 @@
 Vision processing using libraries like OpenCV for recognizing field targets or game pieces can often be a CPU intensive process.
 Often the load isn't too significant and the processing can easily be handled by the roboRIO. In cases where there are more camera
 streams or the image processing is complex, it is desirable to off-load the roboRIO by putting the code and the camera connection
-on a different processor. There are a number of choices of processors that are popular in FRC\ |reg| such as the Raspberry PI, the
+on a different processor. There are a number of choices of processors that are popular in FRC\ |reg| such as the Raspberry Pi, the
 intel-based Kangaroo, the LimeLight for the ultimate in simplicity, or for more complex vision code a graphics accelerator such as
 one of the nVidia Jetson models.
 
@@ -12,14 +12,14 @@ one of the nVidia Jetson models.
 Generally the idea is to set up the coprocessor with the required software that generally includes:
 
 -   OpenCV - the open source computer vision library
--   :term:`NetworkTables` - to commute the results of the image processing to the roboRIO program
+-   :term:`NetworkTables` - to communicate the results of the image processing to the roboRIO program
 -   Camera server library - to handle the camera connections and publish streams that can be viewed on a dashboard
 -   The language library for whatever computer language is used for the vision program
 -   The actual vision program that does the object detection
 
 The coprocessor is connected to the roboRIO network by plugging it into the extra ethernet port on the network router or,
 for more connections, adding a small network switch to the robot. The cameras are plugged into the coprocessor, it acquires the
-images, processes them, and publishes the results, usually target location information, to NetworkTables so it is can be consumed
+images, processes them, and publishes the results, usually target location information, to NetworkTables so it can be consumed
 by the robot program for steering and aiming.
 
 .. image:: diagrams/vision-code-on-a-coprocessor.drawio.svg

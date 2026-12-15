@@ -70,7 +70,9 @@ Vertos Robotics                17
 SWYFT Robotics                 18
 Lumyn Labs                     19
 Brushland Labs                 20
-Reserved                       21-254
+Larkspur Industries            21
+Melonbotics                    22
+Reserved                       23-254
 Control System (Low Priority)  255
 ============================== ==========
 
@@ -156,20 +158,20 @@ below:
 Description
 ================= ==
 Disable	          0
-System Halt	      1
-System Reset      2
-Device Assign     3
-Device Query	  4
-Heartbeat         5
-Sync              6
-Update            7
-Firmware Version  8
-Enumerate         9
+System Reset      1
 System Resume     10
 ================= ==
 
 Devices should disable immediately when receiving the Disable message
 (arbID 0).  Implementation of other broadcast messages is optional.
+
+These packets are all 0 length packets.
+
+Only Disable is currently sent by Systemcore. The System Reset and System Resume messages are reserved for future use.
+
+These packets are forwarded over Motioncore to all Motioncore buses.
+
+This packet is always sent as a CAN 2.0 frame, it is never sent as an FD frame.
 
 ## Requirements for FIRST CAN Nodes
 For CAN Nodes to be accepted for use in the FIRST System, they must:
@@ -230,7 +232,7 @@ If the ``System watchdog`` flag is set, motor controllers are enabled. If 100 ms
 
 Note that all fields except ``Enabled``, ``Autonomous mode``, ``Test mode``, ``FTC Motor Override`` and ``System watchdog`` will contain invalid values until an arbitrary time after the Driver Station connects.
 
-The ``FTC Motor Override`` flag is set when the a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.
+The ``FTC Motor Override`` flag is set when a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.
 
 When the bus is configured for FD, this packet is sent as a CAN FD frame with the bit rate shift enabled. This allows devices to detect if the bus has been configured for FD, and that they can safely send FD frames. If the bus is not configured for FD, this packet is sent as a standard CAN frame. The content and arbitration ID does not change between the modes.
 

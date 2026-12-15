@@ -1,5 +1,5 @@
 # Trajectory Generation
-WPILib contains classes that help generating trajectories. A trajectory is a smooth curve, with velocities and accelerations at each point along the curve, connecting two endpoints on the field. Generation and following of trajectories is incredibly useful for performing autonomous tasks. Instead of a simple autonomous routine -- which involves moving forward, stopping, turning 90 degrees to the right, then moving forward -- using trajectories allows for motion along a smooth curve. This has the advantage of speeding up autonomous routines, creating more time for other tasks; and when implemented well, makes autonomous navigation more accurate and precise.
+WPILib contains classes that help with generating trajectories. A trajectory is a smooth curve, with velocities and accelerations at each point along the curve, connecting two endpoints on the field. Generation and following of trajectories is incredibly useful for performing autonomous tasks. Instead of a simple autonomous routine -- which involves moving forward, stopping, turning 90 degrees to the right, then moving forward -- using trajectories allows for motion along a smooth curve. This has the advantage of speeding up autonomous routines, creating more time for other tasks; and when implemented well, makes autonomous navigation more accurate and precise.
 
 This article goes over how to generate a trajectory. The next few articles in this series will go over how to actually follow the generated trajectory. There are a few things that your robot must have before you dive into the world of trajectories:
 
@@ -61,7 +61,7 @@ Here is an example of generating a trajectory using clamped cubic splines for th
          :language: python
          :lines: 5-20
 
-.. note:: The Java code utilizes the [Units](https://github.wpilib.org/allwpilib/docs/beta/java/org/wpilib/math/util/Units.html) utility, for easy unit conversions.
+.. note:: The Java code utilizes the [Units](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.math/org/wpilib/math/util/Units.html) utility, for easy unit conversions.
 
 .. note:: Generating a typical trajectory takes about 10 ms to 25 ms. This isn't long, but it's still highly recommended to generate all trajectories on startup in the ``Robot`` constructor.
 
@@ -104,18 +104,18 @@ Trajectories in Java can be combined into a single trajectory using the ``concat
    ```python
    from wpimath.geometry import Pose2d, Rotation2d, Translation2d
    from wpimath.trajectory import TrajectoryGenerator, TrajectoryConfig
-   trajectoryOne = TrajectoryGenerator.generateTrajectory(
-      Pose2d(0, 0, Rotation2d.fromDegrees(0)),
+   trajectory_one = TrajectoryGenerator.generate_trajectory(
+      Pose2d(0, 0, Rotation2d.from_degrees(0)),
       [Translation2d(1, 1), Translation2d(2, -1)],
-      Pose2d(3, 0, Rotation2d.fromDegrees(0)),
+      Pose2d(3, 0, Rotation2d.from_degrees(0)),
       TrajectoryConfig.fromFps(3.0, 3.0),
    )
-   trajectoryTwo = TrajectoryGenerator.generateTrajectory(
-      Pose2d(3, 0, Rotation2d.fromDegrees(0)),
+   trajectory_two = TrajectoryGenerator.generate_trajectory(
+      Pose2d(3, 0, Rotation2d.from_degrees(0)),
       [Translation2d(4, 4), Translation2d(6, 3)],
-      Pose2d(6, 0, Rotation2d.fromDegrees(0)),
+      Pose2d(6, 0, Rotation2d.from_degrees(0)),
       TrajectoryConfig.fromFps(3.0, 3.0),
    )
-      concatTraj = trajectoryOne + trajectoryTwo
+      concat_traj = trajectory_one + trajectory_two
    ```
 

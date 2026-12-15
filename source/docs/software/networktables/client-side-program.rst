@@ -2,7 +2,7 @@
 
 # Creating a Client-side Program
 
-If all you need to do is have your robot program communicate with a :term:`COTS` coprocessor or a dashboard running on the Driver Station laptop, then the previous examples of writing robot programs are sufficient. But if you would like to write some custom client code that would run on the drivers station or on a coprocessor then you need to know how to build :term:`NetworkTables` programs for those (non-roboRIO) platforms.
+If all you need to do is have your robot program communicate with a :term:`COTS` coprocessor or a dashboard running on the Driver Station laptop, then the previous examples of writing robot programs are sufficient. But if you would like to write some custom client code that would run on the driver station or on a coprocessor then you need to know how to build :term:`NetworkTables` programs for those (non-roboRIO) platforms.
 
 A basic client program looks like the following example.
 
@@ -144,17 +144,17 @@ A basic client program looks like the following example.
         import ntcore
         import time
         if __name__ == "__main__":
-            inst = ntcore.NetworkTableInstance.getDefault()
-            table = inst.getTable("datatable")
-            xSub = table.getDoubleTopic("x").subscribe(0)
-            ySub = table.getDoubleTopic("y").subscribe(0)
-            inst.startClient4("example client")
-            inst.setServerTeam(TEAM) # where TEAM=190, 294, etc, or use inst.setServer("hostname") or similar
+            inst = ntcore.NetworkTableInstance.get_default()
+            table = inst.get_table("datatable")
+            x_sub = table.get_double_topic("x").subscribe(0)
+            y_sub = table.get_double_topic("y").subscribe(0)
+            inst.start_client4("example client")
+            inst.set_server_team(TEAM) # where TEAM=190, 294, etc, or use inst.set_server("hostname") or similar
             inst.startDSClient() # recommended if running on DS computer; this gets the robot IP from the DS
             while True:
                 time.sleep(1)
-                x = xSub.get()
-                y = ySub.get()
+                x = x_sub.get()
+                y = y_sub.get()
                 print(f"X: {x} Y: {y}")
         ```
 
@@ -166,7 +166,7 @@ Then this sample program simply loops once a second and gets the values for x an
 
 ### Building using Gradle
 
-Example build.gradle files are provided in the [StandaloneAppSamples Repository](https://github.com/wpilibsuite/StandaloneAppSamples) Update the GradleRIO version to correspond to the desired WPILib version.
+Example build.gradle files are provided in the [StandaloneAppSamples Repository](https://github.com/wpilibsuite/StandaloneAppSamples). Update the GradleRIO version to correspond to the desired WPILib version.
 
 .. tab-set::
 

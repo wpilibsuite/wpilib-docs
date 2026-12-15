@@ -44,7 +44,7 @@ CTR Electronics (CTRE) offers several CAN peripherals with external libraries. G
 - **Pigeon 2.0**
     - API Documentation (v6: [Java](https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/Pigeon2.html), [C++](https://api.ctr-electronics.com/phoenix6/stable/cpp/namespacectre_1_1phoenix_1_1platform.html#ad0cac06e0817cbcfe20851a8619a19a8a7bd5c8d59e1daa07d31aa1d7116c5c64))
     - [Hardware User's Manual](https://ctre.download/files/user-manual/Pigeon2%20User's%20Guide.pdf)
-    - [Software Documentation6](https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/pigeon2/index.html)
+    - [Software Documentation](https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/pigeon2/index.html)
 
 - **Pigeon IMU**
     - API Documentation ([Java](https://api.ctr-electronics.com/phoenix/stable/java/com/ctre/phoenix/sensors/WPI_PigeonIMU.html), [C++](https://api.ctr-electronics.com/phoenix/stable/cpp/classctre_1_1phoenix_1_1sensors_1_1_w_p_i___pigeon_i_m_u.html))

@@ -19,7 +19,8 @@ import sys
 import os
 
 sys.path.append(os.path.abspath("."))
-sys.path.append(os.path.abspath("./frc-docs/source"))
+# Translations builds exec this conf from the repo root with the docs submodule checked out.
+sys.path.append(os.path.abspath("./wpilib-docs/source"))
 
 # -- Project information -----------------------------------------------------
 
@@ -42,9 +43,9 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinxcontrib.rsvgconverter",
     "sphinxcontrib.video",
+    "sphinxcontrib.youtube",
     "sphinxext.delta",
     "sphinxext.opengraph",
-    "sphinxext.photofinish",
     "sphinxext.rediraffe",
     "sphinxext.remoteliteralinclude",
     "sphinxext.toptranslators",
@@ -61,7 +62,6 @@ extensions = [
 ]
 
 local_extensions = [
-    "_extensions.rtd_patch",
     "_extensions.localization",
     "_extensions.controls_js_sim",
     "_extensions.wpilib_release",
@@ -71,6 +71,9 @@ local_extensions = [
 
 if os.getenv("READTHEDOCS") == "True":
     extensions.append("sphinx_build_compatibility.extension")
+
+if os.getenv("PHOTOFINISH_DISABLED") != "True":
+    extensions.append("sphinxext.photofinish")
 
 extensions += local_extensions
 
@@ -83,7 +86,7 @@ versionwarning_messages = {
     #    </script>
     #    """,
     "latest": """
-        The documentation you are currently viewing is for the SystemCore Alpha Test.
+        The documentation you are currently viewing is for the Systemcore Alpha Test.
         Please see the <a href="https://docs.wpilib.org" id="versionwarning_href">stable</a> version for the current release of WPILib.
         <script>
             document.getElementById("versionwarning_href").setAttribute("href", location.href.replace("/latest/", "/stable/"))
@@ -185,6 +188,7 @@ linkcheck_ignore = [
 linkcheck_anchors_ignore_for_url = [
     r".*github.com.*",
     r".*ni.com/en/support/downloads/drivers/download.frc-game-tools.html.*",
+    r".*developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy.*",
 ]
 
 # Sets linkcheck timeout in seconds
@@ -390,9 +394,8 @@ def new_send(self, data):
 http.client.HTTPConnection.send = new_send
 
 intersphinx_mapping = {
-    "robotpy": ("https://robotpy.readthedocs.io/projects/robotpy/en/stable/", None),
-    "commands2": (
-        "https://robotpy.readthedocs.io/projects/commands-v2/en/stable/",
+    "robotpy": (
+        "https://robotpy.readthedocs.io/projects/robotpy/en/2027.0.0a8/",
         None,
     ),
 }

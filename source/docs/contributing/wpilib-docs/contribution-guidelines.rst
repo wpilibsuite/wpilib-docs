@@ -2,7 +2,7 @@
 
 # Contribution Guidelines
 
-Welcome to the contribution guidelines for the wpilib-docs project. If you are unfamiliar to writing in the reStructuredText format, please read up on it [here](https://sphinx-tutorial.readthedocs.io/cheatsheet/).
+Welcome to the contribution guidelines for the wpilib-docs project. If you are unfamiliar with writing in the reStructuredText format, please read up on it [here](https://sphinx-tutorial.readthedocs.io/cheatsheet/).
 
 .. important:: *FIRST*\ |reg| retains all rights to documentation and images provided. Credit for articles/updates will be in the [GitHub commit history.](https://github.com/wpilibsuite/wpilib-docs/graphs/commit-activity)
 
@@ -12,7 +12,7 @@ The WPILib Mission is to enable *FIRST* teams to focus on writing game-specific 
 
 These docs serve to provide a learning ground for all *FIRST* teams. Contributions to the project must follow these core principles.
 
-- Community-led documentation. Documentation sources are hosted publicly and the community are able to make contributions
+- Community-led documentation. Documentation sources are hosted publicly and the community is able to make contributions
 - Structured, well-formatted, clean documentation. Documentation should be clean and easy to read, from both a source and release standpoint
 - Relevant. Documentation should be focused on WPILib, FRC\ |reg| or FTC\ |reg|.
 
@@ -49,7 +49,7 @@ Thanks for contributing to the [wpilib-docs](https://github.com/wpilibsuite/wpil
 
 ### Where to place articles?
 
-The location for new articles can be a pretty opinionated subject. Standalone articles that fall well into an already subject category should be placed into mentioned subject category (documentation on something about simulation should be placed into the simulation section). However, things can get pretty complicated when an article combines or references two separate existing sections. In this situation, we advise the author to open an issue on the repository to get discussion going before opening the PR.
+The location for new articles can be a pretty opinionated subject. Standalone articles that fit clearly into an existing subject category should be placed in that category (for example, documentation on simulation belongs in the simulation section). However, things can get pretty complicated when an article combines or references two separate existing sections. In this situation, we advise the author to open an issue on the repository to get discussion going before opening the PR.
 
 .. note:: All new articles will undergo a review process before being merged into the repository. This review process will be done by members of the WPILib team. New Articles must be on official *FIRST* supported Software and Hardware. Documentation on unofficial libraries or sensors *will not* be accepted. This process may take some time to review, please be patient.
 

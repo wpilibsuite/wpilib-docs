@@ -109,6 +109,6 @@ If the Romi has the correct bridge settings and you are unable to access it, we 
 - Ethernet into the Romi
 - Reimage the Romi
 
-Some restricted networks can interfere with the hostname of the Romi resolving, you can workaround this by using [Angry IP Scanner](https://angryip.org/) to find the IP address.
+Some restricted networks can interfere with the hostname of the Romi resolving, you can work around this by using [Angry IP Scanner](https://angryip.org/) to find the IP address.
 
 .. warning:: Angry IP Scanner is flagged by some antivirus as spyware as it pings devices on your network! It is a safe application!

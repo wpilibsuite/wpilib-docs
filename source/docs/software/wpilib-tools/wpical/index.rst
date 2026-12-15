@@ -96,7 +96,7 @@ Then:
 .. warning:: CalibDB calibrations have been known to fail when bad snapshots are taken. If your calibration data looks suspect, repeat calibration process again.
 
 #### Custom JSON
-There are a three things each calibration JSON needs:
+There are three things each calibration JSON needs:
 
 * ``avg_reprojection_error``
 * ``camera_matrix``
@@ -145,7 +145,7 @@ After calibrating the camera, you can use the camera model to find the relative 
     :alt: WPIcal image with the calibrate!!! button highlighted.
 
 ### Field Video Tips
-In order to get a good field calibration, it is important use follow these tips:
+In order to get a good field calibration, it is important to follow these tips:
 
 * Make sure to use the same camera as was used in the camera calibration.
 
@@ -161,7 +161,7 @@ In order to get a good field calibration, it is important use follow these tips:
 
 
 ### Upload Ideal Field Map
-WPIcal uses an "ideal" field map JSON as an initial guess point for the optimization. It is recommended to upload the json file included with WPILib, which can be found here: `Field JSON <https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-6/apriltag/src/main/native/resources/org/wpilib/vision/apriltag>`_. If using a custom map, it must follow these rules:
+WPIcal uses an "ideal" field map JSON as an initial guess point for the optimization. It is recommended to upload the json file included with WPILib, which can be found here: `Field JSON <https://github.com/wpilibsuite/allwpilib/tree/main/fields/src/main/native/resources/org/wpilib/fields>`_. If using a custom map, it must follow these rules:
 
 * Translation components (in meters) are measured relative to the blue alliance origin.
 * Rotations are represented as Quaternions.

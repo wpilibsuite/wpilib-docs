@@ -133,15 +133,15 @@ By default, the cscore library is pretty aggressive in turning off cameras not i
         def __init__(self):
             super().__init__()
             self.joy1 = wpilib.Joystick(0)
-            self.cameraSelection = NetworkTableInstance.getDefault().getTable("").getEntry("CameraSelection")
+            self.cameraSelection = NetworkTableInstance.get_default().get_table("").get_entry("CameraSelection")
             wpilib.CameraServer.launch("vision.py:main")
-        def teleopPeriodic(self):
-            if self.joy1.getTriggerPressed():
+        def teleop_periodic(self):
+            if self.joy1.get_trigger_pressed():
                 print("Setting camera 2")
-                self.cameraSelection.setString("USB Camera 1")
-            elif self.joy1.getTriggerReleased():
+                self.cameraSelection.set_string("USB Camera 1")
+            elif self.joy1.get_trigger_released():
                 print("Setting camera 1")
-                self.cameraSelection.setString("USB Camera 0")
+                self.cameraSelection.set_string("USB Camera 0")
     ```
 
     ``vision.py`` contents:
@@ -149,12 +149,12 @@ By default, the cscore library is pretty aggressive in turning off cameras not i
     ```python
     from cscore import CameraServer, VideoSource
         def main():
-        CameraServer.enableLogging()
-        camera1 = CameraServer.startAutomaticCapture(0)
-        camera2 = CameraServer.startAutomaticCapture(1)
+        CameraServer.enable_logging()
+        camera1 = CameraServer.start_automatic_capture(0)
+        camera2 = CameraServer.start_automatic_capture(1)
         camera1.setConnectionStrategy(VideoSource.ConnectionStrategy.kConnectionKeepOpen)
         camera2.setConnectionStrategy(VideoSource.ConnectionStrategy.kConnectionKeepOpen)
-            CameraServer.waitForever()
+            CameraServer.wait_forever()
     ```
 
     ``pyproject.toml`` contents (this only shows the portions you need to update):
@@ -162,8 +162,8 @@ By default, the cscore library is pretty aggressive in turning off cameras not i
     ```toml
     [tool.robotpy]
     ...
-    # Add cscore to the robotpy-extras list
-    robotpy_extras = ["cscore"]
+    # Add cscore to the components list
+    components = ["cscore"]
     ```
 
 .. note::
@@ -177,4 +177,4 @@ By default, the cscore library is pretty aggressive in turning off cameras not i
     (VIDIOC_STREAMON: No space left on device)
     ```
 
-    If you're using Option 3 it will give you this error during the ``Robot`` constructor. Thus you should just try your desired resolution and adjusting as necessary until you both don't get that error and don't exceed the radio bandwidth limitations.
+    If you're using Option 3 it will give you this error during the ``Robot`` constructor. Thus you should just try your desired resolution and adjust as necessary until you both don't get that error and don't exceed the radio bandwidth limitations.

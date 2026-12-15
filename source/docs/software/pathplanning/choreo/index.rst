@@ -7,7 +7,7 @@ Choreo is a tool for calculating time optimal autonomous trajectories. This allo
 
 .. note:: Detailed documentation for Choreo can be found [here](https://choreo.autos/).
 
-The capabilities of Choreo include
+The capabilities of Choreo include:
 
 - creating trajectories with a variety of different constraints
 - scheduling commands at different events on your path

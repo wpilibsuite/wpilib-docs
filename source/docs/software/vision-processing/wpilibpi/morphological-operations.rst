@@ -38,7 +38,7 @@ During erosion, if the superimposed kernel's pixels are not contained completely
 
 ## Dilation
 
-Dilation is opposite of erosion. Instead of taking away from the borders, it adds to them. This process can remove small holes inside a larger region.
+Dilation is the opposite of erosion. Instead of taking away from the borders, it adds to them. This process can remove small holes inside a larger region.
 
 .. tab-set-code::
 

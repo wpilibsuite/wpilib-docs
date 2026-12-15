@@ -18,7 +18,7 @@ The rPI is normally set to Read-Only which means that the file system cannot be 
 without first shutting down the rPi the file system isn't corrupted. When settings are changed (following sections), the new
 settings cannot be saved while the rPI file system is  set as Read-Only. Buttons are provided that allow the file system to be
 changed from Read-Only to Writable and back whenever changes are made. If the other buttons that change information stored on the
-rPI cannot be press, check the Read-Only status of the system.
+rPI cannot be pressed, check the Read-Only status of the system.
 
 ### Status of the network connection to the rPI
 
@@ -31,7 +31,7 @@ Connected to Disconnected if there is no longer a network connection to the rPi.
 
 .. figure:: images/the-raspberry-pi-frc-console/system-status.png
 
-The system status shows what the CPU on the rPI is doing at any time. There are two columns of status values, on being a 1 second
+The system status shows what the CPU on the rPI is doing at any time. There are two columns of status values, one being a 1 second
 average and the other a 5 second average. Shown is:
 
 -   Free and available RAM on the PI
@@ -45,7 +45,7 @@ average and the other a 5 second average. Shown is:
 
 Allows monitoring of the task which is running the camera code in the rPI, either one of the default programs or your own
 program in Java, C++, or Python. You can also enable and view the console output to see messages coming from the background
-camera service. In this case there are number of messages about being unable to connect to :term:`NetworkTables` (NT: connect())
+camera service. In this case there are a number of messages about being unable to connect to :term:`NetworkTables` (NT: connect())
 because in this example the rPI is simply connected to a laptop with no NetworkTables server running (usually the roboRIO.)
 
 ## Network Settings
@@ -54,7 +54,7 @@ The rPI network settings have options to connect to the PI:
 
 -   :term:`DHCP` - the default name resolution usually used by the roboRIO. The default name is wpilibpi.local.
 -   Static - where a fixed IP address, network mask, and router settings are filled in explicitly
--   DHCP with Static Fallback - DHCP with Static Fallback - the PI will try to get an IP address via DHCP, but if it can't find a
+-   DHCP with Static Fallback - the PI will try to get an IP address via DHCP, but if it can't find a
     DHCP server, it will use the provided static IP address and parameters
 
 .. figure:: images/the-raspberry-pi-frc-console/network-settings.png

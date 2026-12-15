@@ -18,7 +18,7 @@ Bring up the Visual Studio Code command palette with :kbd:`Ctrl+Shift+P`, and ty
 
 .. image:: /docs/software/vscode-overview/images/creating-robot-program/create-new-project.png
 
-This will bring up the "New Project Creator Window". From here, click on "Select a project type (Example or Template), and pick "Example" from the prompt that appears:
+This will bring up the "New Project Creator Window". From here, click on "Select a project type (Example or Template)", and pick "Example" from the prompt that appears:
 
 .. image:: images/programming-romi/vscode-select-example.png
 
@@ -40,9 +40,9 @@ One aspect where a Romi project differs from a regular FRC or FTC robot project 
 
 To run a Romi program, first, ensure that your Romi is powered on. Next, connect to the ``WPILibPi-<number>`` WiFi network broadcast by the Romi. If you changed the Romi network settings (for example, to connect it to your own WiFi network) you may change the IP address that your program uses to connect to the Romi. To do this, open the ``build.gradle`` file and update the ``wpi.sim.envVar`` line to the appropriate IP address.
 
-.. rli:: https://raw.githubusercontent.com/wpilibsuite/vscode-wpilib/v2027.0.0-alpha-6/vscode-wpilib/resources/gradle/javaromi/build.gradle
+.. rli:: https://raw.githubusercontent.com/wpilibsuite/vscode-wpilib/v2027.0.0-alpha-8/vscode-wpilib/resources/gradle/javaromi/build.gradle
    :language: groovy
-   :lines: 44-47
+   :lines: 45-48
    :lineno-match:
    :emphasize-lines: 2
 
