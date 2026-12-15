@@ -6,7 +6,7 @@ In the past, this hasn't really been used, but a change in the runtime in 2024 a
 
 Most JDKs ship with an MSVC runtime, and many of them are old. Additionally, many of them don't actually include the full runtime. Both of these are a problem, as all the JNI libraries loaded by WPILib both use a lot of the runtime, and are compiled against basically the newest runtime.
 
-For the JDK shipped with WPILib, the newest runtime is installed to ensure this issue isn't run into. But other JDKs will fail. So in 2025, much more important than prior years, the WPILib JDK needs to be used.
+For the JDK shipped with WPILib, the newest runtime is installed to ensure this issue isn't run into. But other JDKs will fail. So since 2025, much more important than prior years, the WPILib JDK needs to be used.
 
 The following error will be seen if a JDK with an incompatible MSVC runtime is used. This only affects Windows users.
 
@@ -14,14 +14,14 @@ The following error will be seen if a JDK with an incompatible MSVC runtime is u
 > Task :simulateJavaRelease FAILED
 If you receive errors loading the JNI dependencies, make sure you have the latest Visual Studio C++ Redstributable installed.
 That can be found at https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads
-Exception in thread "main" edu.wpi.first.util.MsvcRuntimeException: Invalid MSVC Runtime Detected.
+Exception in thread "main" org.wpilib.util.runtime.MsvcRuntimeException: Invalid MSVC Runtime Detected.
 Expected at least 14.40, but found 14.29
 JVM Location: C:\Program Files\Amazon Corretto\jdk21.0.5_11\bin\java.exe
 Runtime DLL Location: C:\Program Files\Amazon Corretto\jdk21.0.5_11\bin\msvcp140.dll
 See https://wpilib.org/jvmruntime for more information
 
-        at edu.wpi.first.util.WPIUtilJNI.checkMsvcRuntime(Native Method)
-        at edu.wpi.first.wpilibj.RobotBase.startRobot(RobotBase.java:470)
+        at org.wpilib.util.WPIUtilJNI.checkMsvcRuntime(Native Method)
+        at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:558)
         at frc.robot.Main.main(Main.java:23)
 
 FAILURE: Build failed with an exception.

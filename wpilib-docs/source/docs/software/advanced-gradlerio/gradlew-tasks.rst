@@ -4,7 +4,7 @@ This article aims to highlight the gradle commands supported by the WPILib team 
 
 ## Build tasks
 
-``./gradlew build`` - Assembles and tests this project. Useful for prebuilding your project without deploying to the roboRIO.
+``./gradlew build`` - Assembles and tests this project. Useful for prebuilding your project without deploying to Systemcore.
 
 ``./gradlew clean`` - Deletes the build directory.
 
@@ -17,9 +17,9 @@ This article aims to highlight the gradle commands supported by the WPILib team 
 
 ## DeployUtils tasks
 
-``./gradlew deploy`` - Deploy all artifacts on all targets. This will deploy your robot project to the available targets (IE, roboRIO).
+``./gradlew deploy`` - Deploy all artifacts on all targets. This will deploy your robot project to the available targets (IE, Systemcore).
 
-``./gradlew discoverRoborio`` - Determine the address(es) of target roboRIO. This will print out the IP address of a connected roboRIO.
+``./gradlew discoverSystemcore`` - Determine the address(es) of target Systemcore. This will print out the IP address of a connected Systemcore.
 
 ## GradleRIO tasks
 

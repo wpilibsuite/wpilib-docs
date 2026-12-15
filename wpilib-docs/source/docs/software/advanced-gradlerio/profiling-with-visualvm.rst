@@ -42,7 +42,7 @@ We are adding a few arguments here. In order:
 * Disable SSL authentication being required
 * Set the hostname to the Systemcore's team number. Be sure to replace this. (:ref:`TE.AM IP Notation <docs/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`)
 
-.. important:: The hostname when connected via USB-B should be ``172.22.11.2``.
+.. important:: The hostname when connected via USB should be ``172.26.0.1`` on Windows or ``172.27.0.1`` on Linux and macOS.
 
 ## Running VisualVM
 
@@ -50,7 +50,7 @@ Launching VisualVM is done via the commandline with a few parameters. First, we 
 
 ```bash
 cd "C:\Users\Public\wpilib\visualvm_2110\bin"
-./visualvm --jdkhome "C:\Users\Public\wpilib\2025\jdk"
+./visualvm --jdkhome "C:\Users\Public\wpilib\2027\jdk"
 ```
 
 .. important:: The exact path ``visualvm_2110`` may vary and depends on the version of VisualVM downloaded.
@@ -91,7 +91,7 @@ public static void totallyNotSlowFunction() {
 }
 ```
 
-In this code snippet, we can identify 2 major causes of concern. A long running ``for`` loop blocks the rest of the robot program from running. Additionally, ``System.out.println()`` calls on the roboRIO are typically quite expensive. We found this information by profiling the Java application on the roboRIO!
+In this code snippet, we can identify 2 major causes of concern. A long running ``for`` loop blocks the rest of the robot program from running. Additionally, ``System.out.println()`` calls on the robot are typically quite expensive. We found this information by profiling the Java application on the robot!
 
 ## Creating a Heap Dump
 

@@ -86,7 +86,7 @@ jobs:
 
 Each Action workflow is made of one or more jobs that run either sequentially (one after another) or in parallel (at the same time). In our workflow, there is only one "build" job.
 
-We specify that we want the job to run on an Ubuntu virtual machine and in a virtualized [Docker container ](https://www.docker.com/resources/what-container) that contains the JDK, C++ compiler and roboRIO toolchains.
+We specify that we want the job to run on an Ubuntu virtual machine and in a virtualized [Docker container ](https://www.docker.com/resources/what-container) that contains the JDK, C++ compiler and Systemcore toolchains.
 
 ```yaml
 # Steps represent a sequence of tasks that will be executed as part of the job

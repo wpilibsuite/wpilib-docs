@@ -32,7 +32,7 @@ Now you run a build and ensure the dependencies are downloaded. Intellisense may
 
 ## C++
 
-Adding C++ dependencies to your robot project is non-trivial due to needing to compile for the roboRIO. You have a couple of options.
+Adding C++ dependencies to your robot project is non-trivial due to needing to compile for Systemcore. You have a couple of options.
 
 1. Copy the source code of the wanted library into your robot project.
 2. Use the [vendordep template](https://github.com/wpilibsuite/vendor-template) as an example and create a vendordep.
