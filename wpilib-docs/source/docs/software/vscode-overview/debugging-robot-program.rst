@@ -13,7 +13,7 @@ A debugger is a tool used to control program flow and monitor variables in order
 .. image:: images/debugging-robot-program/start-debugging.png
     :alt: Running the debugger via the Command Palette.
 
-Press :kbd:`Ctrl+Shift+P` and type ``WPILib`` or click on the :guilabel:`WPILib Menu Item` to open the Command palette with WPILib pre-populated. Type Debug and select the Debug Robot Code menu item to start debugging. The code will download to the roboRIO and begin debugging.
+Press :kbd:`Ctrl+Shift+P` and type ``WPILib`` or click on the :guilabel:`WPILib Menu Item` to open the Command palette with WPILib pre-populated. Type Debug and select the Debug Robot Code menu item to start debugging. The code will download to Systemcore and begin debugging.
 
 ## Breakpoints
 
