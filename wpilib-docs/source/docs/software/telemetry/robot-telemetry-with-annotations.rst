@@ -49,8 +49,8 @@ Currently, annotation logging supports the following data types:
 * Any ``org.wpilib.units.Measure`` (logged as a double in terms of the base unit)
 * ``byte[]``, ``int[]``, ``long[]``, ``float[]``, ``double[]``, and ``boolean[]`` primitive arrays
 * ``String[]`` arrays
-* Arrays of anything that inherits from ``StructSerializable``, such as ``Rotation2d[]`` or ``SwerveModuleState[]``
-* Java collections, like ``List`` and ``Set``, of ``String`` or ``StructSerializable`` objects, such as ``Set<String>`` or ``List<SwerveModuleState>``
+* Arrays of anything that inherits from ``StructSerializable``, such as ``Rotation2d[]`` or ``SwerveModuleVelocity[]``
+* Java collections, like ``List`` and ``Set``, of ``String`` or ``StructSerializable`` objects, such as ``Set<String>`` or ``List<SwerveModuleVelocity>``
 * Any ``TelemetryLoggable`` object, like a ``DigitalInput`` or ``Mechanism2d``
 * Any ``BooleanSupplier``, ``IntSupplier``, ``LongSupplier``, or ``DoubleSupplier`` (note: this includes command triggers!)
 

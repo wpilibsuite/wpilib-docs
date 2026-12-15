@@ -35,7 +35,7 @@ The constructor for the ``ChassisVelocities`` object is very straightforward, ac
    // per second to the right, and rotating at half a rotation per
    // second counterclockwise.
    wpi::math::ChassisVelocities velocities{3.0_mps, -2.0_mps,
-     units::radians_per_second_t(std::numbers::pi)};
+     wpi::units::radians_per_second_t(std::numbers::pi)};
    ```
 
    ```python
@@ -48,7 +48,7 @@ The constructor for the ``ChassisVelocities`` object is very straightforward, ac
       ```
 
 ## Creating a Robot-Relative ChassisVelocities Object from Field-Relative Velocities
-The ``toRobotRelative`` (Java / Python) / ``ToRobotRelative`` (C++) method can be used to generate a robot-relative ``ChassisVelocities`` object from a field-relative ``ChassisVelocities`` object. This method accepts the robot angle and creates a new Robot-Relative ``ChassisVelocities`` object. This is useful for implementing field-oriented controls for a swerve or mecanum drive robot.
+The ``toRobotRelative`` (Java) / ``to_robot_relative`` (Python) / ``ToRobotRelative`` (C++) method can be used to generate a robot-relative ``ChassisVelocities`` object from a field-relative ``ChassisVelocities`` object. This method accepts the robot angle and creates a new Robot-Relative ``ChassisVelocities`` object. This is useful for implementing field-oriented controls for a swerve or mecanum drive robot.
 
 .. tab-set-code::
 
@@ -69,8 +69,8 @@ The ``toRobotRelative`` (Java / Python) / ``ToRobotRelative`` (C++) method can b
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
    wpi::math::ChassisVelocities velocities{2_mps, 2_mps,
-    units::radians_per_second_t(std::numbers::pi / 2.0)};
-   velocities = wpi::ChassisVelocities::ToRobotRelative(Rotation2d(45_deg));
+    wpi::units::radians_per_second_t(std::numbers::pi / 2.0)};
+   velocities = velocities.ToRobotRelative(wpi::math::Rotation2d{45_deg});
    ```
 
    ```python
@@ -82,7 +82,7 @@ The ``toRobotRelative`` (Java / Python) / ``ToRobotRelative`` (C++) method can b
    # is a quarter of a rotation per second counterclockwise. The current
    # robot angle is 45 degrees.
    velocities = ChassisVelocities(2.0, 2.0, math.pi / 2.0)
-   velocities = velocities.toRobotRelative(Rotation2d.fromDegrees(45.0))
+   velocities = velocities.to_robot_relative(Rotation2d.from_degrees(45.0))
    ```
 
 .. note:: The angular velocity is not explicitly stated to be "relative to the field" because the angular velocity is the same as measured from a field perspective or a robot perspective.

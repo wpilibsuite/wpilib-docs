@@ -148,26 +148,26 @@ The code calls the ``MecanumDrive.driveCartesian(xSpeed, ySpeed, zRotation)`` me
 
 ### Swerve drivetrain example
 
-Like mecanum drivetrains, swerve drivetrains are holonomic and have the ability to move side-to-side. Joystick control can be handled the same way for all holonomic drivetrains, but WPILib doesn't have a built-in robot drive class for swerve. Swerve coding is described in other sections of this documentation, but an example of using joystick input to set ``ChassisSpeeds`` values is included below. Consider the same common arcade drive scheme described in the mecanum section above. The scheme uses a single joystick where the driver pushes the joystick forward/backward for forward/backward robot movement, pushes the joystick left/right to move side-to-side, and twists the joystick to rotate the robot.
+Like mecanum drivetrains, swerve drivetrains are holonomic and have the ability to move side-to-side. Joystick control can be handled the same way for all holonomic drivetrains, but WPILib doesn't have a built-in robot drive class for swerve. Swerve coding is described in other sections of this documentation, but an example of using joystick input to set ``ChassisVelocities`` values is included below. Consider the same common arcade drive scheme described in the mecanum section above. The scheme uses a single joystick where the driver pushes the joystick forward/backward for forward/backward robot movement, pushes the joystick left/right to move side-to-side, and twists the joystick to rotate the robot.
 
 .. tab-set-code::
 
    ```java
    // Drive using the X, Y, and Z axes of the joystick.
-   var speeds = new ChassisSpeeds(-m_stick.getY(), -m_stick.getX(), -m_stick.getZ());
+   var velocities = new ChassisVelocities(-m_stick.getY(), -m_stick.getX(), -m_stick.getZ());
    ```
 
    ```c++
    // Drive using the X, Y, and Z axes of the joystick.
-   wpi::ChassisSpeeds speeds{-m_stick.GetY(), -m_stick.GetX(), -m_stick.GetZ()};
+   wpi::math::ChassisVelocities velocities{-m_stick.GetY(), -m_stick.GetX(), -m_stick.GetZ()};
    ```
 
    ```python
    # Drive using the X, Y, and Z axes of the joystick.
-   speeds = ChassisSpeeds(-self.stick.get_y(), -self.stick.get_x(), -self.stick.get_z())
+   velocities = ChassisVelocities(-self.stick.get_y(), -self.stick.get_x(), -self.stick.get_z())
    ```
 
-The three arguments to the ``ChassisSpeeds`` constructor are the same as ``driveCartesian`` in the mecanum section above; ``xSpeed``, ``ySpeed``, and ``zRotation``. See the description of the arguments, and their joystick input in the section above.
+The three arguments to the ``ChassisVelocities`` constructor are the same as ``driveCartesian`` in the mecanum section above; ``xSpeed``, ``ySpeed``, and ``zRotation``. See the description of the arguments, and their joystick input in the section above.
 
 ## Robot drive kinematics
 
