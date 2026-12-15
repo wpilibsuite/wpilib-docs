@@ -35,7 +35,7 @@ You first create an ``AddressableLED`` object that takes the SMART I/O port as a
 
 .. warning:: It is important to note that setting the length of the LED header is an expensive task and it's **not** recommended to run this periodically.
 
-After the length of the strip has been set, you'll have to create an ``AddressableLEDBuffer`` object that takes the number of LEDs as an input. You'll then call ``myAddressableLed.setData(myAddressableLEDBuffer)`` to set the led output data. Finally, you can call ``myAddressableLed.start()`` to write the output continuously. Below is a full example of the initialization process.
+After the length of the strip has been set, you'll have to create an ``AddressableLEDBuffer`` object that takes the number of LEDs as an input. You'll then call ``myAddressableLed.setData(myAddressableLEDBuffer)`` to set the LED output data. The LEDs keep displaying the last data that was set, so calling ``setData()`` once is enough for a static display. To change what is displayed, call ``setData()`` again each time the buffer changes, typically in a periodic method. Below is a full example of the initialization process.
 
 .. note:: C++ does not have an AddressableLEDBuffer, and instead uses an Array.
 
@@ -228,7 +228,6 @@ Use commands. The command framework is specifically built for managing when acti
           m_led = new AddressableLED(kPort);
           m_buffer = new AddressableLEDBuffer(kLength);
           m_led.setLength(kLength);
-          m_led.start();
 
           // Set the default command to turn the strip off, otherwise the last colors written by
           // the last command to run will continue to be displayed.
@@ -277,12 +276,11 @@ Use commands. The command framework is specifically built for managing when acti
       ```C++
       LEDSubsystem::LEDSubsystem() {
         m_led.SetLength(kLength);
-        m_led.Start();
 
         // Set the default command to turn the strip off, otherwise the last colors written by
         // the last command to run will continue to be displayed.
         // Note: Other default patterns could be used instead!
-        SetDefaultCommand(RunPattern(wpi::LEDPattern::Solid(wpi::Color::kBlack)).WithName("Off"));
+        SetDefaultCommand(RunPattern(wpi::LEDPattern::Solid(wpi::util::Color::kBlack)).WithName("Off"));
       }
 
       LEDSubsystem::Periodic() {
@@ -989,7 +987,7 @@ Blends will combine the output colors of patterns together, by averaging out the
 
 ``LEDPattern`` is an easy and convenient way of controlling LEDs, but direct access to the LED colors is sometimes needed for custom patterns and animations.
 
-Color can be set to an individual led on the strip using two methods: ``setRGB()``, which takes RGB values as an input, and ``setHSV()``, which takes HSV values as an input. Low-level access is typically done with an indexed for-loop that iterates over each LED index of the section to control. This method can be used for both ``AddressableLEDBuffer`` and ``AddressableLEDBufferView`` objects in Java, and for ``std::span`` for C++.
+Color can be set to an individual LED on the strip using two methods: ``setRGB()``, which takes RGB values as an input, and ``setHSV()``, which takes HSV values as an input. Low-level access is typically done with an indexed for-loop that iterates over each LED index of the section to control. This method can be used for both ``AddressableLEDBuffer`` and ``AddressableLEDBufferView`` objects in Java, and for ``std::span`` for C++.
 
 .. note:: RGB stands for Red, Green, and Blue. This is a fairly common color model as it's quite easy to understand, and it corresponds with a typical LED configuration that's comprised of one red, one green, and one blue sub-LED. LEDs can be set with the ``setRGB`` method that takes 4 arguments: index of the LED, amount of red, amount of green, amount of blue. The amount of red, green, and blue are integer values between 0-255.
 

@@ -2,7 +2,7 @@
 
 # Software Tools
 
-Essential tooling such as the FIRST Driver Station, Dashboards, roboRIO Imaging Tool, and more.
+Essential tooling such as the FIRST Driver Station, Dashboards, Systemcore information, and more.
 
 .. mimictoc::
    :maxdepth: 2
