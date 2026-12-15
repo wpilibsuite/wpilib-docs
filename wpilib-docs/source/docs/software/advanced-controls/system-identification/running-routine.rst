@@ -4,7 +4,7 @@ Once the code has been deployed, we can now run the system identification routin
 
 .. note:: Ensure you have sufficient space around the robot before running any identification routine! The drive identification requires at least 10' of space, ideally closer to 20'. The robot drive cannot be accurately characterized while on blocks.
 
-.. warning:: Only log files with a single routine in them are usable for analysis. Multiple motors can be run in one routine, but they must be run at the same time. If you run a routine on one motor and then run a routine on another motor without extracting the log or power-cycling the roboRIO in between, analysis will fail.
+.. warning:: Only log files with a single routine in them are usable for analysis. Multiple motors can be run in one routine, but they must be run at the same time. If you run a routine on one motor and then run a routine on another motor without extracting the log or power-cycling Systemcore in between, analysis will fail.
 
 ## Running Tests
 Perform the tests using the bindings you created in the previous section.
@@ -19,4 +19,4 @@ The entire routine should look something like this:
    :privacy_mode:
    :width: 100%
 
-After all four tests have been completed, use the ``DataLogTool`` to retrieve the log file from the roboRIO.
+After all four tests have been completed, use the ``DataLogTool`` to retrieve the log file from Systemcore.
