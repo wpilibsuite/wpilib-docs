@@ -27,7 +27,7 @@ Users can create their own constraint by implementing the ``TrajectoryConstraint
    public double getMaxVelocity(Pose2d pose, double curvature, double velocity) {
      // code here
    }
-      @Override
+   @Override
    public MinMax getMinMaxAcceleration(Pose2d pose, double curvature, double velocity) {
      // code here
    }
@@ -46,9 +46,7 @@ Users can create their own constraint by implementing the ``TrajectoryConstraint
    ```
 
    ```python
-   from wpimath import units
-   from wpimath.geometry import Pose2d
-   from wpimath.trajectory.constraint import TrajectoryConstraint
+   from wpimath import Pose2d, TrajectoryConstraint, units
    class MyConstraint(TrajectoryConstraint):
        def max_velocity(
            self,
@@ -61,10 +59,10 @@ Users can create their own constraint by implementing the ``TrajectoryConstraint
            self,
            pose: Pose2d,
            curvature: units.radians_per_meter,
-           speed: units.meters_per_second,
+           velocity: units.meters_per_second,
        ) -> TrajectoryConstraint.MinMax:
            ...
-      ```
+   ```
 
 The ``MaxVelocity`` method should return the maximum allowed velocity for the given pose, curvature, and original velocity of the trajectory without any constraints. The ``MinMaxAcceleration`` method should return the minimum and maximum allowed acceleration for the given pose, curvature, and constrained velocity.
 
