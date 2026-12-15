@@ -117,8 +117,8 @@ The ``DualShock4Controller`` class (for the PlayStation 4 controller) provides n
 
 ## POV
 
-.. image:: images/joystick/dpadangles.png
-   :alt: The angles used by the code of the POV/D-pad with 0 at the top and continuing clockwise.
+.. image:: images/joystick/dpad-directions.png
+   :alt: The 8 POVDirection values of the POV/D-pad, with their angles clockwise from UP at 0°, and CENTER when not pressed.
 
 
 On joysticks, the POV is a directional hat that can select one of 8 different directions (e.g. ``POVDirection.UP``, ``POVDirection.UP_RIGHT``) or read ``POVDirection.CENTER`` for unpressed.  Gamepad classes expose the D-pad as buttons instead (e.g. ``getDpadUpButton``).  Be careful when using a POV with exact direction requirements as it is hard for the user to ensure they select exactly the direction desired.
