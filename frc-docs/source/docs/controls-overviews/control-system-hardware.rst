@@ -230,16 +230,6 @@ The [Talon SRX Motor Controller](https://store.ctr-electronics.com/talon-srx/) i
 
 The [SPARK Motor Controller](https://www.revrobotics.com/content/docs/REV-11-1200-UM.pdf) from REV Robotics is an inexpensive brushed DC motor controller. The SPARK is controlled using the PWM interface. Limit switches may be wired directly to the SPARK to limit motor travel in one or both directions.
 
-### Victor SP
-
-.. image:: images/control-system-hardware/victor-sp-motor-controller.png
-  :alt: Victor SP
-  :width: 500
-
-.. warning:: While this motor controller is still legal for FRC use, the manufacturer has discontinued this product.
-
-The [Victor SP Motor Controller](https://web.archive.org/web/20220926211100/https://store.ctr-electronics.com/content/user-manual/Victor-SP-Quick-Start-Guide.pdf) is a PWM motor controller from Cross The Road Electronics/VEX Robotics. The Victor SP has an electrically isolated metal housing for heat dissipation, making the use of the fan optional. The case is sealed to prevent debris from entering the controller. The controller is approximately half the size of previous models.
-
 ### SPARK Flex Motor Controller
 
 .. image:: images/control-system-hardware/spark-flex.png
@@ -247,15 +237,6 @@ The [Victor SP Motor Controller](https://web.archive.org/web/20220926211100/http
   :width: 400
 
 The [SPARK Flex Motor Controller](https://www.revrobotics.com/rev-11-2159/) is a smart brushed and brushless DC motor controller from Rev Robotics. It is designed for semi-permanent docking to NEO Vortex brushless motors, but can be used with other brushed and brushless motors through the use of an adapter dock. When using CAN bus or USB control, the SPARK Flex uses input from limit switches, encoders, and other sensors, including the integrated encoder of NEO Vortex, Neo 1.0/1.1 and NEO 550 brushless motors, to perform advanced control modes. The SPARK Flex can be controlled over PWM, CAN, or USB (for configuration/testing only). For more information, see the [SPARK Flex Documentation](https://docs.revrobotics.com/brushless/spark-flex/overview).
-
-### Talon Motor Controller
-
-.. image:: images/control-system-hardware/talon-motor-controller.png
-  :alt: Talon Motor Controller
-
-.. warning:: While this motor controller is still legal for FRC use, the manufacturer has discontinued this product.
-
-The [Talon Motor Controller](https://files.andymark.com/Talon_User_Manual_1_3.pdf) from Cross the Road Electronics is a PWM controlled brushed DC motor controller with passive cooling.
 
 ### Venom Motor Controller
 
@@ -290,6 +271,12 @@ The [Talon FXS Motor Controller](https://store.ctr-electronics.com/products/talo
 
 The [Koors 40 Brushed DC Motor Controller](https://www.andymark.com/products/koors-40-brushed-dc-motor-controller) is an inexpensive PWM brushed DC motor controller from AndyMark with features such as Ground Loss Protection for PWM, Thermal, and Overcurrent Protection, and Reverse Polarity Protection.
 
+### SPARK Lite Motor Controller
+
+.. todo:: Add an image of the SPARK Lite.
+
+The [SPARK Lite Motor Controller](https://www.revrobotics.com/rev-11-3350/) from REV Robotics is a low-cost motor controller designed to provide the essential features needed to drive high-powered motors. It can drive any standalone FRC brushless or brushed motor. Its 1/2in grid mounting holes make the compact controller compatible with many standard FRC building systems.
+
 ## Servo Hub
 
 .. image:: images/control-system-hardware/servo-hub.png
@@ -316,4 +303,4 @@ The Microsoft Lifecam HD3000 is a USB webcam that can be plugged directly into t
 
 ## Image Credits
 
-Images of Talon SRX, Victor 888, Victor SP, and Victor SPX courtesy of VEX Robotics, Inc. Image of SPARK MAX, SPARK Flex, Servo Hub, ATO Breakers, Power Distribution Hub, and Pneumatic Hub courtesy of REV Robotics. Images of TalonFX, TalonFXS, Power Distribution Panel 2.0, and Power Distribution Panel Breakers courtesy of Cross The Road Electronics, LLC. Image of Thrifty Nova courtesy of The Thrifty Bot. Lifecam, PDP, PCM, SPARK, and VRM photos courtesy of *FIRST*\ |reg|. Image of the VH-109 radio courtesy of Vivid-Hosting. Image of Systemcore courtesy of Limelight. All other photos courtesy of AndyMark Inc.
+Images of Talon SRX and Victor SPX courtesy of VEX Robotics, Inc. Image of SPARK MAX, SPARK Flex, Servo Hub, ATO Breakers, Power Distribution Hub, and Pneumatic Hub courtesy of REV Robotics. Images of TalonFX, TalonFXS, Power Distribution Panel 2.0, and Power Distribution Panel Breakers courtesy of Cross The Road Electronics, LLC. Image of Thrifty Nova courtesy of The Thrifty Bot. Lifecam, PDP, PCM, SPARK, and VRM photos courtesy of *FIRST*\ |reg|. Image of the VH-109 radio courtesy of Vivid-Hosting. Image of Systemcore courtesy of Limelight. All other photos courtesy of AndyMark Inc.
