@@ -18,10 +18,12 @@ Analog inputs are typically used with sensors that produce continuously varying 
 
 .. warning:: **Never** directly connect the power pin to the ground pin on any port on the Systemcore!  This will trigger protection features on the Systemcore and may result in unexpected behavior.
 
-.. image:: images/systemcore/systemcore-smartio.png
+.. image:: images/systemcore/systemcore-smartio.svg
    :alt: The Systemcore, with the location of the Smart I/O ports highlighted.
 
-The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.  Each port has three pins - signal, power ("3.3V"), and ground ("gnd").  The "power" and "ground" pins are used to power the peripheral sensors that connect to the analog input ports - there is a constant 3.3V potential difference between the "power" and the "ground" pins [2]_.  The signal pin is the pin on which the signal is actually measured.
+The Systemcore drawings on this page are courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
+
+The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.  Each port has three pins - signal ("S"), power ("+", 3.3V), and ground ("-").  The "power" and "ground" pins are used to power the peripheral sensors that connect to the analog input ports - there is a constant 3.3V potential difference between the "power" and the "ground" pins [2]_.  The signal pin is the pin on which the signal is actually measured.
 
 ### Connecting a sensor to a single analog input port
 
@@ -31,8 +33,6 @@ Most analog sensors will have three wires - signal, power, and ground - correspo
 
 .. image:: images/accelerometers-hardware/adxl193-single-axis-accelerometer-to-systemcore.svg
    :alt: Hooking a ADXL193 single axis accelerometer to a Smart I/O port on Systemcore.
-
-The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 ### Connecting a sensor to multiple analog input ports
 

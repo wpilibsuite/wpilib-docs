@@ -17,13 +17,28 @@ Systemcore supports many basic types of serial communications:
 
 ## I2C
 
-.. image:: images/systemcore/roborio-i2c.svg
-   :alt: The I2C port on the roboRIO.
+.. image:: images/systemcore/systemcore-i2c.svg
+   :alt: The two I2C ports on Systemcore, highlighted.
 
-.. image:: images/serial-buses/i2c-pinout.png
-   :alt: I2C roboRIO port pin specifications.
+The Systemcore drawings on this page are courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
-Systemcore has two I2C ports.  To communicate to peripheral devices over :term:`I2C`, each pin should be wired to its corresponding pin on the device.  I2C allows users to wire a "chain" of slave devices to a single port, so long as those devices have separate IDs set.
+Systemcore has two I2C ports.  To communicate to peripheral devices over :term:`I2C`, each pin should be wired to its corresponding pin on the device.  The pins of each port are labeled on Systemcore as follows, from top to bottom:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Label
+     - Signal
+   * - C
+     - SCL (I2C clock)
+   * - D
+     - SDA (I2C data)
+   * - \+
+     - 3.3V power for the device
+   * - \-
+     - Ground
+
+I2C allows users to wire a "chain" of slave devices to a single port, so long as those devices have separate IDs set.
 
 ## USB Client
 
@@ -31,15 +46,15 @@ One of the USB ports on Systemcore is a USB-C, or USB client port.  This can be 
 
 ## USB Host
 
-.. image:: images/systemcore/roborio-usb-host.svg
-   :alt: Location of the two USB ports on the roboRIO at top center.
+.. image:: images/systemcore/systemcore-usb-host.svg
+   :alt: Location of the four USB host ports on Systemcore, highlighted along the bottom edge.
 
 Four of the USB ports on Systemcore are USB-A, or USB host ports.  These can be connected to devices, such as cameras, sensors, or flash storage for logging, with a standard USB cable.
 
 ## CAN Bus
 
-.. image:: images/systemcore/roborio-can.svg
-   :alt: Show the location of the CAN bus terminals in the top left corner of the roboRIO.
+.. image:: images/systemcore/systemcore-can.svg
+   :alt: Location of the five CAN bus connectors (S0-S4), highlighted along the top edge of Systemcore.
 
 Systemcore has five CAN buses (S0-S4).  One of the advantages of using the CAN bus protocol is that devices can be daisy-chained, as shown below. If power is removed from any device in the chain, data signals will still be able to reach all devices in the chain.
 

@@ -37,9 +37,6 @@ Systemcore has an onboard IMU that includes an accelerometer and does not need a
 
 ### IMUs (Inertial Measurement Units)
 
-.. image:: images/accelerometers-hardware/navx-imu-to-roborio-mxp.svg
-  :alt: Show the NavX plugged in to the MXP port on the roboRIO.
-
 Several popular FRC devices (known as "inertial measurement units," or "IMUs") combine both an accelerometer and a gyroscope.  Popular FRC IMUs include:
 
 - [CTR Electronics Pigeon 2](https://v6.docs.ctr-electronics.com/en/stable/index.html)

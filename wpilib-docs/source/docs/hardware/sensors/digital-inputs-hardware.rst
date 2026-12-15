@@ -14,10 +14,12 @@ The Systemcore's built-in Smart Input/Output ports (or "Smart I/O") ports functi
 
 .. warning:: **Never** directly connect the power pin to the ground pin on any port on the Systemcore!  This will trigger protection features on the Systemcore and may result in unexpected behavior.
 
-.. image:: images/systemcore/systemcore-smartio.png
+.. image:: images/systemcore/systemcore-smartio.svg
    :alt: The Systemcore, with the location of the Smart I/O ports highlighted.
 
-The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.  Each port has three pins - signal, power ("3.3V"), and ground ("gnd").  The "power" and "ground" pins are used to power the peripheral sensors that connect to the digital input ports - there is a constant 3.3V potential difference between the "power" and the "ground" pins [2]_.  The signal pin is the pin on which the signal is actually measured.
+The Systemcore drawings on this page are courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
+
+The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.  Each port has three pins - signal ("S"), power ("+", 3.3V), and ground ("-").  The "power" and "ground" pins are used to power the peripheral sensors that connect to the digital input ports - there is a constant 3.3V potential difference between the "power" and the "ground" pins [2]_.  The signal pin is the pin on which the signal is actually measured.
 
 All Smart I/O ports have built-in "pull-up" resistors between the power pins and the signal pins - these ensure that when the signal pin is "floating" (i.e. is not connected to any circuit), they consistently remain in a "high" state.
 
@@ -30,8 +32,6 @@ A simple switch does not need to be powered, and thus only has two wires.  Switc
 
 .. image:: images/digital-inputs-hardware/limit-switch-to-systemcore.svg
    :alt: Connecting a normally open limit switch to a Smart I/O port of Systemcore.
-
-The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 ### Connecting a powered sensor to a DIO port
 
