@@ -54,28 +54,31 @@ To create a ``SimpleMotorFeedforward``, simply construct it with the required ga
   feedforward = SimpleMotorFeedforwardMeters(kS, kV, kA)
   ```
 
-To calculate the feedforward, simply call the ``calculate()`` method with the desired motor velocity and acceleration:
+To calculate the feedforward, simply call the ``calculate()`` method with the desired motor velocity and, optionally, the velocity setpoint for the next control period:
 
-.. note:: The acceleration argument may be omitted from the ``calculate()`` call, and if it is, will default to a value of zero.  This should be done whenever there is not a clearly-defined acceleration setpoint.
+.. note:: The next velocity setpoint may be omitted from the ``calculate()`` call, and if it is, the feedforward assumes no acceleration.  When it is provided (for example, from a :ref:`motion profile <docs/software/advanced-controls/controllers/trapezoidal-profiles:Trapezoidal Motion Profiles in WPILib>`), the feedforward includes the voltage needed to accelerate from the current setpoint to the next one over one control period.  The period defaults to 20 ms and can be changed with an optional last constructor argument.
 
 .. tab-set-code::
 
   ```java
-  // Calculates the feedforward for a velocity of 10 units/second and an acceleration of 20 units/second^2
+  // Calculates the feedforward for a velocity of 10 units/second, with a next velocity
+  // of 10.4 units/second (an acceleration of 20 units/second^2 over the 20 ms period)
   // Units are determined by the units of the gains passed in at construction.
-  feedforward.calculate(10, 20);
+  feedforward.calculate(10, 10.4);
   ```
 
   ```c++
-  // Calculates the feedforward for a velocity of 10 meters/second and an acceleration of 20 meters/second^2
+  // Calculates the feedforward for a velocity of 10 meters/second, with a next velocity
+  // of 10.4 meters/second (an acceleration of 20 meters/second^2 over the 20 ms period)
   // Output is in volts
-  feedforward.Calculate(10_mps, 20_mps_sq);
+  feedforward.Calculate(10_mps, 10.4_mps);
   ```
 
   ```python
-  # Calculates the feedforward for a velocity of 10 meters/second and an acceleration of 20 meters/second^2
+  # Calculates the feedforward for a velocity of 10 meters/second, with a next velocity
+  # of 10.4 meters/second (an acceleration of 20 meters/second^2 over the 20 ms period)
   # Output is in volts
-  feedforward.calculate(10, 20)
+  feedforward.calculate(10, 10.4)
   ```
 
 ## ArmFeedforward
@@ -101,7 +104,7 @@ To create an ``ArmFeedforward``, simply construct it with the required gains:
 
   ```c++
   // Create a new ArmFeedforward with gains kS, kG, kV, and kA
-  wpi::math::Armfeedforward feedforward(kS, kG, kV, kA);
+  wpi::math::ArmFeedforward feedforward(kS, kG, kV, kA);
   ```
 
   ```python
@@ -110,31 +113,31 @@ To create an ``ArmFeedforward``, simply construct it with the required gains:
   feedforward = ArmFeedforward(kS, kG, kV, kA)
   ```
 
-To calculate the feedforward, simply call the ``calculate()`` method with the desired arm position, velocity, and acceleration:
+To calculate the feedforward, simply call the ``calculate()`` method with the desired arm position, velocity, and, optionally, the velocity setpoint for the next control period:
 
-.. note:: The acceleration argument may be omitted from the ``calculate()`` call, and if it is, will default to a value of zero.  This should be done whenever there is not a clearly-defined acceleration setpoint.
+.. note:: The next velocity setpoint may be omitted from the ``calculate()`` call, and if it is, the feedforward assumes no acceleration.  When it is provided (for example, from a :ref:`motion profile <docs/software/advanced-controls/controllers/trapezoidal-profiles:Trapezoidal Motion Profiles in WPILib>`), the feedforward includes the voltage needed to accelerate from the current setpoint to the next one over one control period.  The period defaults to 20 ms and can be changed with an optional last constructor argument.
 
 .. tab-set-code::
 
   ```java
   // Calculates the feedforward for a position of 1 units, a velocity of 2 units/second, and
-  // an acceleration of 3 units/second^2
+  // a next velocity of 2.06 units/second (an acceleration of 3 units/second^2 over the 20 ms period)
   // Units are determined by the units of the gains passed in at construction.
-  feedforward.calculate(1, 2, 3);
+  feedforward.calculate(1, 2, 2.06);
   ```
 
   ```c++
   // Calculates the feedforward for a position of 1 radians, a velocity of 2 radians/second, and
-  // an acceleration of 3 radians/second^2
+  // a next velocity of 2.06 radians/second (an acceleration of 3 radians/second^2 over the 20 ms period)
   // Output is in volts
-  feedforward.Calculate(1_rad, 2_rad_per_s, 3_rad/(1_s * 1_s));
+  feedforward.Calculate(1_rad, 2_rad_per_s, 2.06_rad_per_s);
   ```
 
   ```python
   # Calculates the feedforward for a position of 1 radians, a velocity of 2 radians/second, and
-  # an acceleration of 3 radians/second^2
+  # a next velocity of 2.06 radians/second (an acceleration of 3 radians/second^2 over the 20 ms period)
   # Output is in volts
-  feedforward.calculate(1, 2, 3)
+  feedforward.calculate(1, 2, 2.06)
   ```
 
 ## ElevatorFeedforward
@@ -159,9 +162,9 @@ To create an ``ElevatorFeedforward``, simply construct it with the required gain
   ```
 
   ```c++
-  // Create a new ElevatorFeedforward with gains kS, kV, and kA
+  // Create a new ElevatorFeedforward with gains kS, kG, kV, and kA
   // Distance is measured in meters
-  wpi::math::Elevatorfeedforward feedforward(kS, kG, kV, kA);
+  wpi::math::ElevatorFeedforward feedforward(kS, kG, kV, kA);
   ```
 
   ```python
@@ -171,31 +174,31 @@ To create an ``ElevatorFeedforward``, simply construct it with the required gain
   feedforward = ElevatorFeedforward(kS, kG, kV, kA)
   ```
 
-To calculate the feedforward, simply call the ``calculate()`` method with the desired motor velocity and acceleration:
+To calculate the feedforward, simply call the ``calculate()`` method with the desired motor velocity and, optionally, the velocity setpoint for the next control period:
 
-.. note:: The acceleration argument may be omitted from the ``calculate()`` call, and if it is, will default to a value of zero.  This should be done whenever there is not a clearly-defined acceleration setpoint.
+.. note:: The next velocity setpoint may be omitted from the ``calculate()`` call, and if it is, the feedforward assumes no acceleration.  When it is provided (for example, from a :ref:`motion profile <docs/software/advanced-controls/controllers/trapezoidal-profiles:Trapezoidal Motion Profiles in WPILib>`), the feedforward includes the voltage needed to accelerate from the current setpoint to the next one over one control period.  The period defaults to 20 ms and can be changed with an optional last constructor argument.
 
 .. tab-set-code::
 
   ```java
-  // Calculates the feedforward for a velocity of 20 units/second
-  // and an acceleration of 30 units/second^2
+  // Calculates the feedforward for a velocity of 20 units/second, with a next velocity
+  // of 20.6 units/second (an acceleration of 30 units/second^2 over the 20 ms period)
   // Units are determined by the units of the gains passed in at construction.
-  feedforward.calculate(20, 30);
+  feedforward.calculate(20, 20.6);
   ```
 
   ```c++
-  // Calculates the feedforward for a velocity of 20 meters/second
-  // and an acceleration of 30 meters/second^2
+  // Calculates the feedforward for a velocity of 20 meters/second, with a next velocity
+  // of 20.6 meters/second (an acceleration of 30 meters/second^2 over the 20 ms period)
   // Output is in volts
-  feedforward.Calculate(20_mps, 30_mps_sq);
+  feedforward.Calculate(20_mps, 20.6_mps);
   ```
 
   ```python
-  # Calculates the feedforward for a velocity of 20 meters/second
-  # and an acceleration of 30 meters/second^2
+  # Calculates the feedforward for a velocity of 20 meters/second, with a next velocity
+  # of 20.6 meters/second (an acceleration of 30 meters/second^2 over the 20 ms period)
   # Output is in volts
-  feedforward.calculate(20, 30)
+  feedforward.calculate(20, 20.6)
   ```
 
 ## Using Feedforward to Control Mechanisms
@@ -209,7 +212,7 @@ Feedforward control can be used entirely on its own, without a feedback controll
   ```java
   public void tankDriveWithFeedforward(double leftVelocity, double rightVelocity) {
     leftMotor.setVoltage(feedforward.calculate(leftVelocity));
-    rightMotor.setVoltage(feedForward.calculate(rightVelocity));
+    rightMotor.setVoltage(feedforward.calculate(rightVelocity));
   }
   ```
 

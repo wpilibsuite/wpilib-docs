@@ -43,7 +43,7 @@ What might a more complete example of combined feedforward/PID control look like
   public void tankDriveWithFeedforwardPID(double leftVelocitySetpoint, double rightVelocitySetpoint) {
     leftMotor.setVoltage(feedforward.calculate(leftVelocitySetpoint)
         + leftPID.calculate(leftEncoder.getRate(), leftVelocitySetpoint));
-    rightMotor.setVoltage(feedForward.calculate(rightVelocitySetpoint)
+    rightMotor.setVoltage(feedforward.calculate(rightVelocitySetpoint)
         + rightPID.calculate(rightEncoder.getRate(), rightVelocitySetpoint));
   }
   ```
