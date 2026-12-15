@@ -7,4 +7,5 @@
    glass/index
    advantagescope.rst
    elastic.rst
+   doglog-studio.rst
    troubleshooting-dashboard-connectivity.rst
