@@ -26,8 +26,10 @@ There are several types of proximity switches that are commonly used:
 
 ### Mechanical Proximity Switches ("limit switches")
 
-.. image:: images/digital-inputs-hardware/limit-switch-to-roborio.svg
-   :alt: A normally open limit switch connected to a channel of the roboRIO DIO.
+.. image:: images/digital-inputs-hardware/limit-switch-to-systemcore.svg
+   :alt: A normally open limit switch connected to a Smart I/O port of Systemcore.
+
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 Mechanical proximity switches (more commonly known as "limit switches") are probably the most commonly used proximity switches, due to their simplicity, ease-of-use, and low cost.  A limit switch is quite simply a switch attached to a mechanical arm, usually at the limits of travel.  The switch is activated when an object pushes against the switch arm, actuating the switch.
 
@@ -37,8 +39,8 @@ See this :external+wpilib:doc:`article <docs/software/hardware-apis/sensors/limi
 
 ### Magnetic Proximity Switches
 
-.. image:: images/digital-inputs-hardware/hall-effect-sensor-to-roborio.svg
-   :alt: A magnetic proximity switch hooked up to a DIO channel of the roboRIO.
+.. image:: images/digital-inputs-hardware/hall-effect-sensor-to-systemcore.svg
+   :alt: A magnetic proximity switch hooked up to a Smart I/O port of Systemcore.
 
 Magnetic proximity switches are activated when a magnet comes within a certain range of the sensor.  Accordingly, they are "no-contact" switches - they do not require contact with the object being sensed.
 
@@ -59,8 +61,8 @@ Inductive proximity switches are used for many of the same purposes as magnetic 
 
 #### Photoelectric Proximity Switches
 
-.. image:: images/proximity-switches-hardware/ir-digital-obstacle-sensor-to-roborio.svg
-   :alt: Connecting a photoelectric proximity switch to a DIO port.
+.. image:: images/proximity-switches-hardware/ir-digital-obstacle-sensor-to-systemcore.svg
+   :alt: Connecting a photoelectric proximity switch to a Smart I/O port.
 
 Photoelectric proximity switches are another type of no-contact proximity switch in widespread use in FRC.  Photoelectric proximity switches contain a light source (usually an IR laser) and a photoelectric sensor that activates the switch when the detected light (which bounces off the target) exceeds a given threshold. One such sensor is the [IR Obstacle Avoidance Module](https://www.electrodragon.com/product/infraredir-obstacle-avoidance-sensor-moduleadjust-distance/) pictured above.
 
@@ -68,8 +70,8 @@ Since photoelectric proximity switches rely on measuring the amount of reflected
 
 Photoelectric sensors are also often used in a "beam break" configuration, in which the emitter is separate from the sensor.  These typically activate when an object is interposed between the emitter and the sensor. Pictured below is a [beam break sensor with an IR LED transmitter and IR receiver](https://www.adafruit.com/product/2167).
 
-.. image:: images/proximity-switches-hardware/ir-beam-break-sensor-to-roborio.svg
-   :alt: Connecting a beam break receiver and transmitter each to one DIO channel on the roboRIO.
+.. image:: images/proximity-switches-hardware/ir-beam-break-sensor-to-systemcore.svg
+   :alt: Connecting a beam break receiver and transmitter each to one Smart I/O port on Systemcore.
 
 #### Time-of-flight Proximity Switches
 

@@ -89,9 +89,11 @@ Examples of quadrature encoders:
 
 #### Quadrature Encoder Wiring
 
-.. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-roborio.svg
-  :alt: Wiring the E4T Optical Encoder to two DIO ports.
+.. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-systemcore.svg
+  :alt: Wiring the E4T Optical Encoder to two Smart I/O ports.
   :width: 400
+
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 Quadrature Encoders, such as the [E4T OEM Miniature Optical Encoder](https://www.andymark.com/products/e4t-oem-miniature-optical-encoder-kit), can be wired to two digital input ports as shown above.  On Systemcore, encoder channels must be paired as 0/1, 2/3, or 4/5, with the lower channel as A, so up to three quadrature encoders can be connected.
 

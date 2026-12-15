@@ -1,3 +1,5 @@
+.. include:: <isonum.txt>
+
 # Digital Inputs - Hardware
 
 .. note:: This section covers digital input hardware.  For a software guide to digital inputs, see :ref:`docs/software/hardware-apis/sensors/digital-inputs-software:Digital Inputs - Software`.
@@ -26,19 +28,17 @@ The simplest device that can be connected to a DIO port is a switch (such as a `
 
 A simple switch does not need to be powered, and thus only has two wires.  Switches should be wired between the *signal* and the *ground* pins of the DIO port.  When the switch circuit is open, the signal pin will float, and the pull-up resistor will ensure that it reads "high."  When the switch circuit is closed, it will connect directly to the ground rail, and thus read "low."
 
-.. image:: images/digital-inputs-hardware/limit-switch-to-roborio.svg
-   :alt: Connecting a normally open limit switch to a DIO channel of the roboRIO.
+.. image:: images/digital-inputs-hardware/limit-switch-to-systemcore.svg
+   :alt: Connecting a normally open limit switch to a Smart I/O port of Systemcore.
 
-.. todo:: Update above image to use the Systemcore Smart I/O ports.
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 ### Connecting a powered sensor to a DIO port
 
 Many digital sensors (such as most no-contact proximity switches) require power in order to work.  A powered sensor will generally have three wires - signal, power, and ground.  These should be connected to the corresponding pins of the DIO port.
 
-.. image:: images/digital-inputs-hardware/hall-effect-sensor-to-roborio.svg
-   :alt: Connecting a Hall Effect sensor to a roboRIO DIO channel.
-
-.. todo:: Update above image to use the Systemcore Smart I/O ports.
+.. image:: images/digital-inputs-hardware/hall-effect-sensor-to-systemcore.svg
+   :alt: Connecting a Hall Effect sensor to a Systemcore Smart I/O port.
 
 .. warning:: The roboRIO provided 5V power to the "power" pin of its DIO ports, whereas the Systemcore provides 3.3V.  Sensors designed for the roboRIO's DIO ports may not work correctly when connected to the Systemcore's Smart I/O ports. Please consult with the sensor datasheet to ensure it can run from 3.3V.
 
@@ -46,10 +46,8 @@ Many digital sensors (such as most no-contact proximity switches) require power 
 
 Some sensors (such as quadrature encoders) may need to connect to multiple DIO ports in order to function.  In general, these sensors will only ever require a single power and a single ground pin - only the signal pin of the additional port(s) will be needed.
 
-.. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-roborio.svg
-   :alt: Connecting an E4T Optical Encoder to two different DIO ports of the roboRIO.
-
-.. todo:: Update above image to use the Systemcore Smart I/O ports.
+.. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-systemcore.svg
+   :alt: Connecting an E4T Optical Encoder to two different Smart I/O ports of Systemcore.
 
 ## Footnotes
 
