@@ -30,7 +30,7 @@ Commands v2 is recommended for:
 - **Proven stability**: Battle-tested across thousands of FRC robots
 - **Rich ecosystem**: Extensive examples, tutorials, and community resources
 - **Team flexibility**: Works well for teams of all experience levels
-- **Broad platform support**: Works on roboRIO, simulation, and coprocessors
+- **Broad platform support**: Works on Systemcore, simulation, and coprocessors
 
 ## Passing Functions As Parameters
 

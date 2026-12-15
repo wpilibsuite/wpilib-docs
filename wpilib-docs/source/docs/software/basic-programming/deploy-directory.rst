@@ -1,6 +1,6 @@
 # Robot Project Deploy Directory
 
-The deploy directory is a part of a WPILib project, used to store files that are transferred to the roboRIO during the deployment process. This directory allows teams to include additional resources, such as configuration files, scripts, or other assets, that their robot code may need at runtime.
+The deploy directory is a part of a WPILib project, used to store files that are transferred to Systemcore during the deployment process. This directory allows teams to include additional resources, such as configuration files, scripts, or other assets, that their robot code may need at runtime.
 
 ## Location of the Deploy Directory
 
@@ -8,7 +8,7 @@ In a standard GradleRIO project, the deploy directory is located under the ``src
 
 ## How the Deploy Directory Works
 
-When you run the ``deploy`` task, GradleRIO packages the contents of the deploy directory and transfers them to the roboRIO. By default, these files are placed in the ``/home/systemcore/deploy`` directory on the Systemcore. This ensures that your robot code can access these files during runtime.
+When you run the ``deploy`` task, GradleRIO packages the contents of the deploy directory and transfers them to Systemcore. By default, these files are placed in the ``/home/systemcore/deploy`` directory on the Systemcore. This ensures that your robot code can access these files during runtime.
 
 ### Example Use Cases
 

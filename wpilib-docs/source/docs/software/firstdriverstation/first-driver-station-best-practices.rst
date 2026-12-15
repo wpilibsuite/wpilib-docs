@@ -77,7 +77,7 @@ Items in this section require internet connectivity and should be done prior to 
 1. Install all Windows updates, then test the driver station with your robot. Keep running Windows Update until no updates show as pending.
 #. Pause updates. Navigate to Start -> Settings -> Windows Update, then set Pause updates to cover the time of the competition.
 #. Change "Active Hours" for Windows Updates to prevent updates from installing during competition hours. This helps if you forget to pause updates.  Navigate to Start -> Settings -> Windows Update -> Advanced options, then select Active Hours. Be sure to take timezone differences at your competition location into account.
-#. Bring a trusted USB and Ethernet cable for use connecting to the roboRIO.
+#. Bring a trusted USB and Ethernet cable for use connecting to Systemcore.
 
 ## At The Competition
 
