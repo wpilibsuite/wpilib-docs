@@ -131,6 +131,16 @@ jobs:
         
   check-linting:
     runs-on: ubuntu-24.04
+    needs: check-linting-project
+    if: ${{ always() }}
+    steps:
+    - name: Require both project checks to pass
+      env:
+        RESULT: ${{ needs.check-linting-project.result }}
+      run: test "$RESULT" = success
+
+  check-linting-project:
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -150,6 +160,16 @@ jobs:
         uv run --directory ${{ matrix.project }} make lint
         
   check-image-size:
+    runs-on: ubuntu-24.04
+    needs: check-image-size-project
+    if: ${{ always() }}
+    steps:
+    - name: Require both project checks to pass
+      env:
+        RESULT: ${{ needs.check-image-size-project.result }}
+      run: test "$RESULT" = success
+
+  check-image-size-project:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
