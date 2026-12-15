@@ -8,37 +8,13 @@ The goal of this document is to provide a brief overview of the hardware compone
 
 ## Overview of Control System
 
-.. tab-set::
-    .. tab-item:: Basic
-        :sync: basic
+.. figure:: images/frc-control-system-layout-basic.svg
+  :alt: Layout of the core components of the control system, including Systemcore, and introductory information for them.
+  :width: 600
 
-        .. figure:: images/frc-control-system-layout-basic.svg
-         :alt: Layout of the core components of the control system and introductory information for them.
-         :width: 600
+Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
-        Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
-
-    .. tab-item:: REV
-        :sync: rev
-
-        .. figure:: images/frc-control-system-layout-rev.svg
-         :alt: Layout of all popular components of the control system including REV Control System Components
-         :width: 600
-
-        Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
-
-        .. todo:: Update with Systemcore diagram when available.
-
-    .. tab-item:: CTRE
-        :sync: ctre
-
-        .. figure:: images/frc-control-system-layout-ctre.svg
-         :alt: Layout of all popular components of the control system including CTRE Control System Components
-         :width: 600
-
-        Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
-
-        .. todo:: Update with Systemcore diagram when available.
+.. todo:: Add the full control system diagrams (formerly REV and CTRE versions) back if Systemcore versions are published. The roboRIO versions were removed.
 
 ## Limelight Systemcore
 
