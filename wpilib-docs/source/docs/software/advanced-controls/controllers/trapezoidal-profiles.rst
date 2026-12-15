@@ -35,11 +35,11 @@ In order to create a trapezoidal motion profile, we must first impose some const
   // Creates a new set of trapezoidal motion profile constraints
   // Max velocity of 10 meters per second
   // Max acceleration of 20 meters per second squared
-  wpi::math::TrapezoidProfile<units::meters>::Constraints{10_mps, 20_mps_sq};
+  wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints{10_mps, 20_mps_sq};
   ```
 
   ```python
-  from wpimath.trajectory import TrapezoidProfile
+  from wpimath import TrapezoidProfile
   # Creates a new set of trapezoidal motion profile constraints
   # Max velocity of 10 meters per second
   # Max acceleration of 20 meters per second squared
@@ -85,12 +85,12 @@ Now that we know how to create a set of constraints and the desired start/end st
   // Creates a new TrapezoidProfile
   // Profile will have a max vel of 5 meters per second
   // Profile will have a max acceleration of 10 meters per second squared
-  wpi::math::TrapezoidProfile<units::meters> profile{
-    wpi::math::TrapezoidProfile<units::meters>::Constraints{5_mps, 10_mps_sq}};
+  wpi::math::TrapezoidProfile<wpi::units::meters> profile{
+    wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints{5_mps, 10_mps_sq}};
   ```
 
   ```python
-  from wpimath.trajectory import TrapezoidProfile
+  from wpimath import TrapezoidProfile
   # Creates a new TrapezoidProfile
   # Profile will have a max vel of 5 meters per second
   # Profile will have a max acceleration of 10 meters per second squared
@@ -119,8 +119,8 @@ Once we've created a ``TrapezoidProfile``, using it is very simple: to get the p
   // Profile will end stationary at 5 meters
   // Returns the motion profile state after 5 seconds of motion
   profile.Calculate(5_s,
-  wpi::math::TrapezoidProfile<units::meters>::State{0_m, 0_mps},
-  wpi::math::TrapezoidProfile<units::meters>::State{5_m, 0_mps});
+  wpi::math::TrapezoidProfile<wpi::units::meters>::State{0_m, 0_mps},
+  wpi::math::TrapezoidProfile<wpi::units::meters>::State{5_m, 0_mps});
   ```
 
   ```python

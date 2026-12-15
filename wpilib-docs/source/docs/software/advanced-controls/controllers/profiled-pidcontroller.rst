@@ -32,8 +32,7 @@ Creating a ``ProfiledPIDController`` is nearly identical to :ref:`creating a PID
      :lineno-match:
 
   ```python
-  from wpimath.controller import ProfiledPIDController
-  from wpimath.trajectory import TrapezoidProfile
+  from wpimath import ProfiledPIDController, TrapezoidProfile
     # Creates a ProfiledPIDController
   # Max velocity is 5 meters per second
   # Max acceleration is 10 meters per second

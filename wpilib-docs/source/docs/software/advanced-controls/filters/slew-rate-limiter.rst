@@ -29,7 +29,7 @@ Creating a SlewRateLimiter is simple:
   ```
 
   ```python
-  from wpimath.filter import SlewRateLimiter
+  from wpimath import SlewRateLimiter
   # Creates a SlewRateLimiter that limits the rate of change of the signal to 0.5 units per second
   filter = SlewRateLimiter(0.5)
   ```

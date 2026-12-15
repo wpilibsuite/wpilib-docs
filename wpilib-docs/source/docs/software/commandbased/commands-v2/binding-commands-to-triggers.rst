@@ -176,13 +176,13 @@ To avoid rapid repeated activation, triggers (especially those originating from 
   // debounces exampleButton with a 0.1s debounce time, rising edges only
   exampleButton.debounce(0.1).onTrue(new ExampleCommand());
   // debounces exampleButton with a 0.1s debounce time, both rising and falling edges
-  exampleButton.debounce(0.1, Debouncer.DebounceType.kBoth).onTrue(new ExampleCommand());
+  exampleButton.debounce(0.1, Debouncer.DebounceType.BOTH).onTrue(new ExampleCommand());
   ```
 
   ```c++
   // debounces exampleButton with a 100ms debounce time, rising edges only
   exampleButton.Debounce(100_ms).OnTrue(ExampleCommand().ToPtr());
   // debounces exampleButton with a 100ms debounce time, both rising and falling edges
-  exampleButton.Debounce(100_ms, Debouncer::DebounceType::Both).OnTrue(ExampleCommand().ToPtr());
+  exampleButton.Debounce(100_ms, wpi::math::Debouncer::DebounceType::BOTH).OnTrue(ExampleCommand().ToPtr());
   ```
 

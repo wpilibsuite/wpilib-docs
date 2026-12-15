@@ -30,7 +30,7 @@ Creating a ``MedianFilter`` is simple:
   ```
 
   ```python
-  from wpimath.filter import MedianFilter
+  from wpimath import MedianFilter
   # Creates a MedianFilter with a window size of 5 samples
   filter = MedianFilter(5)
   ```

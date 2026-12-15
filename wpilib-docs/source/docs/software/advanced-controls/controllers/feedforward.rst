@@ -44,11 +44,11 @@ To create a ``SimpleMotorFeedforward``, simply construct it with the required ga
   ```c++
   // Create a new SimpleMotorFeedforward with gains kS, kV, and kA
   // Distance is measured in meters
-  wpi::math::SimpleMotorfeedforward<units::meters> feedforward(kS, kV, kA);
+  wpi::math::SimpleMotorFeedforward<wpi::units::meters> feedforward(kS, kV, kA);
   ```
 
   ```python
-  from wpimath.controller import SimpleMotorFeedforwardMeters
+  from wpimath import SimpleMotorFeedforwardMeters
     # Create a new SimpleMotorFeedforward with gains kS, kV, and kA
   # Distance is measured in meters
   feedforward = SimpleMotorFeedforwardMeters(kS, kV, kA)
@@ -105,7 +105,7 @@ To create an ``ArmFeedforward``, simply construct it with the required gains:
   ```
 
   ```python
-  from wpimath.controller import ArmFeedforward
+  from wpimath import ArmFeedforward
     # Create a new ArmFeedforward with gains kS, kG, kV, and kA
   feedforward = ArmFeedforward(kS, kG, kV, kA)
   ```
@@ -165,7 +165,7 @@ To create an ``ElevatorFeedforward``, simply construct it with the required gain
   ```
 
   ```python
-  from wpimath.controller import ElevatorFeedforward
+  from wpimath import ElevatorFeedforward
     # Create a new ElevatorFeedforward with gains kS, kG, kV, and kA
   # Distance is measured in meters
   feedforward = ElevatorFeedforward(kS, kG, kV, kA)
@@ -214,8 +214,8 @@ Feedforward control can be used entirely on its own, without a feedback controll
   ```
 
   ```c++
-  void TankDriveWithFeedforward(units::meters_per_second_t leftVelocity,
-                                units::meters_per_second_t rightVelocity) {
+  void TankDriveWithFeedforward(wpi::units::meters_per_second_t leftVelocity,
+                                wpi::units::meters_per_second_t rightVelocity) {
     leftMotor.SetVoltage(feedforward.Calculate(leftVelocity));
     rightMotor.SetVoltage(feedforward.Calculate(rightVelocity));
   }

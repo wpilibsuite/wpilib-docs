@@ -162,20 +162,21 @@ For example, we might use the following Q and R for an elevator system with posi
 
    ```Java
    // Example system -- must be changed to match your robot.
-   LinearSystem<N2, N1, N1> elevatorSystem = LinearSystemId.identifyPositionSystem(5, 0.5);
-   LinearQuadraticRegulator<N2, N1, N1> controller = new LinearQuadraticRegulator(elevatorSystem,
+   LinearSystem<N2, N1, N2> elevatorSystem = Models.elevatorFromSysId(5, 0.5);
+   LinearQuadraticRegulator<N2, N1, N2> controller = new LinearQuadraticRegulator<>(elevatorSystem,
          // q's elements
          VecBuilder.fill(0.02, 0.4),
          // r's elements
          VecBuilder.fill(12.0),
          // our dt
          0.020);
-      ```
+   ```
 
    ```C++
    // Example system -- must be changed to match your robot.
-   LinearSystem<2, 1, 1> elevatorSystem = wpi::math::LinearSystemId::IdentifyVelocitySystem(5, 0.5);
-   LinearQuadraticRegulator<2, 1> controller{
+   wpi::math::LinearSystem<2, 1, 2> elevatorSystem =
+       wpi::math::Models::ElevatorFromSysId(5_V / 1_mps, 0.5_V / 1_mps_sq);
+   wpi::math::LinearQuadraticRegulator<2, 1> controller{
        elevatorSystem,
        // q's elements
        {0.02, 0.4},
@@ -186,12 +187,11 @@ For example, we might use the following Q and R for an elevator system with posi
    ```
 
    ```python
-   from wpimath.controller import LinearQuadraticRegulator_2_1
-   from wpimath.system.plant import LinearSystemId
+   from wpimath import LinearQuadraticRegulator_2_1, Models
    # Example system -- must be changed to match your robot.
-   elevatorSystem = LinearSystemId.identifyPositionSystemMeters(5, 0.5)
+   elevator_system = Models.elevator_from_sys_id(5, 0.5)
    controller = LinearQuadraticRegulator_2_1(
-      elevatorSystem,
+      elevator_system,
       # q's elements
       (0.02, 0.4),
       # r's elements
@@ -258,7 +258,7 @@ The code below shows how to adjust the LQR controller's K gain for sensor input 
    # Adjust our LQR's controller for 25 ms of sensor input delay. We
    # provide the linear system, discretization timestep, and the sensor
    # input delay as arguments.
-   controller.latencyCompensate(elevatorSystem, 0.020, 0.025)
+   controller.latency_compensate(elevator_system, 0.020, 0.025)
    ```
 
 ## Linearization
