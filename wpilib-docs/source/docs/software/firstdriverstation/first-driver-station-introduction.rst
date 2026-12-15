@@ -194,8 +194,6 @@ The Graph tab plots and displays advanced indicators of robot status to help tea
 .. image:: images/driver-station/logs-tab.png
   :alt: This is the second tab from the top on the right hand side.
 
-.. todo:: Update screenshot to show logs tab in FIRST Driver Station in Alpha 7 or later
-
 The Logs tab displays diagnostic messages from the DS, WPILib, User Code, and/or the Systemcore. See :doc:`/docs/software/vscode-overview/viewing-console-output` for more information on the robot's console.
 
 ## Display and Alerts Tab

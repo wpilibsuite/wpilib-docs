@@ -32,6 +32,9 @@ The list of hardware that has widgets is below:
 - ``DigitalOutput``
 - PWM motor controllers
 
+.. image:: images/hardware-widgets.png
+   :alt: Glass widgets for a PWM motor controller showing its output and a DigitalInput showing its state.
+
 ## Selectable Widget
 
 The :guilabel:`Selectable` widget represents a ``Selectable`` instance from robot code. It is often used to select autonomous modes. Your ``Selectable`` instance needs to be published with ``Tunables``:
@@ -53,6 +56,7 @@ The :guilabel:`Selectable` widget represents a ``Selectable`` instance from robo
 The :guilabel:`Selectable` widget will appear in the :guilabel:`NetworkTables` menu underneath the :guilabel:`Tunables` table.
 
 .. image:: images/sendable-chooser.png
+   :alt: The NetworkTables menu open to Tunables, Auto Selector, with the Auto Selector widget showing "Simple Auto".
 
 ## PID Controller Widget
 
@@ -80,3 +84,6 @@ This allows you to quickly tune P, I, and D values for various setpoints.
 ## DriverStation Widget
 
 The :guilabel:`DriverStation` widget is published by default by the robot program. This widget displays basic information about the robot's enabled state, whether a Driver Station is connected, whether an :term:`FMS` is connected, the game-specific data, etc. It can be viewed by selecting the :guilabel:`NetworkTables` menu item and clicking on :guilabel:`DriverStation`.
+
+.. image:: images/driverstation-widget.png
+   :alt: DriverStation widget showing E-Stopped, Robot Enabled, Robot Mode, FMS Attached, DS Attached, Alliance Station and Game Data.
