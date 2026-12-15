@@ -14,9 +14,7 @@ Data logs consist of a series of timestamped records.  Control records allow sta
 
 The ``DataLogManager`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/system/DataLogManager.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_data_log_manager.html), :external:py:class:`Python <wpilib.DataLogManager>`) provides a centralized data log that provides automatic data log file management.  It automatically cleans up old files when disk space is low and renames the file based either on current date/time or (if available) competition match number.  The data file will be saved to a USB flash drive in a folder called ``logs`` if one is attached, or to ``/home/systemcore/logs`` otherwise.  When logging falls back to internal storage, USB storage is checked every 5 seconds; if it becomes available and the current file is at most 10 MB, the file is moved to USB storage and logging continues there.
 
-.. note:: USB flash drives need to be formatted as FAT32 to work with Systemcore.  NTFS or exFAT formatted drives will not work. Flash drives of 32GB or smaller are recommended, as Windows doesn't format drives larger than 32GB with FAT32.
-
-.. todo:: Confirm which USB flash drive formats Systemcore supports for data logs.
+.. note:: USB flash drives need to be formatted as FAT32 or exFAT to work with Systemcore.  NTFS formatted drives will not work.
 
 Log files are initially named ``WPILIB_TBD_{random}.wpilog`` until the DS connects.  After the DS connects, the log file is renamed to ``WPILIB_yyyyMMdd_HHmmss.wpilog`` (where the date/time is UTC).  If the :term:`FMS` is connected and provides a match number, the log file is renamed to ``WPILIB_yyyyMMdd_HHmmss_{event}_{match}.wpilog``.
 
