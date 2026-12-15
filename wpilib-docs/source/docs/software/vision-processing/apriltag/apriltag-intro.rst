@@ -155,8 +155,6 @@ This method does not require calibrating the camera or performing the homography
 
 .. image:: images/homography.png
 
-.. todo:: Code examples coming soon!
-
 A more advanced usage of AprilTags is to use their corner locations to help perform :term:`pose estimation`.
 
 Each image is searched for AprilTags using the algorithm described on this page. Using assumptions about how the camera's lens distorts the 3d world onto the 2d array of pixels in the camera, an estimate of the camera's position relative to the tag is calculated. A good camera calibration is required for the assumptions about its lens behavior to be accurate.
@@ -168,6 +166,22 @@ Knowing the position of the tag on the field, and the position of the camera rel
 If the camera's position on the robot is known, the robot's position on the field can also be estimated.
 
 These estimates can be incorporated into the WPILib pose estimation classes.
+
+WPILib's ``AprilTagPoseEstimator`` performs the first step: given the tag size and the camera's focal lengths and center point (from camera calibration), it estimates the tag's position relative to the camera from each detection. The [AprilTagsVision snippet](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision) shows this in a full vision thread:
+
+.. tab-set-code::
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision/Robot.java
+      :language: java
+      :lines: 48-53, 127-128
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AprilTagsVision/cpp/Robot.cpp
+      :language: c++
+      :lines: 61-69, 145-146
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/robotpyExamples/snippets/AprilTagsVision/vision.py
+      :language: python
+      :lines: 30-39, 131-132
 
 ## 2D to 3D Ambiguity
 
