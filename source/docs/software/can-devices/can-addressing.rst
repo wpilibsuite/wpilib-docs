@@ -46,34 +46,35 @@ Currently assigned values can be found in the table below. If you wish
 to have a manufacturer ID assigned from the ``Reserved``\ pool, please
 submit a request to FIRST.
 
-===================== ==========
+============================== ==========
 Manufacturer
-===================== ==========
-Broadcast             0
-NI                    1
-Limelight             2
-FIRST                 3
-CTR Electronics       4
-REV Robotics          5
-Grapple               6
-MindSensors           7
-Team Use              8
-Kauai Labs            9
-Copperforge           10
-Playing With Fusion   11
-Studica               12
-The Thrifty Bot       13
-Redux Robotics        14
-AndyMark              15
-Vivid Hosting         16
-Vertos Robotics       17
-SWYFT Robotics        18
-Lumyn Labs            19
-Brushland Labs        20
-Larkspur Industries   21
-Melonbotics           22
-Reserved              23-255
-===================== ==========
+============================== ==========
+Broadcast                      0
+NI                             1
+Limelight                      2
+FIRST                          3
+CTR Electronics                4
+REV Robotics                   5
+Grapple                        6
+MindSensors                    7
+Team Use                       8
+Kauai Labs                     9
+Copperforge                    10
+Playing With Fusion            11
+Studica                        12
+The Thrifty Bot                13
+Redux Robotics                 14
+AndyMark                       15
+Vivid Hosting                  16
+Vertos Robotics                17
+SWYFT Robotics                 18
+Lumyn Labs                     19
+Brushland Labs                 20
+Larkspur Industries            21
+Melonbotics                    22
+Reserved                       23-254
+Control System (Low Priority)  255
+============================== ==========
 
 #### API/Message Identifier
 
@@ -253,3 +254,47 @@ If the ``System watchdog`` flag is set, motor controllers are enabled. If 100 ms
 Note that all fields except ``Enabled``, ``Autonomous mode``, ``Test mode``, ``FTC Motor Override`` and ``System watchdog`` will contain invalid values until an arbitrary time after the Driver Station connects.
 
 The ``FTC Motor Override`` flag is set when a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.
+
+## Proposed System Information Packet
+
+.. note:: This packet is a proposal. Systemcore does not currently send it.
+
+Systemcore would send an 8-byte packet once per second on each directly connected CAN bus. The packet would carry the system time, match number, replay number, and tournament type. Match time would stay in the universal heartbeat.
+
+The proposed arbitration ID is ``0x01FF1000 | bus_number``. It uses the Robot Controller device type, manufacturer ID 255 (Control System, Low Priority), and API ID ``0x040``. The low 6 bits identify the bus so that devices can detect crossed buses. To accept the packet on any bus, check that ``(id & 0x1FFFFFC0) == 0x01FF1000``.
+
+Systemcore would use CAN FD with bit rate switching on CAN FD buses and CAN 2.0 on other buses. The payload and arbitration ID would be the same in both modes. Motioncore would not forward this packet. Vendors whose devices need this information behind Motioncore would need to send it from their own libraries.
+
+The proposed payload uses little-endian byte order. Bit 0 is the least significant bit of byte 0.
+
+===== ============ =====================
+Bytes Payload bits Description
+===== ============ =====================
+0     0-4          Time of day (hours)
+0-1   5-10         Time of day (minutes)
+1-2   11-16        Time of day (seconds)
+2     17-21        Time of day (day)
+2-3   22-25        Time of day (month)
+3     26-31        Time of day (year)
+4-5   32-47        Reserved
+6     48-50        Tournament type
+6     51-53        Replay number
+6-7   54-63        Match number
+===== ============ =====================
+
+This C++ example assumes GCC's bit-field layout on little-endian Linux.
+
+```c++
+struct [[gnu::packed]] SystemInformation {
+  uint64_t time_of_day_hours : 5;
+  uint64_t time_of_day_minutes : 6;
+  uint64_t time_of_day_seconds : 6;
+  uint64_t time_of_day_day : 5;
+  uint64_t time_of_day_month : 4;
+  uint64_t time_of_day_year : 6;
+  uint64_t reserved : 16;
+  uint64_t tournament_type : 3;
+  uint64_t replay_number : 3;
+  uint64_t match_number : 10;
+};
+```
