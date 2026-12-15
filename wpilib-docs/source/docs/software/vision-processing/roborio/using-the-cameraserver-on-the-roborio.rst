@@ -4,7 +4,7 @@
 
 ## Simple CameraServer Program
 
-The following program starts automatic capture of a USB camera like the Microsoft LifeCam that is connected to Systemcore. In this mode, the camera will capture frames and send them to the dashboard. To view the images, add a camera stream widget in your dashboard, such as Elastic, and select the camera's stream. The images are unprocessed and just forwarded from the camera to the dashboard.
+The following program starts automatic capture of a USB camera like the Microsoft LifeCam that is connected to Systemcore. In this mode, the camera will capture frames and send them to the dashboard. To view the images in :doc:`Elastic </docs/software/dashboards/elastic>`, click :guilabel:`Add Widget`, open the :guilabel:`Cameras` tab, and drag the camera onto the dashboard. The images are unprocessed and just forwarded from the camera to the dashboard.
 
 .. tab-set-code::
 
@@ -100,4 +100,4 @@ In the following example a thread created in ``Robot`` constructor gets the Came
       components = ["cscore"]
       ```
 
-Notice that in these examples, the ``putVideo()`` (Java) / ``PutVideo()`` (C++) / ``put_video()`` (Python) method writes the video to a named stream. To view that stream on Elastic, select that named stream. In this case that is "Rectangle".
+Notice that in these examples, the ``putVideo()`` (Java) / ``PutVideo()`` (C++) / ``put_video()`` (Python) method writes the video to a named stream. To view that stream in Elastic, drag the stream with that name from the :guilabel:`Cameras` tab. In this case that is "Rectangle".
