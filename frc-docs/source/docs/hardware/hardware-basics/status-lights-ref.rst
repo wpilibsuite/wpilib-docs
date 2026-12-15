@@ -449,7 +449,9 @@ The SPARK Lite is expected to use the same status LED patterns as the SPARK MAX.
 
 ## Koors40 Motor Controller
 
-For the most up-to-date information, see the LED Status Indicators section of the [Koors40 documentation](https://docs.andymark.com/frc-electronics/koors40-brushed-speed-controller/pwm-only-am-5600).
+.. todo:: Verify the Koors40 CAN status LEDs once AndyMark documents them.
+
+The table below is for the PWM-only Koors40. The Koors40 CAN is expected to use the same status LEDs. For the most up-to-date information, see the LED Status Indicators section of the [Koors40 documentation](https://docs.andymark.com/frc-electronics/koors40-brushed-speed-controller/pwm-only-am-5600).
 
 +---------------------------+-----------------------------------------------------------+
 | LED State                 | Meaning                                                   |
@@ -475,9 +477,9 @@ For the most up-to-date information, see the LED Status Indicators section of th
 | Blinking Red/Orange       | Overcurrent fault (over 65 A for 3 s)                     |
 +---------------------------+-----------------------------------------------------------+
 
-## Thrifty Nova Motor Controller
+## Thrifty Nova and Thrifty Power Hub
 
-For the most up-to-date information, see the [Thrifty Nova LED Color Codes](https://docs.thethriftybot.com/thrifty-nova/electrical-resources/led-color-codes).
+The Thrifty Nova and Thrifty Power Hub use the same status LEDs. For the most up-to-date information, see the [Thrifty Nova LED Color Codes](https://docs.thethriftybot.com/thrifty-nova/electrical-resources/led-color-codes).
 
 +------------+--------------------------------+-------------------------------------------------------------------------------+
 | Color      | Pattern                        | Meaning                                                                       |

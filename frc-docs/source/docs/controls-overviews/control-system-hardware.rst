@@ -84,6 +84,12 @@ The [AndyMark Power Distribution Board](https://andymark.com/am-5754) (AMPD) is 
 
 .. note:: The AMPD does not have built-in current logging and current logs will not be available in the :external+wpilib:doc:`Log Viewer <docs/software/firstdriverstation/first-driver-station-log-viewer>`
 
+## Thrifty Power Hub
+
+.. todo:: Add an image of the Thrifty Power Hub.
+
+The [Thrifty Power Hub](https://www.thethriftybot.com/products/thrifty-powerhub) from The Thrifty Bot is designed to distribute power from a 12VDC battery to various robot components. It has 24 ATO-sized channels with spring-loaded lever lock connectors and a screw terminal input that accepts up to 0 AWG wire. It logs the current on every channel over CAN or USB to help with debugging.
+
 ## CTRE Voltage Regulator Module
 
 .. image:: images/control-system-hardware/voltage-regulator-module.png
@@ -100,13 +106,15 @@ The CTRE Voltage Regulator Module (VRM) is an independent module that is powered
 
 The [Vivid-Hosting VH-109 radio](https://frc-radio.vivid-hosting.net/) is designed specifically for FRC.  It uses Wi-Fi 6E to avoid the common congestion problems that plague 2.4 GHz Wi-Fi networks.  The ruggedized design allows for unfiltered power input coming directly from a power distribution device.  It also has 4 Ethernet ports reducing the need for an additional network switch.
 
+The [VH-109 Robot Radio V2](https://wcproducts.com/products/frc-radio-v2) adds 5 GHz Wi-Fi, improved thermal management, more visible status LEDs, improved wireless performance, and active :term:`PoE` (802.3at). The original VH-109 radios (V1 and V1.5) remain supported at official events outside China.
+
 ## 120A Circuit Breaker
 
 .. image:: images/control-system-hardware/circuit-breaker.png
   :alt: 120A Circuit Breaker
   :width: 500
 
-The 120A Main Circuit Breaker serves two roles on the robot: the main robot power switch and a protection device for downstream robot wiring and components. The 120A circuit breaker is wired to the positive terminals of the robot battery and Power Distribution boards. For more information, please see the [Cooper Bussmann 18X Series Datasheet (PN: 185120F)](https://www.mouser.com/datasheet/2/87/BUS_Tns_DS_18X_CIRCUITBREAKER-515519.pdf)
+The 120A Main Circuit Breaker serves two roles on the robot: the main robot power switch and a protection device for downstream robot wiring and components. The 120A circuit breaker is wired to the positive terminals of the robot battery and Power Distribution boards. For more information, please see the [Cooper Bussmann 18X Series Datasheet (PN: 185120F)](https://www.mouser.com/datasheet/2/87/BUS_Tns_DS_18X_CIRCUITBREAKER-515519.pdf). The [Littelfuse 120 Amp Circuit Breaker (PN: 185120)](https://www.littelfuse.com/products/fuses-overcurrent-protection/circuit-breakers/box/hi-amp-thermo-plastic-circuit-breakers/0185120-xp) is also legal and may be available from local auto parts retailers in some areas.
 
 ## Snap Action Circuit Breakers
 
@@ -131,6 +139,12 @@ The [Rev ATO Circuit Breakers](https://www.revrobotics.com/content/docs/REV-11-1
   :width: 500
 
 The [CTRE Power Distribution Panel Breakers](https://store.ctr-electronics.com/products/auto-resetting-ato-breakers) are auto-reset circuit breakers designed for use with CTRE Power Distribution Panels. They come in 40A, 30A, 20A, and 10A variants. These custom ATO-sized breakers automatically reset after tripping, providing consistent performance even after hundreds of trips.
+
+## Thrifty Breakers
+
+.. todo:: Add an image of the Thrifty Breakers.
+
+The [Thrifty Breakers](https://www.thethriftybot.com/products/breakers) from The Thrifty Bot are ATO-sized circuit breakers that fit standard ATO channels and are compatible with all currently released power distribution devices. They come in 40A, 30A, 20A, and 10A variants.
 
 ## Robot Battery
 
@@ -269,7 +283,7 @@ The [Talon FXS Motor Controller](https://store.ctr-electronics.com/products/talo
   :alt: Koors 40 Brushed DC Motor Controller
   :width: 400
 
-The [Koors 40 Brushed DC Motor Controller](https://www.andymark.com/products/koors-40-brushed-dc-motor-controller) is an inexpensive PWM brushed DC motor controller from AndyMark with features such as Ground Loss Protection for PWM, Thermal, and Overcurrent Protection, and Reverse Polarity Protection.
+The [Koors 40 Brushed DC Motor Controller](https://www.andymark.com/products/koors-40-brushed-dc-motor-controller) is an inexpensive PWM brushed DC motor controller from AndyMark with features such as Ground Loss Protection for PWM, Thermal, and Overcurrent Protection, and Reverse Polarity Protection. The Koors40 CAN version adds CAN control while keeping standard and extended-range PWM input.
 
 ### SPARK Lite Motor Controller
 
@@ -292,6 +306,18 @@ The [Servo Hub](https://www.revrobotics.com/rev-11-1855/) from Rev Robotics can 
   :width: 300
 
 The Servo Power Module from Rev Robotics is capable of powering servos. The Servo Power Module provides up to 90W of 6V power across 6 channels. All control signals are passed through directly from the Systemcore. For more information, see the [Servo Power Module webpage](https://www.revrobotics.com/rev-11-1144/).
+
+## goBILDA 6V Servo Power Injector
+
+.. todo:: Add an image of the goBILDA 6V Servo Power Injector.
+
+The [goBILDA 6V Servo Power Injector](https://www.gobilda.com/6v-servo-power-injector-6-channel-8-15v-input/) (PN: 3125-0001-0001) is capable of powering servos. It provides 6V power to 6 channels from an 8-15V input.
+
+## Studica Servo Power Block
+
+.. todo:: Add an image of the Studica Servo Power Block.
+
+The [Studica Servo Power Block](https://www.studica.com/servo-power-block) (PN: 75006) is capable of powering servos.
 
 ## Microsoft Lifecam HD3000
 

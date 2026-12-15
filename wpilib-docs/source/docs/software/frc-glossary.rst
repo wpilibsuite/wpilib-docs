@@ -112,9 +112,6 @@
    FMS
       Field Management System - the electronics core responsible for sensing and controlling the FIRST Robotics Competition field.
 
-   FPGA
-       Field-programmable gate array - a specialized integrated circuit consisting of many digital logic elements, which can be configured to act in different patterns. This allows its behavior to be changed after manufacturing. In the context of FRC, National Instruments provides a specific configuration for the RIO's FPGA which allows it to process the electrical inputs and outputs at a very high rate. See [FPGA](https://en.wikipedia.org/wiki/Field-programmable_gate_array) on Wikipedia for more info.
-
    FRC
       FIRST Robotics Competition - Combining the excitement of sport with the rigors of science and technology.  The ultimate Sport for the Mind inspiring High-school students.
 
@@ -131,7 +128,7 @@
       Gracious Professionalism - part of the ethos of FIRST. It's a way of doing things that encourages high-quality work, emphasizes the value of others, and respects individuals and the community.
 
    GradleRIO
-      The mechanism that powers the deployment of robot code to the roboRIO.
+      The mechanism that powers the deployment of robot code to Systemcore.
 
    gyroscope
       A device that measures rate of rotation.  It can add up the rotation measurements to determine :term:`heading` of the robot. (“gyro”, for short)
@@ -178,9 +175,6 @@
    mutable
       An object that can be modified after it is created.
 
-   MXP
-      myRIO Expansion Port - Port in the center of the roboRIO designed to expand the traditional IO count by offering multiple different IO types through one connector.
-
    NetworkTables
       A publish-subscribe messaging system to communicate data between programs.
 
@@ -200,7 +194,7 @@
       REV Power Distribution Hub - latest evolution in power distribution for FRC.  With 20 high-current (40A max) channels, 3 low-current (15A max), and 1 switchable low-current channel, the PDH gives teams more flexibility for overall power delivery.
 
    PDP
-      CTRE Power Distribution Panel - power distribution module with 8 high-current (40A max), 8 lower current (20A / 30A), 1 20A protected channel (for :term:`PCM` and :term:`VRM`), and 1 10A protected channel (for the roboRIO).
+      CTRE Power Distribution Panel - power distribution module with 8 high-current (40A max), 8 lower current (20A / 30A), 1 20A protected channel (for :term:`PCM` and :term:`VRM`), and 1 10A protected channel (for the robot controller).
 
    permanent-magnet DC motor
       The classification of all legal motors for the FRC and FTC. This type of motor takes direct current as input, and uses it to create a magnetic field. In turn, this magnetic field interacts with a physical magnet to create a force that turns the output shaft. Electrical ("brushless") or mechanical ("brushed") means are used to ensure the electrically-generated magnetic field always points in a direction that creates forces when it interacts with the physical magnet, even as the motor's shaft rotates. See [permanent-magnet motor](https://en.wikipedia.org/wiki/Brushed_DC_electric_motor#Permanent-magnet_motors) on Wikipedia for more info.
@@ -248,7 +242,6 @@
       [REV Robotics](https://www.revrobotics.com/) - inspires innovation and creativity within the educational robotics community by offering comprehensive product lines, extensive educational resources, world-class customer service, and specialized sponsorship programs. With a global presence spanning over 190 countries, we empower the next generation of STEM professionals by providing cutting-edge solutions and essential tools for success. Founded in 2014 by robotics enthusiasts Greg Needel and David Yanoshak, REV Robotics is driven by the mission to inspire and support students as they explore the exciting world of robotics and unlock their full robotic design potential. A majority of our employees are FIRST Alumni who remain actively involved, serving as volunteers and mentors for the local FIRST Community. This deep engagement reflects our commitment to supporting and inspiring the next generation of STEM enthusiasts.
 
    RPM
-      Radio Power Module - is designed to keep one of the most critical system components, the OpenMesh OM5P-AC WiFi radio, powered in the toughest moments of the competition.
       Revolutions Per Minute - a unit of rotational speed often used when describing motors.
 
    RSL
@@ -297,7 +290,7 @@
       In :term:`NetworkTables`, a :term:`topic` that will disappear after the last :term:`publisher` stops publishing.
 
    VRM
-      Voltage Regulator Module - provides access to different constant voltages for custom sensors, cameras, or other unique applications. 12V DC Input Directly fed power from the Power Distribution Panel Designed to work with the roboRIO FRC control system.
+      Voltage Regulator Module - provides access to different constant voltages for custom sensors, cameras, or other unique applications. 12V DC Input Directly fed power from the Power Distribution Panel Designed to work with the FRC control system.
 
    WCP
       [WestCoast Products & Design LLC](https://wcproducts.com/) - was founded in Fall of 2011 by Ranjit Chahal (R.C.) and Harvey Rico. WCP aims to provide FIRST Teams, Hobbyists, and educators top notch quality products and designs for their projects.
