@@ -26,7 +26,7 @@ If pinging the IP address directly fails, you may have an issue with the network
 
 ## USB Connection Troubleshooting
 
-If you are attempting to troubleshoot the USB connection, try pinging Systemcore's IP address. As long as there is only one Systemcore connected to the PC, it should be configured as 172.28.0.1 on Windows and 172.29.0.1 on Linux/Mac. If this ping fails, make sure you have the Systemcore connected and powered.
+If you are attempting to troubleshoot the USB connection, try pinging Systemcore's IP address. As long as there is only one Systemcore connected to the PC, it should be configured as 172.26.0.1 on Windows and 172.27.0.1 on Linux/Mac. If this ping fails, make sure you have the Systemcore connected and powered.
 
 If this ping succeeds, but the .local ping fails, it is likely that either the Systemcore hostname is configured incorrectly, or you are connected to a DNS server which is attempting to resolve the .local address.
 
