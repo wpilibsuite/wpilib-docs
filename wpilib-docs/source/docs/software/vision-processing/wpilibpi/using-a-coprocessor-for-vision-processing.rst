@@ -22,7 +22,7 @@ for more connections, adding a small network switch to the robot. The cameras ar
 images, processes them, and publishes the results, usually target location information, to NetworkTables so it can be consumed
 by the robot program for steering and aiming.
 
-.. image:: diagrams/vision-code-on-a-coprocessor.drawio.svg
+.. image:: /docs/software/vision-processing/introduction/diagrams/vision-code-on-a-coprocessor.drawio.svg
    :alt: Network diagram with the coprocessor and Systemcore on the same network.
 
 ## Streaming camera data to the dashboard

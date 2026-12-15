@@ -15,8 +15,8 @@ There are many options for choosing the components for vision processing and whe
 
 ## Vision Code on Systemcore
 
-.. image:: diagrams/vision-code-on-roborio.drawio.svg
-   :alt: The chain from a USB Webcam to Systemcore to Ethernet Switch over a video stream to the driver station computer.
+.. image:: diagrams/vision-code-on-systemcore.drawio.svg
+   :alt: The chain from a USB Webcam to Systemcore to the VH-109 radio over a video stream to the driver station computer.
 
 Vision code can be embedded into the main robot program on Systemcore. Building and running the vision code is straightforward because it is built and deployed along with the robot program. The vision code can be written in C++, Java, or Python. The disadvantage of this approach is that having vision code running on the same processor as the robot program can cause performance issues. This is something you will have to evaluate depending on the requirements for your robot and vision program.
 
