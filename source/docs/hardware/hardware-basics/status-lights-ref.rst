@@ -31,13 +31,7 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 |            +----------------+-----------------------------------------------------------------------------------+
 |            | Off             | No power/reverse polarity                                                        |
 +------------+----------------+-----------------------------------------------------------------------------------+
-|**RSL**     | Status         | Mode LEDs and RSL light states synced, `see RSL info <#robot-signal-light-rsl>`_  |
-+------------+----------------+-----------------------------------------------------------------------------------+
-|**Mode**    | Solid Orange    | Robot is on and disabled                                                         |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Blinking Orange | Robot is on and enabled                                                          |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Off             | RT subsystem disabled                                                            |
+|**Mode**    | Mode LEDs and RSL light states synced, `see RSL info <#robot-signal-light-rsl>`_                   |
 +------------+----------------+-----------------------------------------------------------------------------------+
 |**Status**  | Solid Red       | Uncleared hardware fault, brownout protection enabled                            |
 |            +----------------+-----------------------------------------------------------------------------------+
