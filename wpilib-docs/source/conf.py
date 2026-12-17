@@ -62,6 +62,7 @@ extensions = [
 ]
 
 local_extensions = [
+    "_extensions.external_redirects",
     "_extensions.localization",
     "_extensions.controls_js_sim",
     "_extensions.wpilib_release",
@@ -260,7 +261,7 @@ html_baseurl = "https://docs.wpilib.org/en/stable/"
 html_theme_options = {
     "announcement": (
         "FRC Docs is moving to its own site. Please report any issues you encounter during the transition on "
-        '<a href="https://github.com/wpilibsuite/frc-docs/issues">GitHub</a>.'
+        '<a href="https://github.com/wpilibsuite/wpilib-docs/issues">GitHub</a>.'
     ),
     "light_css_variables": {
         "color-sidebar-background": "#AC2B37",

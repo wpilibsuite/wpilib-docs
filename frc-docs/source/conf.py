@@ -42,9 +42,9 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinxcontrib.rsvgconverter",
     "sphinxcontrib.video",
+    "sphinxcontrib.youtube",
     "sphinxext.delta",
     "sphinxext.opengraph",
-    "sphinxext.photofinish",
     "sphinxext.rediraffe",
     "sphinxext.remoteliteralinclude",
     "sphinxext.toptranslators",
@@ -61,9 +61,7 @@ extensions = [
 ]
 
 local_extensions = [
-    "_extensions.rtd_patch",
     "_extensions.localization",
-    "_extensions.controls_js_sim",
     "_extensions.wpilib_release",
     "_extensions.default_latex_image_settings",
     "_extensions.redown",
@@ -71,6 +69,9 @@ local_extensions = [
 
 if os.getenv("READTHEDOCS") == "True":
     extensions.append("sphinx_build_compatibility.extension")
+
+if os.getenv("PHOTOFINISH_DISABLED") != "True":
+    extensions.append("sphinxext.photofinish")
 
 extensions += local_extensions
 
@@ -117,8 +118,8 @@ rediraffe_redirects = "redirects.txt"
 rediraffe_auto_redirect_perc = 80
 
 # Configure OpenGraph support
-ogp_site_url = "https://docs.wpilib.org/en/stable/"
-ogp_site_name = "WPILib Documentation"
+ogp_site_url = "https://frcdocs.wpilib.org/en/latest/"
+ogp_site_name = "FRC Documentation"
 ogp_image = "https://raw.githubusercontent.com/wpilibsuite/branding/main/export/png/wpilib-icon-256.png"
 
 # Configure photofinish ci mode
@@ -132,7 +133,7 @@ ogp_custom_meta_tags = [
 ]
 
 # Set location of pages to be indexed by delta
-delta_doc_path = "source"
+delta_doc_path = "frc-docs/source"
 
 # Enable hover content on glossary term
 hoverxref_roles = ["term"]
@@ -252,13 +253,13 @@ html_favicon = "assets/FIRSTicon_RGB_withTM.ico"
 
 # Specify canonical root
 # This tells search engines that this domain is preferred
-html_baseurl = "https://docs.wpilib.org/en/stable/"
+html_baseurl = "https://frcdocs.wpilib.org/en/latest/"
 
 html_theme_options = {
     "announcement": (
         "You’re on the new FRC Docs site. Please report any issues you encounter "
         "during the transition on "
-        '<a href="https://github.com/wpilibsuite/frc-docs/issues">GitHub</a>.'
+        '<a href="https://github.com/wpilibsuite/wpilib-docs/issues">GitHub</a>.'
     ),
     "light_css_variables": {
         "color-sidebar-background": "#003974",
@@ -317,7 +318,7 @@ html_context = {
     "github_user": "wpilibsuite",  # Username
     "github_repo": "wpilib-docs",  # Repo name
     "github_version": "main",  # Version
-    "conf_py_path": "/source/",  # Path in the checkout to the docs root
+    "conf_py_path": "/frc-docs/source/",  # Path in the checkout to the docs root
 }
 
 # -- Options for latex generation --------------------------------------------

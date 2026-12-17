@@ -26,8 +26,8 @@ build:
         # Build into an intermediate directory named after the project for the ZIP root.
         - >-
           cd "$READTHEDOCS_REPOSITORY_PATH" &&
-          uv run --project frc-docs sphinx-build -T -W --keep-going
-          -b readthedocssinglehtmllocalmedia -d frc-docs/_build/doctrees
+          PHOTOFINISH_DISABLED=True uv run --project frc-docs sphinx-build -T -W --keep-going
+          -b html -d frc-docs/_build/doctrees
           -D "language=$READTHEDOCS_LANGUAGE" frc-docs/source
           "$READTHEDOCS_OUTPUT/$READTHEDOCS_PROJECT"
         - >-

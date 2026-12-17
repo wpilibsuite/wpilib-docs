@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.15"
 resolution-markers = [
     "python_full_version < '3.13'",
@@ -1695,17 +1695,30 @@ wheels = [
 ]
 
 [[package]]
+name = "sphinxcontrib-youtube"
+version = "1.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+    { name = "sphinx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/54/5c/61d1f11ad543f3a4da3b463de69f743051164087b5b9615aff9a1d2e49b8/sphinxcontrib_youtube-1.5.0.tar.gz", hash = "sha256:541b5880096e0a8759f49711f45087c91d6992ff45f03c178e974c66c8f5e326", size = 6088, upload-time = "2026-04-01T13:57:38.1Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/df/98/5a7457f5c57da4d30185a63fca7beff54e35fca8328473a92e90a1d621de/sphinxcontrib_youtube-1.5.0-py2.py3-none-any.whl", hash = "sha256:58d92bec536fbf029b642de3c9bbd32c7de307e0e13686015a0c0e91b7dfe3b8", size = 7680, upload-time = "2026-04-01T13:57:37.201Z" },
+]
+
+[[package]]
 name = "sphinxext-delta"
-version = "0.4.1"
+version = "0.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "six" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/87/ac/f754400a815c80af51852086d114ed4603f4e31a00a35eff19a6d6ffd648/sphinxext_delta-0.4.1.tar.gz", hash = "sha256:9a2c377c7459f83510acdd96d687ed9e0fb01bc873f30f4d4db1471e61cdaffe", size = 4792, upload-time = "2026-05-18T01:08:24.76Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/96/68/d4f9b167807c219436be831a00e7c3e4b6df827fe59d8d0c7d97ab9521f3/sphinxext_delta-0.4.2.tar.gz", hash = "sha256:302cda373fb2e6698ac8c14feb8eee9243e1fd4b574277c10183391d0da7354d", size = 5131, upload-time = "2026-12-11T05:45:48.345Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/11/62/f2579bc3b573fca607c850269f9a798e50b9e7809aae3fa7d47119149887/sphinxext_delta-0.4.1-py3-none-any.whl", hash = "sha256:edd12e1c9036e6bd59c42e91c34884d4d3cbaa28e4bc5beb170820e5f1b56614", size = 4629, upload-time = "2026-05-18T01:08:23.45Z" },
+    { url = "https://files.pythonhosted.org/packages/de/fb/1f71207d4adfa5bc4ae8ffeefdd5d551f7e1bc78567bd64d9dfb416f1a2e/sphinxext_delta-0.4.2-py3-none-any.whl", hash = "sha256:ed609545a2eedccccf8d0b4daa8fdb19f807fca9e49110253fbadd25a7dbc730", size = 4793, upload-time = "2026-12-11T05:45:47.367Z" },
 ]
 
 [[package]]
@@ -1879,6 +1892,7 @@ dependencies = [
     { name = "sphinxcontrib-serializinghtml" },
     { name = "sphinxcontrib-svg2pdfconverter" },
     { name = "sphinxcontrib-video" },
+    { name = "sphinxcontrib-youtube" },
     { name = "sphinxext-delta" },
     { name = "sphinxext-mimic" },
     { name = "sphinxext-opengraph" },
@@ -1913,7 +1927,8 @@ requires-dist = [
     { name = "sphinxcontrib-serializinghtml", specifier = "==2.0.0" },
     { name = "sphinxcontrib-svg2pdfconverter", specifier = "==2.1.0" },
     { name = "sphinxcontrib-video", specifier = "==0.4.2" },
-    { name = "sphinxext-delta", specifier = "==0.4.1" },
+    { name = "sphinxcontrib-youtube", specifier = "==1.5.0" },
+    { name = "sphinxext-delta", specifier = "==0.4.2" },
     { name = "sphinxext-mimic", specifier = "==0.1.1" },
     { name = "sphinxext-opengraph", specifier = "==0.13.0" },
     { name = "sphinxext-photofinish", specifier = "==0.1.13" },

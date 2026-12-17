@@ -8,14 +8,6 @@ env:
 jobs:
   build-pdf:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-        - project: wpilib-docs
-          pdf: wpilib.pdf
-        - project: frc-docs
-          pdf: frc-docs.pdf
     steps:
     - uses: actions/checkout@v6
       with:
@@ -31,20 +23,16 @@ jobs:
         sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
     - name: Build PDF
       run: |
-        uv run --directory ${{ matrix.project }} make latexpdf
+        uv run --directory wpilib-docs make latexpdf
     - name: Archive PDF
       uses: actions/upload-artifact@v7
       with:
-        name: ${{ matrix.project }}-pdf
-        path: ${{ matrix.project }}/build/latex/${{ matrix.pdf }}
+        name: wpilib-docs-pdf
+        path: wpilib-docs/build/latex/wpilib.pdf
         if-no-files-found: error
-        
+
   build-html:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
       with:
@@ -60,14 +48,48 @@ jobs:
         sudo apt-get install -y librsvg2-bin
     - name: Build HTML
       run: |
-        uv run --directory ${{ matrix.project }} make html
+        uv run --directory wpilib-docs make html
     - name: Archive HTML
       uses: actions/upload-artifact@v7
       with:
-        name: ${{ matrix.project }}-html
-        path: ${{ matrix.project }}/build/html/
+        name: wpilib-docs-html
+        path: wpilib-docs/build/html/
         if-no-files-found: error
-        
+
+  build-frc-docs:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.13"
+    - name: Install uv
+      uses: astral-sh/setup-uv@v8.1.0
+    - name: Install LaTeX
+      run: |
+        sudo apt-get -y update
+        sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
+    - name: Build PDF
+      run: |
+        uv run --directory frc-docs make latexpdf
+    - name: Archive PDF
+      uses: actions/upload-artifact@v7
+      with:
+        name: frc-docs-pdf
+        path: frc-docs/build/latex/frc-docs.pdf
+        if-no-files-found: error
+    - name: Build HTML
+      run: |
+        uv run --directory frc-docs make html
+    - name: Archive HTML
+      uses: actions/upload-artifact@v7
+      with:
+        name: frc-docs-html
+        path: frc-docs/build/html/
+        if-no-files-found: error
+
   build-html-translation:
     runs-on: ubuntu-24.04
     steps:
@@ -214,19 +236,29 @@ jobs:
         python-version: "3.13"
     - name: Install uv
       uses: astral-sh/setup-uv@v8.1.0
-    - name: Install Dependencies
-      run: |
-        uv sync --project wpilib-docs
     - name: Check redirects
       run: |
-        uv run --directory wpilib-docs make rediraffecheckdiff
+        for project in wpilib-docs frc-docs; do
+          uv run --directory "$project" make rediraffecheckdiff
+        done
     - name: Check redirects format
       run: |
-        if ! previous_redirects=$(git show origin/main:wpilib-docs/source/redirects.txt 2>/dev/null); then
-          previous_redirects=$(git show origin/main:source/redirects.txt)
-        fi
-        [[ $(grep -v '^#' wpilib-docs/source/redirects.txt) == $(grep -v '^#' <<< "$previous_redirects")* ]] || { echo "Error: redirects.txt can only be appended to. Lines cannot be modified or deleted."; exit 1; }
-        
+        for project in wpilib-docs frc-docs; do
+          redirects="$project/source/redirects.txt"
+          if ! previous_redirects=$(git show "origin/main:$redirects" 2>/dev/null); then
+            if [[ "$project" == wpilib-docs ]]; then
+              previous_redirects=$(git show origin/main:source/redirects.txt)
+            else
+              # FRC Docs has no redirect history in main before the split.
+              continue
+            fi
+          fi
+          if [[ $(grep -v '^#' "$redirects") != $(grep -v '^#' <<< "$previous_redirects")* ]]; then
+            echo "Error: $redirects can only be appended to."
+            exit 1
+          fi
+        done
+
   check-formatting:
     runs-on: ubuntu-24.04
     steps:
