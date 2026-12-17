@@ -21,6 +21,11 @@ import os
 sys.path.append(os.path.abspath("."))
 sys.path.append(os.path.abspath("./frc-docs/source"))
 
+# Share the cross-site redirect extension with the WPILib build.
+sys.path.append(
+    str(Path(__file__).resolve().parents[2] / "wpilib-docs/source/_extensions")
+)
+
 # -- Project information -----------------------------------------------------
 
 project = "FRC Documentation"
@@ -61,6 +66,7 @@ extensions = [
 ]
 
 local_extensions = [
+    "external_redirects",
     "_extensions.localization",
     "_extensions.wpilib_release",
     "_extensions.default_latex_image_settings",

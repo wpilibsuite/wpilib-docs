@@ -38,7 +38,7 @@ def write_external_redirects(app, exception):
             f'<link rel="canonical" href="{url}">\n'
             f'<meta http-equiv="refresh" content="0; url={url}">\n'
             f'<title>Page moved</title></head><body><a href="{url}">'
-            "Continue to FRC Docs</a></body></html>\n",
+            "Continue to the new page</a></body></html>\n",
             encoding="utf-8",
         )
 
