@@ -36,7 +36,16 @@ def write_external_redirects(app, exception):
         output.write_text(
             '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'
             f'<link rel="canonical" href="{url}">\n'
-            f'<meta http-equiv="refresh" content="0; url={url}">\n'
+            "<script>\n"
+            "const destination = new URL(document.querySelector('link[rel=canonical]').href);\n"
+            "const { search, hash } = window.location;\n"
+            "if (search) {\n"
+            '  destination.search += (destination.search ? "&" : "?") + search.slice(1);\n'
+            "}\n"
+            "if (hash) destination.hash = hash;\n"
+            "window.location.replace(destination.href);\n"
+            "</script>\n"
+            f'<noscript><meta http-equiv="refresh" content="0; url={url}"></noscript>\n'
             f'<title>Page moved</title></head><body><a href="{url}">'
             "Continue to the new page</a></body></html>\n",
             encoding="utf-8",
