@@ -13,75 +13,66 @@ WPILib supports single-axis accelerometers through the `AnalogAccelerometer`_ cl
 Three-axis accelerometers often require more complicated communications protocols (such as CAN or I2C) in order to send multi-dimensional data.  WPILib has native support for the following 3-axis accelerometers:
 
 - `ADXL345_I2C`_
-- `BuiltInAccelerometer`_
+- `OnboardIMU`_
 
 ## AnalogAccelerometer
 
-The :code:`AnalogAccelerometer` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/hardware/accelerometer/AnalogAccelerometer.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_analog_accelerometer.html)) allows users to read values from a single-axis accelerometer that is connected to one of the roboRIO's analog inputs.
+The :code:`AnalogAccelerometer` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/hardware/accelerometer/AnalogAccelerometer.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_analog_accelerometer.html)) allows users to read values from a single-axis accelerometer that is connected to one of the Systemcore's Smart I/O ports.
 
 .. tab-set-code::
 
-    ```java
-    // Creates an analog accelerometer on analog input 0
-    AnalogAccelerometer accelerometer = new AnalogAccelerometer(0);
-    // Sets the sensitivity of the accelerometer to 1 volt per G
-    accelerometer.setSensitivity(1);
-    // Sets the zero voltage of the accelerometer to 3 volts
-    accelerometer.setZero(3);
-    // Gets the current acceleration
-    double accel = accelerometer.getAcceleration();
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/analogaccelerometer/Robot.java
+      :language: java
+      :lines: 15-16, 20-23, 28-29
 
-    ```c++
-    // Creates an analog accelerometer on analog input 0
-    wpi::AnalogAccelerometer accelerometer{0};
-    // Sets the sensitivity of the accelerometer to 1 volt per G
-    accelerometer.SetSensitivity(1);
-    // Sets the zero voltage of the accelerometer to 3 volts
-    accelerometer.SetZero(3);
-    // Gets the current acceleration
-    double accel = accelerometer.GetAcceleration();
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AnalogAccelerometer/cpp/Robot.cpp
+      :language: c++
+      :lines: 28-29, 16-19, 23-24
 
 If users have a 3-axis analog accelerometer, they can use three instances of this class, one for each axis.
 
-There are getters for the acceleration along each cardinal direction (x, y, and z), as well as a setter for the range of accelerations the accelerometer will measure.
-
-.. tab-set-code::
-
-    ```java
-    // Sets the accelerometer to measure between -8 and 8 G's
-    accelerometer.setRange(BuiltInAccelerometer.Range.k8G);
-    ```
-
-    ```c++
-    // Sets the accelerometer to measure between -8 and 8 G's
-    accelerometer.SetRange(BuiltInAccelerometer::Range::kRange_8G);
-    ```
-
-### ADXL345_I2C
+## ADXL345_I2C
 
 The :code:`ADXL345_I2C` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/hardware/accelerometer/ADXL345_I2C.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_a_d_x_l345___i2_c.html)) provides support for the ADXL345 accelerometer over the I2C communications bus.
 
 .. tab-set-code::
 
-    ```java
-    // Creates an ADXL345 accelerometer object on the MXP I2C port
-    // with a measurement range from -8 to 8 G's
-    ADXL345_I2C accelerometer = new ADXL345_I2C(I2C.Port.kMXP, ADXL345_I2C.Range.k8G);
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/adxlaccelerometers/Robot.java
+      :language: java
+      :lines: 16-17, 24-29
 
-    ```c++
-    // Creates an ADXL345 accelerometer object on the MXP I2C port
-    // with a measurement range from -8 to 8 G's
-    wpi::ADXL345_I2C accelerometer{I2C::Port::kMXP, wpi::ADXL345_I2C::Range::kRange_8G};
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/ADXLAccelerometers/cpp/Robot.cpp
+      :language: c++
+      :lines: 27-29, 18-23
 
-### BuiltInAccelerometer
+## BuiltInAccelerometer
 
 .. note:: Systemcore does not support the roboRIO's BuiltInAccelerometer class. Use the OnboardIMU class.
 
-.. todo:: Add OnboardIMU
+## OnboardIMU
+
+Systemcore's onboard :term:`IMU` also provides accelerometer readings through the :code:`OnboardIMU` class.  The mounting orientation of the IMU is specified when the object is created; see :doc:`gyros-software` for details.  The acceleration along each axis can be read directly:
+
+.. tab-set-code::
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/onboardimu/Robot.java
+      :language: java
+      :lines: 17, 24-29
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/OnboardIMU/cpp/Robot.cpp
+      :language: c++
+      :lines: 37-38, 18-23
+
+   ```python
+   import wpilib
+
+   imu = wpilib.OnboardIMU(wpilib.OnboardIMU.MountOrientation.FLAT)
+   accel_x = imu.get_accel_x()  # acceleration along the X axis in m/s^2
+   accel_y = imu.get_accel_y()  # acceleration along the Y axis in m/s^2
+   accel_z = imu.get_accel_z()  # acceleration along the Z axis in m/s^2
+   ```
+
+.. todo:: Replace the inline Python example above with a remote literal include once an OnboardIMU snippet is available in mostrobotpy.
 
 ## Third-party accelerometers
 
@@ -97,63 +88,23 @@ For detecting collisions, it is often more robust to measure the jerk than the a
 
 .. tab-set-code::
 
-    ```java
-    double prevXAccel = 0.0;
-    double prevYAccel = 0.0;
-    BuiltInAccelerometer accelerometer = new BuiltInAccelerometer();
-    @Override
-    public void robotPeriodic() {
-        // Gets the current accelerations in the X and Y directions
-        double xAccel = accelerometer.getX();
-        double yAccel = accelerometer.getY();
-        // Calculates the jerk in the X and Y directions
-        // Divides by .02 because default loop timing is 20ms
-        double xJerk = (xAccel - prevXAccel) / 0.02;
-        double yJerk = (yAccel - prevYAccel) / 0.02;
-        prevXAccel = xAccel;
-        prevYAccel = yAccel;
-    }
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/accelerometercollision/Robot.java
+      :language: java
+      :lines: 18-20, 22-36
 
-    ```c++
-    double prevXAccel = 0.0;
-    double prevYAccel = 0.0;
-    wpi::BuiltInAccelerometer accelerometer;
-    void Robot::RobotPeriodic() {
-        // Gets the current accelerations in the X and Y directions
-        double xAccel = accelerometer.GetX();
-        double yAccel = accelerometer.GetY();
-        // Calculates the jerk in the X and Y directions
-        // Divides by .02 because default loop timing is 20ms
-        double xJerk = (xAccel - prevXAccel) / 0.02;
-        double yJerk = (yAccel - prevYAccel) / 0.02;
-        prevXAccel = xAccel;
-        prevYAccel = yAccel;
-    }
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AccelerometerCollision/cpp/Robot.cpp
+      :language: c++
+      :lines: 31-33, 16-28
 
 Most accelerometers legal for FRC use are quite noisy, and it is often a good idea to combine them with the :code:`LinearFilter` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.math/org/wpilib/math/filter/LinearFilter.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1math_1_1_linear_filter.html)) to reduce the noise:
 
 .. tab-set-code::
 
-    ```java
-    BuiltInAccelerometer accelerometer = new BuiltInAccelerometer();
-    // Create a LinearFilter that will calculate a moving average of the measured X acceleration over the past 10 iterations of the main loop
-    LinearFilter xAccelFilter = LinearFilter.movingAverage(10);
-    @Override
-    public void robotPeriodic() {
-        // Get the filtered X acceleration
-        double filteredXAccel = xAccelFilter.calculate(accelerometer.getX());
-    }
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/accelerometerfilter/Robot.java
+      :language: java
+      :lines: 18-21, 23-31
 
-    ```c++
-    wpi::BuiltInAccelerometer accelerometer;
-    // Create a LinearFilter that will calculate a moving average of the measured X acceleration over the past 10 iterations of the main loop
-    auto xAccelFilter = wpi::math::LinearFilter::MovingAverage(10);
-    void Robot::RobotPeriodic() {
-        // Get the filtered X acceleration
-        double filteredXAccel = xAccelFilter.Calculate(accelerometer.GetX());
-    }
-    ```
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AccelerometerFilter/cpp/Robot.cpp
+      :language: c++
+      :lines: 28-31, 17-25
 
