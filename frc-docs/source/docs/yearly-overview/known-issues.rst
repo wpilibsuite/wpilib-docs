@@ -114,4 +114,4 @@ Use DutyCycle.getHighTime() or DutyCycleEncoder.setAssumedFrequency(), and use t
 
 Due to the change in Hostname, the radio will not hand out .2 to Systemcore. Use the IP address displayed on the Systemcore screen if you need to know the IP address.
 
-Generally, everything should work in this configuration. But if you run into issues where the DS cannot connect (and you're sure the team number is set, it's required to connect the DS and can be verified on the screen), you can manually type the IP address into the team number selector in the DS.
+Generally, everything should work in this configuration. But if you run into issues where the DS cannot connect (and you're sure the team number is set, it's required to connect the DS and can be verified on the :external+wpilib:doc:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard>`), you can manually type the IP address into the team number selector in the DS.

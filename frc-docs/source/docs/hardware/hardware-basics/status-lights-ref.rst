@@ -26,7 +26,7 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
   :alt: Systemcore status lights highlighted.
   :width: 400
 
-Systemcore has three status LEDs next to its display. The Mode LED mirrors the :ref:`RSL <docs/hardware/hardware-basics/status-lights-ref:Robot Signal Light (RSL)>`. The display shows the IP addresses, team number, hardware faults and software versions.
+Systemcore has three status LEDs next to its display. The Mode LED mirrors the :ref:`RSL <docs/hardware/hardware-basics/status-lights-ref:Robot Signal Light (RSL)>`. The display shows Systemcore's IP addresses, IO status, and CAN status.
 
 +------------+-----------------+--------------------------------------------------------------------------------------------------------+
 | **Power**  | Solid Green     | Power is good                                                                                          |
