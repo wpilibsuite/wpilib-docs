@@ -80,7 +80,7 @@ Delete your Gradle cache located under ``~$USER_HOME/.gradle``. Windows machines
 #. Wait ~1 min
 #. Open the main cpp file (not a header file). Intellisense should now be working
 
-### Issues with Glass window Lacking a Header with Wayland 
+### Issues with Glass / Robot Simulation Window Lacking a Header with Wayland 
 
 **Issue:** In some instances the Glass window may not display a title bar and is locked in the center of the screen.
 
