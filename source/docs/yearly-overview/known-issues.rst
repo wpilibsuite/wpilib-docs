@@ -82,7 +82,7 @@ Delete your Gradle cache located under ``~$USER_HOME/.gradle``. Windows machines
 
 ### Issues with Glass / Robot Simulation Window Lacking a Header with Wayland 
 
-**Issue:** In some instances the Glass window may not display a title bar and is locked in the center of the screen.
+**Issue:** In some instances the Glass / Robot Simulation window may not display a title bar and is locked in the center of the screen.
 
 **Solution:** Install the Cairo window-decoration plugin for libdecor; on APT-based systems this can be done using the command: `sudo apt update & sudo apt install libdecor-0-plugin-1-cairo`.
 
