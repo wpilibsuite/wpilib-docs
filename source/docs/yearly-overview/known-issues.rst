@@ -80,6 +80,12 @@ Delete your Gradle cache located under ``~$USER_HOME/.gradle``. Windows machines
 #. Wait ~1 min
 #. Open the main cpp file (not a header file). Intellisense should now be working
 
+### Issues with Glass window Lacking a Header with Wayland 
+
+**Issue:** In some instances the Glass window may not display a title bar and is locked in the center of the screen.
+
+**Solution:** Install the Cairo window-decoration plugin for libdecor on APT-based systems this can be donw using the command: `sudo apt update & sudo apt install libdecor-0-plugin-1-cairo`.
+
 ### Issues with WPILib Dashboards and Simulation on Windows N Editions
 
 **Issue:** WPILib code using CSCore (dashboards and simulated robot code) will have issues on Education N editions of Windows.
