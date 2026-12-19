@@ -46,30 +46,25 @@ In order to create a trapezoidal motion profile, we must first impose some const
   TrapezoidProfile.Constraints(10, 20)
   ```
 
+.. todo:: Replace with an RLI when a WPILib snippet is available.
+
 ### Start and End States
 
 Next, we must specify the desired starting and ending states for our mechanisms using the ``TrapezoidProfile.State`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.math/org/wpilib/math/trajectory/TrapezoidProfile.State.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1math_1_1_trapezoid_profile_1_1_state.html), :external:py:class:`Python <wpimath.TrapezoidProfile.State>`).  Each state has a position and a velocity:
 
 .. tab-set-code::
 
-  ```java
-  // Creates a new state with a position of 5 meters
-  // and a velocity of 0 meters per second
-  new TrapezoidProfile.State(5, 0);
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/elevatortrapezoidprofile/Robot.java
+     :language: java
+     :lines: 35
 
-  ```c++
-  // Creates a new state with a position of 5 meters
-  // and a velocity of 0 meters per second
-  wpi::math::TrapezoidProfile<units::meters>::State{5_m, 0_mps};
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ElevatorTrapezoidProfile/cpp/Robot.cpp
+     :language: c++
+     :lines: 53, 27
 
-  ```python
-  from wpimath.trajectory import TrapezoidProfile
-  # Creates a new state with a position of 5 meters
-  # and a velocity of 0 meters per second
-  TrapezoidProfile.State(5, 0)
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/ElevatorTrapezoidProfile/robot.py
+     :language: python
+     :lines: 40
 
 ### Putting It All Together
 
@@ -102,6 +97,8 @@ Now that we know how to create a set of constraints and the desired start/end st
   profile = TrapezoidProfile(TrapezoidProfile.Constraints(5, 10))
   ```
 
+.. todo:: Replace with an RLI when a WPILib snippet is available.
+
 ## Using a ``TrapezoidProfile``
 
 ### Sampling the Profile
@@ -133,6 +130,8 @@ Once we've created a ``TrapezoidProfile``, using it is very simple: to get the p
   profile.calculate(5, TrapezoidProfile.State(0, 0), TrapezoidProfile.State(5, 0))
   ```
 
+.. todo:: Replace with an RLI when a WPILib snippet is available.
+
 ### Using the State
 
 The ``calculate`` method returns a ``TrapezoidProfile.State`` class (the same one that was used to specify the initial/end states when calculating the profile state).  To use this for actual control, simply pass the contained position and velocity values to whatever controller you wish (for example, a PIDController):
@@ -153,6 +152,8 @@ The ``calculate`` method returns a ``TrapezoidProfile.State`` class (the same on
   setpoint = profile.calculate(elapsed_time, initial_state, goal_state)
   controller.calculate(encoder.get_distance(), setpoint.position)
   ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.
 
 ## Complete Usage Example
 

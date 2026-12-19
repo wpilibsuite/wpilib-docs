@@ -32,6 +32,8 @@ In order to use WPILib's PID control functionality, users must first construct a
   pid = PIDController(kP, kI, kD)
   ```
 
+.. todo:: Replace with an RLI when a WPILib snippet is available.
+
 An optional fourth parameter can be provided to the constructor, specifying the period at which the controller will be run.  The ``PIDController`` object is intended primarily for synchronous use from the main robot loop, and so this value is defaulted to 20ms.
 
 ### Using the Feedback Loop Output
@@ -45,20 +47,22 @@ Using the constructed ``PIDController`` is simple: simply call the ``calculate()
   ```java
   // Calculates the output of the PID algorithm based on the sensor reading
   // and sends it to a motor
-  motor.set(pid.calculate(encoder.getDistance(), setpoint));
+  motor.setThrottle(pid.calculate(encoder.getDistance(), setpoint));
   ```
 
   ```c++
   // Calculates the output of the PID algorithm based on the sensor reading
   // and sends it to a motor
-  motor.Set(pid.Calculate(encoder.GetDistance(), setpoint));
+  motor.SetThrottle(pid.Calculate(encoder.GetDistance(), setpoint));
   ```
 
   ```python
   # Calculates the output of the PID algorithm based on the sensor reading
   # and sends it to a motor
-  motor.set(pid.calculate(encoder.get_distance(), setpoint))
+  motor.set_throttle(pid.calculate(encoder.get_distance(), setpoint))
   ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.
 
 ### Checking Errors
 
@@ -182,20 +186,20 @@ To configure a ``PIDController`` to automatically do this, use the ``enableConti
 
 .. tab-set-code::
 
-  ```java
-  // Enables continuous input on a range from -180 to 180
-  pid.enableContinuousInput(-180, 180);
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/rapidreactcommandbot/subsystems/Drive.java
+     :language: java
+     :lines: 77-78
+     :lineno-match:
 
-  ```c++
-  // Enables continuous input on a range from -180 to 180
-  pid.EnableContinuousInput(-180, 180);
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/RapidReactCommandBot/cpp/subsystems/Drive.cpp
+     :language: c++
+     :lines: 25-26
+     :lineno-match:
 
-  ```python
-  # Enables continuous input on a range from -180 to 180
-  pid.enable_continuous_input(-180, 180)
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/RapidReactCommandBot/subsystems/drive.py
+     :language: python
+     :lines: 79-80
+     :lineno-match:
 
 ## Clamping Controller Output
 
@@ -203,7 +207,7 @@ To configure a ``PIDController`` to automatically do this, use the ``enableConti
 
   ```java
   // Clamps the controller output to between -0.5 and 0.5
-  MathUtil.clamp(pid.calculate(encoder.getDistance(), setpoint), -0.5, 0.5);
+  Math.clamp(pid.calculate(encoder.getDistance(), setpoint), -0.5, 0.5);
   ```
 
   ```c++
@@ -218,4 +222,6 @@ To configure a ``PIDController`` to automatically do this, use the ``enableConti
     # Clamps the controller output to between -0.5 and 0.5
   clamp(pid.calculate(encoder.get_distance(), setpoint), -0.5, 0.5)
   ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.
 
