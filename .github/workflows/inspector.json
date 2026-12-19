@@ -27,21 +27,21 @@
     }
   ],
   "ignoredFiles": [
-    "source/docs/software/commandbased/commands-v2/command-scheduler.rst",
-    "source/docs/software/hardware-apis/pneumatics/pressure.rst",
-    "source/docs/software/hardware-apis/pneumatics/solenoids.rst",
-    "source/docs/software/advanced-controls/state-space/state-space-pose-estimators.rst",
-    "source/docs/software/commandbased/commands-v2/subsystems.rst",
-    "source/docs/software/advanced-controls/trajectories/troubleshooting.rst",
-    "source/docs/software/convenience-features/event-based.rst",
-    "source/docs/software/dashboards/glass/field2d-widget.rst",
-    "source/docs/software/hardware-apis/sensors/encoders-software.rst",
-    "source/docs/software/advanced-gradlerio/code-formatting.rst",
-    "source/docs/software/can-devices/power-distribution-module.rst",
-    "source/docs/software/commandbased/commands-v2/structuring-command-based-project.rst",
-    "source/docs/software/dashboards/glass/mech2d-widget.rst",
-    "source/docs/software/basic-programming/robot-preferences.rst",
-    "source/docs/software/wpilib-tools/robot-simulation/physics-sim.rst",
-    "source/docs/software/vision-processing/roborio/using-the-cameraserver-on-the-roborio.rst"
+    "wpilib-docs/source/docs/software/commandbased/commands-v2/command-scheduler.rst",
+    "wpilib-docs/source/docs/software/hardware-apis/pneumatics/pressure.rst",
+    "wpilib-docs/source/docs/software/hardware-apis/pneumatics/solenoids.rst",
+    "wpilib-docs/source/docs/software/advanced-controls/state-space/state-space-pose-estimators.rst",
+    "wpilib-docs/source/docs/software/commandbased/commands-v2/subsystems.rst",
+    "wpilib-docs/source/docs/software/advanced-controls/trajectories/troubleshooting.rst",
+    "wpilib-docs/source/docs/software/convenience-features/event-based.rst",
+    "wpilib-docs/source/docs/software/dashboards/glass/field2d-widget.rst",
+    "wpilib-docs/source/docs/software/hardware-apis/sensors/encoders-software.rst",
+    "wpilib-docs/source/docs/software/advanced-gradlerio/code-formatting.rst",
+    "wpilib-docs/source/docs/software/can-devices/power-distribution-module.rst",
+    "wpilib-docs/source/docs/software/commandbased/commands-v2/structuring-command-based-project.rst",
+    "wpilib-docs/source/docs/software/dashboards/glass/mech2d-widget.rst",
+    "wpilib-docs/source/docs/software/basic-programming/robot-preferences.rst",
+    "wpilib-docs/source/docs/software/wpilib-tools/robot-simulation/physics-sim.rst",
+    "wpilib-docs/source/docs/software/vision-processing/roborio/using-the-cameraserver-on-the-roborio.rst"
   ]
 }
