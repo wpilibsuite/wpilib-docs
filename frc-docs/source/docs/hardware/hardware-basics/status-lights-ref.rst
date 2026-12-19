@@ -100,7 +100,7 @@ Systemcore has three status LEDs next to its display. The Mode LED mirrors the :
 
 .. tip:: If a PDP LED is showing more than one color, see the PDP LED special states table below. For more information on resolving PDP faults see the PDP User Manual.
 
-.. note:: Note that the No :term:`CAN` Comm fault will occur if the PDP cannot communicate with Systemcore via CAN Bus.
+.. note:: Note that the No :external+wpilib:term:`CAN` Comm fault will occur if the PDP cannot communicate with Systemcore via CAN Bus.
 
 ### PDP Special States
 

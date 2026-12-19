@@ -82,7 +82,7 @@ The CTRE Voltage Regulator Module (VRM) is an independent module that is powered
 
 The [Vivid-Hosting VH-109 radio](https://frc-radio.vivid-hosting.net/) is designed specifically for FRC.  It uses Wi-Fi 6E to avoid the common congestion problems that plague 2.4 GHz Wi-Fi networks.  The ruggedized design allows for unfiltered power input coming directly from a power distribution device.  It also has 4 Ethernet ports reducing the need for an additional network switch.
 
-The [VH-109 Robot Radio V2](https://wcproducts.com/products/frc-radio-v2) adds 5 GHz Wi-Fi, improved thermal management, more visible status LEDs, improved wireless performance, and active :term:`PoE` (802.3at). The original VH-109 radios (V1 and V1.5) remain supported at official events outside China.
+The [VH-109 Robot Radio V2](https://wcproducts.com/products/frc-radio-v2) adds 5 GHz Wi-Fi, improved thermal management, more visible status LEDs, improved wireless performance, and active :external+wpilib:term:`PoE` (802.3at). The original VH-109 radios (V1 and V1.5) remain supported at official events outside China.
 
 ## 120A Circuit Breaker
 

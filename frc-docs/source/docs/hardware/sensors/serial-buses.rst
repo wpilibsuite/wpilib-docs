@@ -22,7 +22,7 @@ Systemcore supports many basic types of serial communications:
 
 The Systemcore drawings on this page are courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
-Systemcore has two I2C ports.  To communicate to peripheral devices over :term:`I2C`, each pin should be wired to its corresponding pin on the device.  The pins of each port are labeled on Systemcore as follows, from top to bottom:
+Systemcore has two I2C ports.  To communicate to peripheral devices over :external+wpilib:term:`I2C`, each pin should be wired to its corresponding pin on the device.  The pins of each port are labeled on Systemcore as follows, from top to bottom:
 
 .. list-table::
    :header-rows: 1
@@ -61,6 +61,6 @@ Systemcore has five CAN buses (S0-S4).  One of the advantages of using the CAN b
 .. image:: images/serial-buses/can-bus-talon-srx-chain.png
    :alt: A CAN bus topology between motor controllers.
 
-Many sensors use the CAN bus, including IMUs, encoders, distance sensors, color sensors, and the power monitoring built into power distribution devices.  FIRST-compatible CAN sensors are available from many FIRST vendors; see :doc:`/docs/software/can-devices/third-party-devices` for vendors that make CAN devices.
+Many sensors use the CAN bus, including IMUs, encoders, distance sensors, color sensors, and the power monitoring built into power distribution devices.  FIRST-compatible CAN sensors are available from many FIRST vendors; see :external+wpilib:doc:`Third-Party CAN Devices <docs/software/can-devices/third-party-devices>` for vendors that make CAN devices.
 
 More information about using devices connected to the CAN bus can be found in the article about :external+wpilib:doc:`using can devices <docs/software/can-devices/using-can-devices>`.

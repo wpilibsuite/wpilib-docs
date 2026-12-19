@@ -34,7 +34,7 @@ When you execute the ``robotpy deploy`` subcommand, it will do the following:
 * Install python packages on Systemcore as specified by your ``pyproject.toml`` (if not already present)
 * Copy the entire robot project directory to Systemcore and execute it
 
-.. warning:: Avoid powering off the robot while deploying robot code. Interrupting the deployment process can corrupt the Systemcore filesystem and prevent your code from working until Systemcore is :doc:`re-imaged </docs/zero-to-robot/step-3/imaging-your-systemcore>`.
+.. warning:: Avoid powering off the robot while deploying robot code. Interrupting the deployment process can corrupt the Systemcore filesystem and prevent your code from working until Systemcore is :doc:`re-imaged </docs/zero-to-motion/imaging-your-systemcore>`.
 
 When successful, you will see a ``SUCCESS: Deploy was successful!`` message.
 

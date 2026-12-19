@@ -1,6 +1,6 @@
 # CAN Wiring Basics
 
-:term:`CAN` is a two wire network that is designed to facilitate communication between multiple devices on your robot. It is recommended that CAN on your robot follow a "daisy-chain" topology. This means that the CAN wiring should usually start at your Systemcore and go into and out of each device successively until finally ending at a terminator. If using the :term:`PDP` or :term:`PDH`, one bus can terminate at the PD. Any additional buses would need to be terminated with an explicit 120 :math:`\Omega` terminating resistor.
+`CAN <https://docs.wpilib.org/en/stable/docs/software/frc-glossary.html#term-CAN>`__ is a two wire network that is designed to facilitate communication between multiple devices on your robot. It is recommended that CAN on your robot follow a "daisy-chain" topology. This means that the CAN wiring should usually start at your Systemcore and go into and out of each device successively until finally ending at a terminator. If using the `PDP <https://docs.wpilib.org/en/stable/docs/software/frc-glossary.html#term-PDP>`__ or `PDH <https://docs.wpilib.org/en/stable/docs/software/frc-glossary.html#term-PDH>`__, one bus can terminate at the PD. Any additional buses would need to be terminated with an explicit 120 :math:`\Omega` terminating resistor.
 
 .. image:: images/can-wiring-basics/daisychain.png
 

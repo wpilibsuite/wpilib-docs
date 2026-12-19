@@ -151,7 +151,7 @@ If using the USB interface, no network setup is required. Systemcore will automa
 
 ## Ethernet/Wireless
 
-The `Programming your Radio <https://frcdocs.wpilib.org/en/latest/docs/zero-to-robot/step-3/radio-programming.html>`__ will enable the DHCP server on the VH-109 radios. Both Robot Radio (``10.TE.AM.1``) and AP Radio (``10.TE.AM.4``) will have the team-based IP address. The Robot Radio hands out DHCP addresses from ``10.TE.AM.200`` to ``10.TE.AM.219``, and when connected to the field, :term:`FMS` hands out addresses from ``10.TE.AM.20`` to ``10.TE.AM.199`` (see :doc:`ip-configurations`).
+The `Programming your Radio <https://frcdocs.readthedocs.io/en/latest/docs/zero-to-robot/step-3/radio-programming.html>`__ will enable the DHCP server on the VH-109 radios. Both Robot Radio (``10.TE.AM.1``) and AP Radio (``10.TE.AM.4``) will have the team-based IP address. The Robot Radio hands out DHCP addresses from ``10.TE.AM.200`` to ``10.TE.AM.219``, and when connected to the field, :term:`FMS` hands out addresses from ``10.TE.AM.20`` to ``10.TE.AM.199`` (see :doc:`ip-configurations`).
 
 ## Summary
 
