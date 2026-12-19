@@ -221,3 +221,4 @@
 "docs/zero-to-robot/step-2/offline-installation-preparations.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/offline-installation-preparations.html"
 "docs/zero-to-robot/step-2/python-setup.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/python-setup.html"
 "docs/zero-to-robot/step-2/wpilib-setup.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/wpilib-setup.html"
+"docs/zero-to-robot/step-3/openmesh.rst" "docs/zero-to-robot/step-3/radio-programming.rst"

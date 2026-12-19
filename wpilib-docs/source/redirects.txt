@@ -510,3 +510,8 @@
 "docs/zero-to-robot/step-4/creating-test-drivetrain-program-cpp-java-python.rst" "https://frcdocs.readthedocs.io/en/latest/docs/zero-to-robot/step-4/creating-test-drivetrain-program-cpp-java-python.html"
 "docs/zero-to-robot/step-4/index.rst" "https://frcdocs.readthedocs.io/en/latest/docs/zero-to-robot/step-4/index.html"
 "docs/zero-to-robot/step-4/running-test-program.rst" "https://frcdocs.readthedocs.io/en/latest/docs/zero-to-robot/step-4/running-test-program.html"
+"docs/software/systemcore-info/roborio-brownouts.rst" "docs/software/systemcore-info/systemcore-brownouts.rst"
+"docs/software/vision-processing/roborio/index.rst" "docs/software/vision-processing/systemcore/index.rst"
+"docs/software/vision-processing/roborio/cameraserver-webserver.rst" "docs/software/vision-processing/systemcore/cameraserver-webserver.rst"
+"docs/software/vision-processing/roborio/using-multiple-cameras.rst" "docs/software/vision-processing/systemcore/using-multiple-cameras.rst"
+"docs/software/vision-processing/roborio/using-the-cameraserver-on-the-roborio.rst" "docs/software/vision-processing/systemcore/using-the-cameraserver-on-systemcore.rst"
