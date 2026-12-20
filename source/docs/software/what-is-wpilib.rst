@@ -24,9 +24,9 @@ In general, C++ offers better high-end performance, at the cost of increased use
 
 Detailed API documentation can be found on the official documentation pages for each language:
 
-- [Java documentation](https://github.wpilib.org/allwpilib/docs/beta/java/)
+- [Java documentation](https://github.wpilib.org/allwpilib/docs/2027/java/)
 
-- [C++ documentation](https://github.wpilib.org/allwpilib/docs/beta/cpp/)
+- [C++ documentation](https://github.wpilib.org/allwpilib/docs/2027/cpp/)
 
 - [Python documentation](https://robotpy.readthedocs.io/projects/robotpy/en/stable/)
 
