@@ -28,4 +28,4 @@ Application data for Glass, including widget sizes and positions as well as othe
 
 The ``glass.ini`` configuration file can simply be deleted to restore Glass to a "clean slate".
 
-.. note:: In some instances the Glass window may not display a title bar and is locked in the center of the screen. This can be corrected by installing the Cairo window-decoration plugin for libdecor; for APT-based systems this can be done using the command: ``sudo apt update & sudo apt install libdecor-0-plugin-1-cairo``.
+.. note:: In some instances on Linux the Glass window may not display a title bar and is locked in the center of the screen. This can be corrected by installing the Cairo window-decoration plugin for libdecor; for APT-based systems this can be done using the command: ``sudo apt update && sudo apt install libdecor-0-plugin-1-cairo``.
