@@ -69,7 +69,7 @@ At the bottom of the window, select :guilabel:`Allow an app through firewall`
 .. image:: images/windows-firewall/add-to-firewall.png
    :alt: Choose "Allow an app through firewall" in the center of the screen.
 
-For each FRC program you are having an issue with, make sure that it appears in the list and that it has a check in each of the 3 columns. If you need to change a setting, you made need to click the :guilabel:`Change settings` button in the top right before changing the settings. If the program is not in the list at all, click the :guilabel:`Allow another program...` button and browse to the location of the program to add it.
+For each FRC program you are having an issue with, make sure that it appears in the list and that it has a check in each of the 3 columns. If you need to change a setting, you may need to click the :guilabel:`Change settings` button in the top right before changing the settings. If the program is not in the list at all, click the :guilabel:`Allow another program...` button and browse to the location of the program to add it.
 
 .. image:: images/windows-firewall/allow-through-firewall.png
    :alt: Modify the list presented using the checkboxes to the right of each item.

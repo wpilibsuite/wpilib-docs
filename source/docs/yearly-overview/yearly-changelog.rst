@@ -12,7 +12,7 @@ Due to internal GradleRIO changes, it is necessary to update projects from previ
 
 ## Major Changes (Java/C++/Python)
 
-In order to more closly track C++ compiler feature support, the supported Linux distribution has changed to only the latest Ubuntu LTS. See :ref:`Supported Operating Systems and Architectures <docs/software/what-is-wpilib:Platform Support>` for more information.
+In order to more closely track C++ compiler feature support, the supported Linux distribution has changed to only the latest Ubuntu LTS. See :ref:`Supported Operating Systems and Architectures <docs/software/what-is-wpilib:Platform Support>` for more information.
 
 .. warning:: [Windows 10 support from Microsoft ended in October 2025](https://www.microsoft.com/en-us/windows/end-of-support). While we will not explicitly block Windows 10 from being used, future releases may inadvertently break compatibility with Windows 10. We will not postpone these changes in order to maintain Windows 10 compatibility, and Windows 10 support may break as a result.
 
@@ -120,7 +120,7 @@ In order to more closly track C++ compiler feature support, the supported Linux 
 - 2027 Alpha 7: Multiple periodic callbacks in the same scope
 - 2027 Alpha 7: Fix Untils not Including "Until Condition"
 - 2027 Alpha 7: Allow fork/await failures to be handled by user code
-- 2927 Alpha 8: Add robot mode scopes
+- 2027 Alpha 8: Add robot mode scopes
 - 2027 Alpha 8: Do not track command-scoped bindings for cleanup
 - 2027 Alpha 8: Prevent new states from being added to state machines after no-arg ``switchFromAny()`` calls
 - 2027 Alpha 8: Prevent unsafe commands from running during disabled
@@ -203,7 +203,7 @@ In order to more closly track C++ compiler feature support, the supported Linux 
 - 2027 Alpha 5: Remove ``Mecanum``/``SwerveControllerCommand``
 - 2027 Alpha 5: Added structs for ``TrapezoidProfile.State`` and ``ExponentialProfile.State``
 - 2027 Alpha 5: Replace ``Pose2``/``3d.exp(Twist2/3d)`` with ``Pose2``/``3d.plus(Twist2/3d.exp())`` to match math notation better
-- 2027 Alpha 5:  Refactor ``MathUtil.interpolate()`` and ``MathUtil.inverseInterpolate()`` to handle extrapolation
+- 2027 Alpha 5: Rename ``MathUtil.interpolate()`` to ``lerp()`` and ``MathUtil.inverseInterpolate()`` to ``inverseLerp()`` and refactor to handle extrapolation
 - 2027 Alpha 5: Fix units overload resolution
 - 2027 Alpha 5: Add 2D variants of ``MathUtil.applyDeadband`` and ``MathUtil.copySignPow`` for circular joystick inputs
 - 2027 Alpha 5: Rename 1D ``copySignPow`` to match 2D ``copyDirectionPow``

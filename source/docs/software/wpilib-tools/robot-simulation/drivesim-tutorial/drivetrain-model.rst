@@ -4,7 +4,7 @@ In order to accurately determine how your physical drivetrain will respond to gi
 
 ## Creating a ``DifferentialDrivetrainSim`` from Physical Measurements
 
-One way to creating a ``DifferentialDrivetrainSim`` instance is by using physical measurements of the drivetrain and robot -- either obtained through :term:`CAD` software or real-world measurements (the latter will usually yield better results as it will more closely match reality). This constructor takes the following parameters:
+One way to create a ``DifferentialDrivetrainSim`` instance is by using physical measurements of the drivetrain and robot -- either obtained through :term:`CAD` software or real-world measurements (the latter will usually yield better results as it will more closely match reality). This constructor takes the following parameters:
 
 - The type and number of motors on one side of the drivetrain.
 - The gear ratio between the motors and the wheels as output  :term:`torque` over input  :term:`torque` (this number is usually greater than 1 for drivetrains).
@@ -61,7 +61,7 @@ You can calculate the measurement noise of your sensors by taking multiple data 
 
 You can also use the gains produced by :ref:`System Identification <docs/software/advanced-controls/system-identification/introduction:Introduction to System Identification>`.
 
-.. important:: You must need two sets of ``Kv`` and ``Ka`` gains from the identification tool -- one from straight-line motion and the other from rotating in place. We will refer to these two sets of gains as linear and angular gains respectively.
+.. important:: You need two sets of ``Kv`` and ``Ka`` gains from the identification tool -- one from straight-line motion and the other from rotating in place. We will refer to these two sets of gains as linear and angular gains respectively.
 
 This constructor takes the following parameters:
 

@@ -1,6 +1,6 @@
 # The C++ Units Library
 
-WPILib is coupled with a [Units](https://github.com/nholthaus/units) library for C++ teams.  This library leverages the C++ [type system](https://docs.microsoft.com/en-us/cpp/cpp/cpp-type-system-modern-cpp?view=msvc-170&viewFallbackFrom=vs-2019) to enforce proper dimensionality for method parameters, automatically perform unit conversions, and even allow users to define arbitrary defined unit types.  Since the C++ type system is enforced at compile-time, the library has essentially no runtime cost.
+WPILib is coupled with a [Units](https://github.com/nholthaus/units) library for C++ teams.  This library leverages the C++ [type system](https://docs.microsoft.com/en-us/cpp/cpp/cpp-type-system-modern-cpp?view=msvc-170&viewFallbackFrom=vs-2019) to enforce proper dimensionality for method parameters, automatically perform unit conversions, and even allow users to define arbitrary unit types.  Since the C++ type system is enforced at compile-time, the library has essentially no runtime cost.
 
 ## Using the Units Library
 
@@ -84,7 +84,7 @@ Alternatively, the units library has [type literals](https://en.cppreference.com
 auto speed = 5_mps;
 ```
 
-Units can also be initialized using a value of an another container type, as long as the types can be converted between one another. For example, a ``meter_t`` value can be created from a ``foot_t`` value.
+Units can also be initialized using a value of another container type, as long as the types can be converted between one another. For example, a ``meter_t`` value can be created from a ``foot_t`` value.
 
 ```c++
 auto feet = 6_ft;

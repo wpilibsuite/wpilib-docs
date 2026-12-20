@@ -21,7 +21,7 @@ PlaceSoda::PlaceSoda() {
 }
 ```
 
-In the command-group above, the component commands of the command group were being heap allocated and passed into ``AddSequential`` all in the same line. This meant that user had no reference to that object in memory and therefore had no means of freeing the allocated memory once the command group ended. The command group itself never freed the memory and neither did the command scheduler. This led to memory leaks in robot programs (i.e. memory was allocated on the heap but never freed).
+In the command-group above, the component commands of the command group were being heap allocated and passed into ``AddSequential`` all in the same line. This meant that the user had no reference to that object in memory and therefore had no means of freeing the allocated memory once the command group ended. The command group itself never freed the memory and neither did the command scheduler. This led to memory leaks in robot programs (i.e. memory was allocated on the heap but never freed).
 
 This glaring problem was one of the reasons for the rewrite of the framework. A comprehensive ownership model was introduced with this rewrite, along with the usage of smart pointers which will automatically free memory when they go out of scope.
 
@@ -54,7 +54,7 @@ With ``std::shared_ptr``, there is no clear ownership model because there can be
 You may have noticed that in order to create a new command, you must extend ``CommandHelper``, providing the base class (usually ``wpi::cmd::Command``) and the class that you just created. Let's take a look at the reasoning behind this:
 
 ### Command Decorators
-The new command-based framework includes a feature known as "command decorators", which allows the user to something like this:
+The new command-based framework includes a feature known as "command decorators", which allows the user to do something like this:
 
 ```c++
 auto task = MyCommand().AndThen([] { std::cout << "This printed after my command ended."; },
@@ -159,7 +159,7 @@ class Command { ... };
 And then we include ``SequentialCommandGroup.h`` in ``Command.cpp``. If these decorator functions were templated however, we cannot write definitions in the ``.cpp`` files, resulting in a circular dependency.
 
 ### Java vs C++ Syntax
-These decorators usually save more verbosity in Java (because Java requires raw ``new`` calls) than in C++, so in general, it does not make much of a syntanctic difference in C++ if you create the command group manually in user code.
+These decorators usually save more verbosity in Java (because Java requires raw ``new`` calls) than in C++, so in general, it does not make much of a syntactic difference in C++ if you create the command group manually in user code.
 
 ## 2023 Updates
 
@@ -179,7 +179,7 @@ The solution is ``CommandPtr``: a move-only value class wrapping ``unique_ptr``,
 
 Commands should be passed around as ``CommandPtr``, using ``std::move``. All decorators, including those not supported in C++ before, are defined on ``CommandPtr`` with rvalue-this. The use of rvalues, move-only semantics, and clear ownership makes it very easy to avoid mistakes such as adding the same command instance to more than one :doc:`command composition <command-compositions>`.
 
-In addition to decorators, ``CommandPtr`` instances also define utility methods such as ``Schedule()``, ``IsScheduled()``. ``CommandPtr`` instances can be used in nearly almost every way command objects can be used in Java: they can be moved into trigger bindings, default commands, and so on. For the few things that require a ``Command*`` (such as non-owning trigger bindings), a raw pointer to the owned command can be retrieved using ``get()``.
+In addition to decorators, ``CommandPtr`` instances also define utility methods such as ``Schedule()``, ``IsScheduled()``. ``CommandPtr`` instances can be used in nearly every way command objects can be used in Java: they can be moved into trigger bindings, default commands, and so on. For the few things that require a ``Command*`` (such as non-owning trigger bindings), a raw pointer to the owned command can be retrieved using ``get()``.
 
 There are multiple ways to get a ``CommandPtr`` instance:
 

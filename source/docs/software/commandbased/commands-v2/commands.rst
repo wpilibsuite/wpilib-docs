@@ -24,7 +24,7 @@ The ``isFinished()`` method ([Java](https://github.wpilib.org/allwpilib/docs/bet
 
 ## Command Properties
 
-In addition to the four lifecycle methods described above, each ``Command`` also has three properties, defined by getter methods that should always return the same value with no side affects.
+In addition to the four lifecycle methods described above, each ``Command`` also has three properties, defined by getter methods that should always return the same value with no side effects.
 
 ### getRequirements
 

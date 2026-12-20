@@ -70,7 +70,9 @@ Vertos Robotics       17
 SWYFT Robotics        18
 Lumyn Labs            19
 Brushland Labs        20
-Reserved              21-255
+Larkspur Industries   21
+Melonbotics           22
+Reserved              23-255
 ===================== ==========
 
 #### API/Message Identifier
@@ -142,7 +144,7 @@ device specific broadcast messages.
 FIRST CAN Nodes which implement actuator control capability (motor
 controllers, relays, pneumatics controllers, etc.) must implement a way
 to verify that the robot is enabled and that commands originate with the
-main robot controller (i.e. the roboRIO).
+main robot controller (Systemcore).
 
 ## Broadcast Messages
 
@@ -187,62 +189,49 @@ For CAN Nodes to be accepted for use in the FIRST System, they must:
 
 ## Universal Heartbeat
 
-The roboRIO provides a universal CAN heartbeat that any device on the bus can listen and react to. This heartbeat is sent every 20 ms. The heartbeat has a full CAN ID of ``0x01011840`` (which is the NI Manufacturer ID, RobotController type, Device ID 0 and API ID ``0x061``). It is an 8 byte CAN packet with the following bitfield layout.
+Systemcore sends a universal heartbeat every 20 ms with CAN ID ``0x01011840`` (Robot Controller, NI, API ID ``0x061``, device number 0). Any device on the bus can read it.
 
-+-----------------------+------+--------------+
-| Description           | Byte | Width (bits) |
-+=======================+======+==============+
-| Match time (seconds)  | 8    | 8            |
-+-----------------------+------+--------------+
-| Match number          | 6-7  | 10           |
-+-----------------------+------+--------------+
-| Replay number         | 6    | 5            |
-+-----------------------+------+--------------+
-| FTC Motor Override    | 6    | 1            |
-+-----------------------+------+--------------+
-| Red alliance          | 5    | 1            |
-+-----------------------+------+--------------+
-| Enabled               | 5    | 1            |
-+-----------------------+------+--------------+
-| Autonomous mode       | 5    | 1            |
-+-----------------------+------+--------------+
-| Test mode             | 5    | 1            |
-+-----------------------+------+--------------+
-| System watchdog       | 5    | 1            |
-+-----------------------+------+--------------+
-| Tournament type       | 5    | 3            |
-+-----------------------+------+--------------+
-| Time of day (year)    | 4    | 6            |
-+-----------------------+------+--------------+
-| Time of day (month)   | 3-4  | 4            |
-+-----------------------+------+--------------+
-| Time of day (day)     | 3    | 5            |
-+-----------------------+------+--------------+
-| Time of day (seconds) | 2-3  | 6            |
-+-----------------------+------+--------------+
-| Time of day (minutes) | 1-2  | 6            |
-+-----------------------+------+--------------+
-| Time of day (hours)   | 1    | 5            |
-+-----------------------+------+--------------+
+Devices can identify the bus mode from the heartbeat. Systemcore sends a CAN FD frame with bit rate switching enabled on CAN FD buses and a CAN 2.0 frame on other buses. The payload and arbitration ID are the same in both modes.
+
+Motioncore forwards the heartbeat to all 20 of its CAN buses as a CAN 2.0 frame.
+
+The payload contains 8 bytes, numbered 0 through 7. Bit 0 is the least significant bit of each byte. Systemcore sets bytes 0 through 3 to zero.
+
+==== ==== ===========================
+Byte Bits Description
+==== ==== ===========================
+0-3  0-7  Reserved
+4    0    Red alliance
+4    1    Enabled
+4    2    Autonomous mode
+4    3    Test mode
+4    4    System watchdog
+4    5-7  Tournament type
+5    0-1  Match number (high 2 bits)
+5    2-6  Replay number
+5    7    FTC Motor Override
+6    0-7  Match number (low 8 bits)
+7    0-7  Match time (seconds)
+==== ==== ===========================
+
+To read the 10-bit match number, use ``((data[5] & 0x03) << 8) | data[6]``. Byte 7 holds the match time in whole seconds, capped at 255.
+
+This C++ example assumes GCC's bit-field layout on little-endian Linux.
 
 ```c++
 struct [[gnu::packed]] RobotState {
-  uint64_t matchTimeSeconds : 8;
-  uint64_t matchNumber : 10;
-  uint64_t replayNumber : 5;
-  uint64_t ftcMotorOverride : 1;
+  uint64_t reserved : 32;
   uint64_t redAlliance : 1;
   uint64_t enabled : 1;
   uint64_t autonomous : 1;
   uint64_t testMode : 1;
   uint64_t systemWatchdog : 1;
   uint64_t tournamentType : 3;
-  uint64_t timeOfDay_yr : 6;
-  uint64_t timeOfDay_month : 4;
-  uint64_t timeOfDay_day : 5;
-  uint64_t timeOfDay_sec : 6;
-  uint64_t timeOfDay_min : 6;
-  uint64_t timeOfDay_hr : 5;
+  uint64_t matchNumberHigh : 2;
+  uint64_t replayNumber : 5;
+  uint64_t ftcMotorOverride : 1;
+  uint64_t matchNumberLow : 8;
+  uint64_t matchTimeSeconds : 8;
 };
 ```
 
@@ -250,4 +239,4 @@ If the ``System watchdog`` flag is set, motor controllers are enabled. If 100 ms
 
 Note that all fields except ``Enabled``, ``Autonomous mode``, ``Test mode``, ``FTC Motor Override`` and ``System watchdog`` will contain invalid values until an arbitrary time after the Driver Station connects.
 
-The ``FTC Motor Override`` flag is set when the a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.
+The ``FTC Motor Override`` flag is set when a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.

@@ -13,11 +13,11 @@ Each test type is run both forwards and backwards, for four tests in total. The 
 
 .. note:: Some familiarity with your language's units library is recommended and knowing how to use Consumers is required. This page assumes you are using the Commands framework.
 
-To assist in creating SysId-compatible identification routines, WPILib provides the ``SysIdRoutine`` class. Users should create a ``SysIdRoutine`` object, which take both a ``Config`` object describing the test settings and a ``Mechanism`` object describing how the routine will control the relevant motors and log the measurements needed to perform the fit.
+To assist in creating SysId-compatible identification routines, WPILib provides the ``SysIdRoutine`` class. Users should create a ``SysIdRoutine`` object, which takes both a ``Config`` object describing the test settings and a ``Mechanism`` object describing how the routine will control the relevant motors and log the measurements needed to perform the fit.
 
 ### Routine Config
 
-The ``Config`` object takes in a a voltage ramp rate for use in Quasistatic tests, a steady state step voltage for use in Dynamic tests, a time to use as the maximum test duration for safety reasons, and a callback method that accepts the current test state (such as "dynamic-forward") for use by a 3rd party logging solution. The constructor may be left blank to default the ramp rate to 1 volt per second and the step voltage to 7 volts.
+The ``Config`` object takes in a voltage ramp rate for use in Quasistatic tests, a steady state step voltage for use in Dynamic tests, a time to use as the maximum test duration for safety reasons, and a callback method that accepts the current test state (such as "dynamic-forward") for use by a 3rd party logging solution. The constructor may be left blank to default the ramp rate to 1 volt per second and the step voltage to 7 volts.
 
 .. note:: Not all 3rd party loggers will interact with SysIdRoutine directly. CTRE users who do not wish to use SysIdRoutine directly for logging should use the [SignalLogger](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) API and use Tuner X to convert to wpilog. REV users may use Team 6328's [Unofficial REV-Compatible Logger (URCL)](https://docs.advantagescope.org/more-features/urcl). In both cases the log callback should be set to ``null``. Once the log file is in hand, it may be used with SysId just like any other.
 
@@ -31,20 +31,15 @@ The callbacks can either be created in-place via Lambda expressions or can be th
 
 .. tab-set-code::
 
-  ```java
-  // Creates a SysIdRoutine
-  SysIdRoutine routine = new SysIdRoutine(
-      new SysIdRoutine.Config(),
-      new SysIdRoutine.Mechanism(this::voltageDrive, this::logMotors, this)
-  );
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
+     :language: java
+     :lines: 36-56
+     :lineno-match:
 
-  ```python
-  routine =  commands2.sysid.SysIdRoutine(
-      commands2.sysid.SysIdRoutine.Config(),
-      commands2.sysid.SysIdRoutine.Mechanism(self.voltageDrive, self.logMotors, self),
-  )
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/SysId/subsystems/shooter.py
+     :language: python
+     :lines: 41-55
+     :lineno-match:
 
 ### Mechanism Callbacks
 
@@ -62,22 +57,12 @@ To be able to run the tests, SysIdRoutine exposes test "factories", or functions
 
 .. tab-set-code::
 
-  ```java
-  public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-    return routine.quasistatic(direction);
-  }
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
+     :language: java
+     :lines: 97-99, 106-108
 
-  public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-    return routine.dynamic(direction);
-  }
-  ```
-
-  ```python
-  def sys_id_quasistatic(self, direction:commands2.sysid.SysIdRoutine.Direction) -> commands2.Command:
-    return commands2.sysid.SysIdRoutine.quasistatic(direction)
-
-  def sys_id_dynamic(self, direction:commands2.sysid.SysIdRoutine.Direction) -> commands2.Command:
-    return commands2.sysid.SysIdRoutine.dynamic(direction)
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/SysId/subsystems/shooter.py
+     :language: python
+     :lines: 107, 113, 115, 121
 
 Either bind the factory methods to either controller buttons or create an autonomous routine with them. It is recommended to bind them to buttons that the user must hold down for the duration of the test so that the user can stop the routine quickly if it exceeds safe limits.

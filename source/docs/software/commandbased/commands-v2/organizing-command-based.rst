@@ -230,7 +230,7 @@ If we want to avoid the verbosity of adding required subsystems as parameters to
 
 .. todo:: implement C++ version of the above code
 
-Then, elsewhere in our code, we can instantiate an single instance of this class and use it to produce several commands:
+Then, elsewhere in our code, we can instantiate a single instance of this class and use it to produce several commands:
 
 .. tab-set-code::
 

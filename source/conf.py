@@ -19,7 +19,8 @@ import sys
 import os
 
 sys.path.append(os.path.abspath("."))
-sys.path.append(os.path.abspath("./frc-docs/source"))
+# Translations builds exec this conf from the repo root with the docs submodule checked out.
+sys.path.append(os.path.abspath("./wpilib-docs/source"))
 
 # -- Project information -----------------------------------------------------
 
@@ -42,6 +43,7 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinxcontrib.rsvgconverter",
     "sphinxcontrib.video",
+    "sphinxcontrib.youtube",
     "sphinxext.delta",
     "sphinxext.opengraph",
     "sphinxext.rediraffe",

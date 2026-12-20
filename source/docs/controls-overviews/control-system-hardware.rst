@@ -58,9 +58,9 @@ The :ref:`CTRE Power Distribution Panel <docs/software/can-devices/power-distrib
   :alt: CTRE Power Distribution Panel 2.0
   :width: 500
 
-The [CTRE Power Distribution Panel 2.0](https://store.ctr-electronics.com/products/pdp-2) (PDP 2.0) is designed to distribute power from a 12VDC battery to various robot components. The PDP 2.0 features 24 40A channels and can accoommodate ATO breakers. The PDP 2.0 is designed to maximize efficiency.
+The [CTRE Power Distribution Panel 2.0](https://store.ctr-electronics.com/products/pdp-2) (PDP 2.0) is designed to distribute power from a 12VDC battery to various robot components. The PDP 2.0 features 24 40A channels and can accommodate ATO breakers. The PDP 2.0 is designed to maximize efficiency.
 
-.. note:: The PDP 2.0 does not have buit in current logging and current logs will not be available in the :doc:`Log Viewer </docs/software/firstdriverstation/first-driver-station-log-viewer>`
+.. note:: The PDP 2.0 does not have built-in current logging and current logs will not be available in the :doc:`Log Viewer </docs/software/firstdriverstation/first-driver-station-log-viewer>`
 
 ## REV Power Distribution Hub
 
@@ -78,7 +78,7 @@ The [REV Power Distribution Hub](https://docs.revrobotics.com/ion-control-system
 
 The [AndyMark Power Distribution Board](https://andymark.com/am-5754) (AMPD) is designed to distribute power from a 12VDC battery to various robot components. The AMPD features 24 fully insulated 40A ports that work with ATO/ATC breakers. With toolless lever connectors and 22.5 degree angled outputs for clean wiring, the AMPD is designed to simplify robot wiring.
 
-.. note:: The AMPD does not have buit in current logging and current logs will not be available in the :doc:`Log Viewer </docs/software/firstdriverstation/first-driver-station-log-viewer>`
+.. note:: The AMPD does not have built-in current logging and current logs will not be available in the :doc:`Log Viewer </docs/software/firstdriverstation/first-driver-station-log-viewer>`
 
 ## CTRE Voltage Regulator Module
 
@@ -166,7 +166,7 @@ The Robot Signal Light (RSL) is required to be either Allen-Bradley 855PB-B12ME5
   :alt: CTRE Pneumatics Control Module
   :width: 500
 
-The :ref:`CTRE Pneumatics Control Module <docs/software/can-devices/pneumatics-control-module:Pneumatics Control Module>` (PCM) contains all of the inputs and outputs required to operate 12V or 24V pneumatic solenoids and the on board compressor. The PCM contains an input for the pressure sensor and will control the compressor automatically when the robot is enabled and a solenoid has been created in the code. For more information see the [PCM User Manual](https://ctre.download/files/user-manual/PCM%20User's%20Guide.pdf).
+The :ref:`CTRE Pneumatics Control Module <docs/software/can-devices/pneumatics-control-module:Pneumatics Control Module>` (PCM) contains all of the inputs and outputs required to operate 12V or 24V pneumatic solenoids and the onboard compressor. The PCM contains an input for the pressure sensor and will control the compressor automatically when the robot is enabled and a solenoid has been created in the code. For more information see the [PCM User Manual](https://ctre.download/files/user-manual/PCM%20User's%20Guide.pdf).
 
 ## REV Pneumatic Hub
 
@@ -292,7 +292,7 @@ The [Koors 40 Brushed DC Motor Controller](https://www.andymark.com/products/koo
   :alt: Servo Hub
   :width: 400
 
-The [Servo Hub](https://www.revrobotics.com/rev-11-1855/) from Rev Robotics can control up to 6 servos. It can output a maximum of 15A across all channels and. The Servo Hub supports USB, RS485 and CAN control.
+The [Servo Hub](https://www.revrobotics.com/rev-11-1855/) from Rev Robotics can control up to 6 servos. It can output a maximum of 15A across all channels. The Servo Hub supports USB, RS485 and CAN control.
 
 ## Servo Power Module
 

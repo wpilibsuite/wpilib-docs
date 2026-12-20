@@ -16,7 +16,7 @@ In Visual Studio Code, click the WPILib logo in the top right to launch the WPIL
 .. image:: /docs/software/vscode-overview/images/creating-robot-program/create-new-project.png
    :alt: Choose "WPILib: Create a new project".
 
-This will bring up the "WPILIb New Project Creator"
+This will bring up the "WPILib New Project Creator"
 
 .. image:: /docs/software/vscode-overview/images/creating-robot-program/new-project-creator.png
    :alt: The project type selector of the WPILib New Project Creator
@@ -113,14 +113,14 @@ Running the ``robotpy init`` command will initialize a new robot project:
 This will create a ``robot.py`` and ``pyproject.toml`` file, but will not overwrite an existing file.
 
 * The ``pyproject.toml`` file contains the requirements for your project, which are downloaded and installed via the ``robotpy sync`` command.
-* The ``robot.py`` file is where you will put the your Robot class.
+* The ``robot.py`` file is where you will put your Robot class.
 
 .. seealso:: :ref:`docs/zero-to-robot/step-2/python-setup:Download RobotPy for Systemcore`
 
 
 ## Basic Drivetrain example
 
-First, here is what a simple code can look like for a Drivetrain with PWM controlled motors (such as SparkMax).
+First, here is what simple code can look like for a Drivetrain with PWM controlled motors (such as SparkMax).
 
 .. note:: the Python example below is from `<https://github.com/robotpy/mostrobotpy/tree/main/examples/robot/GettingStarted>`__
 

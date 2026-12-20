@@ -1,6 +1,6 @@
 # Combining Motion Profiling and PID Control with ProfiledPIDController
 
-.. note:: For a guide on implementing the ``ProfiledPIDController`` class in the :ref:`Commands v2 framework <docs/software/commandbased/commands-v2/what-is-command-based:What Is "Command-Based" Programming?>` framework, see :ref:`docs/software/commandbased/commands-v2/profilepid-subsystems-commands:Combining Motion Profiling and PID in Command-Based`.
+.. note:: For a guide on implementing the ``ProfiledPIDController`` class in the :ref:`Commands v2 framework <docs/software/commandbased/commands-v2/what-is-command-based:What Is "Command-Based" Programming?>`, see :ref:`docs/software/commandbased/commands-v2/profilepid-subsystems-commands:Combining Motion Profiling and PID in Command-Based`.
 
 In the previous article, we saw how to use the ``TrapezoidProfile`` class to create and use a trapezoidal motion profile.  The example code from that article demonstrates manually composing the ``TrapezoidProfile`` class with the external PID control feature of a "smart" motor controller.
 
@@ -15,29 +15,21 @@ This combination of functionality (a motion profile for generating setpoints com
 
 ### Constructing a ProfiledPIDController
 
-.. note:: C++ is often able to infer the type of the inner classes, and thus a simple initializer list (without the class name) can be sent as a parameter.  The full class name is included in the example below for clarity.
+.. note:: C++ is often able to infer the type of the inner classes, and thus a simple initializer list (without the class name) can be sent as a parameter.
 
 Creating a ``ProfiledPIDController`` is nearly identical to :ref:`creating a PIDController <docs/software/advanced-controls/controllers/pidcontroller:Constructing a PIDController>`.  The only difference is the need to supply a set of :ref:`trapezoidal profile constraints <docs/software/advanced-controls/controllers/trapezoidal-profiles:Constraints>`, which will be automatically forwarded to the internally-generated ``TrapezoidProfile`` instances:
 
 .. tab-set-code::
 
-  ```java
-  // Creates a ProfiledPIDController
-  // Max velocity is 5 meters per second
-  // Max acceleration is 10 meters per second
-  ProfiledPIDController controller = new ProfiledPIDController(
-    kP, kI, kD,
-    new TrapezoidProfile.Constraints(5, 10));
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/profiledpidfeedforward/Robot.java
+     :language: java
+     :lines: 19-20
+     :lineno-match:
 
-  ```c++
-  // Creates a ProfiledPIDController
-  // Max velocity is 5 meters per second
-  // Max acceleration is 10 meters per second
-  wpi::math::ProfiledPIDController<units::meters> controller(
-    kP, kI, kD,
-    wpi::math::TrapezoidProfile<units::meters>::Constraints{5_mps, 10_mps_sq});
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/ProfiledPIDFeedforward/cpp/Robot.cpp
+     :language: c++
+     :lines: 40-41
+     :lineno-match:
 
   ```python
   from wpimath.controller import ProfiledPIDController
@@ -46,9 +38,11 @@ Creating a ``ProfiledPIDController`` is nearly identical to :ref:`creating a PID
   # Max velocity is 5 meters per second
   # Max acceleration is 10 meters per second
   controller = ProfiledPIDController(
-    kP, kI, kD,
+    1.0, 0, 0,
     TrapezoidProfile.Constraints(5, 10))
   ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.
 
 ### Goal vs Setpoint
 
@@ -74,11 +68,13 @@ A major difference between a standard ``PIDController`` and a ``ProfiledPIDContr
   motor.set(controller.calculate(encoder.get_distance(), goal))
   ```
 
+.. todo:: Replace with an RLI when a WPILib snippet is available.
+
 The specified ``goal`` value (which can be either a position value or a ``TrapezoidProfile.State``, if nonzero velocity is desired) is *not* necessarily the *current* setpoint of the loop - rather, it is the *eventual* setpoint once the generated profile terminates.
 
 #### Getting/Using the Setpoint
 
-Since the ``ProfiledPIDController`` goal differs from the setpoint, is if often desirable to poll the current setpoint of the controller (for instance, to get values to use with :ref:`feedforward <docs/software/advanced-controls/controllers/combining-feedforward-feedback:Using Feedforward Components with PID>`).  This can be done with the ``getSetpoint()`` method.
+Since the ``ProfiledPIDController`` goal differs from the setpoint, it is often desirable to poll the current setpoint of the controller (for instance, to get values to use with :ref:`feedforward <docs/software/advanced-controls/controllers/combining-feedforward-feedback:Using Feedforward Components with PID>`).  This can be done with the ``getSetpoint()`` method.
 
 The returned setpoint might then be used as in the following example:
 

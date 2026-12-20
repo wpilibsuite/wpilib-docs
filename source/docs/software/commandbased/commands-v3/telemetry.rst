@@ -63,6 +63,8 @@ Scheduler.getDefault().addEventListener(event -> {
 });
 ```
 
+.. todo:: Replace with an RLI when a WPILib snippet is available.
+
 ## Data Logging
 
 While printing to the console is useful for quick debugging, it is not recommended for persistent storage or deep analysis. For these cases, you should use the standard WPILib data logging APIs to save telemetry to a ``.wpilog`` file on the robot.
@@ -92,6 +94,8 @@ You can log individual scheduler events to a data log using a ``StringLogEntry``
     });
     ```
 
+    .. todo:: Replace with an RLI when a WPILib snippet is available.
+
 ### Logging Scheduler State
 
 Because the ``Scheduler`` class implements ``ProtobufSerializable``, you can log the entire state of the scheduler, including running commands and their mechanisms, using a ``ProtobufLogEntry``. This allows tools like AdvantageScope to visualize the state of the command scheduler over time. Epilogue supports logging protobuf-serializable objects, so storing the scheduler object in a field in the ``Robot`` class is an easy way to get automatic logging.
@@ -103,26 +107,9 @@ Because the scheduler state changes every loop cycle, you should append the curr
   .. tab-item:: Epilogue
     :sync: epilogue
 
-    ```java
-    import org.wpilib.command3.Scheduler;
-    import org.wpilib.epilogue.Epilogue;
-    import org.wpilib.epilogue.Logged;
-    import org.wpilib.framework.TimedRobot;
-
-    @Logged
-    public class Robot extends TimedRobot {
-      private final Scheduler scheduler = Scheduler.getDefault();
-
-      @Override
-      public void robotPeriodic() {
-        // Run the scheduler
-        scheduler.run();
-
-        // Update telemetry
-        Epilogue.update(this);
-      }
-    }
-    ```
+    .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/rebuiltcmdv3/Robot.java
+       :language: java
+       :lines: 10-11, 14-15, 19, 22-23, 27, 32-33, 42-52
 
   .. tab-item:: Manual Data Logging
     :sync: datalog
@@ -148,3 +135,5 @@ Because the scheduler state changes every loop cycle, you should append the curr
       }
     }
     ```
+
+    .. todo:: Replace with an RLI when a WPILib snippet is available.

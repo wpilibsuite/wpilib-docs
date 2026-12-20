@@ -4,11 +4,11 @@ This document is intended to familiarize the reader with the diagnostic tool tha
 
 ## Unpacking VisualVM
 
-To begin, [download VisualVM](https://visualvm.github.io/download.html) and unpack it to the WPILib installation folder where YYYY is the WPILib version year. On Windows, The folder is located at ``C:\Users\Public\wpilib\YYYY``. On macOS this is  ``~/wpilib/YYYY``, where ``~`` indicates the users home directory. On Linux, this is ``XDG_DATA_HOME/wpilib/YYYY`` (likely ``~/.local/share/wpilib/YYYY``).
+To begin, [download VisualVM](https://visualvm.github.io/download.html) and unpack it to the WPILib installation folder where YYYY is the WPILib version year. On Windows, The folder is located at ``C:\Users\Public\wpilib\YYYY``. On macOS this is  ``~/wpilib/YYYY``, where ``~`` indicates the user's home directory. On Linux, this is ``XDG_DATA_HOME/wpilib/YYYY`` (likely ``~/.local/share/wpilib/YYYY``).
 
 ## Setting up Gradle
 
-GradleRIO supports passing JVM launch arguments, and this is what is necessary to enable remote debugging. Remote debugging is a feature that allows a local machine (such as the user's desktop) to view important information about a remote target (in our case, a Systemcore). To begin, locate the ``wpilibJava`` code block located in the projects ``build.gradle``. Below is what is looks like.
+GradleRIO supports passing JVM launch arguments, and this is what is necessary to enable remote debugging. Remote debugging is a feature that allows a local machine (such as the user's desktop) to view important information about a remote target (in our case, a Systemcore). To begin, locate the ``wpilibJava`` code block located in the project's ``build.gradle``. Below is what it looks like.
 
 .. rli:: https://raw.githubusercontent.com/wpilibsuite/vscode-wpilib/v2027.0.0-alpha-8/vscode-wpilib/resources/gradle/java/build.gradle
    :language: groovy
@@ -95,7 +95,7 @@ In this code snippet, we can identify 2 major causes of concern. A long running 
 
 ## Creating a Heap Dump
 
-Besides viewing the remote systems CPU and memory usage, VisualVM is most useful by creating a **Heap Dump**. When a Java object is created, it resides in an area of memory called the heap. When the heap is full, a process called [garbage collection](https://www.geeksforgeeks.org/garbage-collection-java/) begins. Garbage collection can be a common cause of loop overruns in a traditional Java robot program.
+Besides viewing the remote system's CPU and memory usage, VisualVM is most useful for creating a **Heap Dump**. When a Java object is created, it resides in an area of memory called the heap. When the heap is full, a process called [garbage collection](https://www.geeksforgeeks.org/garbage-collection-java/) begins. Garbage collection can be a common cause of loop overruns in a traditional Java robot program.
 
 To begin, ensure you are on the :guilabel:`Monitor` tab and click :guilabel:`Heap Dump`.
 
@@ -117,7 +117,7 @@ Reopen VisualVM if closed using the previous instructions. Then click on :guilab
    :alt: Viewing a dump in VisualVM
    :width: 700
 
-Clicking on :guilabel:`Summary` and selecting :guilabel:`Objects` instead will show a breakdown of objects by quantity. The below screenshot showcases a completely empty robot program, and then one that creates an million large ``ArrayList`` of integers.
+Clicking on :guilabel:`Summary` and selecting :guilabel:`Objects` instead will show a breakdown of objects by quantity. The below screenshot showcases a completely empty robot program, and then one that creates a million-element ``ArrayList`` of integers.
 
 Blank robot program:
 

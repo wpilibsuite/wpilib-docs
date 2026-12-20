@@ -36,7 +36,7 @@ Where:
 * The controller's :term:`setpoint` :math:`r_f(t)` is the unprofiled, **final** desired height of the elevator
 * The Motion Profiler's position :term:`setpoint` :math:`r(t)` is where the elevator should currently be positioned
 * The Motion Profiler's velocity :term:`setpoint` :math:`r'(t)` is how fast the elevator should currently be moving
-* The Motion Profiler's accelerator :term:`setpoint` :math:`r''(t)` is how fast the elevator should currently be accelerating
+* The Motion Profiler's acceleration :term:`setpoint` :math:`r''(t)` is how fast the elevator should currently be accelerating
 * The controller's :term:`control effort`, :math:`u(t)` is the voltage applied to the motor driving the elevator
 
 
@@ -79,7 +79,7 @@ Perform the following:
 
 .. collapse:: Tuning solution
 
-   There is no perfect tuning solution for this control strategy.  Values of :math:`K_p = 10.0`,  :math:`K_i = 2.5` and and :math:`K_d = 0.0` yield a possible solution, but with overshoot and large settling times. Additionally, it will act very differently depending on the setpoint - aggressively overshooting at the top and undershooting at the bottom.
+   There is no perfect tuning solution for this control strategy.  Values of :math:`K_p = 10.0`,  :math:`K_i = 2.5` and :math:`K_d = 0.0` yield a possible solution, but with overshoot and large settling times. Additionally, it will act very differently depending on the setpoint - aggressively overshooting at the top and undershooting at the bottom.
 
 
 ### Motion Profiled, Feedforward, and Feedback Control
@@ -119,7 +119,7 @@ Only as a last step, add in a bit of feedback gain.
 
 6. Increase :math:`K_p` until the actual position starts to overshoot the target, then back it off by 20%.
 
-Finally, start to increase the maximum velocity and acceleration. Tweak your feed forward gains if needed.
+Finally, start to increase the maximum velocity and acceleration. Tweak your feedforward gains if needed.
 
 .. collapse:: Tuning solution
 

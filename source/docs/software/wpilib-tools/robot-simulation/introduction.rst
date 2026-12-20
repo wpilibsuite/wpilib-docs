@@ -50,7 +50,7 @@ Often a team may want to test their code without having an actual robot availabl
       Default robotPeriodic() method... Override me!
       ```
 
-      If you would would like to prevent the pop up and only use build.gradle to configure your simulation settings you can add the following in your vscode settings.json file.
+      If you would like to prevent the pop up and only use build.gradle to configure your simulation settings you can add the following in your vscode settings.json file.
 
       ```json
       "wpilib.skipSelectSimulateExtension": true

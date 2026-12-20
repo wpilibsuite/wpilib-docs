@@ -56,7 +56,7 @@
       A formal software term for building (or "composing") software entities out of smaller component entities. See [object composition](https://en.wikipedia.org/wiki/Object_composition) on Wikipedia for more info.
 
    CRTP
-      Continuously Recurring Template Pattern - A software idiom in which a class [X`` derives from a class template instantiation using `X`` itself as a template argument. See `CRTP](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) on Wikipedia for more info.
+      Continuously Recurring Template Pattern - A software idiom in which a class ``X`` derives from a class template instantiation using ``X`` itself as a template argument. See [CRTP](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) on Wikipedia for more info.
 
    CSA
       Control Systems Advisor - FRC volunteer position that assists teams with Robot Control System-related issues.

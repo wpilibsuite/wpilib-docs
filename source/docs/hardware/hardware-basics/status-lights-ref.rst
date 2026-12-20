@@ -206,7 +206,7 @@ The status LEDs on the VRM indicate the state of the two power supplies. If the 
 
 .. tip:: If a PCM LED is showing more than one color, see the PCM LED special states table below. For more information on resolving PCM faults see the PCM User Manual.
 
-.. note:: Note that the No CAN Comm fault will not occur only if the device cannot communicate with any other device, if the PCM and PDP can communicate with each other, but not the roboRIO.
+.. note:: Note that the No CAN Comm fault will occur if the device cannot communicate with any other device, if the PCM and PDP can communicate with each other, but not the roboRIO.
 
 ### PCM LED Special States Table
 
@@ -412,7 +412,7 @@ Brake/Coast/Cal Button/LED - Red if the controller is in brake mode, off if the 
 +-----------+----------+------------------------------------------------------------------------+
 | Red       | Solid    | Full reverse output                                                    |
 |           +----------+------------------------------------------------------------------------+
-|           | Blinking | Proportional to forward output voltage                                 |
+|           | Blinking | Proportional to reverse output voltage                                 |
 +-----------+----------+------------------------------------------------------------------------+
 | Orange    | Solid    | FRC robot disabled, PWM signal lost, or                                |
 |           |          | signal in deadband range (+/- 4% output)                               |

@@ -10,7 +10,7 @@ The LTV Unicycle controller should be initialized with four parameters. `qelems`
 
 The code example below initializes the LTV Unicycle Controller with `qelems` of 0.0625 m in X, 0.125 m in Y, and 2 radians in heading; `relems` of 1 m/s of linear velocity, and 2 rad/sec angular velocity; `dt` of 20 ms; and `maxVelocity` of 9 m/s.
 
-.. note:: The maximum desired error of the heading is much larger then X and Y to ensure that the heading controller doesn't overpower the Y controller.
+.. note:: The maximum desired error of the heading is much larger than X and Y to ensure that the heading controller doesn't overpower the Y controller.
 
 .. tab-set-code::
    ```java

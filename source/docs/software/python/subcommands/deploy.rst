@@ -2,7 +2,7 @@
 
 .. note:: Before deploying the code to your robot, you must start by :doc:`installing RobotPy on your computer </docs/zero-to-robot/step-2/python-setup>`
 
-          In particular, it is expected that you have ran ``robotpy sync`` to download all of the roboRIO python dependencies.
+          In particular, it is expected that you have run ``robotpy sync`` to download all of the roboRIO python dependencies.
 
 .. tab-set::
 
