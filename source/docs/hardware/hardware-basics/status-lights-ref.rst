@@ -31,7 +31,7 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 |            +----------------+-----------------------------------------------------------------------------------+
 |            | Off             | No power/reverse polarity                                                        |
 +------------+----------------+-----------------------------------------------------------------------------------+
-|**Mode**    | Mode LEDs and RSL light states synced, `see RSL info <#robot-signal-light-rsl>`_                   |
+|**Mode**    | Mode LED is same as RSL, `see RSL info <#robot-signal-light-rsl>`_                                 |
 +------------+----------------+-----------------------------------------------------------------------------------+
 |**Status**  | Solid Red       | Uncleared hardware fault, brownout protection enabled                            |
 |            +----------------+-----------------------------------------------------------------------------------+
