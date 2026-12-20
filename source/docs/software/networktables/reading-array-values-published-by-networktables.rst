@@ -65,13 +65,13 @@ Both of the following examples are extremely simplified programs that just illus
 
 The steps to getting the values and, in this program, printing them are:
 
-1.  Declare the table variable that will hold the instance of the subtable that have the values.
+1.  Declare the table variable that will hold the instance of the subtable that has the values.
 2.  Initialize the subtable instance so that it can be used later for retrieving the values.
-3.  Read the array of values from NetworkTables. In the case of a communicating programs, it's possible that the program producing the output being read here might not yet be available when the robot program starts up. To avoid issues of the data not being ready, a default array of values is supplied. This default value will be returned if the NetworkTables topic hasn't yet been published. This code will loop over the value of areas every 20ms.
+3.  Read the array of values from NetworkTables. In the case of communicating programs, it's possible that the program producing the output being read here might not yet be available when the robot program starts up. To avoid issues of the data not being ready, a default array of values is supplied. This default value will be returned if the NetworkTables topic hasn't yet been published. This code will loop over the value of areas every 20ms.
 
 ## Program Output
 
 .. image:: images/reading-array-values-published-by-networktables-2.png
    :alt: Image of Riolog showing the values
 
-In this case the program is only looking at the array of areas, but in a real example all the values would more likely be used. Using the Riolog in VS Code or the Driver Station log you can see the values as they are retrieved. This program is using a sample static image so they areas don't change, but you can imagine with a camera on your robot, the values would be changing constantly.
+In this case the program is only looking at the array of areas, but in a real example all the values would more likely be used. Using the Riolog in VS Code or the Driver Station log you can see the values as they are retrieved. This program is using a sample static image so the areas don't change, but you can imagine with a camera on your robot, the values would be changing constantly.

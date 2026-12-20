@@ -2,7 +2,7 @@
 
 # Status Light Quick Reference
 
-Many of the components of the FRC\ |reg| Control System have indicator lights that can be used to quickly diagnose problems with your robot. This guide shows each of the hardware components and describes the meaning of the indicators. Photos and information from Innovation FIRST and Cross the Road Electronics.
+Many of the components of the FRC\ |reg| Control System have indicator lights that can be used to quickly diagnose problems with your robot. This guide shows each of the hardware components and describes the meaning of the indicators. Photos and information from various sources, including Ken and Jay Schenke's CSABuddy (Systemcore status light info), LimeLight, and Cross the Road Electronics.
 
 A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Status-Light-Reference.pdf>`_ is available.
 
@@ -17,52 +17,32 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 +----------+----------------------------------------------------------+
 | Blinking | Robot On and Enabled                                     |
 +----------+----------------------------------------------------------+
-| Off      | Robot Off, roboRIO not powered or RSL not wired properly |
+| Off      | Robot Off, or Systemcore/RSL not wired properly          |
 +----------+----------------------------------------------------------+
 
-## roboRIO
+## Systemcore
 
-.. image:: images/status-lights/roborio-status-lights.svg
-  :alt: roboRIO status lights highlighted.
+.. image:: images/status-lights/systemcore-status-lights.png
+  :alt: Systemcore status lights highlighted.
   :width: 400
 
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Power**  | Green          | Power is good                                                                     |
+|**PWR**     | Solid Green     | Power is good                                                                    |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Amber          | Brownout protection tripped, outputs disabled                                     |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Red            | Power fault, check user rails for short circuit                                   |
+|            | Off             | No power/reverse polarity                                                        |
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Status** | On while the controller is booting, then should turn off                                           |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | 2 blinks       | Software error, reimage roboRIO                                                   |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | 3 blinks       | Safe Mode, restart roboRIO, reimage if not resolved                               |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | 4 blinks       | Software crashed twice without rebooting, reboot roboRIO, reimage if not resolved |
-|            +----------------+---------------------------+-------------------------------------------------------+
-|            | Constant flash or stays solid on           | Unrecoverable error                                   |
-+------------+--------------------------------------------+-------------------------------------------------------+
-| **Radio**  | Not currently implemented                                                                          |
+|**Mode**    | Mode LED is same as RSL, `see RSL info <#robot-signal-light-rsl>`_                                 |
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Comm**   | Off            | No Communication                                                                  |
+|**Status**  | Solid Red       | Uncleared hardware fault, brownout protection enabled                            |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Red Solid      | Communication with DS, but no user code running                                   |
+|            | Blinking Red    | Display hardware fault                                                           |
+|            | (slow)          |                                                                                  |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Red Blinking   | E-stop triggered                                                                  |
+|            | Blinking Red    | CAN bus fault                                                                    |
+|            | (fast)          | Check CAN bus health display for unavailable and/or down buses                   |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Green Solid    | Good communications with DS                                                       |
+|            | Off             | No faults                                                                        |
 +------------+----------------+-----------------------------------------------------------------------------------+
-| **Mode**   | Off            | Outputs disabled (robot in Disabled, brown-out, etc.)                             |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Orange         | Autonomous Enabled                                                                |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Green          | Teleop Enabled                                                                    |
-|            +----------------+-----------------------------------------------------------------------------------+
-|            | Red            | Test Enabled                                                                      |
-+------------+----------------+-----------------------------------------------------------------------------------+
-| **RSL**    | `See above <#robot-signal-light-rsl>`_                                                             |
-+------------+----------------------------------------------------------------------------------------------------+
 
 ## Vivid-Hosting VH-109 Radio
 
@@ -206,7 +186,7 @@ The status LEDs on the VRM indicate the state of the two power supplies. If the 
 
 .. tip:: If a PCM LED is showing more than one color, see the PCM LED special states table below. For more information on resolving PCM faults see the PCM User Manual.
 
-.. note:: Note that the No CAN Comm fault will not occur only if the device cannot communicate with any other device, if the PCM and PDP can communicate with each other, but not the roboRIO.
+.. note:: Note that the No CAN Comm fault will occur if the device cannot communicate with any other device, if the PCM and PDP can communicate with each other, but not the roboRIO.
 
 ### PCM LED Special States Table
 
@@ -236,7 +216,7 @@ These LEDs are lit red if the Solenoid channel is enabled and not lit if it is d
 
 .. note:: These led patterns only apply to firmware version 21.1.7 and later
 
-### PH Status LED
+### Pneumatic Hub Status LED
 
 +-------------------------+--------------------------------------------------+
 | LED Color               | Status                                           |
@@ -257,7 +237,7 @@ These LEDs are lit red if the Solenoid channel is enabled and not lit if it is d
 +-------------------------+--------------------------------------------------+
 | Orange/Magenta Blinking | Device Over Current                              |
 +-------------------------+--------------------------------------------------+
-| Orange/Green Blinking   | Orange/Green Blinking                            |
+| Orange/Green Blinking   | Compressor Over Current                          |
 +-------------------------+--------------------------------------------------+
 
 ### Compressor LED
@@ -412,7 +392,7 @@ Brake/Coast/Cal Button/LED - Red if the controller is in brake mode, off if the 
 +-----------+----------+------------------------------------------------------------------------+
 | Red       | Solid    | Full reverse output                                                    |
 |           +----------+------------------------------------------------------------------------+
-|           | Blinking | Proportional to forward output voltage                                 |
+|           | Blinking | Proportional to reverse output voltage                                 |
 +-----------+----------+------------------------------------------------------------------------+
 | Orange    | Solid    | FRC robot disabled, PWM signal lost, or                                |
 |           |          | signal in deadband range (+/- 4% output)                               |

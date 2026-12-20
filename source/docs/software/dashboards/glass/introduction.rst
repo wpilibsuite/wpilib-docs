@@ -8,7 +8,7 @@ Glass can be launched by selecting the ellipsis menu (:guilabel:`...`) in VS Cod
 
 .. image:: images/vs-code-glass-launch.png
 
-.. note:: You can also launch Glass directly by navigating to tools folder in the WPILib installation folder (e.g., ``~/wpilib/YYYY/tools``) where YYYY is the WPILib version year. On macOS this is  ``~/wpilib/YYYY``, where ``~`` indicates the users home directory. On Linux, this is ``XDG_DATA_HOME/wpilib/YYYY`` (likely ``~/.local/share/wpilib/YYYY``) or you can use the shortcut installed in the application menu. On Windows, you can run use use the Glass shortcut in the Windows Start menu or the shortcut inside the WPILib Tools desktop folder (Windows).
+.. note:: You can also launch Glass directly by navigating to tools folder in the WPILib installation folder (e.g., ``~/wpilib/YYYY/tools``) where YYYY is the WPILib version year. On macOS this is  ``~/wpilib/YYYY``, where ``~`` indicates the users home directory. On Linux, this is ``XDG_DATA_HOME/wpilib/YYYY`` (likely ``~/.local/share/wpilib/YYYY``) or you can use the shortcut installed in the application menu. On Windows, you can use the Glass shortcut in the Windows Start menu or the shortcut inside the WPILib Tools desktop folder (Windows).
 
 ## Changing View Settings
 
@@ -27,3 +27,5 @@ Application data for Glass, including widget sizes and positions as well as othe
 - On Linux, the configuration file is located in ``$XDG_CONFIG_HOME`` or ``~/.config`` if the former does not exist.
 
 The ``glass.ini`` configuration file can simply be deleted to restore Glass to a "clean slate".
+
+.. note:: In some instances on Linux the Glass window may not display a title bar and is locked in the center of the screen. This can be corrected by installing the Cairo window-decoration plugin for libdecor; for APT-based systems this can be done using the command: ``sudo apt update && sudo apt install libdecor-0-plugin-1-cairo``.

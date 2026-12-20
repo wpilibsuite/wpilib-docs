@@ -58,7 +58,7 @@ The Status Pane of the Driver Station is located in the center of the display an
    - The "Gamepad Connection Status" indicator shows if at least one gamepad is plugged in and recognized by the DS
 
 2. Battery Voltage - If the DS is connected and communicating with the robot, this displays current battery voltage
-3. Status String - The Status String provides an overall status message indicating the state of the robot. Some examples are "No Robot Communication", "No Robot Code", "Emergency Stopped", and "TeleOperated Enabled". When the Systemcore brownout is triggered this will display "Voltage Brownout"
+3. Status String - The Status String provides an overall status message indicating the state of the robot. Some examples are "No Robot Communication", "No Robot Code", "Emergency Stopped", and "TeleOperated Enabled". When the Systemcore brownout is triggered, this will display "Voltage Brownout"
 
 ## Operation Tab
 
@@ -205,7 +205,7 @@ The Logs tab displays diagnostic messages from the DS, WPILib, User Code, and/or
 .. image:: images/driver-station/display-alerts-tab.png
   :alt: This is the third tab from the top on the right hand side.
 
-The DS Display and Alerts tab. The Display window shows output from the ``DriverStationDisplay`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/org/wpilib/driverstation/DriverStationDisplay.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_driver_station_display.html), :py:class:`Python <robotpy:wpilib.DriverStationDisplay>`). See :ref:`docs/software/telemetry/persistent-alerts:Recording Faults with Persistent Alerts` for more information on Alerts.
+The DS Display and Alerts tab. The Display window shows output from the ``DriverStationDisplay`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/driverstation/DriverStationDisplay.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_driver_station_display.html), :py:class:`Python <robotpy:wpilib.DriverStationDisplay>`). See :ref:`docs/software/telemetry/persistent-alerts:Recording Faults with Persistent Alerts` for more information on Alerts.
 
 On both the Display and Alert windows, you can press the pop-out button to open the window in a separate window.
 

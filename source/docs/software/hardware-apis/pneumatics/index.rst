@@ -28,4 +28,4 @@ These modules are responsible for regulating the robot's pressure using a pressu
 
 ## Module Numbers
 
-CAN Devices are identified by their CAN ID. The default CAN ID for PCMs is 0. The default CAN ID for PHs is 1. If using a single module on the bus it is recommended to leave it at the default CAN ID. Additional modules can be used where the modules corresponding solenoids are differentiated by the module number in the constructors of the ``Solenoid``, ``DoubleSolenoid`` and ``Compressor`` classes.
+CAN Devices are identified by their CAN ID. The default CAN ID for PCMs is 0. The default CAN ID for PHs is 1. If using a single module on the bus it is recommended to leave it at the default CAN ID. Additional modules can be used where each module's corresponding solenoids are differentiated by the module number in the constructors of the ``Solenoid``, ``DoubleSolenoid`` and ``Compressor`` classes.

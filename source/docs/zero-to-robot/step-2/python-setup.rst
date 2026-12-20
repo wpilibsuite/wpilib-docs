@@ -4,7 +4,7 @@ This guide is intended for Python teams. Java and C++ teams can skip to :doc:`wp
 
 ## Prerequisites
 
-You must install a supported version of Python on a supported operating system. Every year we upgrade RobotPy to the latest available version of Python. In 2027 we support Python 3.11/3.12/3.13/3.14, but only 3.14 is available for the Systemcore.
+You must install a supported version of Python on a supported operating system. Every year we upgrade RobotPy to the latest available version of Python. In 2027 we support Python 3.12/3.13/3.14/3.15, but only 3.15 is available for the Systemcore.
 
 Supported Operating Systems and Architectures:
  * Windows 11, 64 bit only. Arm-based Windows 11 is unsupported.
@@ -34,7 +34,7 @@ Once you have installed Python, you can use pip to install RobotPy on your devel
 
       .. warning:: On Windows, the [Visual Studio 2026 redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-supported-redistributable-version) package is required to be installed.
 
-      Run the following command from cmd or Powershell to install the core RobotPy packages:
+      Run the following command from cmd or PowerShell to install the core RobotPy packages:
 
       ```sh
       py -3 -m pip install robotpy
@@ -46,7 +46,7 @@ Once you have installed Python, you can use pip to install RobotPy on your devel
       py -3 -m pip install --upgrade robotpy
       ```
 
-      If you don't have administrative rights on your computer, either use [virtualenv/virtualenvwrapper-win](https://docs.python-guide.org/en/latest/dev/virtualenvs/), or or you can install to the user site-packages directory:
+      If you don't have administrative rights on your computer, either use [virtualenv/virtualenvwrapper-win](https://docs.python-guide.org/en/latest/dev/virtualenvs/), or you can install to the user site-packages directory:
 
       ```sh
       py -3 -m pip install --user robotpy
@@ -131,7 +131,7 @@ Once you have installed Python, you can use pip to install RobotPy on your devel
 
 ## Download RobotPy for Systemcore
 
-After installing the ``robotpy`` project on your computer, there are a variety of commands available that can be ran from the command line via the ``robotpy`` module.
+After installing the ``robotpy`` project on your computer, there are a variety of commands available that can be run from the command line via the ``robotpy`` module.
 
 .. seealso:: :doc:`Documentation for robotpy subcommands </docs/software/python/subcommands/index>`
 

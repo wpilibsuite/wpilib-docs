@@ -53,13 +53,13 @@ The simplest feedback controller possible is a "proportional controller", which 
 In general, there are two scenarios in which we *need* feedback control:
 
 1. We are controlling the position of the system, so errors accumulate over time
-2. There are a lot of difficult-to-dynamic external forces interacting with the mechanism that the feedforward loop cannot account for (e.g. a flywheel that is launching game pieces).
+2. There are a lot of difficult-to-model dynamic external forces interacting with the mechanism that the feedforward loop cannot account for (e.g. a flywheel that is launching game pieces).
 
 In each of these situations, the *best* solution is to combine a feedforward controller and a feedback controller by adding their outputs together.  However, in the case of a simple position controller with no external loading, a pure feedback controller can work acceptably.
 
 #### Feedback-Only Control
 
-Feedforward controllers are extremely helpful and quite simple, but they require *explicit* knowledge of the system behavior in order to generate a guess at the required control signal.  In many controls textbooks, you may see a set of techniques which rely on feedback control only. These are very common in industry, and works well in many cases, especially when the underlying system behavior is not easy to explicitly model, or when you want to quickly reach a "good enough" solution without spending the time to thoroughly investigate your system behavior.
+Feedforward controllers are extremely helpful and quite simple, but they require *explicit* knowledge of the system behavior in order to generate a guess at the required control signal.  In many controls textbooks, you may see a set of techniques which rely on feedback control only. These are very common in industry, and work well in many cases, especially when the underlying system behavior is not easy to explicitly model, or when you want to quickly reach a "good enough" solution without spending the time to thoroughly investigate your system behavior.
 
 Feedback-only control typically only works well in situations where:
 
@@ -87,7 +87,7 @@ When in doubt, ask a mentor or :ref:`support resource <docs/software/support/sup
 
 ### Theoretical Modeling
 
-[ReCalc is an online calculator](https://www.reca.lc/) which estimates physical parameters for a number of common FRC mechanisms.  Importantly, it can generate estimate the ``kV``, ``kA``, and ``kG`` gains for the WPILib feedforward classes.
+[ReCalc is an online calculator](https://www.reca.lc/) which estimates physical parameters for a number of common FRC mechanisms.  Importantly, it can estimate the ``kV``, ``kA``, and ``kG`` gains for the WPILib feedforward classes.
 
 The :doc:`WPILib system identification tool </docs/software/advanced-controls/system-identification/introduction>` supports a "theoretical mode" that can be used to determine PID gains for feedback control from the ``kV`` and ``kA`` gains from ReCalc, enabling (in theory) full tuning of a control loop without running any test routines.
 
@@ -101,7 +101,7 @@ A good way to improve the accuracy of a simple physics model is to perform exper
 
 ### Manual Tuning: What to Do with No Explicit Model
 
-Sometimes, you have to tune a system without at an explicit model.  Maybe the system is uniquely complicated, or maybe you're under time constraints and need something that works quickly, even if it doesn't work optimally.  Model-based control requires a correct mathematical model of the system, and for better or for worse, we do not always have one.
+Sometimes, you have to tune a system without an explicit model.  Maybe the system is uniquely complicated, or maybe you're under time constraints and need something that works quickly, even if it doesn't work optimally.  Model-based control requires a correct mathematical model of the system, and for better or for worse, we do not always have one.
 
 In such cases, the physical parameters of the control algorithm can be tuned *manually*.  This is generally done by systematically "sweeping" the controller gains by hand until the mechanism behaves as expected.  Manual tuning can work quickly in cases where only one or two parameters (such as `kV` and `kP`) need to be adjusted - however, in more-complicated scenarios it can become a very involved and difficult process.
 

@@ -38,11 +38,11 @@ By thresholding the image using HSV, you can separate the image into the vision 
    binary_img = cv2.inRange(hsv_img, (min_hue, min_sat, min_val), (max_hue, max_sat, max_val))
    ```
 
-.. note:: These values may have to be tuned on an per-venue basis, as ambient lighting may differ across venues. It is recommended to allow editing of these values through NetworkTables in order to facilitate on-the-fly editing.
+.. note:: These values may have to be tuned on a per-venue basis, as ambient lighting may differ across venues. It is recommended to allow editing of these values through NetworkTables in order to facilitate on-the-fly editing.
 
 After thresholding, your image should look like this.
 
 .. image:: images/image-thresholding/after-thresholding.jpg
-   :alt: After thresholding most of the rest or the image is masked out and the green tape is returned at white.
+   :alt: After thresholding most of the rest of the image is masked out and the green tape is returned as white.
 
 As you can see, the thresholding process may not be 100% clean. You can use morphological operations to deal with the noise.

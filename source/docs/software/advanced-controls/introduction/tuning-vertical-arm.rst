@@ -30,9 +30,9 @@ The tutorials below will demonstrate the behavior of the system under pure feedf
 
 #### Pure Feedforward Control
 
-Interact with the simulation below to examine how the turret system responds when controlled only by a feedforward controller.
+Interact with the simulation below to examine how the vertical arm system responds when controlled only by a feedforward controller.
 
-.. note:: To change the arm setpoint, click on the desired angle along the perimeter of the turret.  To command smooth motion, click and drag the setpoint indicator.
+.. note:: To change the arm setpoint, click on the desired angle along the perimeter of the arm.  To command smooth motion, click and drag the setpoint indicator.
 
 .. raw:: html
 
@@ -69,7 +69,7 @@ To tune the feedforward controller, perform the following:
 
 As mentioned above, our simulated mechanism almost-perfectly obeys the WPILib :ref:`docs/software/advanced-controls/controllers/feedforward:ArmFeedforward` equation (as long as the "system noise" option is disabled).  We might then expect, like in the case of the :ref:`flywheel velocity controller <docs/software/advanced-controls/introduction/tuning-flywheel:Tuning a Flywheel Velocity Controller>`, that we should be able to achieve perfect convergence-to-setpoint with a feedforward loop alone.
 
-However, our feedforward equation relates *velocity* and *acceleration* to voltage - it allows us to control the *instantaneous motion* of our mechanism with high accuracy, but it does not allow us direct control over the *position*.  This is a problem even in our simulation (in which the feedforward equation is the *actual* equation of motion), because unless we employ a :ref:`motion profile <docs/software/advanced-controls/controllers/trapezoidal-profiles:Trapezoidal Motion Profiles in WPILib>` to generate a sequence of velocity setpoints we can ask the arm to jump immediately from one position to another.  This is impossible, even for our simulated arm.
+However, our feedforward equation relates *velocity* and *acceleration* to voltage - it allows us to control the *instantaneous motion* of our mechanism with high accuracy, but it does not allow us direct control over the *position*.  This is a problem even in our simulation (in which the feedforward equation is the *actual* equation of motion), because unless we employ a :ref:`motion profile <docs/software/advanced-controls/controllers/trapezoidal-profiles:Trapezoidal Motion Profiles in WPILib>` to generate a sequence of velocity setpoints, we can ask the arm to jump immediately from one position to another.  This is impossible, even for our simulated arm.
 
 The resulting behavior from the feedforward controller is to output a single "voltage spike" when the position setpoint changes (corresponding to a single loop iteration of very high velocity), and then zero voltage (because it is assumed that the system has already reached the setpoint).  In practice, we can see in the simulation that this results in an initial "impulse" movement towards the target position, that stops at some indeterminate position in-between.  This kind of response is called a "kick," and is generally seen as undesirable.
 
@@ -140,13 +140,13 @@ Interact with the simulation below to examine how the vertical arm system respon
       </script>
     </div>
 
-Tuning the combined arm controller is simple - we first tune the feedforward controller following the same procedure as in the feedforward-only section, and then we tune the PID controller following the same procedure as in the feedback-only section.  Notice that PID portion of the controller is *much* easier to tune "on top of" an accurate feedforward.
+Tuning the combined arm controller is simple - we first tune the feedforward controller following the same procedure as in the feedforward-only section, and then we tune the PID controller following the same procedure as in the feedback-only section.  Notice that the PID portion of the controller is *much* easier to tune "on top of" an accurate feedforward.
 
 .. collapse:: Tuning solution
 
    Combining the feedforward coefficients from our first simulation (:math:`K_g = 1.75` and :math:`K_v = 1.95`) and the feedback coefficients from our second simulation (:math:`K_p = 5` and :math:`K_d = 1`) yields a good controller behavior.
 
-Once tuned properly, the combined controller accurately tracks a smoothly moving setpoint, and also accurately converge to the setpoint over time after a "jump" command.
+Once tuned properly, the combined controller accurately tracks a smoothly moving setpoint, and also accurately converges to the setpoint over time after a "jump" command.
 
 ## Tuning Conclusions
 
@@ -167,7 +167,7 @@ We saw in the feedforward-only example above that an accurate feedforward can tr
 
 This simulation does not include any motion profile generation, so acceleration setpoints are not very well-defined.  Accordingly, the `kA` term of the feedforward equation is not used by the controller.  This means there will be some amount of delay/lag inherent to the feedforward-only response.
 
-The control law is good, but not perfect.  There is usually some overshoot even for smoothly-moving setpoints - this is combination of the lack of :math:`K_a` in the feedforward (see the note above for why it is omitted here), and some discretization error in the simulation.  Attempting to move the setpoint too quickly can also cause the setpoint and mechanism to diverge, which (as mentioned earlier) will result in poor behavior due to the :math:'K_g' term correcting for the wrong force, as it is calculated from the setpoint, not the measurement.  Using the measurement to correct for gravity is called "feedback linearization" (as opposed to "feedforward linearization" when the setpoint is used), and can be a better control strategy if your measurements are sufficiently fast and accurate.
+The control law is good, but not perfect.  There is usually some overshoot even for smoothly-moving setpoints - this is a combination of the lack of :math:`K_a` in the feedforward (see the note above for why it is omitted here), and some discretization error in the simulation.  Attempting to move the setpoint too quickly can also cause the setpoint and mechanism to diverge, which (as mentioned earlier) will result in poor behavior due to the :math:'K_g' term correcting for the wrong force, as it is calculated from the setpoint, not the measurement.  Using the measurement to correct for gravity is called "feedback linearization" (as opposed to "feedforward linearization" when the setpoint is used), and can be a better control strategy if your measurements are sufficiently fast and accurate.
 
 ## A Note on Feedforward and Static Friction
 

@@ -45,12 +45,12 @@ Often a team may want to test their code without having an actual robot availabl
 
       ```console
       ********** Robot program starting **********
-      Default disabledInit() method... Override me!
+      Default disabledStart() method... Override me!
       Default disabledPeriodic() method... Override me!
       Default robotPeriodic() method... Override me!
       ```
 
-      If you would would like to prevent the pop up and only use build.gradle to configure your simulation settings you can add the following in your vscode settings.json file.
+      If you would like to prevent the pop up and only use build.gradle to configure your simulation settings you can add the following in your vscode settings.json file.
 
       ```json
       "wpilib.skipSelectSimulateExtension": true
@@ -105,6 +105,7 @@ Glass is automatically configured to look for a NetworkTables instance from the 
 .. image:: images/glass-networktables.png
    :alt: Glass NetworkTables Preferences showing Team/IP set to localhost.
 
+.. note:: In some instances on Linux the Glass window may not display a title bar and is locked in the center of the screen. This can be corrected by installing the Cairo window-decoration plugin for libdecor; for APT-based systems this can be done using the command: ``sudo apt update && sudo apt install libdecor-0-plugin-1-cairo``.
 
 ### AdvantageScope
 

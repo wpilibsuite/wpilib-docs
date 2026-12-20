@@ -2,7 +2,7 @@
 
 Robots encounter a variety of fault conditions: disconnected sensors/motors, invalid mechanism states, initialization failures, etc. While the FIRST Driver Station provides a :ref:`console interface <docs/software/firstdriverstation/first-driver-station-introduction:Logs Tab>` for instantaneous alerts, the risk of missing important messages makes it poorly suited to communicate faults that persist over time.
 
-Instead, the ``Alert`` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/org/wpilib/util/Alert.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1util_1_1_alert.html), :py:class:`Python <robotpy:wpiutil.Alert>`) can be used for managing persistent alerts. Alerts are assigned a priority (*error*, *warning*, or *info*) and can be *activated* or *deactivated* in robot code. The set of active alerts can be displayed on the FIRST Driver Station.
+Instead, the ``Alert`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.util/org/wpilib/util/Alert.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1util_1_1_alert.html), :py:class:`Python <robotpy:wpiutil.Alert>`) can be used for managing persistent alerts. Alerts are assigned a priority (*error*, *warning*, or *info*) and can be *activated* or *deactivated* in robot code. The set of active alerts can be displayed on the FIRST Driver Station.
 
 .. image:: /docs/software/firstdriverstation/images/driver-station/alerts-popout.png
    :alt: A screenshot of the alerts in the driver station, with several active alerts.
@@ -11,7 +11,7 @@ Active alerts are automatically displayed in order based on priority and how rec
 
 ## API Usage
 
-Alerts are created and managed using the ``Alert`` class. Typically, an alert should be instantiated once and stored as a class member. The ``set`` method accepts a boolean for the alert state, which activates or deactivates the alert. Change detection is built-in, so calling ``set`` multiple times with the same value does affect the order in which alerts are displayed.
+Alerts are created and managed using the ``Alert`` class. Typically, an alert should be instantiated once and stored as a class member. The ``set`` method accepts a boolean for the alert state, which activates or deactivates the alert. Change detection is built-in, so calling ``set`` multiple times with the same value does not affect the order in which alerts are displayed.
 
 Alert states are often expressed most easily as a conditional, such as whether the latest signal from a CAN device is up-to-date. In this case, we recommend calling the ``set`` method in a periodic loop and relying on the built-in change detection to activate the alert.
 

@@ -22,7 +22,7 @@ There are also three main ways the encoder data is communicated that are typical
 - `Duty Cycle encoders`_
 - `Analog encoders`_
 
-.. note:: Some encoders may support more then one communication method
+.. note:: Some encoders may support more than one communication method
 
 ### Shafted Encoders
 
@@ -99,9 +99,9 @@ Quadrature Encoders, such as the [E4T OEM Miniature Optical Encoder](https://www
 
 Some quadrature encoders have a third index pin which pulses when the encoder completes a revolution.
 
-#### Quaderature Encoder Resolution
+#### Quadrature Encoder Resolution
 
-.. warning:: The acronyms "CPR" and "PPR" are *both* used by varying sources to denote both edges per revolution *and* cycles per revolution, so the acronym alone is not enough to tell which is of the two is meant when by a given value.  When in doubt, consult the technical manual of your specific encoder.
+.. warning:: The acronyms "CPR" and "PPR" are *both* used by varying sources to denote both edges per revolution *and* cycles per revolution, so the acronym alone is not enough to tell which of the two is meant by a given value.  When in doubt, consult the technical manual of your specific encoder.
 
 As encoders measure rotation with digital pulses, the accuracy of the measurement is limited by the number of pulses per given amount of rotational movement.  This is known as the "resolution" of the encoder, and is traditionally measured in one of two different ways: edges per revolution, or cycles per revolution.
 
@@ -133,7 +133,7 @@ Examples of duty cycle encoders:
 .. image:: images/encoders-hardware/absolute-encoder-to-roborio.svg
   :alt: The connection of a US Digital MA3 Analog encoder to the roboRIO analog input.
 
-Analog encoders connect to a analog input on the roboRIO. They output a voltage proportional to the absolute position of the encoder.
+Analog encoders connect to an analog input on the roboRIO. They output a voltage proportional to the absolute position of the encoder.
 
 Examples of analog encoders:
 
