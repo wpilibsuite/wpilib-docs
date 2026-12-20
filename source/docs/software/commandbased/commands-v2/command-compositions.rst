@@ -175,7 +175,7 @@ The ``Select`` factory ([Java](https://github.wpilib.org/allwpilib/docs/beta/jav
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/selectcommand/Robot.java
          :language: java
          :lines: 20-38, 58-62
-         :lineno-match:
+         :lineno-start: 20
 
    .. tab-item:: C++ (Header)
       :sync: C++ (Header)
