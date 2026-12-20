@@ -28,7 +28,7 @@ The following examples create an :code:`OnboardIMU` object and read its current 
 
    .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/OnboardIMU/cpp/Robot.cpp
       :language: c++
-      :lines: 24-36, 39-41
+      :lines: 41, 25-36
 
    ```python
    import wpilib
