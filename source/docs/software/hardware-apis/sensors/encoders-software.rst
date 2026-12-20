@@ -8,9 +8,9 @@ Encoders are devices used to measure motion (usually, the rotation of a shaft).
 
 .. important:: The classes in this document are only used for encoders that are plugged directly into the roboRIO! Please reference the appropriate vendors' documentation for using encoders plugged into motor controllers.
 
-## Quadrature Encoders - The :code:`Encoder` Class
+## Quadrature Encoders - The :code:`QuadratureEncoder` Class
 
-WPILib provides support for quadrature encoders through the :code:`Encoder` class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/hardware/rotation/Encoder.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_encoder.html)).  This class provides a simple API for configuring and reading data from encoders.
+WPILib provides support for quadrature encoders through the :code:`QuadratureEncoder` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/rotation/QuadratureEncoder.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_quadrature_encoder.html))).  This class provides a simple API for configuring and reading data from encoders.
 
 .. todo:: Update the article for the rename from Encoder to QuadratureEncoder in 2027.
 
