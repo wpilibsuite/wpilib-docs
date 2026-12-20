@@ -47,7 +47,7 @@ Java has specialized wrappers for primitive types, including ``TunableBoolean``,
 
 Tunables do not automatically persist settings across robot program restarts. Use :doc:`/docs/software/basic-programming/robot-preferences` for settings that need to survive a restart.
 
-## Publishing an Existing Object
+## Publishing a Complex Object
 
 Objects implementing ``ComplexTunable`` expose a group of editable values. For example, publish a PID controller once to let the dashboard edit its gains:
 

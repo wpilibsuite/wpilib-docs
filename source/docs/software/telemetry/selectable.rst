@@ -86,7 +86,7 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
    }
 
    @Override
-   public void teleopInit() {
+   public void autonomousExit() {
      if (m_autonomousCommand != null) {
        m_autonomousCommand.cancel();
      }
@@ -112,7 +112,7 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
      }
    }
 
-   void TeleopInit() override {
+   void AutonomousExit() override {
      if (m_autonomousCommand) {
        m_autonomousCommand->Cancel();
      }
@@ -134,7 +134,7 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
        if self.autonomous_command is not None:
            self.autonomous_command.schedule()
 
-   def teleop_init(self):
+   def autonomous_exit(self):
        if self.autonomous_command is not None:
            self.autonomous_command.cancel()
    ```
@@ -147,7 +147,7 @@ For robots using :doc:`/docs/software/basic-programming/opmodes`, multiple auton
 
 ## Changing Options and Handling Changes
 
-Use ``remove()`` / ``Remove()`` / ``remove()`` to remove an option, ``setDefault()`` / ``SetDefault()`` / ``set_default()`` to choose an existing default by name, and ``clear()`` / ``Clear()`` / ``clear()`` to remove all options. These changes update an already-published selectable.
+Use ``remove()`` / ``Remove()`` / ``remove()`` to remove an option, ``setDefault()`` / ``SetDefault()`` / ``set_default()`` to set an existing option by name as the default, and ``clear()`` / ``Clear()`` / ``clear()`` to remove all options. These changes update an already-published selectable.
 
 An optional ``onChange()`` / ``OnChange()`` / ``on_change()`` listener receives the selected value when a dashboard selection change is applied. Only one listener can be registered; registering another replaces it. It runs during the tunable registry update, normally on the main robot thread. For autonomous routines, schedule the selected command in autonomous initialization rather than from this callback.
 

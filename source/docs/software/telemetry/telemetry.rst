@@ -78,7 +78,7 @@ Telemetry supports booleans, numbers, strings, raw bytes, arrays, and structured
 
 .. tab-set-code::
    ```java
-   Telemetry.log("Drive/pose", m_odometry.getPoseMeters());
+   Telemetry.log("Drive/pose", m_odometry.getPose());
    ```
 
    ```c++

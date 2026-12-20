@@ -33,7 +33,7 @@ Update the field with the pose from odometry, then log it through :doc:`Telemetr
      m_odometry.update(m_gyro.getRotation2d(),
                        m_leftEncoder.getDistance(),
                        m_rightEncoder.getDistance());
-     m_field.setRobotPose(m_odometry.getPoseMeters());
+     m_field.setRobotPose(m_odometry.getPose());
      Telemetry.log("Field", m_field);
    }
    ```

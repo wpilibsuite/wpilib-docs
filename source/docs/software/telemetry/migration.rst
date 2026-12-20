@@ -14,7 +14,7 @@ The SmartDashboard, Sendable, and SendableChooser APIs have been replaced by :do
      - Each time a new sample should be recorded, usually in a periodic method.
    * - ``SmartDashboard.getNumber()`` and other editable dashboard values
      - ``Tunables.addDouble()`` / ``wpi::tunables::Add<double>()`` / ``tunables.add_double()``, then read the returned tunable
-     - Create once during initialization; read with ``get()`` / ``Get()`` as needed.
+     - Create once during initialization; read with ``get()`` / ``Get()`` periodically or as needed.
    * - ``SmartDashboard.putData()`` for output, including ``Mechanism2d`` and read-only ``Field2d``
      - Log the object through Telemetry
      - Each periodic cycle, after updating the object.
@@ -37,10 +37,10 @@ For Selectable, replace ``addOption()`` / ``AddOption()`` with ``add()`` / ``Add
 
 ## Updating Dashboard Layouts
 
-The standard robot framework sends Telemetry to ``/Telemetry`` and Tunables to ``/Tunables``. For example, a displayed ``"Drive/speed"`` value moves from ``/SmartDashboard/Drive/speed`` to ``/Telemetry/Drive/speed``. An editable ``"Drive/maxOutput"`` value belongs under ``/Tunables/Drive/maxOutput``. Update saved dashboard sources to use the new paths.
+The standard robot framework sends Telemetry to ``/Telemetry`` and Tunables to ``/Tunables``. For example, a displayed ``"Drive/speed"`` value moves from ``/SmartDashboard/Drive/speed`` to ``/Telemetry/Drive/speed``. An editable ``"Drive/maxOutput"`` value belongs under ``/Tunables/Drive/maxOutput``. Recreate dashboard layouts or update saved dashboard layouts to use the new paths.
 
 Do not replace a one-time ``putData()`` call with a one-time telemetry call for an object that changes. Telemetry records a snapshot; the object must be logged again to display later changes. Conversely, do not recreate tunables or publish the same object every cycle.
 
 Automatic LiveWindow publication is no longer provided. Explicitly log hardware and subsystem state, and publish objects that should be editable. See :doc:`/docs/software/dashboards/glass/command-based-widgets` for command and scheduler examples, and :doc:`custom-telemetry` for migrating user-defined Sendable classes.
 
-The removal of the SmartDashboard desktop application is separate from these API changes. Use a supported :doc:`dashboard </docs/software/dashboards/dashboard-intro>` to display the new APIs' NetworkTables data.
+The SmartDashboard desktop application is no longer available. Use a supported :doc:`dashboard </docs/software/dashboards/dashboard-intro>` to display the new APIs' NetworkTables data.

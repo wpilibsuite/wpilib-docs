@@ -14,7 +14,7 @@ Create a ``Field2d`` member, update it with the pose from :ref:`odometry <docs/s
    private final Field2d m_field = new Field2d();
 
    // In robotPeriodic() or subsystem periodic():
-   m_field.setRobotPose(m_odometry.getPoseMeters());
+   m_field.setRobotPose(m_odometry.getPose());
    Telemetry.log("Field", m_field);
    ```
 
