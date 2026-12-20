@@ -27,14 +27,18 @@ The goal of this document is to provide a brief overview of the hardware compone
 
         Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
+        .. todo:: Update with Systemcore diagram when available.
+
     .. tab-item:: CTRE
         :sync: ctre
 
-        .. figure:: images/frc-control-system-layout.svg
+        .. figure:: images/frc-control-system-layout-ctre.svg
          :alt: Layout of all popular components of the control system including CTRE Control System Components
          :width: 600
 
         Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
+
+        .. todo:: Update with Systemcore diagram when available.
 
 ## Limelight Systemcore
 
