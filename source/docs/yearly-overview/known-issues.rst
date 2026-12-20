@@ -84,7 +84,7 @@ Delete your Gradle cache located under ``~$USER_HOME/.gradle``. Windows machines
 
 **Issue:** In some instances the Glass / Robot Simulation window may not display a title bar and is locked in the center of the screen.
 
-**Solution:** Install the Cairo window-decoration plugin for libdecor; on APT-based systems this can be done using the command: ``sudo apt update & sudo apt install libdecor-0-plugin-1-cairo``.
+**Solution:** Install the Cairo window-decoration plugin for libdecor; on APT-based systems this can be done using the command: ``sudo apt update && sudo apt install libdecor-0-plugin-1-cairo``.
 
 ### Issues with WPILib Dashboards and Simulation on Windows N Editions
 
