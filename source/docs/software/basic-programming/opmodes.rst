@@ -26,25 +26,25 @@ In an opmode project the ``Robot`` class extends ``OpModeRobot`` ([Java](https:/
    .. tab-item:: Java
       :sync: Java
 
-      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/Robot.java
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/Robot.java
          :language: java
-         :lines: 5-33
+         :lines: 5-
          :lineno-match:
 
    .. tab-item:: C++ (Header)
       :sync: C++ (Header)
 
-      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/include/Robot.hpp
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/include/Robot.hpp
          :language: c++
-         :lines: 5-14
+         :lines: 5-
          :lineno-match:
 
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
          :language: c++
-         :lines: 5-25
+         :lines: 5-40
          :lineno-match:
 
 The following methods in ``OpModeRobot`` run no matter the selected opmode:
@@ -70,14 +70,14 @@ Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/a
 
          .. tab-item:: MyTeleop.java
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyTeleop.java
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyTeleop.java
                :language: java
                :lines: 5-44
                :lineno-match:
 
          .. tab-item:: MyAuto.java
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyAuto.java
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyAuto.java
                :language: java
                :lines: 5-30
                :lineno-match:
@@ -115,35 +115,35 @@ Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/a
 
          .. tab-item:: Robot.cpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
                :language: c++
-               :lines: 5-25
+               :lines: 5-40
                :lineno-match:
 
          .. tab-item:: MyTeleop.hpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyTeleop.hpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyTeleop.hpp
                :language: c++
-               :lines: 5-23
+               :lines: 5-
                :lineno-match:
 
          .. tab-item:: MyTeleop.cpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyTeleop.cpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyTeleop.cpp
                :language: c++
-               :lines: 5-26
+               :lines: 5-
                :lineno-match:
 
          .. tab-item:: MyAuto.hpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyAuto.hpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyAuto.hpp
                :language: c++
                :lines: 5-23
                :lineno-match:
 
          .. tab-item:: MyAuto.cpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyAuto.cpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyAuto.cpp
                :language: c++
                :lines: 5-33
                :lineno-match:
