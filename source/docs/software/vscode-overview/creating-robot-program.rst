@@ -9,8 +9,8 @@ To start a project using one of the WPILib robot program templates, users must f
 ### OpModeRobot
 
 Documentation:
-[Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/framework/OpModeRobot.html)
-- [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_op_mode_robot_base.html)
+[Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/framework/OpModeRobot.html)
+- [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_op_mode_robot_base.html)
 
 Source:
 [Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibj/src/main/java/org/wpilib/framework/OpModeRobot.java)
@@ -35,14 +35,14 @@ See :doc:`/docs/software/basic-programming/opmodes` for full documentation, incl
 ### TimedRobot
 
 Documentation:
-[Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/framework/TimedRobot.html)
-- [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_timed_robot.html)
+[Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/framework/TimedRobot.html)
+- [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_timed_robot.html)
 
 Source:
 [Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibj/src/main/java/org/wpilib/framework/TimedRobot.java)
 - [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibc/src/main/native/cpp/framework/TimedRobot.cpp)
 
-The :code:`TimedRobot` class is an alternative base class that structures robot code around a single :code:`Robot` class with :code:`start()`, :code:`periodic()`, and :code:`end()` methods for each mode (autonomous, teleoperated, utility), which are called by WPILib during the corresponding robot states. During these calls, your code typically polls each input device and acts according to the data it receives.  For instance, you would typically determine the position of the joystick and state of the joystick buttons on each call and act accordingly.  ``TimedRobot`` uses ``Selectable`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.tunable/org/wpilib/tunable/Selectable.html)/ [C++](file:///C:/Users/Public/wpilib/2027_alpha7/documentation/cpp/classwpi_1_1tunables_1_1_selectable.html)) for autonomous routine selection via the dashboard.
+The :code:`TimedRobot` class is an alternative base class that structures robot code around a single :code:`Robot` class with :code:`start()`, :code:`periodic()`, and :code:`end()` methods for each mode (autonomous, teleoperated, utility), which are called by WPILib during the corresponding robot states. During these calls, your code typically polls each input device and acts according to the data it receives.  For instance, you would typically determine the position of the joystick and state of the joystick buttons on each call and act accordingly.  ``TimedRobot`` uses ``Selectable`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.tunable/org/wpilib/tunable/Selectable.html)/ [C++](file:///C:/Users/Public/wpilib/2027_alpha7/documentation/cpp/classwpi_1_1tunables_1_1_selectable.html)) for autonomous routine selection via the dashboard.
 
 .. note:: A `TimedRobot Skeleton` template is available that removes some informative comments and the autonomous example. You can use this if you're already familiar with `TimedRobot`. The example shown below is of `TimedRobot Skeleton`.
 
@@ -60,7 +60,7 @@ The :code:`TimedRobot` class is an alternative base class that structures robot 
 
 Periodic methods are called every 20 ms by default. This can be changed by calling the superclass constructor with the new desired update rate.
 
-.. danger:: Changing your robot rate can cause some unintended behavior (loop overruns). Teams can also use [Notifiers](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/system/Notifier.html) to schedule methods at a custom rate.
+.. danger:: Changing your robot rate can cause some unintended behavior (loop overruns). Teams can also use [Notifiers](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/system/Notifier.html) to schedule methods at a custom rate.
 
 .. tab-set-code::
 
@@ -77,8 +77,8 @@ Periodic methods are called every 20 ms by default. This can be changed by calli
 ### Timeslice Robot
 
 Documentation:
-[Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/framework/TimesliceRobot.html)
-- [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_timeslice_robot.html#details)
+[Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/framework/TimesliceRobot.html)
+- [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_timeslice_robot.html#details)
 
 Source:
 [Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibj/src/main/java/org/wpilib/framework/TimesliceRobot.java)
@@ -92,8 +92,8 @@ The :code:`TimesliceRobot` class extends the :code:`TimedRobot` framework to pro
 ### RobotBase
 
 Documentation:
-[Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/framework/RobotBase.html)
-- [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_robot_base.html)
+[Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/framework/RobotBase.html)
+- [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_robot_base.html)
 
 Source:
 [Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibj/src/main/java/org/wpilib/framework/RobotBase.java)
