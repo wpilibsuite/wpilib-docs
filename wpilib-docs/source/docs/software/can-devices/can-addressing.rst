@@ -204,7 +204,7 @@ Byte Bits Description
 4    0    Red alliance
 4    1    Enabled
 4    2    Autonomous mode
-4    3    Test mode
+4    3    Utility mode
 4    4    System watchdog
 4    5-7  Tournament type
 5    0-1  Match number (high 2 bits)
@@ -224,7 +224,7 @@ struct [[gnu::packed]] RobotState {
   uint64_t redAlliance : 1;
   uint64_t enabled : 1;
   uint64_t autonomous : 1;
-  uint64_t testMode : 1;
+  uint64_t utilityMode : 1;
   uint64_t systemWatchdog : 1;
   uint64_t tournamentType : 3;
   uint64_t matchNumberHigh : 2;
@@ -237,6 +237,6 @@ struct [[gnu::packed]] RobotState {
 
 If the ``System watchdog`` flag is set, motor controllers are enabled. If 100 ms has passed since this packet was received, the robot program can be considered hung, and devices should act as if the robot has been disabled.
 
-Note that all fields except ``Enabled``, ``Autonomous mode``, ``Test mode``, ``FTC Motor Override`` and ``System watchdog`` will contain invalid values until an arbitrary time after the Driver Station connects.
+Note that all fields except ``Enabled``, ``Autonomous mode``, ``Utility mode``, ``FTC Motor Override`` and ``System watchdog`` will contain invalid values until an arbitrary time after the Driver Station connects.
 
 The ``FTC Motor Override`` flag is set when a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.
