@@ -31,12 +31,12 @@ In C++, Java, and Python the Game Data is accessed by using the ``GetGameData`` 
 
 .. tab-set-code::
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/1e3e4cfb924944fbc1b040b5f3ce7b85a6f2cd07/wpilibjExamples/src/main/java/org/wpilib/snippets/gamedata2026/Robot.java
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/gamedata2026/Robot.java
     :language: java
     :lines: 99-114
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/1e3e4cfb924944fbc1b040b5f3ce7b85a6f2cd07/wpilibcExamples/src/main/cpp/snippets/GameData2026/cpp/Robot.cpp
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/GameData2026/cpp/Robot.cpp
     :language: c++
     :lines: 99-114
     :lineno-match:
@@ -52,12 +52,12 @@ For example:
 
 .. tab-set-code::
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/1e3e4cfb924944fbc1b040b5f3ce7b85a6f2cd07/wpilibjExamples/src/main/java/org/wpilib/snippets/gamedata2026/Robot.java
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/gamedata2026/Robot.java
     :language: java
     :lines: 28-87
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/1e3e4cfb924944fbc1b040b5f3ce7b85a6f2cd07/wpilibcExamples/src/main/cpp/snippets/GameData2026/cpp/Robot.cpp
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/GameData2026/cpp/Robot.cpp
     :language: c++
     :lines: 19-75
     :lineno-match:
