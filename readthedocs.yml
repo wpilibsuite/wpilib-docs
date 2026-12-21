@@ -21,7 +21,7 @@ build:
     post_checkout:
       - git fetch --unshallow || true
       # Skip pull request builds that don't change this site's files. Read the
-      # Docs reports a build cancelled with exit code 183 as passing on GitHub.
+      # Docs reports a build canceled with exit code 183 as passing on GitHub.
       # git diff exits 0 only when nothing changed, so on an error it builds.
       # ":/" makes the paths relative to the repository root.
       - |
