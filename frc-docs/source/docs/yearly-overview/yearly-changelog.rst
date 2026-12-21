@@ -8,7 +8,7 @@ It's recommended to also review the list of :doc:`known issues <known-issues>`.
 
 ## Importing Projects from Previous Years
 
-Due to internal GradleRIO changes, it is necessary to update projects from previous years. After `Installing WPILib for 2027 <https://docs.wpilib.org/en/latest/docs/zero-to-motion/wpilib-setup.html>`__, any 2026 projects must be `imported <https://docs.wpilib.org/en/stable/docs/software/vscode-overview/importing-last-years-robot-code.html>`__ to be compatible.
+Due to internal GradleRIO changes, it is necessary to update projects from previous years. After `Installing WPILib for 2027 <https://docs.wpilib.org/en/stable/docs/zero-to-motion/wpilib-setup.html>`__, any 2026 projects must be `imported <https://docs.wpilib.org/en/stable/docs/software/vscode-overview/importing-last-years-robot-code.html>`__ to be compatible.
 
 ## Major Changes (Java/C++/Python)
 
