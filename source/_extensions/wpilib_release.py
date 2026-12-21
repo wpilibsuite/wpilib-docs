@@ -27,19 +27,44 @@ class WpilibRelease(SphinxDirective):
         release_json.raise_for_status()
         release: Dict = release_json.json()
 
-        cf_folder = f"https://packages.wpilib.workers.dev/installer/{version}"
+        cf_folder = f"https://packages.wpilib.org/installer/{version}"
         artifactory_folder = (
             f"https://frcmaven.wpi.edu/api/download/installer/{version}"
         )
 
-        def get_url_size(osname):
-            release_data = requests.get(f"{cf_folder}/")
+        def fetch_listing(url):
+            release_data = requests.get(url)
             release_data.raise_for_status()
             soup = BeautifulSoup(release_data.text, "html.parser")
-            file = str(soup.find_all("tr")[-1].contents[0].string)
-            size = str(soup.find_all("tr")[-1].contents[2].string)
-            url_part = f"{file}"
-            return url_part, size
+            entries = []
+            for row in soup.find_all("tr"):
+                cells = row.find_all("td")
+                if len(cells) < 3:
+                    continue
+                file = cells[0].get_text(strip=True)
+                size = cells[2].get_text(strip=True)
+                if file and file != "../":
+                    entries.append((file, size))
+            return entries
+
+        root_entries = fetch_listing(f"{cf_folder}/")
+
+        def get_url_size(osname):
+            tokens = {
+                "Win64": ("Windows", "x64"),
+                "macOS": ("macOS", "Intel"),
+                "macOSArm": ("macOS", "Arm"),
+            }[osname]
+
+            for file, size in root_entries:
+                if file.endswith("/"):
+                    continue
+                if all(token in file for token in tokens):
+                    return f"/{file}", size
+            raise ExtensionError(
+                f"No installer file for {osname} in listing of "
+                f"{cf_folder}/ for {version}"
+            )
 
         win_download_url_part, win_size = get_url_size("Win64")
         mac_intel_download_url_part, mac_intel_size = get_url_size("macOS")
@@ -86,7 +111,7 @@ class WpilibRelease(SphinxDirective):
             let ua = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'mobile', 'platform', 'platformVersion']);
             let baseUrl;
             try {{
-                await fetch("https://packages.wpilib.workers.dev/", {{ mode: "no-cors" }});
+                await fetch("{cf_folder}/", {{ mode: "no-cors" }});
                 baseUrl = "{cf_folder}";
             }} catch (e) {{
                 baseUrl = "{artifactory_folder}";
