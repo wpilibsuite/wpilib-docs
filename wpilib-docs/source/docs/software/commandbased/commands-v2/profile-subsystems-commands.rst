@@ -16,7 +16,7 @@ The following examples are taken from the DriveDistanceOffboard example project 
    .. tab-item:: Java
       :sync: Java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/drivedistanceoffboard/subsystems/DriveSubsystem.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/drivedistanceoffboard/subsystems/DriveSubsystem.java
          :language: java
          :lines: 5-
          :lineno-match:
@@ -24,7 +24,7 @@ The following examples are taken from the DriveDistanceOffboard example project 
    .. tab-item:: C++ (Header)
       :sync: C++ (Header)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/DriveDistanceOffboard/include/subsystems/DriveSubsystem.hpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/DriveDistanceOffboard/include/subsystems/DriveSubsystem.hpp
          :language: c++
          :lines: 5-
          :lineno-match:
@@ -32,11 +32,11 @@ The following examples are taken from the DriveDistanceOffboard example project 
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/DriveDistanceOffboard/cpp/subsystems/DriveSubsystem.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/DriveDistanceOffboard/cpp/subsystems/DriveSubsystem.cpp
          :language: c++
          :lines: 5-
          :lineno-match:
 
 There are two commands in this example. They function very similarly, with the main difference being that one resets encoders, and the other doesn't, which allows encoder data to be preserved.
 
-The subsystem contains a ``TrapezoidProfile`` with a ``Timer``.  The timer is used along with a ``kDt`` constant of 0.02 seconds to calculate the current and next states from the ``TrapezoidProfile``.  The current state is fed to the "smart" motor controller for PID control, while the current and next state are used to calculate feedforward outputs.  Both commands end when ``isFinished(0)`` returns true, which means that the profile has reached the goal state.
+Each command generates a ``TrapezoidProfile`` and restarts a ``Timer`` when it starts.  The timer is used along with a ``DT`` constant of 0.02 seconds to sample the current and next setpoints from the profile.  The current setpoint is fed to the "smart" motor controller for PID control, while the current and next setpoints are used to calculate feedforward outputs.  Both commands end when the timer reaches the profile's ``duration()``, which means that the profile has reached the goal state.
