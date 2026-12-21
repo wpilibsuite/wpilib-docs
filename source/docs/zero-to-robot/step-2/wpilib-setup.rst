@@ -22,7 +22,9 @@ WPILib is designed to install to different folders for different years, so that 
 
 ## Downloading
 
-.. wpilibrelease:: v2027.1-1.0-beta
+.. only:: not prbuild
+
+   .. wpilibrelease:: v2027.1-1.0-beta
 
 [You can download the latest release of the installer from GitHub](https://github.com/wpilibsuite/allwpilib/releases/).
 
