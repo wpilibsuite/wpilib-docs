@@ -11,7 +11,7 @@ Each test type is run both forwards and backwards, for four tests in total. The 
 
 ## User Code Setup
 
-.. note:: Some familiarity with your language's units library is recommended and knowing how to use Consumers is required. This page assumes you are using the Commands framework (v2 or :doc:`v3 </docs/software/commandbased/commands-v3/index>`). Commands v3 has its own ``SysIdRoutine`` in ``org.wpilib.command3.sysid``; differences are noted below.
+.. note:: Some familiarity with your language's units library is recommended and knowing how to use Consumers is required. This page assumes you are using the Commands framework (:doc:`v2 </docs/software/commandbased/commands-v2/index>` or :doc:`v3 </docs/software/commandbased/commands-v3/index>`). Commands v3 has its own ``SysIdRoutine`` in ``org.wpilib.command3.sysid``; differences are noted below.
 
 To assist in creating SysId-compatible identification routines, WPILib provides the ``SysIdRoutine`` class. Users should create a ``SysIdRoutine`` object, which takes both a ``Config`` object describing the test settings and a ``Mechanism`` object describing how the routine will control the relevant motors and log the measurements needed to perform the fit.
 
