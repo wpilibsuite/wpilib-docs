@@ -40,7 +40,6 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027.1-1.0-beta: The field coordinate origin is now at the center of the field, with +X toward the blue alliance. Check autonomous code for the new orientation before running it.
 - 2027.1-1.0-beta: TimedRobot ``Init`` and ``Exit`` functions are now named ``Start`` and ``End`` to match OpMode.
 - 2027.1-1.0-beta: NI Driver Station support and NI Driver Station-specific classes have been removed.
-- 2027.1-1.0-beta: Selectable is no longer compatible with 2026 dashboards.
 - 2027.1-1.0-beta: XRP communications now use Bluetooth and require a new firmware image.
 - 2027.1-1.0-beta: Add the Filter Designer tool.
 
