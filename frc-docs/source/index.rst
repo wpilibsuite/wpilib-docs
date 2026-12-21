@@ -22,7 +22,7 @@ Community translations can be found in a variety of languages in the menu toward
    :gutter: 3
 
    .. grid-item-card:: WPILib: Systemcore and Robot Programming
-      :link: https://docs.wpilib.org/en/latest/
+      :link: https://docs.wpilib.org/en/stable/
       :link-type: url
       :class-card: sw-card-shared
 
