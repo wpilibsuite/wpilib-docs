@@ -2,7 +2,7 @@ from doc8 import main, parser
 import sys
 from pathlib import Path
 
-sys.path.append((Path(__file__).parent / "../source/_extensions").as_posix())
+sys.path.append((Path(__file__).parent / "../extensions").as_posix())
 
 from redown import redown
 

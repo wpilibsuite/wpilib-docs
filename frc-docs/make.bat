@@ -10,9 +10,9 @@ if "%SPHINXBUILD%" == "" (
 set SOURCEDIR=source
 set BUILDDIR=build
 set SPHINXOPTS=-W --keep-going -q -T
-set LINTER=python scripts/doc8_redown.py
+set LINTER=python ../shared/scripts/doc8_redown.py
 set LINTEROPTS=--ignore D001 --ignore D004
-set SIZECHECKER=python -m scripts.imagesizechecker
+set SIZECHECKER=python ../shared/scripts/imagesizechecker.py
 set CONFEXCLUDE=--exclude-file source/conf.py
 set SIZEMAX=500
 

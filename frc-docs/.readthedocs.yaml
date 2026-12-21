@@ -9,7 +9,7 @@ python:
   install:
     - method: uv
       command: sync
-      path: frc-docs
+      path: .
 
 build:
   os: ubuntu-24.04
@@ -26,7 +26,7 @@ build:
         # Build into an intermediate directory named after the project for the ZIP root.
         - >-
           cd "$READTHEDOCS_REPOSITORY_PATH" &&
-          PHOTOFINISH_DISABLED=True uv run --project frc-docs sphinx-build -T -W --keep-going
+          PHOTOFINISH_DISABLED=True uv run sphinx-build -T -W --keep-going
           -b html -d frc-docs/_build/doctrees
           -D "language=$READTHEDOCS_LANGUAGE" frc-docs/source
           "$READTHEDOCS_OUTPUT/$READTHEDOCS_PROJECT"

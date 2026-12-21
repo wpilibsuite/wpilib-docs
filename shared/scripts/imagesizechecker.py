@@ -1,4 +1,5 @@
 import os
+import sys
 import argparse
 import importlib
 
@@ -69,6 +70,8 @@ def main():
     # Gets excluded files from conf.py
     exclude_file = args["exclude_file"]
     if exclude_file is not None:
+        # Import the conf file relative to the folder the check runs in
+        sys.path.insert(0, os.getcwd())
         conf = importlib.import_module(clean_module_path(exclude_file))
 
         if hasattr(conf, "IMAGE_SIZE_EXCLUSIONS"):
