@@ -167,19 +167,19 @@ If the camera's position on the robot is known, the robot's position on the fiel
 
 These estimates can be incorporated into the WPILib pose estimation classes.
 
-WPILib's ``AprilTagPoseEstimator`` performs the first step: given the tag size and the camera's focal lengths and center point (from camera calibration), it estimates the tag's position relative to the camera from each detection. The [AprilTagsVision snippet](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision) shows this in a full vision thread:
+WPILib's ``AprilTagPoseEstimator`` performs the first step: given the tag size and the camera's focal lengths and center point (from camera calibration), it estimates the tag's position relative to the camera from each detection. The [AprilTagsVision snippet](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision) shows this in a full vision thread:
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision/Robot.java
       :language: java
       :lines: 48-53, 127-128
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AprilTagsVision/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/AprilTagsVision/cpp/Robot.cpp
       :language: c++
       :lines: 61-69, 145-146
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/robotpyExamples/snippets/AprilTagsVision/vision.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/robotpyExamples/snippets/AprilTagsVision/vision.py
       :language: python
       :lines: 30-39, 131-132
 

@@ -31,12 +31,12 @@ This method walks through the following steps:
    .. tab-item:: Java
       :sync: tabcode-java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
          :language: java
          :lines: 222-265
          :lineno-match:
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
          :language: java
          :lines: 198-208
          :lineno-match:
@@ -44,7 +44,7 @@ This method walks through the following steps:
    .. tab-item:: C++ (Source)
       :sync: tabcode-c++
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/native/cpp/CommandScheduler.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/native/cpp/CommandScheduler.cpp
          :language: c++
          :lines: 97-136
          :lineno-match:
@@ -53,7 +53,7 @@ This method walks through the following steps:
 
 .. note:: The ``initialize()`` method of each ``Command`` is called when the command is scheduled, which is not necessarily when the scheduler runs (unless that command is bound to a button).
 
-What does a single iteration of the scheduler's ``run()`` method ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/CommandScheduler.html#run()), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_scheduler.html#a772858c58eac2875eac7898002f78003)) actually do?  The following section walks through the logic of a scheduler iteration. For the full implementation, see the source code ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java#L295-L374), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/commandsv2/src/main/native/cpp/CommandScheduler.cpp#L160-L230)).
+What does a single iteration of the scheduler's ``run()`` method ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.command2/org/wpilib/command2/CommandScheduler.html#run()), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1cmd_1_1_command_scheduler.html#a772858c58eac2875eac7898002f78003)) actually do?  The following section walks through the logic of a scheduler iteration. For the full implementation, see the source code ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java#L295-L374), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/commandsv2/src/main/native/cpp/CommandScheduler.cpp#L160-L230)).
 
 ### Step 1: Run Subsystem Periodic Methods
 
@@ -64,7 +64,7 @@ First, the scheduler runs the ``periodic()`` method of each registered ``Subsyst
    .. tab-item:: Java
       :sync: tabcode-java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
          :language: java
          :lines: 301-308
          :lineno-match:
@@ -72,7 +72,7 @@ First, the scheduler runs the ``periodic()`` method of each registered ``Subsyst
    .. tab-item:: C++ (Source)
       :sync: tabcode-c++
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/native/cpp/CommandScheduler.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/native/cpp/CommandScheduler.cpp
          :language: c++
          :lines: 167-174
          :lineno-match:
@@ -90,7 +90,7 @@ Secondly, the scheduler polls the state of all registered triggers to see if any
    .. tab-item:: Java
       :sync: tabcode-java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
          :language: java
          :lines: 313-315
          :lineno-match:
@@ -98,7 +98,7 @@ Secondly, the scheduler polls the state of all registered triggers to see if any
    .. tab-item:: C++ (Source)
       :sync: tabcode-c++
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/native/cpp/CommandScheduler.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/native/cpp/CommandScheduler.cpp
          :language: c++
          :lines: 179-181
          :lineno-match:
@@ -114,7 +114,7 @@ Note that this sequence of calls is done in order for each command - thus, one c
    .. tab-item:: Java
       :sync: tabcode-java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
          :language: java
          :lines: 319-345
          :lineno-match:
@@ -123,7 +123,7 @@ Note that this sequence of calls is done in order for each command - thus, one c
    .. tab-item:: C++ (Source)
       :sync: tabcode-c++
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/native/cpp/CommandScheduler.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/native/cpp/CommandScheduler.cpp
          :language: c++
          :lines: 183-216
          :lineno-match:
@@ -138,7 +138,7 @@ Finally, any registered ``Subsystem`` has its default command scheduled (if it h
    .. tab-item:: Java
       :sync: tabcode-java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/java/org/wpilib/command2/CommandScheduler.java
          :language: java
          :lines: 361-367
          :lineno-match:
@@ -146,7 +146,7 @@ Finally, any registered ``Subsystem`` has its default command scheduled (if it h
    .. tab-item:: C++ (Source)
       :sync: tabcode-c++
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/commandsv2/src/main/native/cpp/CommandScheduler.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/commandsv2/src/main/native/cpp/CommandScheduler.cpp
          :language: c++
          :lines: 218-224
          :lineno-match:
