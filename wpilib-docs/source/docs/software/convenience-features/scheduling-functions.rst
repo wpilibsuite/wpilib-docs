@@ -13,7 +13,7 @@ The ``addPeriodic()`` (Java) / ``AddPeriodic()`` (C++) method takes in a lambda 
     ```java
     public class Robot extends TimedRobot {
         private Joystick m_joystick = new Joystick(0);
-        private Encoder m_encoder = new Encoder(1, 2);
+        private QuadratureEncoder m_encoder = new QuadratureEncoder(1, 2);
         private Spark m_motor = new Spark(1);
         private PIDController m_controller = new PIDController(1.0, 0.0, 0.5, 0.01);
         public Robot() {
@@ -41,7 +41,7 @@ The ``addPeriodic()`` (Java) / ``AddPeriodic()`` (C++) method takes in a lambda 
     class Robot : public wpi::TimedRobot {
      private:
       wpi::Joystick m_joystick{0};
-      wpi::Encoder m_encoder{1, 2};
+      wpi::QuadratureEncoder m_encoder{1, 2};
       wpi::Spark m_motor{1};
       wpi::math::PIDController m_controller{1.0, 0.0, 0.5, 10_ms};
       Robot();

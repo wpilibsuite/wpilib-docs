@@ -49,7 +49,7 @@ The following items can be added from the Hardware menu, but are not shown by de
 1. **Addressable LEDs** - This shows LEDs controlled by the ``AddressableLED`` Class.
 2. **Analog Inputs** - This includes any devices that use a Systemcore Smart I/O port as an analog input.
 3. **DIO** - (Digital Input Output) This includes any devices that use a Systemcore Smart I/O port as a digital input or output.
-4. **Encoders** - This will show any instantiated devices that extend or use the ``Encoder`` class.
+4. **Quadrature Encoders** - This will show any instantiated devices that extend or use the ``QuadratureEncoder`` class.
 5. **PowerDistributions** - This shows Power Distribution objects.
 6. **PWM Outputs** - This is a list of instantiated :term:`PWM` devices. This will appear as many devices as you instantiate in robot code, as well as their outputs.
 7. **Solenoids** - This is a list of "connected" solenoids. When you create a solenoid object and push outputs, these are shown here.

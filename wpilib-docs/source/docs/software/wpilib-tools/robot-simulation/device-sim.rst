@@ -4,9 +4,9 @@ WPILib provides a way to manage simulation device data in the form of the SimDev
 
 ## Simulating Core WPILib Device Classes
 
-Core WPILib device classes (i.e ``Encoder``, ``Joystick``, etc.) have simulation classes named ``EncoderSim``, ``JoystickSim``, and so on. These classes allow interactions with the device data that wouldn't be possible or valid outside of simulation. Constructing them outside of simulation likely won't interfere with your code, but calling their functions and the like is undefined behavior - in the best case they will do nothing, worse cases might crash your code! Place functional simulation code in simulation-only functions (such as ``simulationPeriodic()``) or wrap them with ``RobotBase.isReal()``/ ``RobotBase::IsReal()`` checks (which are ``constexpr`` in C++).
+Core WPILib device classes (i.e ``QuadratureEncoder``, ``Joystick``, etc.) have simulation classes named ``QuadratureEncoderSim``, ``JoystickSim``, and so on. These classes allow interactions with the device data that wouldn't be possible or valid outside of simulation. Constructing them outside of simulation likely won't interfere with your code, but calling their functions and the like is undefined behavior - in the best case they will do nothing, worse cases might crash your code! Place functional simulation code in simulation-only functions (such as ``simulationPeriodic()``) or wrap them with ``RobotBase.isReal()``/ ``RobotBase::IsReal()`` checks (which are ``constexpr`` in C++).
 
-.. note:: This example will use the ``EncoderSim`` class as an example. Use of other simulation classes will be almost identical.
+.. note:: This example will use the ``QuadratureEncoderSim`` class as an example. Use of other simulation classes will be almost identical.
 
 ### Creating Simulation Device objects
 
@@ -18,16 +18,16 @@ A simulation device object can be constructed in two ways:
 .. tab-set-code::
    ```java
    // create a real encoder object on DIO 2,3
-   Encoder encoder = new Encoder(2, 3);
+   QuadratureEncoder encoder = new QuadratureEncoder(2, 3);
    // create a sim controller for the encoder
-   EncoderSim simEncoder = new EncoderSim(encoder);
+   QuadratureEncoderSim simEncoder = new QuadratureEncoderSim(encoder);
    ```
 
    ```c++
    // create a real encoder object on DIO 2,3
-   wpi::Encoder encoder{2, 3};
+   wpi::QuadratureEncoder encoder{2, 3};
    // create a sim controller for the encoder
-   wpi::sim::EncoderSim simEncoder{encoder};
+   wpi::sim::QuadratureEncoderSim simEncoder{encoder};
    ```
 
 ### Reading and Writing Device Data
