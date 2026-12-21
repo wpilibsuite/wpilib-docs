@@ -171,7 +171,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       +++
 
-      .. button-ref:: docs/romi-robot/index
+      .. button-link:: https://docs.wpilib.org/en/stable/docs/romi-robot/index.html
          :color: primary
          :shadow:
          :align: center
@@ -180,7 +180,7 @@ Community translations can be found in a variety of languages in the menu toward
 
          View Romi articles
 
-      .. button-ref:: docs/xrp-robot/index
+      .. button-link:: https://docs.wpilib.org/en/stable/docs/xrp-robot/index.html
          :color: primary
          :shadow:
          :align: center
@@ -243,8 +243,8 @@ Community translations can be found in a variety of languages in the menu toward
    :caption: Romi and XRP Support
    :hidden:
 
-   docs/romi-robot/index
-   docs/xrp-robot/index
+   Romi <https://docs.wpilib.org/en/stable/docs/romi-robot/index.html>
+   XRP <https://docs.wpilib.org/en/stable/docs/xrp-robot/index.html>
 
 .. toctree::
    :maxdepth: 1

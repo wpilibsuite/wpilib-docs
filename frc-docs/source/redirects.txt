@@ -218,3 +218,6 @@
 "docs/hardware/sensors/analog-inputs-hardware.rst" "https://docs.wpilib.org/en/stable/docs/hardware/sensors/analog-inputs-hardware.html"
 "docs/hardware/sensors/digital-inputs-hardware.rst" "https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html"
 "docs/zero-to-robot/step-3/imaging-your-systemcore.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/imaging-your-systemcore.html"
+"docs/zero-to-robot/step-2/offline-installation-preparations.rst" "https://docs.wpilib.org/en/latest/docs/zero-to-motion/offline-installation-preparations.html"
+"docs/zero-to-robot/step-2/python-setup.rst" "https://docs.wpilib.org/en/latest/docs/zero-to-motion/python-setup.html"
+"docs/zero-to-robot/step-2/wpilib-setup.rst" "https://docs.wpilib.org/en/latest/docs/zero-to-motion/wpilib-setup.html"
