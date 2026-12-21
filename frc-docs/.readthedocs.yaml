@@ -21,6 +21,15 @@ build:
     post_checkout:
       - git fetch --unshallow || true
     build:
+      # Set the html command so Read the Docs can't add -j auto, which turns
+      # parallel-safety warnings from extensions into errors with -W.
+      html:
+        - >-
+          cd "$READTHEDOCS_REPOSITORY_PATH" &&
+          uv run sphinx-build -T -W --keep-going
+          -b html -d frc-docs/_build/doctrees
+          -D "language=$READTHEDOCS_LANGUAGE" frc-docs/source
+          "$READTHEDOCS_OUTPUT/html"
       htmlzip:
         - mkdir --parents "$READTHEDOCS_OUTPUT/htmlzip"
         # Build into an intermediate directory named after the project for the ZIP root.
