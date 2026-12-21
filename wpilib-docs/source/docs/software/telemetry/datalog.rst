@@ -8,7 +8,7 @@ Similar to NetworkTables, data logs have the concept of entries with string iden
 
 Data logs consist of a series of timestamped records.  Control records allow starting, finishing, or changing the metadata of entries, and data records record data value changes.  Timestamps are stored in the file in integer microseconds (the ``DataLog`` API uses integer nanoseconds); by default, the monotonic clock is used (the same time base as ``Timer.getMonotonicTimestamp()``).
 
-.. note:: For more information on the details of the data log file format, see the [WPILib Data Log File Format Specification](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/datalog/doc/datalog.adoc).
+.. note:: For more information on the details of the data log file format, see the [WPILib Data Log File Format Specification](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/datalog/doc/datalog.adoc).
 
 ## Standard Data Logging using DataLogManager
 
