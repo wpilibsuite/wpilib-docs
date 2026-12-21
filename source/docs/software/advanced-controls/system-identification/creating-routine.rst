@@ -31,7 +31,7 @@ The callbacks can either be created in-place via Lambda expressions or can be th
 
 .. tab-set-code::
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
      :language: java
      :lines: 36-56
      :lineno-match:
@@ -49,7 +49,7 @@ The ``drive`` callback exists so that you can pass the requested voltage directl
 
 The ``log`` callback reads sensors so that the routine can log the voltage, position, and velocity at each timestep.
 
-See the SysIdRoutine ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/SysIdRoutine)) example project for example callbacks.
+See the SysIdRoutine ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SysIdRoutine)) example project for example callbacks.
 
 ### Test Factories
 
@@ -57,7 +57,7 @@ To be able to run the tests, SysIdRoutine exposes test "factories", or functions
 
 .. tab-set-code::
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/sysidroutine/subsystems/Shooter.java
      :language: java
      :lines: 97-99, 106-108
 

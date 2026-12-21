@@ -2,13 +2,13 @@
   "sources": [
     {
       "baseUrl": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/",
-      "versionScheme": "v\\d{4}\\.\\d\\.\\d(?:-(?:alpha|beta)-\\d)?|[0-9a-f]{40}",
-      "latestVersion": "v2027.0.0-alpha-8"
+      "versionScheme": "v\\d{4}\\.(?:\\d+-\\d+\\.\\d+(?:-(?:alpha|beta|rc))?|\\d+\\.\\d+(?:-(?:alpha|beta|rc)-\\d+)?)|[0-9a-f]{40}",
+      "latestVersion": "v2027.1-1.0-beta"
     },
     {
       "baseUrl": "https://github.com/wpilibsuite/allwpilib/raw/",
-      "versionScheme": "v\\d{4}\\.\\d\\.\\d(?:-(?:alpha|beta)-\\d)?|[0-9a-f]{40}",
-      "latestVersion": "v2027.0.0-alpha-8"
+      "versionScheme": "v\\d{4}\\.(?:\\d+-\\d+\\.\\d+(?:-(?:alpha|beta|rc))?|\\d+\\.\\d+(?:-(?:alpha|beta|rc)-\\d+)?)|[0-9a-f]{40}",
+      "latestVersion": "v2027.1-1.0-beta"
     },
     {
       "baseUrl": "https://raw.githubusercontent.com/robotpy/mostrobotpy/",
@@ -18,7 +18,7 @@
     {
       "baseUrl": "https://raw.githubusercontent.com/wpilibsuite/vscode-wpilib/",
       "versionScheme": "v\\d{4}\\.\\d\\.\\d(?:-(?:alpha|beta)-\\d)?|[0-9a-f]{40}",
-      "latestVersion": "v2027.0.0-alpha-8"
+      "latestVersion": "v2027.1.1-beta-1"
     },
     {
       "baseUrl": "https://raw.githubusercontent.com/wpilibsuite/StandaloneAppSamples/",
@@ -42,6 +42,11 @@
     "source/docs/software/dashboards/glass/mech2d-widget.rst",
     "source/docs/software/basic-programming/robot-preferences.rst",
     "source/docs/software/wpilib-tools/robot-simulation/physics-sim.rst",
-    "source/docs/software/vision-processing/roborio/using-the-cameraserver-on-the-roborio.rst"
+    "source/docs/software/vision-processing/roborio/using-the-cameraserver-on-the-roborio.rst",
+    "source/docs/software/hardware-apis/motors/wpi-drive-classes.rst",
+    "source/docs/software/hardware-apis/sensors/analog-inputs-software.rst",
+    "source/docs/software/wpilib-tools/robot-simulation/unit-testing.rst",
+    "source/docs/software/advanced-controls/controllers/trapezoidal-profiles.rst",
+    "source/docs/software/commandbased/commands-v2/profile-subsystems-commands.rst"
   ]
 }

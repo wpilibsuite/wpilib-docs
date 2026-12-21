@@ -107,7 +107,7 @@ Because the scheduler state changes every loop cycle, you should append the curr
   .. tab-item:: Epilogue
     :sync: epilogue
 
-    .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/rebuiltcmdv3/Robot.java
+    .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/rebuiltcmdv3/Robot.java
        :language: java
        :lines: 10-11, 14-15, 19, 22-23, 27, 32-33, 42-52
 
