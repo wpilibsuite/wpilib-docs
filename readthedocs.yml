@@ -20,6 +20,15 @@ build:
   jobs:
     post_checkout:
       - git fetch --unshallow || true
+      # Skip pull request builds that don't change this site's files. Read the
+      # Docs reports a build cancelled with exit code 183 as passing on GitHub.
+      # git diff exits 0 only when nothing changed, so on an error it builds.
+      # ":/" makes the paths relative to the repository root.
+      - |
+        if [ "$READTHEDOCS_VERSION_TYPE" = "external" ] &&
+           git diff --quiet origin/main...HEAD -- :/wpilib-docs/ :/shared/ :/readthedocs.yml :/pyproject.toml :/uv.lock :/requirements.txt; then
+          exit 183
+        fi
     build:
       # Set the html command so Read the Docs can't add -j auto, which turns
       # parallel-safety warnings from extensions into errors with -W.
