@@ -14,6 +14,10 @@ Proximity switches can be either "normally-open," in which activating the switch
 
 Systemcore's Smart I/O ports have pull-up resistors that will make the input be high (1 value) when the switch is open, but when the switch closes the value goes to 0 since the input is now connected to ground.
 
+.. note:: Alpha Systemcore units had pull-down resistors instead of pull-up; take care when reading any team or vendor information related to alpha units.
+
+.. note:: The Smart I/O power pin supplies 3.3V. Mechanical limit switches and reed switches don't need power, but other proximity switches do, so check that they can run on 3.3V.
+
 ## Types of Proximity Switches
 
 There are several types of proximity switches that are commonly used:

@@ -97,6 +97,8 @@ If you can remove the blade fuses by hand then they are not in completely. Make 
 
 Swarf is fine chips or filings of stone, metal, or other material produced by a machining operation. Often modifications must be made to a robot while the control system parts are in place. Systemcore's ports are better protected against swarf than the roboRIO's were, but metal chips can still get inside and short out components. Exercise care in making sure that none of the chips end up in Systemcore or any of the other components. A quick sweep around each side with a flashlight is usually sufficient to find the really bad areas of infiltration.
 
+.. warning:: Systemcore contains gaskets to help keep swarf out; disassembling it may disrupt these gaskets. It is not recommended to disassemble Systemcore without contacting Limelight support.
+
 ## Ethernet Cable
 
 If the Systemcore to radio ethernet cable is missing the clip that locks the connector in, get another cable.  This is a common problem that will happen several times in every competition. Make sure that your cables are secure. The clip often breaks off, especially when pulling it through a tight path, it snags on something then breaks.

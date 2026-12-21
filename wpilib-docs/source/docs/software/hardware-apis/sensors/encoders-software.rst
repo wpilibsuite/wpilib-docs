@@ -245,7 +245,7 @@ As duty cycle encoders output a continuous set of pulses, it is possible to dete
 
 WPILib provides support for analog absolute encoders through the :code:`AnalogEncoder` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/rotation/AnalogEncoder.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_analog_encoder.html)).  This class provides a simple API for configuring and reading data from analog encoders.
 
-.. warning:: Systemcore's Smart I/O analog inputs only accept up to 3.3V. Check your encoder's output voltage range before connecting it.
+.. warning:: Systemcore's Smart I/O analog inputs only measure up to 3.3V. Check your encoder's output voltage range before connecting it.
 
 Examples of analog encoders:
 

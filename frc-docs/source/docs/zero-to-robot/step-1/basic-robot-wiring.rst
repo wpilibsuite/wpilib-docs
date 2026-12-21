@@ -23,7 +23,7 @@
 
 Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
-.. todo:: Add the full control system diagrams (formerly REV and CTRE versions) back if Systemcore versions are published. The roboRIO versions were removed.
+.. todo:: Add the full control system diagrams (formerly REV and CTRE versions) back if Systemcore versions are published.
 
 
 ## Gather Materials

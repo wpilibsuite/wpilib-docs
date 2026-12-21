@@ -20,7 +20,7 @@ There are three types of accelerometers commonly-used in FRC: single-axis accele
 
 The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
-As per their name, single-axis accelerometers measure acceleration along a single axis.  This axis is generally specified on the physical device, and mounting the device in the proper orientation so that the desired axis is measured is highly important.  Single-axis accelerometers generally output an analog voltage corresponding to the measured acceleration, and so connect to Systemcore's :external+wpilib:doc:`analog input <docs/hardware/sensors/analog-inputs-hardware>` ports, which accept up to 3.3V.
+As per their name, single-axis accelerometers measure acceleration along a single axis.  This axis is generally specified on the physical device, and mounting the device in the proper orientation so that the desired axis is measured is highly important.  Single-axis accelerometers generally output an analog voltage corresponding to the measured acceleration, and so connect to Systemcore's :external+wpilib:doc:`analog input <docs/hardware/sensors/analog-inputs-hardware>` ports, which measure up to 3.3V.
 
 ### Multi-axis accelerometers
 

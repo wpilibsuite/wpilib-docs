@@ -24,6 +24,8 @@ There are also three main ways the encoder data is communicated that are typical
 
 .. note:: Some encoders may support more than one communication method
 
+.. warning:: Systemcore's Smart I/O power pin supplies 3.3V. Some encoders listed on this page, such as the AndyMark Mag Encoder, Team 221 Lamprey2, US Digital E4T and US Digital MA3, need 5V power and won't run from Smart I/O. Check the encoder's datasheet before connecting it.
+
 ### Shafted Encoders
 
 .. image:: images/encoders-hardware/greyhill-63r-encoder.svg
@@ -89,13 +91,13 @@ Examples of quadrature encoders:
 
 #### Quadrature Encoder Wiring
 
-.. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-systemcore.svg
-  :alt: Wiring the E4T Optical Encoder to two Smart I/O ports.
+.. image:: images/digital-inputs-hardware/through-bore-encoder-to-systemcore.svg
+  :alt: Wiring the REV Through Bore Encoder to two Smart I/O ports.
   :width: 400
 
 The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
-Quadrature Encoders, such as the [E4T OEM Miniature Optical Encoder](https://www.andymark.com/products/e4t-oem-miniature-optical-encoder-kit), can be wired to two digital input ports as shown above.  On Systemcore, encoder channels must be paired as 0/1, 2/3, or 4/5, with the lower channel as A, so up to three quadrature encoders can be connected.
+Quadrature Encoders, such as the [REV Through Bore Encoder](https://www.revrobotics.com/rev-11-1271/), can be wired to two digital input ports as shown above.  On Systemcore, encoder channels must be paired as 0/1, 2/3, or 4/5, with the lower channel as A, so up to three quadrature encoders can be connected.
 
 #### Index
 
@@ -133,9 +135,9 @@ Examples of duty cycle encoders:
 ### Analog Encoders
 
 .. image:: images/encoders-hardware/absolute-encoder-to-systemcore.svg
-  :alt: The connection of a US Digital MA3 Analog encoder to a Smart I/O port of Systemcore.
+  :alt: The connection of a Thrifty Absolute Magnetic Encoder to a Smart I/O port of Systemcore.
 
-Analog encoders connect to a Smart I/O port on Systemcore as an analog input. They output a voltage proportional to the absolute position of the encoder.  Systemcore's analog inputs accept up to 3.3V, so check the encoder's output voltage range before connecting it.
+Analog encoders connect to a Smart I/O port on Systemcore as an analog input. They output a voltage proportional to the absolute position of the encoder.  Systemcore's analog inputs measure up to 3.3V and the Smart I/O power pin supplies 3.3V, so check that the encoder runs on 3.3V and that its output stays within 3.3V before connecting it. The Thrifty Absolute Magnetic Encoder shown above runs on 3.3V once the J2 jumper on its board is soldered closed.
 
 Examples of analog encoders:
 

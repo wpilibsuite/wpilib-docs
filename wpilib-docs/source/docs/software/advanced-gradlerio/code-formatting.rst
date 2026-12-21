@@ -13,8 +13,8 @@ Necessary ``build.gradle`` changes are required to get Spotless functional. In t
 ```groovy
 plugins {
    id "java"
-   id "edu.wpi.first.GradleRIO" version "2024.1.1"
-   id 'com.diffplug.spotless' version '8.12.0'
+   id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
+   id 'com.diffplug.spotless' version '8.4.0'
 }
 ```
 

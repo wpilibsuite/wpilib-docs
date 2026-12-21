@@ -102,7 +102,7 @@ The Pneumatic Hub also has methods for enabling compressor control using the REV
 
 A pressure transducer is a sensor where analog voltage is proportional to the measured pressure.
 
-.. warning:: The REV Analog Pressure Sensor is a 5V sensor. Connect it only to the analog inputs on the Pneumatic Hub, not directly to Systemcore's Smart I/O ports, which only accept up to 3.3V.
+.. warning:: The REV Analog Pressure Sensor is a 5V sensor. Connect it to the analog inputs on the Pneumatic Hub, not directly to Systemcore's Smart I/O ports, which only measure up to 3.3V.
 
 ### Pneumatic Hub
 

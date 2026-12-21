@@ -29,7 +29,7 @@ The :code:`AnalogAccelerometer` class ([Java](https://github.wpilib.org/allwpili
       :language: c++
       :lines: 28-29, 16-19, 23-24
 
-.. warning:: Systemcore's Smart I/O analog inputs only accept up to 3.3V. Check your accelerometer's output voltage range before connecting it.
+.. warning:: Systemcore's Smart I/O analog inputs only measure up to 3.3V. Check your accelerometer's output voltage range before connecting it.
 
 If users have a 3-axis analog accelerometer, they can use three instances of this class, one for each axis.
 

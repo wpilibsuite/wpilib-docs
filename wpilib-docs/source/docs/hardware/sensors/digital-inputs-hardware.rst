@@ -46,8 +46,8 @@ Many digital sensors (such as most no-contact proximity switches) require power 
 
 Some sensors (such as quadrature encoders) may need to connect to multiple DIO ports in order to function.  In general, these sensors will only ever require a single power and a single ground pin - only the signal pin of the additional port(s) will be needed.
 
-.. image:: images/digital-inputs-hardware/e4t-oem-miniature-optical-encoder-to-systemcore.svg
-   :alt: Connecting an E4T Optical Encoder to two different Smart I/O ports of Systemcore.
+.. image:: images/digital-inputs-hardware/through-bore-encoder-to-systemcore.svg
+   :alt: Connecting a REV Through Bore Encoder to two different Smart I/O ports of Systemcore.
 
 ## Footnotes
 
