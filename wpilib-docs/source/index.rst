@@ -215,7 +215,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       Java, C++, and Python class documentation.
 
-      .. button-link:: https://github.wpilib.org/allwpilib/docs/beta/java/index.html
+      .. button-link:: https://github.wpilib.org/allwpilib/docs/2027/java/index.html
          :color: primary
          :shadow:
          :align: center
@@ -224,7 +224,7 @@ Community translations can be found in a variety of languages in the menu toward
 
          Java
 
-      .. button-link:: https://github.wpilib.org/allwpilib/docs/beta/cpp/index.html
+      .. button-link:: https://github.wpilib.org/allwpilib/docs/2027/cpp/index.html
          :color: primary
          :shadow:
          :align: center
@@ -339,8 +339,8 @@ Community translations can be found in a variety of languages in the menu toward
    :caption: API Docs
    :hidden:
 
-   WPILib Java API Docs <https://github.wpilib.org/allwpilib/docs/beta/java/index.html>
-   WPILib C++ API Docs <https://github.wpilib.org/allwpilib/docs/beta/cpp/index.html>
+   WPILib Java API Docs <https://github.wpilib.org/allwpilib/docs/2027/java/index.html>
+   WPILib C++ API Docs <https://github.wpilib.org/allwpilib/docs/2027/cpp/index.html>
    WPILib Python API Docs <https://robotpy.readthedocs.io/projects/robotpy/en/stable/>
 
 .. toctree::

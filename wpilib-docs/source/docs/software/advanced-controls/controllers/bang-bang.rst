@@ -6,7 +6,7 @@ This may initially seem like a poor control strategy, as PID loops are known to 
 
 However, when controlling the velocity of high-inertia mechanisms under varying loads (like a shooter flywheel), a bang-bang controller can yield faster recovery time and thus better/more consistent performance than a proportional controller.  Unlike an ordinary P loop, a bang-bang controller is *asymmetric* - that is, the controller turns on when the process variable is below the setpoint, and does nothing otherwise.  This allows the control effort in the forward direction to be made as large as possible without risking destructive oscillations as the control loop tries to correct a resulting overshoot.
 
-Asymmetric bang-bang control is provided in WPILib by the BangBangController class ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.math/org/wpilib/math/controller/BangBangController.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1math_1_1_bang_bang_controller.html), :external:py:class:`Python <wpimath.BangBangController>`).
+Asymmetric bang-bang control is provided in WPILib by the BangBangController class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.math/org/wpilib/math/controller/BangBangController.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1math_1_1_bang_bang_controller.html), :external:py:class:`Python <wpimath.BangBangController>`).
 
 ## Constructing a BangBangController
 
@@ -14,21 +14,23 @@ Since a bang-bang controller does not have any gains, it does not need any const
 
 .. tab-set-code::
 
-  ```java
-  // Creates a BangBangController
-  BangBangController controller = new BangBangController();
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/flywheelbangbangcontroller/Robot.java
+     :language: java
+     :lines: 46
+     :lineno-match:
 
-  ```c++
-  // Creates a BangBangController
-  wpi::BangBangController controller;
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/FlywheelBangBangController/cpp/Robot.cpp
+     :language: c++
+     :lines: 84
+     :lineno-match:
 
   ```python
   from wpimath.controller import BangBangController
     # Creates a BangBangController
   controller = BangBangController()
   ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.
 
 ## Using a BangBangController
 
@@ -40,18 +42,20 @@ Using a bang-bang controller is easy:
 
   ```java
   // Controls a motor with the output of the BangBang controller
-  motor.set(controller.calculate(encoder.getRate(), setpoint));
+  motor.setThrottle(controller.calculate(encoder.getRate(), setpoint));
   ```
 
   ```c++
   // Controls a motor with the output of the BangBang controller
-  motor.Set(controller.Calculate(encoder.GetRate(), setpoint));
+  motor.SetThrottle(controller.Calculate(encoder.GetRate(), setpoint));
   ```
 
   ```python
   # Controls a motor with the output of the BangBang controller
-  motor.set(controller.calculate(encoder.get_rate(), setpoint))
+  motor.set_throttle(controller.calculate(encoder.get_rate(), setpoint))
   ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.
 
 ## Combining Bang Bang Control with Feedforward
 
@@ -59,20 +63,20 @@ Like a PID controller, best results are obtained in conjunction with a :ref:`fee
 
 .. tab-set-code::
 
-  ```java
-  // Controls a motor with the output of the BangBang controller and a feedforward
-  // Shrinks the feedforward slightly to avoid overspeeding the shooter
-  motor.setVoltage(controller.calculate(encoder.getRate(), setpoint) * 12.0 + 0.9 * feedforward.calculate(setpoint));
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/flywheelbangbangcontroller/Robot.java
+     :language: java
+     :lines: 87-93
+     :lineno-match:
 
-  ```c++
-  // Controls a motor with the output of the BangBang controller and a feedforward
-  // Shrinks the feedforward slightly to avoid overspeeding the shooter
-  motor.SetVoltage(controller.Calculate(encoder.GetRate(), setpoint) * 12.0 + 0.9 * feedforward.Calculate(setpoint));
-  ```
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/FlywheelBangBangController/cpp/Robot.cpp
+     :language: c++
+     :lines: 33-42
+     :lineno-match:
 
   ```python
   # Controls a motor with the output of the BangBang controller and a feedforward
   motor.set_voltage(controller.calculate(encoder.get_rate(), setpoint) * 12.0 + 0.9 * feedforward.calculate(setpoint))
   ```
+
+.. todo:: Replace with an RLI when a WPILib snippet is available.
 

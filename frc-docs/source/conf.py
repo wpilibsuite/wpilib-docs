@@ -38,7 +38,7 @@ exclude_patterns = [
 
 # Specify files to ignore during SizeCheck
 IMAGE_SIZE_EXCLUSIONS = [
-    "docs/controls-overviews/images/frc-control-system-layout.svg",
+    "docs/controls-overviews/images/frc-control-system-layout-ctre.svg",
     "docs/controls-overviews/images/frc-control-system-layout-rev.svg",
     "docs/controls-overviews/images/frc-control-system-layout-basic.svg",
 ]

@@ -173,7 +173,11 @@ linkcheck_ignore = [
     r".*store.ctr-electronics.com.*",
     r".*calib.io.*",
     r".*limelightvision.io.*",
-    r".*https://wiki.debian.org.*",
+    r".*wiki.debian.org.*",
+    r".*bugs.launchpad.net.*",
+    r".*community.chocolatey.org.*",
+    r".*reca.lc.*",
+    r".*statbotics.io.*",
 ]
 
 linkcheck_anchors_ignore_for_url = [

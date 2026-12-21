@@ -14,6 +14,8 @@
 
 Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
+.. todo:: Update with Systemcore diagram when available.
+
 ## Gather Materials
 
 Locate the following control system components and tools

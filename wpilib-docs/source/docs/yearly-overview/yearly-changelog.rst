@@ -8,7 +8,15 @@ It's recommended to also review the list of :doc:`known issues <known-issues>`.
 
 ## Importing Projects from Previous Years
 
-Due to internal GradleRIO changes, it is necessary to update projects from previous years. After Installing WPILib for 2027, any 2026 projects must be :doc:`imported </docs/software/vscode-overview/importing-last-years-robot-code>` to be compatible.
+Due to internal GradleRIO changes, it is necessary to update projects from previous years. After :doc:`Installing WPILib for 2027 </docs/zero-to-motion/wpilib-setup>`, any 2026 or 2027 Alpha projects must be :doc:`imported </docs/software/vscode-overview/importing-last-years-robot-code>` to be compatible. Projects from 2027 Alpha 6 or earlier also need the ``Main`` class updated to use ``Robot::new`` instead of ``Robot.class``.
+
+## Versioning
+
+Starting with 2027.1-1.0-beta, WPILib uses a new versioning approach:
+
+- The first part (for example, ``2027.1``) indicates image compatibility. A WPILib release is compatible with all Systemcore images sharing that version of 2027.1.yy.
+- The second part (for example, ``1.0``) indicates the WPILib major and minor versions. Vendordeps compatible with a release should be compatible with all WPILib releases matching ``2027.1-1.yy``.
+- The final part (for example, ``beta``) is informational and indicates the release stage.
 
 ## Major Changes (Java/C++/Python)
 
@@ -17,18 +25,23 @@ In order to more closely track C++ compiler feature support, the supported Linux
 .. warning:: [Windows 10 support from Microsoft ended in October 2025](https://www.microsoft.com/en-us/windows/end-of-support). While we will not explicitly block Windows 10 from being used, future releases may inadvertently break compatibility with Windows 10. We will not postpone these changes in order to maintain Windows 10 compatibility, and Windows 10 support may break as a result.
 
 - Use Java 25 and C++ 23. Visual Studio 2026 on Windows and GCC 14.x on Linux are required for C++ teams for simulation.
-- Alpha 5: Add Commands v3 framework for Java. Documentation is in work. In the meantime, see the [Commands v3 Conference](https://www.chiefdelphi.com/t/wpilib-commands-v3-championship-conference/519702), [Design Document](https://github.com/wpilibsuite/allwpilib/blob/main/design-docs/commands-v3.md) and the port of the [Hatchbot example to Commands v3](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3).
-- Alpha 5: Add OpMode framework, similar to FTC. See :doc:`/docs/software/basic-programming/opmodes` for documentation.
-- Alpha 6: Support for the [2027 FIRST Driver Station](https://wpilib.org/blog/the-2027-first-driver-station) bringing multi-platform support.
-- Alpha 5: Reorganize java packages from ``edu.wpi.first`` to ``org.wpilib`` and c++ namespaces from ``frc::`` to ``wpi::`` and create new subpackages for better organization. The :doc:`VS Code importer </docs/software/vscode-overview/importing-last-years-robot-code>` will attempt to update code for these changes as part of the import process.
-- Alpha 2: Systemcore has different hardware support. Support multiple CAN buses, Smart IO, onboard IMU, Expansion Hub. Removed relay, analog output, SPI and SPI IMUs (ADIS16448, ADIS16470, ADXL345, ADXRS450), analog gyro, DMA, built-in accelerometer, Digital Glitch Filter, interrupts, counter, ultrasonic, analog trigger, Nidec Brushless, Servo, Jaguar
-- Alpha 2: Removed Network Tables v3 support. See the :doc:`Network Tables v4 migration guide </docs/software/networktables/nt4-migration-guide>` for details on how to update your code from Network Tables v3 to v4. Users of pynetworktables will need to update to pyntcore.
-- Alpha 6: Python functions and variables have been renamed to use snake_case instead of camelCase for consistency with Python naming conventions.
-- Alpha 6: Many of the simple examples were moved to snippets to de-clutter the VS Code examples. The snippets are available here: [Java](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/snippets) / [C++](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibcExamples/src/main/cpp/snippets). We're thinking of ways to make these easier to discover.
-- Alpha 7: SmartDashboard, SendableChooser, and Sendable APIs have been replaced with Telemetry and Tunables APIs.  The new version of SendableChooser is called Selectable.  While wpilib-docs has not yet been updated, API documentation and initial migration guides from the 2026 APIs are available for [telemetry](https://github.com/wpilibsuite/allwpilib/blob/main/telemetry/doc/telemetry.md#migration-from-wpilib-2026) and [tunables](https://github.com/wpilibsuite/allwpilib/blob/main/tunables/doc/tunables.md#migration-from-wpilib-2026)
-- Alpha 7: All constants (including enumerated values) have been changed to ALL_CAPS style
-- Alpha 7: Catch2 is now the default test framework for C++ (instead of GoogleTest)
-- The WPILib AprilTag and CameraServer libraries have been moved to vendordeps. ``AprilTagFields`` is now part of an integrated ``Fields`` class
+- 2027 Alpha 5: Add Commands v3 framework for Java. Documentation is in work. In the meantime, see the [Commands v3 Conference](https://www.chiefdelphi.com/t/wpilib-commands-v3-championship-conference/519702), [Design Document](https://github.com/wpilibsuite/allwpilib/blob/main/design-docs/commands-v3.md) and the port of the [Hatchbot example to Commands v3](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3).
+- 2027 Alpha 5: Add OpMode framework, similar to FTC. See :doc:`/docs/software/basic-programming/opmodes` for documentation.
+- 2027 Alpha 6: Support for the [2027 FIRST Driver Station](https://wpilib.org/blog/the-2027-first-driver-station) bringing multi-platform support.
+- 2027 Alpha 5: Reorganize java packages from ``edu.wpi.first`` to ``org.wpilib`` and c++ namespaces from ``frc::`` to ``wpi::`` and create new subpackages for better organization. The :doc:`VS Code importer </docs/software/vscode-overview/importing-last-years-robot-code>` will attempt to update code for these changes as part of the import process.
+- 2027 Alpha 2: Systemcore has different hardware support. Support multiple CAN buses, Smart IO, onboard IMU, Expansion Hub. Removed relay, analog output, SPI and SPI IMUs (ADIS16448, ADIS16470, ADXL345, ADXRS450), analog gyro, DMA, built-in accelerometer, Digital Glitch Filter, interrupts, counter, ultrasonic, analog trigger, Nidec Brushless, Servo, Jaguar
+- 2027 Alpha 2: Removed Network Tables v3 support. See the :doc:`Network Tables v4 migration guide </docs/software/networktables/nt4-migration-guide>` for details on how to update your code from Network Tables v3 to v4. Users of pynetworktables will need to update to pyntcore.
+- 2027 Alpha 6: Python functions and variables have been renamed to use snake_case instead of camelCase for consistency with Python naming conventions.
+- 2027 Alpha 6: Many of the simple examples were moved to snippets to de-clutter the VS Code examples. The snippets are available here: [Java](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/snippets) / [C++](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibcExamples/src/main/cpp/snippets). We're thinking of ways to make these easier to discover.
+- 2027 Alpha 7: SmartDashboard, SendableChooser, and Sendable APIs have been replaced with Telemetry and Tunables APIs.  The new version of SendableChooser is called Selectable.  While wpilib-docs has not yet been updated, API documentation and initial migration guides from the 2026 APIs are available for [telemetry](https://github.com/wpilibsuite/allwpilib/blob/main/telemetry/doc/telemetry.md#migration-from-wpilib-2026) and [tunables](https://github.com/wpilibsuite/allwpilib/blob/main/tunables/doc/tunables.md#migration-from-wpilib-2026)
+- 2027 Alpha 7: All constants (including enumerated values) have been changed to ALL_CAPS style
+- 2027 Alpha 7: Catch2 is now the default test framework for C++ (instead of GoogleTest)
+- 2027 Alpha 7: The WPILib AprilTag and CameraServer libraries have been moved to vendordeps. ``AprilTagFields`` is now part of an integrated ``Fields`` class
+- 2027.1-1.0-beta: The field coordinate origin is now at the center of the field, with +X toward the blue alliance. Check autonomous code for the new orientation before running it.
+- 2027.1-1.0-beta: TimedRobot ``Init`` and ``Exit`` functions are now named ``Start`` and ``End`` to match OpMode.
+- 2027.1-1.0-beta: NI Driver Station support and NI Driver Station-specific classes have been removed.
+- 2027.1-1.0-beta: XRP communications now use Bluetooth and require a new firmware image.
+- 2027.1-1.0-beta: Add the Filter Designer tool.
 
 ## WPILib
 
@@ -95,6 +108,10 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 8: fix ``getTeamNumber()``
 - 2027 Alpha 8: Keep Watchdog times in integer nanoseconds
 - 2027 Alpha 8: Upgrade to LLVM 23.1.3
+- 2027.1-1.0-beta: Add enabled periodic callbacks to TimedRobot and OpModeRobot
+- 2027.1-1.0-beta: Rename robot mode ``Init`` and ``Exit`` callbacks to ``Start`` and ``End``. For example, TimedRobot's ``robotInit()`` is now ``robotStart()`` and ``robotExit()`` is now ``robotEnd()``.
+- 2027.1-1.0-beta: Rename ``Encoder`` to ``QuadratureEncoder``
+- 2027.1-1.0-beta: Move ``DutyCycle`` from ``org.wpilib.hardware.rotation`` to ``org.wpilib.hardware.discrete``
 
 #### Commands v2
 
@@ -134,6 +151,7 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 8: Use MatchState in Rebuilt cmdv3 example
 - 2027 Alpha 8: Track running commands by their original run IDs when awaiting
 - 2027 Alpha 8: Add special handling for yielding coroutine functions
+- 2027.1-1.0-beta: Add ``idleUntil`` for mechanisms, tunable triggers, and configurable state machine priority levels
 
 #### NetworkTables
 
@@ -155,6 +173,7 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 8: Change topic metadata UID fields to int64_t
 - 2027 Alpha 8: Fix ntcore shutdown race
 - 2027 Alpha 8: Publish the current WPILib version to NT
+- 2027.1-1.0-beta: Fix reentrant topic deletion and make server shutdown more reliable
 
 #### Data Logging
 
@@ -184,6 +203,11 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 7: Add Gobilda Pinpoint support
 - 2027 Alpha 8: Remove Talon and VictorSP motor controllers as they won't be [legal for 2027 season](https://community.firstinspires.org/2026-event-robot-rule-preview-for-2027-season-part-1).
 - 2027 Alpha 8: Fix CAN Streams swapping flags and length
+- 2027.1-1.0-beta: Add Limelight vision driver
+- 2027.1-1.0-beta: Add REV Color Sensor v2 driver
+- 2027.1-1.0-beta: Add onboard IMU yaw trim
+- 2027.1-1.0-beta: Add Systemcore serial port support
+- 2027.1-1.0-beta: Add Systemcore serial number, CPU temperature, and system information support
 
 #### Math
 
@@ -260,16 +284,21 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 8: Fix C++ trajectory sample sorting
 - 2027 Alpha 8: Breaking: Simplify trajectory classes
 - 2027 Alpha 8: Fix HolonomicTrajectory transform
+- 2027.1-1.0-beta: Add particle filtering and DC motor bias estimation
+- 2027.1-1.0-beta: Improve numerical routines by using EJML for matrix exponential, DARE solving, and related operations
 
 #### Telemetry/Tunable
 - 2027 Alpha 7: Add Telemetry and Tunable APIs
 - 2027 Alpha 8: Add getTuneRevision to Tunable API
 - 2027 Alpha 8: Add backwards compatibility shim for Selectable. This will be removed before the kickoff release.
+- 2027.1-1.0-beta: Remove the Selectable backwards compatibility shim; Selectable is no longer compatible with 2026 dashboards.
 
 #### AprilTag/Fields
 - 2027 Alpha 7: [fields] Split images, change to generation, merge AprilTags content
 - 2027 Alpha 7: [apriltag] Convert to vendordep
 - 2027 Alpha 8: Upgrade apriltag to master from 2026-08-07
+- 2027.1-1.0-beta: Change the field coordinate system to the 2027 standard, with the origin at field center and +X toward blue
+- 2027.1-1.0-beta: Add Struct and Protobuf support for Fields
 
 ### Simulation
 
@@ -277,6 +306,8 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 6: Add Onboard IMU Simulation
 - 2027 Alpha 6: GUI: fix game message string lifetime
 - 2027 Alpha 6: Make HalSim DS extension a no-op, fixing crash when running with the real DS option. Support for the real DS simulation option will be added in a future release.
+- 2027.1-1.0-beta: Add OpMode selection to the WebSocket DriverStation provider and rename RoboRIO simulation APIs to Systemcore
+- 2027.1-1.0-beta: Separate simulated motor current draw into motor current and supply current
 
 ### Romi/XRP
 
@@ -284,6 +315,7 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 6: Show IP and port of XRP/Romi to user on connection
 - 2027 Alpha 7: Fix motor support
 - 2027 Alpha 8: Implement Romi WS backwards compatibility
+- 2027.1-1.0-beta: Change XRP communications to Bluetooth; a new firmware image is required
 
 ### Java units
 
@@ -326,6 +358,7 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 8: Add projected binary search functions
 - 2027 Alpha 8: Build requireNonNullParam's message only when the argument is null
 - 2027 Alpha 8: Prevent AsyncFunction send-after-close race
+- 2027.1-1.0-beta: Add protobuf support for Python and struct support for ``Color`` and ``Color8Bit``
 
 ### Javac Plugin
 - 2027 Alpha 7: Add compiler check for integer division in floating-point contexts
@@ -355,6 +388,12 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 8: Add Font Awesome Brands icons
 - 2027 Alpha 8: Clear stale optional protobuf values
 - 2027 Alpha 8: Use relative paths for Field2d images in saved files
+- 2027.1-1.0-beta: Show subscribe-only NetworkTables topics and allow publishing to them in Glass
+- 2027.1-1.0-beta: Reduce GUI window dragging latency
+
+## Filter Designer
+
+- 2027.1-1.0-beta: Add a tool for designing filters
 
 ## GradleRIO
 

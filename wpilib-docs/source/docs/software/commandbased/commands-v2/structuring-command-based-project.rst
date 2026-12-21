@@ -2,7 +2,7 @@
 
 While users are free to use the command-based libraries however they like (and advanced users are encouraged to do so), new users may want some guidance on how to structure a basic command-based robot project.
 
-A standard template for a command-based robot project is included in the WPILib examples repository ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2)). This section will walk users through the structure of this template.
+A standard template for a command-based robot project is included in the WPILib examples repository ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2), [C++](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/commandv2)). This section will walk users through the structure of this template.
 
 The root package/directory generally will contain four classes:
 
@@ -66,7 +66,7 @@ The inclusion of the ``CommandScheduler.getInstance().run()`` call in the ``robo
          :lines: 32-43
          :lineno-match:
 
-The ``autonomousInit()`` method schedules an autonomous command returned by the ``RobotContainer`` instance. The logic for selecting which autonomous command to run can be handled inside of ``RobotContainer``.
+The ``autonomousStart()`` method schedules an autonomous command returned by the ``RobotContainer`` instance. The logic for selecting which autonomous command to run can be handled inside of ``RobotContainer``.
 
 .. tab-set::
 
@@ -86,7 +86,7 @@ The ``autonomousInit()`` method schedules an autonomous command returned by the 
          :lines: 47-55
          :lineno-match:
 
-The ``teleopInit()`` method cancels any still-running autonomous commands. This is generally good practice.
+The ``teleopStart()`` method cancels any still-running autonomous commands. This is generally good practice.
 
 Advanced users are free to add additional code to the various init and periodic methods as they see fit; however, it should be noted that including large amounts of imperative robot code in ``Robot.java`` is contrary to the declarative design philosophy of the command-based paradigm, and can result in confusingly-structured/disorganized code.
 

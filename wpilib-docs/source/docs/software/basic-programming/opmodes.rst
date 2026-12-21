@@ -19,45 +19,45 @@ Here's an example of what opmode selection looks like on the Driver Station:
 
 ## The Robot Class
 
-In an opmode project the ``Robot`` class extends ``OpModeRobot`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/framework/OpModeRobot.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_op_mode_robot_base.html)). Hardware objects, subsystems, and any state shared across all opmodes are declared as members here.
+In an opmode project the ``Robot`` class extends ``OpModeRobot`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/framework/OpModeRobot.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_op_mode_robot_base.html)). Hardware objects, subsystems, and any state shared across all opmodes are declared as members here.
 
 .. tab-set::
 
    .. tab-item:: Java
       :sync: Java
 
-      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/Robot.java
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/Robot.java
          :language: java
-         :lines: 5-33
+         :lines: 5-
          :lineno-match:
 
    .. tab-item:: C++ (Header)
       :sync: C++ (Header)
 
-      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/include/Robot.hpp
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/include/Robot.hpp
          :language: c++
-         :lines: 5-14
+         :lines: 5-
          :lineno-match:
 
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
          :language: c++
-         :lines: 5-25
+         :lines: 5-40
          :lineno-match:
 
 The following methods in ``OpModeRobot`` run no matter the selected opmode:
 
 - ``driverStationConnected()``: called once when the Driver Station first connects
 - ``robotPeriodic()``: called every loop iteration regardless of enabled state or selected opmode
-- ``disabledInit()`` / ``disabledPeriodic()`` / ``disabledExit()``: called when entering, during, and exiting the disabled state. The robot is disabled whenever the DS has not enabled it or communication is lost; while disabled, actuators (motors, solenoids, etc.) cannot be commanded.
+- ``disabledStart()`` / ``disabledPeriodic()`` / ``disabledEnd()``: called when entering, during, and exiting the disabled state. The robot is disabled whenever the DS has not enabled it or communication is lost; while disabled, actuators (motors, solenoids, etc.) cannot be commanded.
 - ``nonePeriodic()``: called periodically when no opmode is selected (including when the DS is disconnected)
-- ``simulationInit()`` / ``simulationPeriodic()``: called during construction and every loop if simulation is running
+- ``simulationStart()`` / ``simulationPeriodic()``: called once during robot initialization in simulation and every loop if simulation is running
 
 ## Creating OpModes
 
-Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/allwpilib/docs/beta/java/wpilib.core/org/wpilib/opmode/PeriodicOpMode.html), [C++](https://github.wpilib.org/allwpilib/docs/beta/cpp/classwpi_1_1_periodic_op_mode.html)) and implement whichever lifecycle methods they need.
+Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/opmode/PeriodicOpMode.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_periodic_op_mode.html)) and implement whichever lifecycle methods they need.
 
 .. tab-set::
 
@@ -70,14 +70,14 @@ Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/a
 
          .. tab-item:: MyTeleop.java
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyTeleop.java
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyTeleop.java
                :language: java
                :lines: 5-44
                :lineno-match:
 
          .. tab-item:: MyAuto.java
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyAuto.java
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/opmode/opmode/MyAuto.java
                :language: java
                :lines: 5-30
                :lineno-match:
@@ -115,35 +115,35 @@ Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/a
 
          .. tab-item:: Robot.cpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/Robot.cpp
                :language: c++
-               :lines: 5-25
+               :lines: 5-40
                :lineno-match:
 
          .. tab-item:: MyTeleop.hpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyTeleop.hpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyTeleop.hpp
                :language: c++
-               :lines: 5-23
+               :lines: 5-
                :lineno-match:
 
          .. tab-item:: MyTeleop.cpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyTeleop.cpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyTeleop.cpp
                :language: c++
-               :lines: 5-26
+               :lines: 5-
                :lineno-match:
 
          .. tab-item:: MyAuto.hpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyAuto.hpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/include/opmode/MyAuto.hpp
                :language: c++
                :lines: 5-23
                :lineno-match:
 
          .. tab-item:: MyAuto.cpp
 
-            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyAuto.cpp
+            .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/opmode/cpp/opmode/MyAuto.cpp
                :language: c++
                :lines: 5-33
                :lineno-match:
@@ -154,7 +154,7 @@ Individual opmodes extend ``PeriodicOpMode`` ([Java](https://github.wpilib.org/a
 
 **While an opmode is selected but the robot is disabled**, ``disabledPeriodic()`` is called periodically at ``OpModeRobot#getPeriod()`` (default 20 ms). This is useful for updating dashboard displays, reading sensors, or previewing what the opmode is about to do. The library guarantees that ``disabledPeriodic()`` will be called at least once before the robot transitions to enabled, so any initialization logic placed here is guaranteed to run.
 
-.. note:: Both ``OpMode`` and ``OpModeRobot`` have ``disabledPeriodic()`` methods that can be overridden. The ``OpModeRobot#disabledPeriodic()`` method is called when the robot is disabled no matter which OpMode is selected, and the ``OpMode#disabledPeriodic()`` method is called when the robot is selected and that specific opmode is selected.
+.. note:: Both ``OpMode`` and ``OpModeRobot`` have ``disabledPeriodic()`` methods that can be overridden. The ``OpModeRobot#disabledPeriodic()`` method is called when the robot is disabled no matter which OpMode is selected, and the ``OpMode#disabledPeriodic()`` method is called when the robot is disabled and that specific opmode is selected.
 
 **When the robot transitions from disabled to enabled**, ``start()`` is called exactly once. Use it to start timers, reset accumulators, or prepare anything that needs to be fresh at the start of each enable. ``start()`` should return quickly and not have any blocking actions; ongoing work belongs in ``periodic()``.
 
@@ -271,6 +271,6 @@ Callbacks are registered immediately at opmode construction and run even while t
 
 ## Migration from TimedRobot
 
-To switch to the OpMode framework from TimedRobot, replace per-mode methods in ``Robot`` (``autonomousInit``, ``teleopPeriodic``, ``utilityInit``, ``utilityPeriodic`` etc.) with separate ``@Autonomous``, ``@Teleop``, and ``@Utility`` opmode classes. Multiple opmodes of the same type replace ``SendableChooser``.
+To switch to the OpMode framework from TimedRobot, replace per-mode methods in ``Robot`` (``autonomousStart``, ``teleopPeriodic``, ``utilityStart``, ``utilityPeriodic`` etc.) with separate ``@Autonomous``, ``@Teleop``, and ``@Utility`` opmode classes. Multiple opmodes of the same type replace ``SendableChooser``.
 
 .. note:: ``TimedRobot`` remains fully supported. Migration is not required.
