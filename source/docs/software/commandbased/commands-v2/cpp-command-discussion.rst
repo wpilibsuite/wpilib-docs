@@ -25,7 +25,7 @@ In the command-group above, the component commands of the command group were bei
 
 This glaring problem was one of the reasons for the rewrite of the framework. A comprehensive ownership model was introduced with this rewrite, along with the usage of smart pointers which will automatically free memory when they go out of scope.
 
-Default commands are owned by the command scheduler whereas component commands of command compositions are owned by the command composition. Other commands are owned by whatever the user decides they should be owned by (e.g. a subsystem instance or a ``RobotContainer`` instance). This means that the ownership of the memory allocated by any commands or command compositions is clearly defined.
+Default commands are owned by the command scheduler whereas component commands of command compositions are owned by the command composition. Other commands are owned by whatever the user decides they should be owned by (e.g. a subsystem instance or a ``Robot`` instance). This means that the ownership of the memory allocated by any commands or command compositions is clearly defined.
 
 ### ``std::unique_ptr`` vs. ``std::shared_ptr``
 Using ``std::unique_ptr`` allows us to clearly determine who owns the object. Because an ``std::unique_ptr`` cannot be copied, there will never be more than one instance of a ``std::unique_ptr`` that points to the same block of memory on the heap. For example, a constructor for ``SequentialCommandGroup`` takes in a ``std::vector<std::unique_ptr<Command>>&&``. This means that it requires an rvalue reference to a vector of ``std::unique_ptr<Command>``. Let's go through some example code step-by-step to understand this better:
@@ -191,7 +191,7 @@ There are multiple ways to get a ``CommandPtr`` instance:
 
 For instance, consider the following from the [HatchbotInlined example project](https://github.com/wpilibsuite/allwpilib/blob/v2023.2.1/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/):
 
-.. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/cpp/commands/Autos.cpp
+.. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/cpp/commands/Autos.cpp
    :language: c++
    :lines: 34-74
    :lineno-match:
