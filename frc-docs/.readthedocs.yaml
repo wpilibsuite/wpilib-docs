@@ -24,6 +24,17 @@ build:
       # Set the html command so Read the Docs can't add -j auto, which turns
       # parallel-safety warnings from extensions into errors with -W.
       html:
+        # Build the WPILib docs first so links resolve against this checkout
+        # instead of the published docs (see intersphinx_mapping in conf.py). Pull
+        # requests that don't change the WPILib docs skip this and use the
+        # published docs. On a git error it builds. Errors in the WPILib docs are left
+        # to their own build to report.
+        - |
+          cd "$READTHEDOCS_REPOSITORY_PATH"
+          if [ "$READTHEDOCS_VERSION_TYPE" != "external" ] ||
+             ! git diff --quiet origin/main...HEAD -- :/wpilib-docs/; then
+            PHOTOFINISH_DISABLED=True uv run sphinx-build -T -b html wpilib-docs/source wpilib-docs/build/html || true
+          fi
         - >-
           cd "$READTHEDOCS_REPOSITORY_PATH" &&
           uv run sphinx-build -T -W --keep-going

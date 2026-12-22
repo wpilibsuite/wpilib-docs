@@ -32,11 +32,17 @@ delta_doc_path = "frc-docs/source"
 # Link to the WPILib docs with :external+wpilib:doc:, :external+wpilib:ref: and
 # :external+wpilib:term:. Links point at the stable WPILib docs, but resolve
 # against the latest inventory, which is built from the same branch as these docs.
+# A local WPILib docs build is used first if there is one, so that a page can be
+# renamed in the same PR as the links to it. If that build is out of date, rebuild
+# or delete it.
 intersphinx_mapping = {
     **intersphinx_mapping,
     "wpilib": (
         "https://docs.wpilib.org/en/stable/",
-        "https://docs.wpilib.org/en/latest/objects.inv",
+        (
+            "../../wpilib-docs/build/html/objects.inv",
+            "https://docs.wpilib.org/en/latest/objects.inv",
+        ),
     ),
 }
 
