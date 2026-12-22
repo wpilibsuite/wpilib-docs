@@ -27,21 +27,21 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
   :width: 400
 
 +------------+----------------+-----------------------------------------------------------------------------------+
-|**PWR**     | Solid Green     | Power is good                                                                    |
+|**PWR**     | Solid Green    | Power is good                                                                     |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Off             | No power/reverse polarity                                                        |
+|            | Off            | No power/reverse polarity                                                         |
 +------------+----------------+-----------------------------------------------------------------------------------+
 |**Mode**    | Mode LED is same as RSL, `see RSL info <#robot-signal-light-rsl>`_                                 |
 +------------+----------------+-----------------------------------------------------------------------------------+
-|**Status**  | Solid Red       | Uncleared hardware fault, brownout protection enabled                            |
+|**Status**  | Solid Red      | Uncleared hardware fault, brownout protection enabled                             |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Blinking Red    | Display hardware fault                                                           |
-|            | (slow)          |                                                                                  |
+|            | Blinking Red   | Display hardware fault                                                            |
+|            | (slow)         |                                                                                   |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Blinking Red    | CAN bus fault                                                                    |
-|            | (fast)          | Check CAN bus health display for unavailable and/or down buses                   |
+|            | Blinking Red   | CAN bus fault                                                                     |
+|            | (fast)         | Check CAN bus health display for unavailable and/or down buses                    |
 |            +----------------+-----------------------------------------------------------------------------------+
-|            | Off             | No faults                                                                        |
+|            | Off            | No faults                                                                         |
 +------------+----------------+-----------------------------------------------------------------------------------+
 
 ## Vivid-Hosting VH-109 Radio
