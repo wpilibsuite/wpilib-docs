@@ -1,6 +1,10 @@
+:orphan:
+
 .. include:: <isonum.txt>
 
 # Creating a Client-side Program
+
+.. todo:: This page is hidden from the navigation until there is an updated way to build a client-side program for 2027. The build files in the StandaloneAppSamples repository no longer work.
 
 If all you need to do is have your robot program communicate with a :term:`COTS` coprocessor or a dashboard running on the Driver Station laptop, then the previous examples of writing robot programs are sufficient. But if you would like to write some custom client code that would run on the driver station or on a coprocessor then you need to know how to build :term:`NetworkTables` programs for those (non-Systemcore) platforms.
 
