@@ -23,6 +23,8 @@ The Systemcore has 6 Smart I/O ports (numbered 0-5), as seen in the image above.
 
 All Smart I/O ports have built-in "pull-up" resistors between the power pins and the signal pins - these ensure that when the signal pin is "floating" (i.e. is not connected to any circuit), they consistently remain in a "high" state.
 
+.. note:: Alpha Systemcore units had pull-down resistors instead of pull-up; take care when reading any team or vendor information related to alpha units.
+
 
 ### Connecting a simple switch to a DIO port
 

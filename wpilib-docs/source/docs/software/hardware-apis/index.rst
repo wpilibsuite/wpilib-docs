@@ -24,19 +24,19 @@ A motor controller is responsible for making motors move on your robot. For brus
 
 ### FRC Legal Motor Controllers
 
-Motor controllers come in lots of shapes, sizes, and feature sets. This is the full list of FRC\ |reg| Legal motor controllers as of 2026:
+Motor controllers come in lots of shapes, sizes, and feature sets. This is the full list of FRC\ |reg| Legal motor controllers as of 2027:
 
 - Koors40 Motor Controller (P/N am-5600)
+- Koors40 CAN Motor Controller (P/N am-5600_CAN)
 - Spark Flex Motor Controller (P/N REV-11-2159, am-5276)
 - Spark Motor Controller (P/N: REV-11-1200, am-4260)
 - Spark MAX Motor Controller (P/N: REV-11-2158, am-4261)
+- SPARK Lite Motor Controller (P/N: REV-11-3350)
 - Talon FX Motor Controller (P/N 217-6515, 19-708850, am-6515, am-6515_Short, WCP-0940) for controlling integral Falcon 500, Kraken X60, or Kraken X44 only
 - Talon FXS Motor Controller (P/N 24-708883, WCP-1692)
-- Talon Motor Controller (P/N: CTRE_Talon, CTRE_Talon_SR, and am-2195)
 - Talon SRX Motor Controller (P/N: 217-8080, am-2854, 14-838288)
 - Thrifty Nova (P/N TTB-0100)
 - Venom Motor with Controller (P/N BDC-10001) for controlling integral motor only​
-- Victor SP Motor Controller (P/N: 217-9090, am-2855, 14-868380)
 - Victor SPX Motor Controller (P/N: 217-9191, 17-868388, am-3748)
 
 
