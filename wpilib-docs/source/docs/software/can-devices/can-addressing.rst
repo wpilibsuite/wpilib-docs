@@ -193,14 +193,16 @@ Systemcore sends a universal heartbeat every 20 ms with CAN ID ``0x01011840`` (R
 
 Devices can identify the bus mode from the heartbeat. Systemcore sends a CAN FD frame with bit rate switching enabled on CAN FD buses and a CAN 2.0 frame on other buses. The payload and arbitration ID are the same in both modes.
 
-Motioncore forwards the heartbeat to all 20 of its CAN buses as a CAN 2.0 frame.
-
 The payload contains 8 bytes, numbered 0 through 7. Bit 0 is the least significant bit of each byte. Systemcore sets bytes 0 through 3 to zero.
+
+Motioncore forwards the heartbeat to all 20 of its CAN buses as a CAN 2.0 frame. It sets bit 7 of byte 3 to 1 on every forwarded heartbeat and leaves all other bits unchanged. To check whether Motioncore forwarded a heartbeat, use ``(data[3] & 0x80) != 0``.
 
 ==== ==== ===========================
 Byte Bits Description
 ==== ==== ===========================
-0-3  0-7  Reserved
+0-2  0-7  Reserved
+3    0-6  Reserved
+3    7    Forwarded by Motioncore
 4    0    Red alliance
 4    1    Enabled
 4    2    Autonomous mode
@@ -220,7 +222,8 @@ This C++ example assumes GCC's bit-field layout on little-endian Linux.
 
 ```c++
 struct [[gnu::packed]] RobotState {
-  uint64_t reserved : 32;
+  uint64_t reserved : 31;
+  uint64_t motioncore : 1;
   uint64_t redAlliance : 1;
   uint64_t enabled : 1;
   uint64_t autonomous : 1;
@@ -237,6 +240,6 @@ struct [[gnu::packed]] RobotState {
 
 If the ``System watchdog`` flag is set, motor controllers are enabled. If 100 ms has passed since this packet was received, the robot program can be considered hung, and devices should act as if the robot has been disabled.
 
-Note that all fields except ``Enabled``, ``Autonomous mode``, ``Test mode``, ``FTC Motor Override`` and ``System watchdog`` will contain invalid values until an arbitrary time after the Driver Station connects.
+The ``Forwarded by Motioncore``, ``Enabled``, ``Autonomous mode``, ``Test mode``, ``FTC Motor Override`` and ``System watchdog`` flags are valid even before the Driver Station connects. Other fields may remain invalid for some time after it connects.
 
 The ``FTC Motor Override`` flag is set when a motor controller hardware client is allowing enablement of FTC motors without a DS connected. In this state, the robot code will be disabled.
