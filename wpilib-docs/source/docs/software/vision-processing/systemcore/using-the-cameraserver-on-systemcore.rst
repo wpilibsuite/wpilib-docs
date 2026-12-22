@@ -86,7 +86,7 @@ In the following example a thread created in ``Robot`` constructor gets the Came
 
       The ``launch("vision.py:main")`` function says to launch ``vision.py`` and call the ``main`` function in that file. Here's what is in ``vision.py``:
 
-      .. rli:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/cscore/intermediate_cameraserver.py
+      .. rli:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/cscore/intermediate_cameraserver.py
          :language: python
          :lines: 12-48
          :linenos:

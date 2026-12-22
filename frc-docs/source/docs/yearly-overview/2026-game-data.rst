@@ -41,7 +41,7 @@ In C++, Java, and Python the Game Data is accessed by using the ``GetGameData`` 
     :lines: 99-114
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/snippets/robot/GameData2026/robot.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/snippets/robot/GameData2026/robot.py
     :language: python
     :lines: 84-89,91-92,94-95,97-98
     :lineno-start: 84
@@ -62,7 +62,7 @@ For example:
     :lines: 19-75
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/snippets/robot/GameData2026/robot.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/snippets/robot/GameData2026/robot.py
     :language: python
     :lines: 20-69
     :lineno-match:

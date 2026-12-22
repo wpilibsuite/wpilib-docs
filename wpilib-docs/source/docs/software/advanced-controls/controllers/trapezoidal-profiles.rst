@@ -62,7 +62,7 @@ Next, we must specify the desired starting and ending states for our mechanisms 
      :language: c++
      :lines: 56, 27
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/ElevatorTrapezoidProfile/robot.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/ElevatorTrapezoidProfile/robot.py
      :language: python
      :lines: 40
 
@@ -71,8 +71,6 @@ Next, we must specify the desired starting and ending states for our mechanisms 
 .. note:: C++ is often able to infer the type of the inner classes, and thus a simple initializer list (without the class name) can be sent as a parameter.  The full class names are included in the example below for clarity.
 
 Now that we know how to create a set of constraints and the desired start/end states, we are ready to create our motion profile.  The static ``generate()`` method takes 3 parameters: the constraints, the current state, and the goal state.
-
-.. note:: In Python, the ``TrapezoidProfile`` constructor takes the constraints, and the start and end states are passed to ``calculate()`` instead.
 
 .. tab-set-code::
 
@@ -103,10 +101,16 @@ Now that we know how to create a set of constraints and the desired start/end st
 
   ```python
   from wpimath import TrapezoidProfile
-  # Creates a new TrapezoidProfile
+  # Generates a new TrapezoidProfile
   # Profile will have a max vel of 5 meters per second
   # Profile will have a max acceleration of 10 meters per second squared
-  profile = TrapezoidProfile(TrapezoidProfile.Constraints(5, 10))
+  # Profile will start stationary at zero position
+  # Profile will end stationary at 5 meters
+  profile = TrapezoidProfile.generate(
+      TrapezoidProfile.Constraints(5, 10),
+      TrapezoidProfile.State(0, 0),
+      TrapezoidProfile.State(5, 0),
+  )
   ```
 
 .. todo:: Replace with an RLI when a WPILib snippet is available.
@@ -130,17 +134,15 @@ Once we've created a ``TrapezoidProfile``, using it is very simple: to get the p
   ```
 
   ```python
-  # Profile will start stationary at zero position
-  # Profile will end stationary at 5 meters
-  # Returns the motion profile state after 5 seconds of motion
-  profile.calculate(5, TrapezoidProfile.State(0, 0), TrapezoidProfile.State(5, 0))
+  # Returns the motion profile sample after 5 seconds of motion
+  profile.sample_at(5)
   ```
 
 .. todo:: Replace with an RLI when a WPILib snippet is available.
 
 ### Using the Sample
 
-The ``sampleAt`` method returns a ``TrapezoidProfileSample``, which holds the time, position, velocity, and acceleration at that point in the profile.  In Python, ``calculate`` returns a ``TrapezoidProfile.State`` with a position and velocity.  To use this for actual control, simply pass the contained position and velocity values to whatever controller you wish (for example, a PIDController):
+The ``sampleAt`` method returns a ``TrapezoidProfileSample``, which holds the time, position, velocity, and acceleration at that point in the profile.  To use this for actual control, simply pass the contained position and velocity values to whatever controller you wish (for example, a PIDController):
 
 .. tab-set-code::
 
@@ -155,8 +157,8 @@ The ``sampleAt`` method returns a ``TrapezoidProfileSample``, which holds the ti
   ```
 
   ```python
-  setpoint = profile.calculate(elapsed_time, initial_state, goal_state)
-  controller.calculate(encoder.get_distance(), setpoint.position)
+  sample = profile.sample_at(elapsed_time)
+  controller.calculate(encoder.get_distance(), sample.position)
   ```
 
 .. todo:: Replace with an RLI when a WPILib snippet is available.
@@ -179,7 +181,7 @@ A more complete example of ``TrapezoidProfile`` usage is provided in the Elevato
     :lines: 5-
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/ElevatorTrapezoidProfile/robot.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/ElevatorTrapezoidProfile/robot.py
     :language: python
     :lines: 8-
     :lineno-match:

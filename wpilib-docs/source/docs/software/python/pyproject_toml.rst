@@ -15,7 +15,7 @@ The ``pyproject.toml`` file looks something like this:
 #
 [tool.robotpy]
 # Version of robotpy this project depends on
-robotpy_version = "2027.0.0a8"
+robotpy_version = "2027.1.0b1"
 # Which optional robotpy components should be installed?
 # -> equivalent to `pip install robotpy[extra1, ...]
 components = [

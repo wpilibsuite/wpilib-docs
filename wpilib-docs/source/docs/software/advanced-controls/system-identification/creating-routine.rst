@@ -38,7 +38,7 @@ The callbacks can either be created in-place via Lambda expressions or can be th
      :lines: 36-56
      :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/SysId/subsystems/shooter.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/SysId/subsystems/shooter.py
      :language: python
      :lines: 41-55
      :lineno-match:
@@ -72,7 +72,7 @@ To be able to run the tests, SysIdRoutine exposes test "factories", or functions
      :language: java
      :lines: 97-99, 106-108
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/SysId/subsystems/shooter.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/SysId/subsystems/shooter.py
      :language: python
      :lines: 107, 113, 115, 121
 

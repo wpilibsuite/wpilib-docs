@@ -42,7 +42,7 @@ Note: it is not necessary to create a PowerDistribution object unless you need t
          :language: c++
          :lines: 25-28
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/snippets/robot/CANPDP/robot.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/snippets/robot/CANPDP/robot.py
          :language: python
          :lines: 39-42
 
@@ -61,7 +61,7 @@ Monitoring the bus voltage can be useful for (among other things) detecting when
       :language: c++
       :lines: 30-32
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/snippets/robot/CANPDP/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/snippets/robot/CANPDP/robot.py
       :language: python
       :lines: 44-46
 
@@ -80,7 +80,7 @@ Monitoring the temperature can be useful for detecting if the robot has been dra
       :language: c++
       :lines: 34-46
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/snippets/robot/CANPDP/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/snippets/robot/CANPDP/robot.py
          :language: python
          :lines: 48-60
 
@@ -101,7 +101,7 @@ The PDP/PDH also allows users to monitor the current drawn by the individual dev
       :language: c++
       :lines: 19-23
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/snippets/robot/CANPDP/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/snippets/robot/CANPDP/robot.py
       :language: python
       :lines: 33-37
 

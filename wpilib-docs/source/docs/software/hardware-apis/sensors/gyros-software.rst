@@ -98,7 +98,7 @@ The WPILib Gyro example drives with a joystick while a proportional control loop
       :language: c++
       :lines: 18-56
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/Gyro/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/Gyro/robot.py
       :language: python
       :lines: 8-11, 14-51
 

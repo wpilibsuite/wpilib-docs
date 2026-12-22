@@ -196,7 +196,7 @@ To configure a ``PIDController`` to automatically do this, use the ``enableConti
      :lines: 25-26
      :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/RapidReactCommandBot/subsystems/drive.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/RapidReactCommandBot/subsystems/drive.py
      :language: python
      :lines: 79-80
      :lineno-match:

@@ -29,9 +29,9 @@ To send your robot's position (usually obtained by :ref:`odometry <docs/software
    .. tab-item:: Python
       :sync: Python
 
-      .. rli:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/SimpleDifferentialDriveSimulation/drivetrain.py
+      .. rli:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/SimpleDifferentialDriveSimulation/drivetrain.py
          :language: python
-         :lines: 56, 166-171
+         :lines: 61, 176-181
 
 ## Sending Trajectories to Field2d
 
