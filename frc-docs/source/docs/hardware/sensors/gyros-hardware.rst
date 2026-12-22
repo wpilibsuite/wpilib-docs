@@ -10,7 +10,7 @@ Systemcore includes an :external+wpilib:doc:`onboard IMU <docs/software/hardware
 
 Several popular FRC\ |reg| devices are also available as peripheral :ref:`IMUs <docs/hardware/sensors/accelerometers-hardware:IMUs (Inertial Measurement Units)>`, which combine 3-axis gyros, accelerometers, and other position sensors into one device. Some popular examples are:
 
-- [CTR Electronics Pigeon 2](https://v6.docs.ctr-electronics.com/en/stable/index.html)
+- [CTR Electronics Pigeon IMUs](https://v6.docs.ctr-electronics.com/en/stable/index.html)
 - [Studica navX](https://learn.studica.com/docs/frc/intro)
 - [Redux Robotics Boron Canandgyro](https://docs.reduxrobotics.com/canandgyro/)
 

@@ -60,7 +60,7 @@ This section is used for configuring the VH-109 radio outside of competition. At
 
 5. Optionally, enable the 2.4 GHz network and enter the 2.4 GHz WPA/SAE key.  This is the password team members will type in when connecting to the 2.4 GHz network.
 
-6. On the VH-109V2, optionally enable the 5 GHz network and enter the 5 GHz WPA/SAE key.  This is the password team members will type in when connecting to the 5 GHz network.
+6. On the VH-109 V2, optionally enable the 5 GHz network and enter the 5 GHz WPA/SAE key.  This is the password team members will type in when connecting to the 5 GHz network.
 
 ## Access Point Radio Configuration
 
@@ -90,11 +90,11 @@ Advantages:
 Disadvantages:
 
 - Does not test the VH-109 link used at competition.
-- Range and performance are lower than the VH-109V2's 5 GHz network and the 6 GHz band.
+- Range and performance are lower than the VH-109 V2's 5 GHz network and the 6 GHz band.
 
 #### Enable 2.4 GHz or 5 GHz Wi-Fi on the VH-109
 
-The VH-109 can host its own 2.4 GHz network, and the VH-109V2 can also host a 5 GHz network. These networks run alongside the 6 GHz connection and are enabled on the configuration page (see :ref:`docs/zero-to-robot/step-3/radio-programming:Robot Radio Configuration (All Teams)`). Connect devices to the network using the matching WPA/SAE key from configuration.
+The VH-109 can host its own 2.4 GHz network, and the VH-109 V2 can also host a 5 GHz network. These networks run alongside the 6 GHz connection and are enabled on the configuration page (see :ref:`docs/zero-to-robot/step-3/radio-programming:Robot Radio Configuration (All Teams)`). Connect devices to the network using the matching WPA/SAE key from configuration.
 
 .. warning:: Due to poor performance, Vivid-Hosting does not recommend using this method for practicing at home. You should only use this method in extreme cases. School campuses tend to have noisy 2.4GHz environments, which can significantly degrade wireless performance.
 

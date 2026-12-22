@@ -63,9 +63,7 @@ If your odometry is bad, then your LTV controller may misbehave, because it modi
        // Update the odometry in the periodic block
        m_odometry.update(m_imu.getRotation2d(), m_leftEncoder.getDistance(),
            m_rightEncoder.getDistance());
-       var translation = m_odometry.getPose().getTranslation();
-       Telemetry.log("troubleshooting/X", translation.getX());
-       Telemetry.log("troubleshooting/Y", translation.getY());
+       Telemetry.log("troubleshooting/translation", m_odometry.getPose().getTranslation());
    }
    ```
 
@@ -75,9 +73,8 @@ If your odometry is bad, then your LTV controller may misbehave, because it modi
        m_odometry.Update(m_imu.GetRotation2d(),
                          wpi::units::meter_t{m_leftEncoder.GetDistance()},
                          wpi::units::meter_t{m_rightEncoder.GetDistance()});
-       auto translation = m_odometry.GetPose().Translation();
-       wpi::telemetry::Log("troubleshooting/X", translation.X().value());
-       wpi::telemetry::Log("troubleshooting/Y", translation.Y().value());
+       wpi::telemetry::Log("troubleshooting/translation",
+                           m_odometry.GetPose().Translation());
    }
    ```
 
@@ -122,38 +119,39 @@ The code below is based on the SimpleDifferentialDriveSimulation example ([Java]
 
    ```java
    public void setVelocities(DifferentialDriveWheelVelocities velocities) {
+       final var measuredVelocities =
+           new DifferentialDriveWheelVelocities(leftEncoder.getRate(), rightEncoder.getRate());
        final double leftFeedforward = feedforward.calculate(velocities.left);
        final double rightFeedforward = feedforward.calculate(velocities.right);
-       double leftOutput = leftPIDController.calculate(leftEncoder.getRate(), velocities.left);
-       double rightOutput = rightPIDController.calculate(rightEncoder.getRate(), velocities.right);
+       double leftOutput = leftPIDController.calculate(measuredVelocities.left, velocities.left);
+       double rightOutput = rightPIDController.calculate(measuredVelocities.right, velocities.right);
 
        leftLeader.setVoltage(leftOutput + leftFeedforward);
        rightLeader.setVoltage(rightOutput + rightFeedforward);
 
-       Telemetry.log("troubleshooting/left_reference", velocities.left);
-       Telemetry.log("troubleshooting/left_measurement", leftEncoder.getRate());
-       Telemetry.log("troubleshooting/right_reference", velocities.right);
-       Telemetry.log("troubleshooting/right_measurement", rightEncoder.getRate());
+       Telemetry.log("troubleshooting/reference", velocities);
+       Telemetry.log("troubleshooting/measurement", measuredVelocities);
    }
    ```
 
    ```c++
    void Drivetrain::SetVelocities(
        const wpi::math::DifferentialDriveWheelVelocities& velocities) {
+     const wpi::math::DifferentialDriveWheelVelocities measuredVelocities{
+         wpi::units::meters_per_second_t{leftEncoder.GetRate()},
+         wpi::units::meters_per_second_t{rightEncoder.GetRate()}};
      auto leftFeedforward = feedforward.Calculate(velocities.left);
      auto rightFeedforward = feedforward.Calculate(velocities.right);
-     double leftOutput = leftPIDController.Calculate(leftEncoder.GetRate(),
+     double leftOutput = leftPIDController.Calculate(measuredVelocities.left.value(),
                                                      velocities.left.value());
-     double rightOutput = rightPIDController.Calculate(rightEncoder.GetRate(),
+     double rightOutput = rightPIDController.Calculate(measuredVelocities.right.value(),
                                                        velocities.right.value());
 
      leftLeader.SetVoltage(wpi::units::volt_t{leftOutput} + leftFeedforward);
      rightLeader.SetVoltage(wpi::units::volt_t{rightOutput} + rightFeedforward);
 
-     wpi::telemetry::Log("troubleshooting/left_reference", velocities.left.value());
-     wpi::telemetry::Log("troubleshooting/left_measurement", leftEncoder.GetRate());
-     wpi::telemetry::Log("troubleshooting/right_reference", velocities.right.value());
-     wpi::telemetry::Log("troubleshooting/right_measurement", rightEncoder.GetRate());
+     wpi::telemetry::Log("troubleshooting/reference", velocities);
+     wpi::telemetry::Log("troubleshooting/measurement", measuredVelocities);
    }
    ```
 

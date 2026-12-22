@@ -22,7 +22,7 @@ See https://wpilib.org/jvmruntime for more information
 
         at org.wpilib.util.WPIUtilJNI.checkMsvcRuntime(Native Method)
         at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:558)
-        at frc.robot.Main.main(Main.java:23)
+        at first.robot.Main.main(Main.java:23)
 
 FAILURE: Build failed with an exception.
 ```
@@ -38,7 +38,7 @@ Ensure you've installed WPILib before proceeding.
 To ensure that Gradle uses the WPILib JDK, you must set :code:`org.gradle.java.home` to the WPILib JDK. This can be done by passing a parameter to gradle (where YEAR is the current WPILib installation):
 
 ```console
-gradlew -D org.gradle.java.home="C:\\Users\\Public\\wpilib\\YEAR\\jdk" ...
+gradlew -D org.gradle.java.home="C:\\Users\\Public\\wpilib\\YEAR\\jdk\\25" ...
 ```
 
 ### gradle.properties
@@ -48,7 +48,7 @@ It can also be done by putting ``gradle.properties`` in the project root with th
 .. warning:: ``gradle.properties`` should not be checked into git or other version management tools. This will only work if you only use your project on Windows, as the location is hardcoded to the location on Windows.
 
 ```text
-org.gradle.java.home=C:\\Users\\Public\\wpilib\\YEAR\\jdk
+org.gradle.java.home=C:\\Users\\Public\\wpilib\\YEAR\\jdk\\25
 ```
 
 ### IDE

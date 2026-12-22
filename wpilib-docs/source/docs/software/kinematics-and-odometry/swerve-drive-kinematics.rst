@@ -253,64 +253,46 @@ One can also use the kinematics object to convert an array of ``SwerveModuleVelo
    ```
 
 ## Module velocity visualization with AdvantageScope
-By recording a set of swerve module velocities using :ref:`NetworkTables <docs/software/networktables/networktables-intro:What is NetworkTables>` or :ref:`WPILib data logs <docs/software/telemetry/datalog:On-Robot Telemetry Recording Into Data Logs>`, :ref:`AdvantageScope <docs/software/dashboards/advantagescope:AdvantageScope>` can be used to visualize the state of a swerve drive. The code below shows how a set of ``SwerveModuleVelocity`` objects can be published to NetworkTables.
+By recording a set of swerve module velocities using :ref:`NetworkTables <docs/software/networktables/networktables-intro:What is NetworkTables>` or :ref:`WPILib data logs <docs/software/telemetry/datalog:On-Robot Telemetry Recording Into Data Logs>`, :ref:`AdvantageScope <docs/software/dashboards/advantagescope:AdvantageScope>` can be used to visualize the state of a swerve drive. The code below shows how a set of ``SwerveModuleVelocity`` objects can be logged with the telemetry API, which publishes them to NetworkTables as ``/Telemetry/SwerveStates``.
 
 .. tab-set-code::
 
    ```java
-   public class Example {
-     private final StructArrayPublisher<SwerveModuleVelocity> publisher;
-     public Example() {
-       // Start publishing an array of module velocities with the "/SwerveStates" key
-       publisher = NetworkTableInstance.getDefault()
-         .getStructArrayTopic("/SwerveStates", SwerveModuleVelocity.struct).publish();
-     }
-     public void periodic() {
-       // Periodically send a set of module velocities
-       publisher.set(new SwerveModuleVelocity[] {
-         frontLeftVelocity,
-         frontRightVelocity,
-         backLeftVelocity,
-         backRightVelocity
-       });
-     }
+   public void periodic() {
+     // Periodically log a set of module velocities
+     Telemetry.log("SwerveStates", new SwerveModuleVelocity[] {
+       frontLeftVelocity,
+       frontRightVelocity,
+       backLeftVelocity,
+       backRightVelocity
+     });
    }
    ```
 
    ```c++
-   class Example {
-     wpi::nt::StructArrayPublisher<wpi::math::SwerveModuleVelocity> publisher;
-    public:
-     Example() {
-       // Start publishing an array of module velocities with the "/SwerveStates" key
-       publisher = wpi::nt::NetworkTableInstance::GetDefault()
-         .GetStructArrayTopic<wpi::math::SwerveModuleVelocity>("/SwerveStates").Publish();
-     }
-     void Periodic() {
-       // Periodically send a set of module velocities
-       publisher.Set(
-         std::vector{
-           frontLeftVelocity,
-           frontRightVelocity,
-           backLeftVelocity,
-           backRightVelocity
-         }
-       );
-     }
-   };
+   void Periodic() {
+     // Periodically log a set of module velocities
+     wpi::telemetry::Log("SwerveStates",
+       std::vector{
+         frontLeftVelocity,
+         frontRightVelocity,
+         backLeftVelocity,
+         backRightVelocity
+       }
+     );
+   }
    ```
 
    ```python
-   import ntcore
+   import telemetry
    from wpimath import SwerveModuleVelocity
-   # get the default instance of NetworkTables
-   nt = ntcore.NetworkTableInstance.get_default()
-   # Start publishing an array of module velocities with the "/SwerveStates" key
-   topic = nt.get_struct_array_topic("/SwerveStates", SwerveModuleVelocity)
-   self.pub = topic.publish()
    def periodic(self):
-     # Periodically send a set of module velocities
-     self.pub.set([front_left_velocity, front_right_velocity, back_left_velocity, back_right_velocity])
+     # Periodically log a set of module velocities
+     telemetry.log(
+       "SwerveStates",
+       [front_left_velocity, front_right_velocity, back_left_velocity, back_right_velocity],
+       element_type=SwerveModuleVelocity,
+     )
    ```
 
 See the documentation for the [swerve](https://docs.advantagescope.org/tab-reference/swerve) tab for more details on visualizing this data using AdvantageScope.

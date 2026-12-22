@@ -24,7 +24,7 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    ```java
    // Create the simulation model of our drivetrain.
    DifferentialDrivetrainSim m_driveSim = new DifferentialDrivetrainSim(
-     DCMotor.getNEO(2),       // 2 NEO motors on each side of the drivetrain.
+     DCMotor.getNeo(2),       // 2 NEO motors on each side of the drivetrain.
      7.29,                    // 7.29:1 gearing reduction.
      7.5,                     // MOI of 7.5 kg m^2 (from CAD model).
      60.0,                    // The mass of the robot is 60 kg.
@@ -43,7 +43,7 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    ...
    // Create the simulation model of our drivetrain.
    wpi::sim::DifferentialDrivetrainSim m_driveSim{
-     wpi::math::DCMotor::GetNEO(2), // 2 NEO motors on each side of the drivetrain.
+     wpi::math::DCMotor::Neo(2), // 2 NEO motors on each side of the drivetrain.
      7.29,               // 7.29:1 gearing reduction.
      7.5_kg_sq_m,        // MOI of 7.5 kg m^2 (from CAD model).
      60_kg,              // The mass of the robot is 60 kg.
@@ -90,7 +90,7 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    private DifferentialDrivetrainSim m_driveSim = new DifferentialDrivetrainSim(
    // Create a linear system from our identification gains.
      Models.differentialDriveFromSysId(KvLinear, KaLinear, KvAngular, KaAngular),
-     DCMotor.getNEO(2),       // 2 NEO motors on each side of the drivetrain.
+     DCMotor.getNeo(2),       // 2 NEO motors on each side of the drivetrain.
      7.29,                    // 7.29:1 gearing reduction.
      0.7112,                  // The track width is 0.7112 meters.
      Units.inchesToMeters(3), // The robot uses 3" radius wheels.
@@ -125,7 +125,7 @@ You can calculate the measurement noise of your sensors by taking multiple data 
      wpi::math::Models::DifferentialDriveFromSysId(
        KvLinear, KaLinear, KvAngular, KaAngular, kTrackWidth),
      kTrackWidth,
-     wpi::math::DCMotor::GetNEO(2), // 2 NEO motors on each side of the drivetrain.
+     wpi::math::DCMotor::Neo(2), // 2 NEO motors on each side of the drivetrain.
      7.29,               // 7.29:1 gearing reduction.
      3_in,               // The robot uses 3" radius wheels.
      // The standard deviations for measurement noise:

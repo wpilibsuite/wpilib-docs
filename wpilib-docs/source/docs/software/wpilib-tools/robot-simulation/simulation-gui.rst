@@ -61,7 +61,7 @@ To add a joystick from the list of system joysticks, simply click and drag a sho
 .. image:: images/sim-gui-dragging-joysticks.png
    :alt: Dragging a joystick from System Joysticks to Joysticks
 
-.. note:: Like the FRC\ |reg| Driver Station, the WPILib simulator automatically maps recognized gamepads to the standard gamepad layout, using the same mappings as the Driver Station, so a gamepad's buttons and axes match between simulation and the robot. Joysticks that were mapped show ``Gamepad: Yes`` in the "Joysticks" menu.
+.. note:: Like the FIRST Driver Station, the WPILib simulator automatically maps recognized gamepads to the standard gamepad layout, using the same mappings as the Driver Station, so a gamepad's buttons and axes match between simulation and the robot. Joysticks that were mapped show ``Gamepad: Yes`` in the "Joysticks" menu.
 
 ### Using the Keyboard as a Joystick
 

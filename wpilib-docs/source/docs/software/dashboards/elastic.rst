@@ -12,7 +12,7 @@ The capabilities of Elastic include:
 - Draggable and resizable card widgets
 - Customizable color scheme with over 20 variants
 - Optimized camera streams which automatically deactivate when not in use
-- Automatic IP retrieval from the FRC Driver Station
+- Automatic IP retrieval from the FIRST Driver Station
 
 .. image:: images/elastic.png
    :alt: Screenshot of an Elastic window showing field trajectory, match time, and several other widgets
