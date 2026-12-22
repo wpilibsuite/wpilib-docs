@@ -17,7 +17,9 @@ The command-based paradigm is also an example of :term:`declarative programming`
   ```
 
   ```python
-  Trigger(condition.get).on_true(Commands.run_once(lambda: piston.set(DoubleSolenoid.Value.FORWARD)))
+  commands2.button.Trigger(condition.get).on_true(
+      commands2.cmd.run_once(lambda: piston.set(wpilib.DoubleSolenoid.Value.FORWARD))
+  )
   ```
 
 In contrast, without using command-based, the user would need to check the button state every iteration, and perform the appropriate action based on the state of the button.
@@ -49,10 +51,10 @@ In contrast, without using command-based, the user would need to check the butto
   ```python
   if condition.get():
       if not pressed:
-          piston.set(DoubleSolenoid.Value.FORWARD)
+          piston.set(wpilib.DoubleSolenoid.Value.FORWARD)
           pressed = True
-      else:
-          pressed = False
+  else:
+      pressed = False
   ```
 
 ## Subsystems and Commands
