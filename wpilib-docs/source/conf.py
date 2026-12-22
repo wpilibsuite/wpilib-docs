@@ -33,6 +33,13 @@ ogp_custom_meta_tags = ogp_meta_tags("#AC2B37")
 # Set location of pages to be indexed by delta
 delta_doc_path = "wpilib-docs/source"
 
+# Link to the FRC docs with :external+frc:doc:, :external+frc:ref: and
+# :external+frc:term:
+intersphinx_mapping = {
+    **intersphinx_mapping,
+    "frc": ("https://frcdocs.wpilib.org/en/latest/", None),
+}
+
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.

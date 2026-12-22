@@ -38,7 +38,7 @@ Use literals for filenames, function, and variable names.
 
 Use of the registered trademarks *FIRST*\ |reg|, FRC\ |reg| and FTC\ |reg| should follow the Policy from [this page](https://www.firstinspires.org/about/brand). Specifically, where possible (i.e. not nested inside other markup or in a document title), the first use of the trademarks should have the |reg| symbol and all instances of *FIRST* should be italicized. The |reg| symbol can be added by using ``.. include:: <isonum.txt>`` at the top of the document and then using ``*FIRST*\ |reg|`` or ``FRC\ |reg|``.
 
-For definitions of commonly used terms, see the `WPILib FRC Glossary <https://docs.wpilib.org/en/stable/docs/software/frc-glossary.html>`__.
+For definitions of commonly used terms, see the :external+wpilib:doc:`WPILib FRC Glossary <docs/software/frc-glossary>`.
 
 ## Whitespace
 
@@ -189,6 +189,18 @@ Use this format to reference a section of the same document. Note the single und
 Use this format to reference the top-level of a document. You can use relative paths ``:doc:`build-instructions``` renders to :doc:`build-instructions` Or to use absolute paths, put a forward slash at the beginning of the path ``:doc:`/docs/hardware/sensors/encoders-hardware``` renders to :doc:`/docs/hardware/sensors/encoders-hardware`. Note that the text rendered is the main section title of the target page regardless of the target filename.
 
 When using ``:ref:`` or ``:doc:`` you may customize the displayed text by surrounding the actual link with angle brackets ``<>`` and adding the custom text between the first backtick ````` and the first angle bracket ``<``. For example ``:ref:`custom text <docs/hardware/sensors/encoders-hardware:Quadrature Encoders>``` renders to :ref:`custom text <docs/hardware/sensors/encoders-hardware:Quadrature Encoders>`.
+
+### Links to the WPILib Docs
+
+The WPILib docs are a separate site. To link to them, use the formats below instead of the full URL, so that the build reports links to missing pages.
+
+```ReST
+:external+wpilib:doc:`custom text <docs/software/can-devices/using-can-devices>`
+:external+wpilib:ref:`custom text <docs/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`
+:external+wpilib:term:`PWM`
+```
+
+These link to a document, a document section, and a glossary term. You must use the absolute path of the document, without a forward slash at the beginning.
 
 ### External Links
 
