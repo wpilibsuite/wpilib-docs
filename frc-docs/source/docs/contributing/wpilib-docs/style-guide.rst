@@ -190,6 +190,18 @@ Use this format to reference the top-level of a document. You can use relative p
 
 When using ``:ref:`` or ``:doc:`` you may customize the displayed text by surrounding the actual link with angle brackets ``<>`` and adding the custom text between the first backtick ````` and the first angle bracket ``<``. For example ``:ref:`custom text <docs/hardware/sensors/encoders-hardware:Quadrature Encoders>``` renders to :ref:`custom text <docs/hardware/sensors/encoders-hardware:Quadrature Encoders>`.
 
+### Links to the WPILib Docs
+
+The WPILib docs are a separate site. To link to them, use the formats below instead of the full URL, so that the build reports links to missing pages.
+
+```ReST
+:external+wpilib:doc:`custom text <docs/software/can-devices/using-can-devices>`
+:external+wpilib:ref:`custom text <docs/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`
+:external+wpilib:term:`PWM`
+```
+
+These link to a document, a document section, and a glossary term. You must use the absolute path of the document, without a forward slash at the beginning.
+
 ### External Links
 
 It is preferred to format external links as md style hyperlinks.

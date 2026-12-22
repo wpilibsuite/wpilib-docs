@@ -190,6 +190,17 @@ Use this format to reference the top-level of a document. You can use relative p
 
 When using ``:ref:`` or ``:doc:`` you may customize the displayed text by surrounding the actual link with angle brackets ``<>`` and adding the custom text between the first backtick ````` and the first angle bracket ``<``. For example ``:ref:`custom text <docs/software/hardware-apis/sensors/encoders-software:Initializing a Quadrature Encoder>``` renders to :ref:`custom text <docs/software/hardware-apis/sensors/encoders-software:Initializing a Quadrature Encoder>`.
 
+### Links to the FRC Docs
+
+The FRC docs are a separate site. To link to them, use the formats below instead of the full URL, so that the build reports links to missing pages.
+
+```ReST
+:external+frc:doc:`custom text <docs/hardware/sensors/encoders-hardware>`
+:external+frc:ref:`custom text <docs/hardware/sensors/encoders-hardware:Quadrature Encoders>`
+```
+
+These link to a document and a document section. You must use the absolute path of the document, without a forward slash at the beginning.
+
 ### External Links
 
 It is preferred to format external links as md style hyperlinks.
