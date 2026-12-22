@@ -28,7 +28,7 @@ All Smart I/O ports have built-in "pull-up" resistors between the power pins and
 
 ### Connecting a simple switch to a DIO port
 
-The simplest device that can be connected to a DIO port is a switch (such as a `limit switch <https://frcdocs.readthedocs.io/en/latest/docs/hardware/sensors/proximity-switches.html>`__).  When a switch is connected correctly to a DIO port, the port will read "high" when the circuit is open, and "low" when the circuit is closed.
+The simplest device that can be connected to a DIO port is a switch (such as a :external+frc:doc:`limit switch <docs/hardware/sensors/proximity-switches>`).  When a switch is connected correctly to a DIO port, the port will read "high" when the circuit is open, and "low" when the circuit is closed.
 
 A simple switch does not need to be powered, and thus only has two wires.  Switches should be wired between the *signal* and the *ground* pins of the DIO port.  When the switch circuit is open, the signal pin will float, and the pull-up resistor will ensure that it reads "high."  When the switch circuit is closed, it will connect directly to the ground rail, and thus read "low."
 
