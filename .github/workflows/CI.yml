@@ -61,7 +61,8 @@ jobs:
     steps:
     - uses: actions/checkout@v6
       with:
-        repository: wpilibsuite/frc-docs-translations
+        repository: wpilibsuite/wpilib-docs-translations
+        ref: stable
     - name: Delete old submodule
       run: |
         rm -rf ./frc-docs
