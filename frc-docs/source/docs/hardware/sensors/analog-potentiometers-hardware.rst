@@ -2,7 +2,7 @@
 
 # Analog Potentiometers - Hardware
 
-.. note:: This section covers analog potentiometer hardware.  For a software guide to analog potentiometers, see `Analog Potentiometers - Software <https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/analog-potentiometers-software.html>`__.
+.. note:: This section covers analog potentiometer hardware.  For a software guide to analog potentiometers, see :external+wpilib:doc:`Analog Potentiometers - Software <docs/software/hardware-apis/sensors/analog-potentiometers-software>`.
 
 .. warning:: Potentiometers generally have a mechanically-limited travel range.  Users should be careful that their mechanisms do not turn their potentiometers past their maximum travel, as this will damage or destroy the potentiometer.
 

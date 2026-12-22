@@ -71,6 +71,16 @@ jobs:
       run: |
         sudo apt-get -y update
         sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
+    # The FRC docs link to the WPILib docs with intersphinx. Build the WPILib docs
+    # first so links resolve against this checkout instead of the published docs.
+    # Pull requests that don't change the WPILib docs use the published docs. Errors
+    # in the WPILib docs are left to the build-html job to report.
+    - name: Build WPILib docs for cross-site links
+      run: |
+        if [ "$GITHUB_EVENT_NAME" != "pull_request" ] ||
+           ! git diff --quiet "origin/$GITHUB_BASE_REF...HEAD" -- wpilib-docs/; then
+          PHOTOFINISH_DISABLED=True uv run sphinx-build -T -b html wpilib-docs/source wpilib-docs/build/html || true
+        fi
     - name: Build PDF
       run: |
         uv run --directory frc-docs make latexpdf
