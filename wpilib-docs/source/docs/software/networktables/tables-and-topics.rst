@@ -34,36 +34,27 @@ Having a Topic object or handle does not mean the topic exists or is of the corr
         :sync: C++
 
         ```c++
-        nt::NetworkTableInstance inst = nt::NetworkTableInstance::GetDefault();
-        std::shared_ptr<nt::NetworkTable> table = inst.GetTable("datatable");
+        wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::GetDefault();
+        std::shared_ptr<wpi::nt::NetworkTable> table = inst.GetTable("datatable");
         // get a topic from a NetworkTableInstance
         // the topic name in this case is the full name
-        nt::DoubleTopic dblTopic = inst.GetDoubleTopic("/datatable/X");
+        wpi::nt::DoubleTopic dblTopic = inst.GetDoubleTopic("/datatable/X");
         // get a topic from a NetworkTable
         // the topic name in this case is the name within the table;
         // this line and the one above reference the same topic
-        nt::DoubleTopic dblTopic = table->GetDoubleTopic("X");
+        wpi::nt::DoubleTopic dblTopic = table->GetDoubleTopic("X");
         // get a type-specific topic from a generic Topic
-        nt::Topic genericTopic = inst.GetTopic("/datatable/X");
-        nt::DoubleTopic dblTopic{genericTopic};
+        wpi::nt::Topic genericTopic = inst.GetTopic("/datatable/X");
+        wpi::nt::DoubleTopic dblTopic{genericTopic};
         ```
 
     .. tab-item:: C++ (Handle-based)
         :sync: C++ (Handle-based)
 
         ```c++
-        NT_Instance inst = nt::GetDefaultInstance();
+        NT_Inst inst = wpi::nt::GetDefaultInstance();
         // get a topic from a NetworkTableInstance
-        NT_Topic topic = nt::GetTopic(inst, "/datatable/X");
-        ```
-
-    .. tab-item:: C
-        :sync: C
-
-        ```c
-        NT_Instance inst = NT_GetDefaultInstance();
-        // get a topic from a NetworkTableInstance
-        NT_Topic topic = NT_GetTopic(inst, "/datatable/X");
+        NT_Topic topic = wpi::nt::GetTopic(inst, "/datatable/X");
         ```
 
     .. tab-item:: Python

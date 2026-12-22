@@ -32,7 +32,7 @@ Some control strategies instead account for this in the feedback controller with
 
 #### Feedforward and Position Control
 
-The WPILib feedforward classes require velocity and acceleration setpoints to generate an estimated control voltage.  This is because the equations-of-motion of a permanent-magnet DC motor relate the applied voltage to velocity and acceleration; it is a fact of physics that we cannot change.
+The WPILib feedforward classes require velocity setpoints (the current setpoint and, optionally, the next one, from which they infer acceleration) to generate an estimated control voltage.  This is because the equations-of-motion of a permanent-magnet DC motor relate the applied voltage to velocity and acceleration; it is a fact of physics that we cannot change.
 
 But what if we want to control position?  When controlling a DC motor, there's no immediate relation between position and control signal.  In order to use feedforward effectively for position control, we need to come up with a sequence of velocities that will take the robot mechanism to the desired position.  This is called a :ref:`motion profile <docs/software/advanced-controls/controllers/trapezoidal-profiles:Trapezoidal Motion Profiles in WPILib>`.
 

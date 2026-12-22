@@ -2,23 +2,13 @@
 
 # Viewing Console Output
 
-For viewing the console output of text based programs the roboRIO implements a NetConsole. There are two main ways to view the NetConsole output from the roboRIO: The Console Viewer in the FRC Driver Station and the Riolog plugin in VS Code.
+For viewing the console output of text based programs Systemcore implements a NetConsole. There are two main ways to view the NetConsole output from Systemcore: the Logs tab in the FIRST Driver Station and the Riolog plugin in VS Code.
 
-.. note:: On the roboRIO, the NetConsole is only for program output.  If you want to interact with the system console you will need to use SSH or the Serial console.
+.. note:: On Systemcore, the NetConsole is only for program output.  If you want to interact with the system console you will need to use :doc:`SSH </docs/software/systemcore-info/systemcore-ssh>`.
 
-## Console Viewer
+## Driver Station Logs Tab
 
-#### Opening the Console Viewer
-
-|Opening Console Viewer|
-
-To open Console Viewer, first open the FRC\ |reg| Driver Station. Then, click on the gear at the top of the message viewer window (1) and select "View Console".
-
-#### Console Viewer Window
-
-|Console Viewer Window|
-
-The Console Viewer window displays the output from our robot program in green.  The gear in the top right can clear the window and set the level of messages displayed.
+The :ref:`Logs tab <docs/software/firstdriverstation/first-driver-station-introduction:Logs Tab>` in the FIRST\ |reg| Driver Station displays messages from the DS, WPILib, your robot program, and Systemcore.
 
 ## Riolog VS Code Plugin
 
@@ -28,7 +18,7 @@ The Riolog plugin is a VS Code view that can be used to view the NetConsole outp
 
 |Opening Riolog View|
 
-By default, the RioLog view will open automatically at the end of each roboRIO deploy. To launch the RioLog view manually, press :kbd:`Ctrl+Shift+P` to open the command palette and start typing "RioLog", then select the WPILib: Start RioLog option.
+By default, the RioLog view will open automatically at the end of each deploy. To launch the RioLog view manually, press :kbd:`Ctrl+Shift+P` to open the command palette and start typing "RioLog", then select the WPILib: Start RioLog option.
 
 #### Riolog Window
 
@@ -45,9 +35,7 @@ The RioLog view should appear in the top pane. The Riolog contains a number of c
 - **Disconnect/Reconnect** - This disconnects or reconnects to the console stream
 - **Show/Don't Show Timestamps** - Shows or hides timestamps on messages in the window
 - **Save Log** - Copies the log contents into a file you can save and view or open later with the RioLog viewer (see Switch to Viewer above)
-- **Set Team Number** - Sets the team number of the roboRIO to connect to the console stream on, set automatically if RioLog is launched by the deploy process
+- **Set Team Number** - Sets the team number of the robot to connect to the console stream on, set automatically if RioLog is launched by the deploy process
 
-.. |Opening Console Viewer| image:: images/viewing-console-output/opening-console-viewer.png
-.. |Console Viewer Window| image:: images/viewing-console-output/console-viewer-window.png
 .. |Opening Riolog View| image:: images/viewing-console-output/opening-riolog-view.png
 .. |Riolog Window| image:: images/viewing-console-output/riolog-window.png

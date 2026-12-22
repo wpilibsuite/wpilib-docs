@@ -35,11 +35,11 @@ In order to create a trapezoidal motion profile, we must first impose some const
   // Creates a new set of trapezoidal motion profile constraints
   // Max velocity of 10 meters per second
   // Max acceleration of 20 meters per second squared
-  wpi::math::TrapezoidProfile<units::meters>::Constraints{10_mps, 20_mps_sq};
+  wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints{10_mps, 20_mps_sq};
   ```
 
   ```python
-  from wpimath.trajectory import TrapezoidProfile
+  from wpimath import TrapezoidProfile
   # Creates a new set of trapezoidal motion profile constraints
   # Max velocity of 10 meters per second
   # Max acceleration of 20 meters per second squared
@@ -54,15 +54,15 @@ Next, we must specify the desired starting and ending states for our mechanisms 
 
 .. tab-set-code::
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/elevatortrapezoidprofile/Robot.java
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/elevatortrapezoidprofile/Robot.java
      :language: java
      :lines: 35
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ElevatorTrapezoidProfile/cpp/Robot.cpp
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/ElevatorTrapezoidProfile/cpp/Robot.cpp
      :language: c++
-     :lines: 53, 27
+     :lines: 56, 27
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/ElevatorTrapezoidProfile/robot.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/ElevatorTrapezoidProfile/robot.py
      :language: python
      :lines: 40
 
@@ -70,31 +70,47 @@ Next, we must specify the desired starting and ending states for our mechanisms 
 
 .. note:: C++ is often able to infer the type of the inner classes, and thus a simple initializer list (without the class name) can be sent as a parameter.  The full class names are included in the example below for clarity.
 
-Now that we know how to create a set of constraints and the desired start/end states, we are ready to create our motion profile.  The ``TrapezoidProfile`` constructor takes 1 parameter: the constraints.
+Now that we know how to create a set of constraints and the desired start/end states, we are ready to create our motion profile.  The static ``generate()`` method takes 3 parameters: the constraints, the current state, and the goal state.
 
 .. tab-set-code::
 
   ```java
-  // Creates a new TrapezoidProfile
+  // Generates a new TrapezoidProfile
   // Profile will have a max vel of 5 meters per second
   // Profile will have a max acceleration of 10 meters per second squared
-  TrapezoidProfile profile = new TrapezoidProfile(new TrapezoidProfile.Constraints(5, 10));
+  // Profile will start stationary at zero position
+  // Profile will end stationary at 5 meters
+  TrapezoidProfile profile =
+      TrapezoidProfile.generate(
+          new TrapezoidProfile.Constraints(5, 10),
+          new TrapezoidProfile.State(0, 0),
+          new TrapezoidProfile.State(5, 0));
   ```
 
   ```c++
-  // Creates a new TrapezoidProfile
+  // Generates a new TrapezoidProfile
   // Profile will have a max vel of 5 meters per second
   // Profile will have a max acceleration of 10 meters per second squared
-  wpi::math::TrapezoidProfile<units::meters> profile{
-    wpi::math::TrapezoidProfile<units::meters>::Constraints{5_mps, 10_mps_sq}};
+  // Profile will start stationary at zero position
+  // Profile will end stationary at 5 meters
+  auto profile = wpi::math::TrapezoidProfile<wpi::units::meters>::Generate(
+    wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints{5_mps, 10_mps_sq},
+    wpi::math::TrapezoidProfile<wpi::units::meters>::State{0_m, 0_mps},
+    wpi::math::TrapezoidProfile<wpi::units::meters>::State{5_m, 0_mps});
   ```
 
   ```python
-  from wpimath.trajectory import TrapezoidProfile
-  # Creates a new TrapezoidProfile
+  from wpimath import TrapezoidProfile
+  # Generates a new TrapezoidProfile
   # Profile will have a max vel of 5 meters per second
   # Profile will have a max acceleration of 10 meters per second squared
-  profile = TrapezoidProfile(TrapezoidProfile.Constraints(5, 10))
+  # Profile will start stationary at zero position
+  # Profile will end stationary at 5 meters
+  profile = TrapezoidProfile.generate(
+      TrapezoidProfile.Constraints(5, 10),
+      TrapezoidProfile.State(0, 0),
+      TrapezoidProfile.State(5, 0),
+  )
   ```
 
 .. todo:: Replace with an RLI when a WPILib snippet is available.
@@ -103,54 +119,46 @@ Now that we know how to create a set of constraints and the desired start/end st
 
 ### Sampling the Profile
 
-Once we've created a ``TrapezoidProfile``, using it is very simple: to get the profile state at the given time after the profile has started, call the ``calculate()`` method with the goal state and initial state:
+Once we've created a ``TrapezoidProfile``, using it is very simple: to get the profile sample at the given time after the profile has started, call the ``sampleAt()`` method with that time. Sampling past the end of the profile returns the goal state, and ``duration()`` returns the total time of the profile:
 
 .. tab-set-code::
 
   ```java
-  // Profile will start stationary at zero position
-  // Profile will end stationary at 5 meters
-  // Returns the motion profile state after 5 seconds of motion
-  profile.calculate(5, new TrapezoidProfile.State(0, 0), new TrapezoidProfile.State(5, 0));
+  // Returns the motion profile sample after 5 seconds of motion
+  profile.sampleAt(5);
   ```
 
   ```c++
-  // Profile will start stationary at zero position
-  // Profile will end stationary at 5 meters
-  // Returns the motion profile state after 5 seconds of motion
-  profile.Calculate(5_s,
-  wpi::math::TrapezoidProfile<units::meters>::State{0_m, 0_mps},
-  wpi::math::TrapezoidProfile<units::meters>::State{5_m, 0_mps});
+  // Returns the motion profile sample after 5 seconds of motion
+  profile.SampleAt(5_s);
   ```
 
   ```python
-  # Profile will start stationary at zero position
-  # Profile will end stationary at 5 meters
-  # Returns the motion profile state after 5 seconds of motion
-  profile.calculate(5, TrapezoidProfile.State(0, 0), TrapezoidProfile.State(5, 0))
+  # Returns the motion profile sample after 5 seconds of motion
+  profile.sample_at(5)
   ```
 
 .. todo:: Replace with an RLI when a WPILib snippet is available.
 
-### Using the State
+### Using the Sample
 
-The ``calculate`` method returns a ``TrapezoidProfile.State`` class (the same one that was used to specify the initial/end states when calculating the profile state).  To use this for actual control, simply pass the contained position and velocity values to whatever controller you wish (for example, a PIDController):
+The ``sampleAt`` method returns a ``TrapezoidProfileSample``, which holds the time, position, velocity, and acceleration at that point in the profile.  To use this for actual control, simply pass the contained position and velocity values to whatever controller you wish (for example, a PIDController):
 
 .. tab-set-code::
 
   ```java
-  var setpoint = profile.calculate(elapsedTime, initialState, goalState);
-  controller.calculate(encoder.getDistance(), setpoint.position);
+  var sample = profile.sampleAt(elapsedTime);
+  controller.calculate(encoder.getDistance(), sample.position);
   ```
 
   ```c++
-  auto setpoint = profile.Calculate(elapsedTime, initialState, goalState);
-  controller.Calculate(encoder.GetDistance(), setpoint.position.value());
+  auto sample = profile.SampleAt(elapsedTime);
+  controller.Calculate(encoder.GetDistance(), sample.position.value());
   ```
 
   ```python
-  setpoint = profile.calculate(elapsed_time, initial_state, goal_state)
-  controller.calculate(encoder.get_distance(), setpoint.position)
+  sample = profile.sample_at(elapsed_time)
+  controller.calculate(encoder.get_distance(), sample.position)
   ```
 
 .. todo:: Replace with an RLI when a WPILib snippet is available.
@@ -163,17 +171,17 @@ A more complete example of ``TrapezoidProfile`` usage is provided in the Elevato
 
 .. tab-set-code::
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/examples/elevatortrapezoidprofile/Robot.java
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/elevatortrapezoidprofile/Robot.java
     :language: java
     :lines: 5-
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/examples/ElevatorTrapezoidProfile/cpp/Robot.cpp
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/ElevatorTrapezoidProfile/cpp/Robot.cpp
     :language: c++
     :lines: 5-
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/ElevatorTrapezoidProfile/robot.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/ElevatorTrapezoidProfile/robot.py
     :language: python
     :lines: 8-
     :lineno-match:

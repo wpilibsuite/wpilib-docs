@@ -49,14 +49,10 @@ intersphinx_mapping = {
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = [
-    "docs/yearly-overview/2020-Game-Data.rst",
-]
+exclude_patterns = []
 
 # Specify files to ignore during SizeCheck
 IMAGE_SIZE_EXCLUSIONS = [
-    "docs/controls-overviews/images/frc-control-system-layout-ctre.svg",
-    "docs/controls-overviews/images/frc-control-system-layout-rev.svg",
     "docs/controls-overviews/images/frc-control-system-layout-basic.svg",
 ]
 

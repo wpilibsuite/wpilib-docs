@@ -11,7 +11,7 @@ This page describes wiring pneumatics with the CTRE Pneumatic Control Module (PC
 
 ## Wiring Overview
 
-A single PCM will support most pneumatics applications, providing an output for the compressor, input for the pressure switch, and outputs for up to 8 solenoid channels (12V or 24V selectable). The module is connected to the roboRIO over the :external+wpilib:term:`CAN` bus and powered via 12V from the PDP or PDH.
+A single PCM will support most pneumatics applications, providing an output for the compressor, input for the pressure switch, and outputs for up to 8 solenoid channels (12V or 24V selectable). The module is connected to Systemcore over the :external+wpilib:term:`CAN` bus and powered via 12V from the PDP or PDH.
 
 For complicated robot designs requiring more channels or multiple solenoid voltages, additional PCMs, or PHs can be added to the control system.
 
@@ -20,7 +20,7 @@ For complicated robot designs requiring more channels or multiple solenoid volta
 .. image:: images/wiring-pneumatics-pcm/pcm-subsystem.svg
    :alt: Pneumatics wiring diagram showing all of the connections to the PCM.
 
-The first PCM on your robot can be wired from the PDP VRM/PCM connectors on the end of the PDP or from a 15 amp or 20 amp port on the PDH (20 amp recommended if controlling a compressor). The PCM is connected to the roboRIO via CAN and can be placed anywhere in the middle of the CAN chain (or on the end with a custom terminator). For more details on wiring a single PCM, see :ref:`docs/zero-to-robot/step-1/basic-robot-wiring:Pneumatics Power (Optional)`
+The first PCM on your robot can be wired from the PDP VRM/PCM connectors on the end of the PDP or from a 15 amp or 20 amp port on the PDH (20 amp recommended if controlling a compressor). The PCM is connected to Systemcore via CAN and can be placed anywhere in the middle of the CAN chain (or on the end with a custom terminator). For more details on wiring a single PCM, see :ref:`docs/zero-to-robot/step-1/basic-robot-wiring:Pneumatics Power (Optional)`
 
 Additional PCMs can be wired to a standard WAGO connector on the side of the PDP and protected with a 20A or smaller circuit breaker. Additional PCMs should also be placed anywhere in the middle of the CAN chain.
 

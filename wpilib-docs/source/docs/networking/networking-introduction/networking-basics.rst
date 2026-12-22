@@ -74,8 +74,6 @@ While on the field, the team should not notice any issues with having devices se
 
 In the pits, a team may encounter issues with mixing Static and DHCP devices for the following reason. As mentioned above, DHCP devices will fall back to a link-local address (``169.254.xx.yy``) if a server isn’t present. For static devices, the IP address will always be the same. If the DHCP server is not present and the Systemcore, driver station, and laptop fall back to link-local addresses, the statically set devices in the 10.TE.AM.xx range will be in a different network and not visible to those with link-local addresses. A visual description of this is provided below:
 
-.. todo:: Update image for Systemcore
-
 .. image:: diagrams/mixing-static-dynamic.drawio.svg
    :alt: How you can't mix link-local and static IP configurations.
 
@@ -83,7 +81,7 @@ In the pits, a team may encounter issues with mixing Static and DHCP devices for
 
 ### Available Network Ports
 
-Please see R704 of the 2024 Game Manual for information regarding available network ports.
+Please see R704 of the current Game Manual for information regarding available network ports.
 
 ## mDNS
 
@@ -153,7 +151,7 @@ If using the USB interface, no network setup is required. Systemcore will automa
 
 ## Ethernet/Wireless
 
-Programming your radio enables the DHCP server on the VH-109 radios. Both Robot Radio (``10.TE.AM.1``) and AP Radio (``10.TE.AM.4``) will have the team-based IP address and will hand out DHCP addresses from ``10.TE.AM.20`` to ``10.TE.AM.199``. When connected to the field, :term:`FMS` will also hand out addresses in the same IP range.
+The :external+frc:doc:`Programming your Radio <docs/zero-to-robot/step-3/radio-programming>` will enable the DHCP server on the VH-109 radios. Both Robot Radio (``10.TE.AM.1``) and AP Radio (``10.TE.AM.4``) will have the team-based IP address. The Robot Radio hands out DHCP addresses from ``10.TE.AM.200`` to ``10.TE.AM.219``, and when connected to the field, :term:`FMS` hands out addresses from ``10.TE.AM.20`` to ``10.TE.AM.199`` (see :doc:`ip-configurations`).
 
 ## Summary
 

@@ -2,7 +2,7 @@
 
 Many operations in robot code are driven by certain conditions; buttons are one common example. Conditions can be polled with an :term:`imperative programming` style by using an ``if`` statement in a periodic method. As an alternative, WPILib offers an :term:`event-driven programming` style of API in the shape of the ``EventLoop`` and ``BooleanEvent`` classes.
 
-.. note:: The example code here is taken from the EventLoop example project ([Java](https://github.com/wpilibsuite/allwpilib/tree/v2023.2.1/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java)/[C++](https://github.com/wpilibsuite/allwpilib/blob/v2023.2.1/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp)).
+.. note:: The example code here is taken from the EventLoop snippet ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java)/[C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp)).
 
 ## EventLoop
 
@@ -10,11 +10,11 @@ The ``EventLoop`` class is a "container" for pairs of conditions and actions, wh
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java
       :language: java
-      :lines: 32-33, 86-90
+      :lines: 29-30, 85-89
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp
       :language: c++
       :lines: 94-94, 81-81
 
@@ -28,11 +28,11 @@ To bind a callback action to the condition, use ``ifHigh()``/``IfHigh()``:
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java
       :language: java
-      :lines: 71-77
+      :lines: 70-76
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp
       :language: c++
       :lines: 64-72
 
@@ -48,13 +48,13 @@ The ``and()``/``&&`` composes two ``BooleanEvent`` conditions into a third condi
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java
       :language: java
-      :lines: 43-48
+      :lines: 40-45
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2025.0.0-alpha-2/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp
       :language: c++
-      :lines: 35-40
+      :lines: 34-39
 
 ### or() / ||
 
@@ -62,13 +62,13 @@ The ``or()``/``||`` composes two ``BooleanEvent`` conditions into a third condit
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java
       :language: java
-      :lines: 50-56
+      :lines: 47-53
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2025.0.0-alpha-2/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp
       :language: c++
-      :lines: 42-47
+      :lines: 41-46
 
 ### negate() / !
 
@@ -76,13 +76,13 @@ The ``negate()``/``!`` composes one ``BooleanEvent`` condition into another cond
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java
       :language: java
-      :lines: 45-46
+      :lines: 42-43
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2025.0.0-alpha-2/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp
       :language: c++
-      :lines: 37-38
+      :lines: 36-37
 
 ### debounce() / Debounce()
 
@@ -91,11 +91,11 @@ To avoid rapid repeated activation, conditions (especially those originating fro
 .. tab-set-code::
 
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java
       :language: java
-      :lines: 70-74
+      :lines: 69-73
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp
       :language: c++
       :lines: 64-69
 
@@ -107,11 +107,11 @@ Often times it is desired to bind an action not to the *current* state of a cond
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/eventloop/Robot.java
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/eventloop/Robot.java
       :language: java
-      :lines: 78-83
+      :lines: 77-82
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibcExamples/src/main/cpp/examples/EventLoop/cpp/Robot.cpp
+   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/EventLoop/cpp/Robot.cpp
       :language: c++
       :lines: 74-78
 

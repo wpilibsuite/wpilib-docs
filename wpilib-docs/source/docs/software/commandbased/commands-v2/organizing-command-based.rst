@@ -42,7 +42,7 @@ This is sufficient for commands that are only used once. However, for a command 
 .. tab-set-code::
 
   ```java
-  // RobotContainer.java
+  // Robot.java
   intakeButton.whileTrue(Commands.startEnd(() -> intake.set(1.0), () -> intake.set(0.0), intake));
   Command intakeAndShoot = Commands.startEnd(() -> intake.set(1.0), () -> intake.set(0.0), intake)
       .alongWith(new RunShooter(shooter));

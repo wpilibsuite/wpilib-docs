@@ -4,9 +4,9 @@ WPILib provides a way to manage simulation device data in the form of the SimDev
 
 ## Simulating Core WPILib Device Classes
 
-Core WPILib device classes (i.e ``Encoder``, ``Joystick``, etc.) have simulation classes named ``EncoderSim``, ``JoystickSim``, and so on. These classes allow interactions with the device data that wouldn't be possible or valid outside of simulation. Constructing them outside of simulation likely won't interfere with your code, but calling their functions and the like is undefined behavior - in the best case they will do nothing, worse cases might crash your code! Place functional simulation code in simulation-only functions (such as ``simulationPeriodic()``) or wrap them with ``RobotBase.isReal()``/ ``RobotBase::IsReal()`` checks (which are ``constexpr`` in C++).
+Core WPILib device classes (i.e ``QuadratureEncoder``, ``Joystick``, etc.) have simulation classes named ``QuadratureEncoderSim``, ``JoystickSim``, and so on. These classes allow interactions with the device data that wouldn't be possible or valid outside of simulation. Constructing them outside of simulation likely won't interfere with your code, but calling their functions and the like is undefined behavior - in the best case they will do nothing, worse cases might crash your code! Place functional simulation code in simulation-only functions (such as ``simulationPeriodic()``) or wrap them with ``RobotBase.isReal()``/ ``RobotBase::IsReal()`` checks (which are ``constexpr`` in C++).
 
-.. note:: This example will use the ``EncoderSim`` class as an example. Use of other simulation classes will be almost identical.
+.. note:: This example will use the ``QuadratureEncoderSim`` class as an example. Use of other simulation classes will be almost identical.
 
 ### Creating Simulation Device objects
 
@@ -18,16 +18,16 @@ A simulation device object can be constructed in two ways:
 .. tab-set-code::
    ```java
    // create a real encoder object on DIO 2,3
-   Encoder encoder = new Encoder(2, 3);
+   QuadratureEncoder encoder = new QuadratureEncoder(2, 3);
    // create a sim controller for the encoder
-   EncoderSim simEncoder = new EncoderSim(encoder);
+   QuadratureEncoderSim simEncoder = new QuadratureEncoderSim(encoder);
    ```
 
    ```c++
    // create a real encoder object on DIO 2,3
-   wpi::Encoder encoder{2, 3};
+   wpi::QuadratureEncoder encoder{2, 3};
    // create a sim controller for the encoder
-   wpi::sim::EncoderSim simEncoder{encoder};
+   wpi::sim::QuadratureEncoderSim simEncoder{encoder};
    ```
 
 ### Reading and Writing Device Data
@@ -82,7 +82,7 @@ In C++, save the ``CallbackStore`` object in the right scope - the callback will
 
 .. note:: Vendors might implement their connection to the SimDevice API slightly different than described here. They might also provide a simulation class specific for their device class. See your vendor's documentation for more information as to what they support and how.
 
-The ``SimDeviceSim`` (**not** ``SimDevice``!) class is a general device simulation object for devices that aren't core WPILib devices and therefore don't have specific simulation classes - such as vendor devices. These devices will show up in the :guilabel:`Other Devices` tab of the :ref:`SimGUI<docs/software/wpilib-tools/robot-simulation/simulation-gui:Modifying ADXRS450 Inputs>`.
+The ``SimDeviceSim`` (**not** ``SimDevice``!) class is a general device simulation object for devices that aren't core WPILib devices and therefore don't have specific simulation classes - such as vendor devices. These devices will show up in the :guilabel:`Other Devices` tab of the :ref:`SimGUI<docs/software/wpilib-tools/robot-simulation/simulation-gui:Modifying Other Devices Inputs>`.
 
 The ``SimDeviceSim`` object is created using a string key identical to the key the vendor used to construct the underlying ``SimDevice`` in their device class. This key is the one that the device shows up with in the :guilabel:`Other Devices` tab, and is typically of the form ``Prefix:Device Name[index]``. If the key contains ports/index/channel numbers, they can be passed as separate arguments to the ``SimDeviceSim`` constructor. The key contains a prefix that is hidden by default in the SimGUI, it can be shown by selecting the :guilabel:`Show prefix` option. Not including this prefix in the key passed to ``SimDeviceSim`` will not match the device!
 

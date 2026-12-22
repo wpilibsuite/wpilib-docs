@@ -1,10 +1,10 @@
 # Port Forwarding
 
-This class provides an easy way to forward local ports to another host/port. This is useful to provide a way to access Ethernet-connected devices from a computer tethered to the roboRIO USB port. This class acts as a raw TCP port forwarder, this means you can forward connections such as SSH.
+This class provides an easy way to forward local ports to another host/port. This is useful to provide a way to access Ethernet-connected devices from a computer tethered to the Systemcore USB port. This class acts as a raw TCP port forwarder, this means you can forward connections such as SSH.
 
 ## Forwarding a Remote Port
 
-Often teams may wish to connect directly to the roboRIO for controlling their robot. The PortForwarding class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.net/org/wpilib/net/PortForwarder.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1net_1_1_port_forwarder.html)) can be used to forward the Raspberry Pi connection for usage during these times. The PortForwarding class establishes a bridge between the remote and the client. To forward a port in Java, simply do ``PortForwarder.add(int port, String remoteName, int remotePort)``.
+Often teams may wish to connect directly to Systemcore for controlling their robot. The PortForwarding class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.net/org/wpilib/net/PortForwarder.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1net_1_1_port_forwarder.html)) can be used to forward the Raspberry Pi connection for usage during these times. The PortForwarding class establishes a bridge between the remote and the client. To forward a port in Java, simply do ``PortForwarder.add(int port, String remoteName, int remotePort)``.
 
 .. tab-set-code::
 
@@ -16,7 +16,7 @@ Often teams may wish to connect directly to the roboRIO for controlling their ro
 
    ```c++
    Robot::Robot() {
-      wpi::PortForwarder::GetInstance().Add(8888, "wpilibpi.local", 80);
+      wpi::net::PortForwarder::GetInstance().Add(8888, "wpilibpi.local", 80);
    }
    ```
 
@@ -40,7 +40,7 @@ To stop forwarding on a specified port, simply call ``remove(int port)`` with po
 
    ```c++
    Robot::Robot() {
-      wpi::PortForwarder::GetInstance().Remove(8888);
+      wpi::net::PortForwarder::GetInstance().Remove(8888);
    }
    ```
 

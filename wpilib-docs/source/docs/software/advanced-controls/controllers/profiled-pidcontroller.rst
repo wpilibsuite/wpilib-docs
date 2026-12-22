@@ -32,8 +32,7 @@ Creating a ``ProfiledPIDController`` is nearly identical to :ref:`creating a PID
      :lineno-match:
 
   ```python
-  from wpimath.controller import ProfiledPIDController
-  from wpimath.trajectory import TrapezoidProfile
+  from wpimath import ProfiledPIDController, TrapezoidProfile
     # Creates a ProfiledPIDController
   # Max velocity is 5 meters per second
   # Max acceleration is 10 meters per second
@@ -122,7 +121,7 @@ A more complete example of ``ProfiledPIDController`` usage is provided in the El
     :lines: 5-
     :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/ElevatorProfiledPID/robot.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/ElevatorProfiledPID/robot.py
     :language: python
     :lines: 8-
     :lineno-match:

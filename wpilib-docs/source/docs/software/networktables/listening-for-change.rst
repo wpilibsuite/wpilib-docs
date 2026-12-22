@@ -52,12 +52,12 @@ There are a few different ways to detect that a topic's value has changed; the e
 
       ```c++
       class Example {
-        nt::DoubleSubscriber ySub;
+        wpi::nt::DoubleSubscriber ySub;
         double prev = 0;
        public:
         Example() {
           // get the default instance of NetworkTables
-          nt::NetworkTableInstance inst = nt::NetworkTableInstance::GetDefault();
+          wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::GetDefault();
           // get the subtable called "datatable"
           auto datatable = inst.GetTable("datatable");
           // subscribe to the topic in "datatable" called "Y"
@@ -68,17 +68,17 @@ There are a few different ways to detect that a topic's value has changed; the e
           double value = ySub.Get();
           if (value != prev) {
             prev = value;  // save previous value
-            fmt::print("X changed value: {}\n", value);
+            wpi::util::print("X changed value: {}\n", value);
           }
           // ReadQueueValues() provides all value changes since the last call;
           // this way it's not possible to miss a change by polling too slowly
           for (double iterVal : ySub.ReadQueueValues()) {
-            fmt::print("X changed value: {}\n", iterVal);
+            wpi::util::print("X changed value: {}\n", iterVal);
           }
           // ReadQueue() is similar to ReadQueueValues(), but provides timestamps
           // for each change as well
-          for (nt::TimestampedDouble tsValue : ySub.ReadQueue()) {
-            fmt::print("X changed value: {} at local time {}\n", tsValue.value, tsValue.timestamp);
+          for (wpi::nt::TimestampedDouble tsValue : ySub.ReadQueue()) {
+            wpi::util::print("X changed value: {} at local time {}\n", tsValue.value, tsValue.time);
           }
         }
       };
@@ -94,21 +94,21 @@ There are a few different ways to detect that a topic's value has changed; the e
        public:
         Example() {
           // get the default instance of NetworkTables
-          NT_Inst inst = nt::GetDefaultInstance();
+          NT_Inst inst = wpi::nt::GetDefaultInstance();
           // subscribe to the topic in "datatable" called "Y"
-          ySub = nt::Subscribe(nt::GetTopic(inst, "/datatable/Y"), NT_DOUBLE, "double");
+          ySub = wpi::nt::Subscribe(wpi::nt::GetTopic(inst, "/datatable/Y"), NT_DOUBLE, "double");
         }
         void Periodic() {
           // Get() can be used with simple change detection to the previous value
-          double value = nt::GetDouble(ySub, 0.0);
+          double value = wpi::nt::GetDouble(ySub, 0.0);
           if (value != prev) {
             prev = value;  // save previous value
-            fmt::print("X changed value: {}\n", value);
+            wpi::util::print("X changed value: {}\n", value);
           }
           // ReadQueue() provides all value changes since the last call;
           // this way it's not possible to miss a change by polling too slowly
-          for (nt::TimestampedDouble value : nt::ReadQueueDouble(ySub)) {
-            fmt::print("X changed value: {} at local time {}\n", tsValue.value, tsValue.timestamp);
+          for (wpi::nt::TimestampedDouble tsValue : wpi::nt::ReadQueueDouble(ySub)) {
+            wpi::util::print("X changed value: {} at local time {}\n", tsValue.value, tsValue.time);
           }
         }
       };
@@ -134,7 +134,7 @@ There are a few different ways to detect that a topic's value has changed; the e
               if value != self.prev:
                   self.prev = value
                   # save previous value
-                  print("X changed value: " + value)
+                  print("X changed value:", value)
               # read_queue() provides all value changes since the last call;
               # this way it's not possible to miss a change by polling too slowly
               for ts_value in self.ySub.read_queue():
@@ -183,10 +183,10 @@ The ``addListener`` functions in NetworkTableInstance return a listener handle. 
           // add a connection listener; the first parameter will cause the
           // callback to be called immediately for any current connections
           connListenerHandle = inst.addConnectionListener(true, event -> {
-            if (event.is(NetworkTableEvent.Kind.kConnected)) {
-              System.out.println("Connected to " + event.connInfo.remote_id);
-            } else if (event.is(NetworkTableEvent.Kind.kDisconnected)) {
-              System.out.println("Disconnected from " + event.connInfo.remote_id);
+            if (event.is(NetworkTableEvent.Kind.CONNECTED)) {
+              System.out.println("Connected to " + event.connInfo.remoteId);
+            } else if (event.is(NetworkTableEvent.Kind.DISCONNECTED)) {
+              System.out.println("Disconnected from " + event.connInfo.remoteId);
             }
           });
           // get the subtable called "datatable"
@@ -196,7 +196,7 @@ The ``addListener`` functions in NetworkTableInstance return a listener handle. 
           // add a listener to only value changes on the Y subscriber
           valueListenerHandle = inst.addListener(
               ySub,
-              EnumSet.of(NetworkTableEvent.Kind.kValueAll),
+              EnumSet.of(NetworkTableEvent.Kind.VALUE_ALL),
               event -> {
                 // can only get doubles because it's a DoubleSubscriber, but
                 // could check value.isDouble() here too
@@ -206,9 +206,9 @@ The ``addListener`` functions in NetworkTableInstance return a listener handle. 
           // the string array is an array of topic name prefixes.
           topicListenerHandle = inst.addListener(
               new String[] { datatable.getPath() + "/" },
-              EnumSet.of(NetworkTableEvent.Kind.kTopic),
+              EnumSet.of(NetworkTableEvent.Kind.TOPIC),
               event -> {
-                if (event.is(NetworkTableEvent.Kind.kPublish)) {
+                if (event.is(NetworkTableEvent.Kind.PUBLISH)) {
                   // topicInfo.name is the full topic name, e.g. "/datatable/X"
                   System.out.println("newly published " + event.topicInfo.name);
                 }
@@ -239,9 +239,9 @@ The ``addListener`` functions in NetworkTableInstance return a listener handle. 
 
       ```c++
       class Example {
-        nt::DoubleSubscriber ySub;
+        wpi::nt::DoubleSubscriber ySub;
         // use a mutex to make updating the value and flag thread-safe
-        wpi::mutex mutex;
+        wpi::util::mutex mutex;
         double yValue;
         bool yValueUpdated = false;
         // retain listener handles for later removal
@@ -251,54 +251,54 @@ The ``addListener`` functions in NetworkTableInstance return a listener handle. 
        public:
         Example() {
           // get the default instance of NetworkTables
-          nt::NetworkTableInstance inst = nt::NetworkTableInstance::GetDefault();
+          wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::GetDefault();
           // add a connection listener; the first parameter will cause the
           // callback to be called immediately for any current connections
-          connListenerHandle = inst.AddConnectionListener(true, [] (const nt::Event& event) {
-            if (event.Is(nt::EventFlags::kConnected)) {
-              fmt::print("Connected to {}\n", event.GetConnectionInfo()->remote_id);
-            } else if (event.Is(nt::EventFlags::kDisconnected)) {
-              fmt::print("Disconnected from {}\n", event.GetConnectionInfo()->remote_id);
+          connListenerHandle = inst.AddConnectionListener(true, [] (const wpi::nt::Event& event) {
+            if (event.Is(wpi::nt::EventFlags::CONNECTED)) {
+              wpi::util::print("Connected to {}\n", event.GetConnectionInfo()->remote_id);
+            } else if (event.Is(wpi::nt::EventFlags::DISCONNECTED)) {
+              wpi::util::print("Disconnected from {}\n", event.GetConnectionInfo()->remote_id);
             }
           });
           // get the subtable called "datatable"
           auto datatable = inst.GetTable("datatable");
           // subscribe to the topic in "datatable" called "Y"
-          ySub = datatable.GetDoubleTopic("Y").Subscribe(0.0);
+          ySub = datatable->GetDoubleTopic("Y").Subscribe(0.0);
           // add a listener to only value changes on the Y subscriber
           valueListenerHandle = inst.AddListener(
               ySub,
-              nt::EventFlags::kValueAll,
-              [this] (const nt::Event& event) {
+              wpi::nt::EventFlags::VALUE_ALL,
+              [this] (const wpi::nt::Event& event) {
                 // can only get doubles because it's a DoubleSubscriber, but
                 // could check value.IsDouble() here too
                 std::scoped_lock lock{mutex};
-                yValue = event.GetValueData()->value.GetDouble();
+                yValue = event.GetValueEventData()->value.GetDouble();
                 yValueUpdated = true;
               });
           // add a listener to see when new topics are published within datatable
           // the string array is an array of topic name prefixes.
           topicListenerHandle = inst.AddListener(
-              {{fmt::format("{}/", datatable->GetPath())}},
-              nt::EventFlags::kTopic,
-              [] (const nt::Event& event) {
-                if (event.Is(nt::EventFlags::kPublish)) {
+              {{std::format("{}/", datatable->GetPath())}},
+              wpi::nt::EventFlags::TOPIC,
+              [] (const wpi::nt::Event& event) {
+                if (event.Is(wpi::nt::EventFlags::PUBLISH)) {
                   // name is the full topic name, e.g. "/datatable/X"
-                  fmt::print("newly published {}\n", event.GetTopicInfo()->name);
+                  wpi::util::print("newly published {}\n", event.GetTopicInfo()->name);
                 }
               });
         }
         void Periodic() {
           // get the latest value by reading the value; set it to false
           // when we read to ensure we only get value changes
-          wpi::scoped_lock lock{mutex};
+          std::scoped_lock lock{mutex};
           if (yValueUpdated) {
             yValueUpdated = false;
-            fmt::print("got new value {}\n", yValue);
+            wpi::util::print("got new value {}\n", yValue);
           }
         }
         ~Example() {
-          nt::NetworkTableInstance inst = nt::NetworkTableInstance::GetDefault();
+          wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::GetDefault();
           inst.RemoveListener(connListenerHandle);
           inst.RemoveListener(valueListenerHandle);
           inst.RemoveListener(topicListenerHandle);
@@ -322,11 +322,11 @@ The ``addListener`` functions in NetworkTableInstance return a listener handle. 
               # add a connection listener; the first parameter will cause the
               # callback to be called immediately for any current connections
               def _connect_cb(event: ntcore.Event):
-                  if event.is_(ntcore.EventFlags.kConnected):
+                  if event.is_(ntcore.EventFlags.CONNECTED):
                       print("Connected to", event.data.remote_id)
-                  elif event.is_(ntcore.EventFlags.kDisconnected):
+                  elif event.is_(ntcore.EventFlags.DISCONNECTED):
                       print("Disconnected from", event.data.remote_id)
-                      self.connListenerHandle = inst.add_connection_listener(True, _connect_cb)
+              self.connListenerHandle = inst.add_connection_listener(True, _connect_cb)
               # get the subtable called "datatable"
               datatable = inst.get_table("datatable")
               # subscribe to the topic in "datatable" called "Y"
@@ -334,35 +334,35 @@ The ``addListener`` functions in NetworkTableInstance return a listener handle. 
               # add a listener to only value changes on the Y subscriber
               def _on_ysub(event: ntcore.Event):
                   # can only get doubles because it's a DoubleSubscriber, but
-                  # could check value.isDouble() here too
+                  # could check value.is_double() here too
                   with self.lock:
                       self.yValue = event.data.value.get_double()
-                      self.valueListenerHandle = inst.add_listener(
-                  self.ySub, ntcore.EventFlags.kValueAll, _on_ysub
+              self.valueListenerHandle = inst.add_listener(
+                  self.ySub, ntcore.EventFlags.VALUE_ALL, _on_ysub
               )
               # add a listener to see when new topics are published within datatable
               # the string array is an array of topic name prefixes.
               def _on_pub(event: ntcore.Event):
-                  if event.is_(ntcore.EventFlags.kPublish):
+                  if event.is_(ntcore.EventFlags.PUBLISH):
                       # topicInfo.name is the full topic name, e.g. "/datatable/X"
                       print("newly published", event.data.name)
-                      self.topicListenerHandle = inst.add_listener(
-                  [datatable.getPath() + "/"], ntcore.EventFlags.kTopic, _on_pub
+              self.topicListenerHandle = inst.add_listener(
+                  [datatable.get_path() + "/"], ntcore.EventFlags.TOPIC, _on_pub
               )
-                  def periodic(self):
+          def periodic(self):
               # get the latest value by reading the value; set it to null
               # when we read to ensure we only get value changes
               with self.lock:
                   value, self.yValue = self.yValue, None
-                      if value is not None:
+              if value is not None:
                   print("got new value", value)
-                  # may not be needed for robot programs if this class exists for the
+          # may not be needed for robot programs if this class exists for the
           # lifetime of the program
           def close(self):
               inst = ntcore.NetworkTableInstance.get_default()
-              inst.removeListener(self.topicListenerHandle)
-              inst.removeListener(self.valueListenerHandle)
-              inst.removeListener(self.connListenerHandle)
+              inst.remove_listener(self.topicListenerHandle)
+              inst.remove_listener(self.valueListenerHandle)
+              inst.remove_listener(self.connListenerHandle)
               self.ySub.close()
       ```
 

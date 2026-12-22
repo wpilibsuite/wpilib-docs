@@ -20,10 +20,10 @@ Splines are used as a tool to generate trajectories; however, the spline itself 
 ## Creating the trajectory config
 A configuration must be created in order to generate a trajectory. The config contains information about special constraints, the max velocity, the max acceleration in addition to the start velocity and end velocity. The config also contains information about whether the trajectory should be reversed (robot travels backward along the waypoints). The ``TrajectoryConfig`` class should be used to construct a config. The constructor for this class takes two arguments, the max velocity and max acceleration. The other fields (``startVelocity``, ``endVelocity``, ``reversed``, ``constraints``) are defaulted to reasonable values (``0``, ``0``, ``false``, ``{}``) when the object is created. If you wish to modify the values of any of these fields, you can call the following methods:
 
-* ``setStartVelocity(double startVelocityMetersPerSecond)`` (Java/Python) / ``SetStartVelocity(units::meters_per_second_t startVelocity)`` (C++)
-* ``setEndVelocity(double endVelocityMetersPerSecond)`` (Java/Python) / ``SetEndVelocity(units::meters_per_second_t endVelocity)`` (C++)
-* ``setReversed(boolean reversed)`` (Java/Python) / ``SetReversed(bool reversed)`` (C++)
-* ``addConstraint(TrajectoryConstraint constraint)`` (Java/Python) / ``AddConstraint(TrajectoryConstraint constraint)`` (C++)
+* ``setStartVelocity(double startVelocity)`` (Java) / ``SetStartVelocity(wpi::units::meters_per_second_t startVelocity)`` (C++) / ``set_start_velocity(startVelocity)`` (Python)
+* ``setEndVelocity(double endVelocity)`` (Java) / ``SetEndVelocity(wpi::units::meters_per_second_t endVelocity)`` (C++) / ``set_end_velocity(endVelocity)`` (Python)
+* ``setReversed(boolean reversed)`` (Java) / ``SetReversed(bool reversed)`` (C++) / ``set_reversed(reversed)`` (Python)
+* ``addConstraint(TrajectoryConstraint constraint)`` (Java) / ``AddConstraint(TrajectoryConstraint constraint)`` (C++) / ``add_constraint(constraint)`` (Python)
 
 
 .. note:: The ``reversed`` property simply represents whether the robot is traveling backward. If you specify four waypoints, a, b, c, and d, the robot will still travel in the same order through the waypoints when the ``reversed`` flag is set to ``true``. This also means that you must account for the direction of the robot when providing the waypoints. For example, if your robot is facing your alliance station wall and travels backwards to some field element, the starting waypoint should have a rotation of 180 degrees.
@@ -31,11 +31,11 @@ A configuration must be created in order to generate a trajectory. The config co
 
 ## Generating the trajectory
 
-The method used to generate a trajectory is ``generateTrajectory(...)``. There are four overloads for this method. Two that use clamped cubic splines and the two others that use quintic splines. For each type of spline, there are two ways to construct a trajectory. The easiest methods are the overloads that accept ``Pose2d`` objects.
+The method used to generate a trajectory is ``DrivetrainSplineTrajectoryGenerator.generate(...)``. There are four overloads for this method. Two that use clamped cubic splines and the two others that use quintic splines. For each type of spline, there are two ways to construct a trajectory. The easiest methods are the overloads that accept ``Pose2d`` objects.
 
 For clamped cubic splines, this method accepts two ``Pose2d`` objects, one for the starting waypoint and one for the ending waypoint. The method takes in a vector of ``Translation2d`` objects which represent the interior waypoints. The headings at these interior waypoints are determined automatically to ensure continuous curvature. For quintic splines, the method simply takes in a list of ``Pose2d`` objects, with each ``Pose2d`` representing a point and heading on the field.
 
-The more complex overload accepts "control vectors" for splines. This method is used when generating trajectories with Pathweaver, where you are able to control the magnitude of the tangent vector at each point. The ``ControlVector`` class consists of two ``double`` arrays. Each array represents one dimension (x or y), and its elements represent the derivatives at that point. For example, the value at element 0 of the ``x`` array represents the x coordinate (0th derivative), the value at element 1 represents the 1st derivative in the x dimension and so on.
+The more complex overload accepts "control vectors" for splines. This method lets you control the magnitude of the tangent vector at each point. The ``ControlVector`` class consists of two ``double`` arrays. Each array represents one dimension (x or y), and its elements represent the derivatives at that point. For example, the value at element 0 of the ``x`` array represents the x coordinate (0th derivative), the value at element 1 represents the 1st derivative in the x dimension and so on.
 
 When using clamped cubic splines, the length of the array must be 2 (0th and 1st derivatives), whereas when using quintic splines, the length of the array should be 3 (0th, 1st, and 2nd derivative). Unless you know exactly what you are doing, the first and simpler method is HIGHLY recommended for manually generating trajectories.
 
@@ -75,13 +75,13 @@ Trajectories in Java can be combined into a single trajectory using the ``concat
 
    ```java
    var trajectoryOne =
-   TrajectoryGenerator.generateTrajectory(
+   DrivetrainSplineTrajectoryGenerator.generate(
       new Pose2d(0, 0, Rotation2d.fromDegrees(0)),
       List.of(new Translation2d(1, 1), new Translation2d(2, -1)),
       new Pose2d(3, 0, Rotation2d.fromDegrees(0)),
       new TrajectoryConfig(Units.feetToMeters(3.0), Units.feetToMeters(3.0)));
    var trajectoryTwo =
-   TrajectoryGenerator.generateTrajectory(
+   DrivetrainSplineTrajectoryGenerator.generate(
       new Pose2d(3, 0, Rotation2d.fromDegrees(0)),
       List.of(new Translation2d(4, 4), new Translation2d(6, 3)),
       new Pose2d(6, 0, Rotation2d.fromDegrees(0)),
@@ -90,32 +90,32 @@ Trajectories in Java can be combined into a single trajectory using the ``concat
    ```
 
    ```c++
-   auto trajectoryOne = wpi::math::TrajectoryGenerator::GenerateTrajectory(
+   auto trajectoryOne = wpi::math::DrivetrainSplineTrajectoryGenerator::Generate(
       wpi::math::Pose2d(0_m, 0_m, 0_rad),
-      {wpi::Translation2d(1_m, 1_m), wpi::Translation2d(2_m, -1_m)},
+      {wpi::math::Translation2d(1_m, 1_m), wpi::math::Translation2d(2_m, -1_m)},
       wpi::math::Pose2d(3_m, 0_m, 0_rad), wpi::math::TrajectoryConfig(3_fps, 3_fps_sq));
-   auto trajectoryTwo = wpi::math::TrajectoryGenerator::GenerateTrajectory(
+   auto trajectoryTwo = wpi::math::DrivetrainSplineTrajectoryGenerator::Generate(
       wpi::math::Pose2d(3_m, 0_m, 0_rad),
-      {wpi::Translation2d(4_m, 4_m), wpi::Translation2d(5_m, 3_m)},
+      {wpi::math::Translation2d(4_m, 4_m), wpi::math::Translation2d(5_m, 3_m)},
       wpi::math::Pose2d(6_m, 0_m, 0_rad), wpi::math::TrajectoryConfig(3_fps, 3_fps_sq));
-   auto concatTraj = m_trajectoryOne + m_trajectoryTwo;
+   auto concatTraj = trajectoryOne + trajectoryTwo;
    ```
 
    ```python
-   from wpimath.geometry import Pose2d, Rotation2d, Translation2d
-   from wpimath.trajectory import TrajectoryGenerator, TrajectoryConfig
-   trajectory_one = TrajectoryGenerator.generate_trajectory(
+   from wpimath import Pose2d, Rotation2d, Translation2d
+   from wpimath import DrivetrainSplineTrajectoryGenerator, TrajectoryConfig
+   trajectory_one = DrivetrainSplineTrajectoryGenerator.generate(
       Pose2d(0, 0, Rotation2d.from_degrees(0)),
       [Translation2d(1, 1), Translation2d(2, -1)],
       Pose2d(3, 0, Rotation2d.from_degrees(0)),
-      TrajectoryConfig.fromFps(3.0, 3.0),
+      TrajectoryConfig.from_fps(3.0, 3.0),
    )
-   trajectory_two = TrajectoryGenerator.generate_trajectory(
+   trajectory_two = DrivetrainSplineTrajectoryGenerator.generate(
       Pose2d(3, 0, Rotation2d.from_degrees(0)),
       [Translation2d(4, 4), Translation2d(6, 3)],
       Pose2d(6, 0, Rotation2d.from_degrees(0)),
-      TrajectoryConfig.fromFps(3.0, 3.0),
+      TrajectoryConfig.from_fps(3.0, 3.0),
    )
-      concat_traj = trajectory_one + trajectory_two
+   concat_traj = trajectory_one + trajectory_two
    ```
 

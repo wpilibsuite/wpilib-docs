@@ -68,8 +68,6 @@ Once you've acquired your laptop, here's a list of things to do.
    #. Set Power Mode to Best Performance
    #. Ensure the laptop battery can hold a charge for at least an hour after making the changes above. This allows plenty of time for the robot and drive team to go through the queue and reach the alliance station without mains power.
 
-#. If you are running a non-English version of Windows, set the user to English prior to doing any software installation.  If your laptop has a non-English Single Language Edition, you should install an edition of Windows that is supported by the FRC Driver Station application and supports English.
-
 ## Prior to leaving for the competition
 
 Items in this section require internet connectivity and should be done prior to arriving at the event.
@@ -77,7 +75,7 @@ Items in this section require internet connectivity and should be done prior to 
 1. Install all Windows updates, then test the driver station with your robot. Keep running Windows Update until no updates show as pending.
 #. Pause updates. Navigate to Start -> Settings -> Windows Update, then set Pause updates to cover the time of the competition.
 #. Change "Active Hours" for Windows Updates to prevent updates from installing during competition hours. This helps if you forget to pause updates.  Navigate to Start -> Settings -> Windows Update -> Advanced options, then select Active Hours. Be sure to take timezone differences at your competition location into account.
-#. Bring a trusted USB and Ethernet cable for use connecting to the roboRIO.
+#. Bring a trusted USB and Ethernet cable for use connecting to Systemcore.
 
 ## At The Competition
 

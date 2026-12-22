@@ -2,7 +2,7 @@
 
 .. note:: This section covers analog inputs in software.
 
-The Systemcore's Smart I/O supports up to 6 analog input channels that can be used to read the value of an analog voltage from a sensor.  Analog inputs may be used for any sensor that outputs a simple voltage.
+Systemcore's Smart I/O supports up to 6 analog input channels that can be used to read the value of an analog voltage from a sensor.  Analog inputs may be used for any sensor that outputs a simple voltage.
 
 Analog inputs return a 12-bit integer proportional to the voltage, from 0 to 3.3 volts.
 
@@ -24,41 +24,25 @@ An :code:`AnalogInput` may be initialized as follows:
       :language: java
       :lines: 15-16
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AnalogInput/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/AnalogInput/cpp/Robot.cpp
       :language: c++
-      :lines: 28-29
+      :lines: 22-23
 
 ### Reading values from an AnalogInput
 
-Values can be read from an AnalogInput with one of two different methods:
-
-#### getValue
-
-The :code:`getValue` method returns the raw instantaneous measured value from the analog input, without applying any calibration.  The returned value is an integer.
-
-.. tab-set-code::
-
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/analoginput/Robot.java
-      :language: java
-      :lines: 23-26
-
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AnalogInput/cpp/Robot.cpp
-      :language: c++
-      :lines: 15-18
-
-#### getVoltage
+Values can be read from an AnalogInput with the :code:`getVoltage` method.
 
 The :code:`getVoltage` method returns the instantaneous measured voltage from the analog input.  The value is rescaled to represent a voltage.  The returned value is a double.
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/snippets/analoginput/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/analoginput/Robot.java
       :language: java
-      :lines: 28-30
+      :lines: 23-24
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/snippets/AnalogInput/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/AnalogInput/cpp/Robot.cpp
       :language: c++
-      :lines: 20-22
+      :lines: 15-16
 
 ## Differences between roboRIO and Systemcore
 

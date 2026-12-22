@@ -4,8 +4,6 @@
 
 This guide will show you how to do a basic setup for controlling your robot "at home" using the VH-109 FRC\ |reg| Radio.  For complete documentation and information please see the [Vivid-Hosting radio site](https://frc-radio.vivid-hosting.net/).
 
-.. note:: If looking for how to use the OpenMesh (OM5P) Radio please see :ref:`docs/zero-to-robot/step-3/openmesh:Using the OpenMesh OM5P Radio`
-
 ## Prerequisites
 
 The recommended setup requires: 2 VH-109 radios, 1 VH-117 :external+wpilib:term:`PoE` Wall Adapter, and 1 Radio Heatsink.  Available [here](https://wcproducts.com/products/frc-radio).
@@ -60,7 +58,9 @@ This section is used for configuring the VH-109 radio outside of competition. At
 
 4. Enter the 6 GHz WPA/SAE key.  This key will need to match the key on the Access Point you configure.
 
-5. Enter the 2.4 GHz WPA/SAE key.  This is the password team members will type in when connecting to the 2.4 GHz network, if available.
+5. Optionally, enable the 2.4 GHz network and enter the 2.4 GHz WPA/SAE key.  This is the password team members will type in when connecting to the 2.4 GHz network.
+
+6. On the VH-109 V2, optionally enable the 5 GHz network and enter the 5 GHz WPA/SAE key.  This is the password team members will type in when connecting to the 5 GHz network.
 
 ## Access Point Radio Configuration
 
@@ -78,32 +78,23 @@ When mounting the access point radio, ensure it is mounted high where it has a c
 
 If your team has access to only one VH-109 radio, there are still viable options to continue testing and preparing for competition. However, these setups require additional considerations:
 
-#### Use an Old Radio for Testing
+#### Use Systemcore's Built-in Wi-Fi
 
-If your team still has an older radio from a previous season, it can serve as a temporary substitute for the VH-109 on your robot. In this case, you should:
-
-- Reserve a spot on your robot specifically for the VH-109 radio to ensure seamless integration during competition.
-- Provide the older radio regulated power with a REV Radio Power Module or a CTRE Voltage Regulator Module.
-- Be prepared to connect devices via a network switch if the older radio does not provide enough Ethernet ports. This may add complexity but ensures all devices are networked properly during testing.
+Systemcore has built-in 5 GHz Wi-Fi and hosts its own access point. For testing, you can connect the driver station laptop directly to Systemcore's Wi-Fi network instead of going through a radio. On this network, Systemcore's IP address is ``172.30.0.1``. The default network name is ``Systemcore-XXXX``, where the suffix comes from the Systemcore serial number. Until a password has been set, the Wi-Fi password is shown on the Systemcore screen. The network name and password can be changed on the :external+wpilib:doc:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard>`.
 
 Advantages:
 
-- Connection strength similar to previous years.
+- No additional hardware is needed, and the VH-109 can stay on the robot.
+- The 5 GHz band is less congested than 2.4 GHz.
 
 Disadvantages:
 
-- Requires additional hardware (e.g., the old radio and maybe a network switch).
-- The older radio may not offer the same performance as the VH-109, potentially affecting test results.
+- Does not test the VH-109 link used at competition.
+- Range and performance are lower than the VH-109 V2's 5 GHz network and the 6 GHz band.
 
-#### Enable 2.4GHz Wifi on the VH-109
+#### Enable 2.4 GHz or 5 GHz Wi-Fi on the VH-109
 
-The VH-109 radio includes a standalone mode that can be activated using DIP switch 3. In this configuration, the radio hosts its own 2.4GHz network, enabling direct connections without additional hardware.
-
-To enable standalone mode:
-
-1. Locate the DIP switches on the VH-109 radio, removing the sticker if required.
-2. Flip DIP switch 3 to the "ON" position.
-3. Connect devices directly to the 2.4GHz network hosted by the radio, using the 2.4 GHz WPA/SAE key from configuration.
+The VH-109 can host its own 2.4 GHz network, and the VH-109 V2 can also host a 5 GHz network. These networks run alongside the 6 GHz connection and are enabled on the configuration page (see :ref:`docs/zero-to-robot/step-3/radio-programming:Robot Radio Configuration (All Teams)`). Connect devices to the network using the matching WPA/SAE key from configuration.
 
 .. warning:: Due to poor performance, Vivid-Hosting does not recommend using this method for practicing at home. You should only use this method in extreme cases. School campuses tend to have noisy 2.4GHz environments, which can significantly degrade wireless performance.
 
@@ -114,7 +105,7 @@ Advantages:
 
 Disadvantages:
 
-- The 2.4GHz band is more prone to congestion and interference, especially in crowded environments.
+- The 2.4 GHz and 5 GHz bands are more prone to congestion and interference than 6 GHz, especially 2.4 GHz in crowded environments.
 - Range and accessibility may be limited compared to the 6GHz band.
 
 ### No VH-117 :external+wpilib:term:`PoE` Wall Adapter

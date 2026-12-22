@@ -136,7 +136,7 @@ First, here is what simple code can look like for a Drivetrain with PWM controll
       :linenos:
       :lines: 5-54
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
       :language: python
       :linenos:
 
@@ -169,7 +169,7 @@ Now let's look at various parts of the code.
 
          .. tab-item:: Python
 
-            .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+            .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
                :language: python
                :lines: 10
                :lineno-match:
@@ -291,7 +291,7 @@ Our code needs to reference the components of WPILib that are used. In C++ this 
          .. tab-item:: Python
             :sync: python
 
-            .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+            .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
                :language: python
                :lineno-match:
                :lines: 14-30
@@ -468,7 +468,7 @@ The sample robot in our examples will have an Xbox Controller (or other Gamepad)
    .. tab-item:: Python
       :sync: python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
          :language: python
          :lines: 15-20, 27-30
          :linenos:
@@ -489,7 +489,7 @@ The ``Robot`` constructor for our sample program inverts the right side of the d
       :lines: 20-31
       :lineno-match:
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
       :language: python
       :lines: 32-46
       :lineno-match:
@@ -512,7 +512,7 @@ The ``AutonomousStart`` method is run once each time the robot transitions to au
       :lines: 33-38
       :lineno-match:
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
       :language: python
       :lines: 48-57
       :lineno-match:
@@ -533,7 +533,7 @@ Like in Autonomous, the Teleop mode has a ``TeleopStart`` and ``TeleopPeriodic``
       :lines: 40-42
       :lineno-match:
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
       :language: python
       :lines: 59-65
       :lineno-match:

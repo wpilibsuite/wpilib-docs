@@ -1,5 +1,5 @@
 # Mecanum Drive Kinematics
-The ``MecanumDriveKinematics`` class is a useful tool that converts between a ``ChassisSpeeds`` object and a ``MecanumDriveWheelSpeeds`` object, which contains velocities for each of the four wheels on a mecanum drive.
+The ``MecanumDriveKinematics`` class is a useful tool that converts between a ``ChassisVelocities`` object and a ``MecanumDriveWheelVelocities`` object, which contains velocities for each of the four wheels on a mecanum drive.
 
 .. note:: Mecanum kinematics uses a common coordinate system. You may wish to reference the :doc:`/docs/software/basic-programming/coordinate-system` section for details.
 
@@ -22,19 +22,18 @@ The ``MecanumDriveKinematics`` class accepts four constructor arguments, with ea
 
    ```c++
    // Locations of the wheels relative to the robot center.
-   wpi::Translation2d m_frontLeftLocation{0.381_m, 0.381_m};
-   wpi::Translation2d m_frontRightLocation{0.381_m, -0.381_m};
-   wpi::Translation2d m_backLeftLocation{-0.381_m, 0.381_m};
-   wpi::Translation2d m_backRightLocation{-0.381_m, -0.381_m};
+   wpi::math::Translation2d m_frontLeftLocation{0.381_m, 0.381_m};
+   wpi::math::Translation2d m_frontRightLocation{0.381_m, -0.381_m};
+   wpi::math::Translation2d m_backLeftLocation{-0.381_m, 0.381_m};
+   wpi::math::Translation2d m_backRightLocation{-0.381_m, -0.381_m};
    // Creating my kinematics object using the wheel locations.
-   wpi::MecanumDriveKinematics m_kinematics{
+   wpi::math::MecanumDriveKinematics m_kinematics{
      m_frontLeftLocation, m_frontRightLocation, m_backLeftLocation,
      m_backRightLocation};
    ```
 
    ```python
-   from wpimath.geometry import Translation2d
-   from wpimath.kinematics import MecanumDriveKinematics
+   from wpimath import MecanumDriveKinematics, Translation2d
    # Locations of the wheels relative to the robot center.
    front_left_location = Translation2d(0.381, 0.381)
    front_right_location = Translation2d(0.381, -0.381)
@@ -46,131 +45,137 @@ The ``MecanumDriveKinematics`` class accepts four constructor arguments, with ea
    )
    ```
 
-## Converting Chassis Speeds to Wheel Speeds
-The ``toWheelSpeeds(ChassisSpeeds speeds)`` (Java / Python) / ``ToWheelSpeeds(ChassisSpeeds speeds)`` (C++) method should be used to convert a ``ChassisSpeeds`` object to a ``MecanumDriveWheelSpeeds`` object. This is useful in situations where you have to convert a forward velocity, sideways velocity, and an angular velocity into individual wheel speeds.
+## Converting Chassis Velocities to Wheel Velocities
+The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_wheel_velocities(chassis_velocities)`` (Python) / ``ToWheelVelocities(ChassisVelocities chassisVelocities)`` (C++) method should be used to convert a ``ChassisVelocities`` object to a ``MecanumDriveWheelVelocities`` object. This is useful in situations where you have to convert a forward velocity, sideways velocity, and an angular velocity into individual wheel velocities.
 
 .. tab-set-code::
 
    ```java
-   // Example chassis speeds: 1 meter per second forward, 3 meters
+   // Example chassis velocities: 1 meter per second forward, 3 meters
    // per second to the left, and rotation at 1.5 radians per second
    // counterclockwise.
-   ChassisSpeeds speeds = new ChassisSpeeds(1.0, 3.0, 1.5);
-   // Convert to wheel speeds
-   MecanumDriveWheelSpeeds wheelSpeeds = kinematics.toWheelSpeeds(speeds);
-   // Get the individual wheel speeds
-   double frontLeft = wheelSpeeds.frontLeftMetersPerSecond
-   double frontRight = wheelSpeeds.frontRightMetersPerSecond
-   double backLeft = wheelSpeeds.rearLeftMetersPerSecond
-   double backRight = wheelSpeeds.rearRightMetersPerSecond
+   ChassisVelocities velocities = new ChassisVelocities(1.0, 3.0, 1.5);
+   // Convert to wheel velocities
+   MecanumDriveWheelVelocities wheelVelocities = kinematics.toWheelVelocities(velocities);
+   // Get the individual wheel velocities
+   double frontLeft = wheelVelocities.frontLeft;
+   double frontRight = wheelVelocities.frontRight;
+   double backLeft = wheelVelocities.rearLeft;
+   double backRight = wheelVelocities.rearRight;
    ```
 
    ```c++
-   // Example chassis speeds: 1 meter per second forward, 3 meters
+   // Example chassis velocities: 1 meter per second forward, 3 meters
    // per second to the left, and rotation at 1.5 radians per second
    // counterclockwise.
-   wpi::ChassisSpeeds speeds{1_mps, 3_mps, 1.5_rad_per_s};
-   // Convert to wheel speeds. Here, we can use C++17's structured
-   // bindings feature to automatically split up the MecanumDriveWheelSpeeds
-   // struct into it's individual components
-   auto [fl, fr, bl, br] = kinematics.ToWheelSpeeds(speeds);
+   wpi::math::ChassisVelocities velocities{1_mps, 3_mps, 1.5_rad_per_s};
+   // Convert to wheel velocities. Here, we can use C++17's structured
+   // bindings feature to automatically split up the MecanumDriveWheelVelocities
+   // struct into its individual components
+   auto [fl, fr, bl, br] = kinematics.ToWheelVelocities(velocities);
    ```
 
    ```python
-   from wpimath.kinematics import ChassisSpeeds
-   # Example chassis speeds: 1 meter per second forward, 3 meters
+   from wpimath import ChassisVelocities
+   # Example chassis velocities: 1 meter per second forward, 3 meters
    # per second to the left, and rotation at 1.5 radians per second
    # counterclockwise.
-   speeds = ChassisSpeeds(1.0, 3.0, 1.5)
-   # Convert to wheel speeds
-   front_left, front_right, back_left, back_right = self.kinematics.toWheelSpeeds(speeds)
+   velocities = ChassisVelocities(1.0, 3.0, 1.5)
+   # Convert to wheel velocities
+   wheel_velocities = self.kinematics.to_wheel_velocities(velocities)
+   # Get the individual wheel velocities
+   front_left = wheel_velocities.frontLeft
+   front_right = wheel_velocities.frontRight
+   back_left = wheel_velocities.rearLeft
+   back_right = wheel_velocities.rearRight
    ```
 
 #### Field-oriented drive
-:ref:`Recall <docs/software/kinematics-and-odometry/intro-and-chassis-velocities:Creating a Robot-Relative ChassisVelocities Object from Field-Relative Velocities>` that a ``ChassisSpeeds`` object can be created from a set of desired field-oriented speeds. This feature can be used to get wheel speeds from a set of desired field-oriented speeds.
+:ref:`Recall <docs/software/kinematics-and-odometry/intro-and-chassis-velocities:Creating a Robot-Relative ChassisVelocities Object from Field-Relative Velocities>` that a robot-relative ``ChassisVelocities`` object can be created from a set of desired field-oriented velocities. This feature can be used to get wheel velocities from a set of desired field-oriented velocities.
 
 .. tab-set-code::
 
    ```java
-   // The desired field relative speed here is 2 meters per second
+   // The desired field relative velocity here is 2 meters per second
    // toward the opponent's alliance station wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
-   ChassisSpeeds speeds = ChassisSpeeds.fromFieldRelativeSpeeds(
-     2.0, 2.0, Math.PI / 2.0, Rotation2d.fromDegrees(45.0));
+   ChassisVelocities velocities = new ChassisVelocities(2.0, 2.0, Math.PI / 2.0)
+     .toRobotRelative(Rotation2d.fromDegrees(45.0));
    // Now use this in our kinematics
-   MecanumDriveWheelSpeeds wheelSpeeds = kinematics.toWheelSpeeds(speeds);
+   MecanumDriveWheelVelocities wheelVelocities = kinematics.toWheelVelocities(velocities);
    ```
 
    ```c++
-   // The desired field relative speed here is 2 meters per second
+   // The desired field relative velocity here is 2 meters per second
    // toward the opponent's alliance station wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
-   wpi::ChassisSpeeds speeds = wpi::ChassisSpeeds::FromFieldRelativeSpeeds(
-     2_mps, 2_mps, units::radians_per_second_t(std::numbers::pi / 2.0), Rotation2d(45_deg));
+   wpi::math::ChassisVelocities velocities =
+     wpi::math::ChassisVelocities{
+       2_mps, 2_mps, wpi::units::radians_per_second_t{std::numbers::pi / 2.0}}
+       .ToRobotRelative(wpi::math::Rotation2d{45_deg});
    // Now use this in our kinematics
-   auto [fl, fr, bl, br] = kinematics.ToWheelSpeeds(speeds);
+   auto [fl, fr, bl, br] = kinematics.ToWheelVelocities(velocities);
    ```
 
    ```python
-   from wpimath.kinematics import ChassisSpeeds
    import math
-   from wpimath.geometry import Rotation2d
-   # The desired field relative speed here is 2 meters per second
+   from wpimath import ChassisVelocities, Rotation2d
+   # The desired field relative velocity here is 2 meters per second
    # toward the opponent's alliance station wall, and 2 meters per
    # second toward the left field boundary. The desired rotation
    # is a quarter of a rotation per second counterclockwise. The current
    # robot angle is 45 degrees.
-   speeds = ChassisSpeeds.fromFieldRelativeSpeeds(
-     2.0, 2.0, math.pi / 2.0, Rotation2d.from_degrees(45.0))
+   velocities = ChassisVelocities(2.0, 2.0, math.pi / 2.0).to_robot_relative(
+     Rotation2d.from_degrees(45.0))
    # Now use this in our kinematics
-   wheel_speeds = self.kinematics.toWheelSpeeds(speeds)
+   wheel_velocities = self.kinematics.to_wheel_velocities(velocities)
    ```
 
 #### Using custom centers of rotation
-Sometimes, rotating around one specific corner might be desirable for certain evasive maneuvers. This type of behavior is also supported by the WPILib classes. The same ``ToWheelSpeeds()`` method accepts a second parameter for the center of rotation (as a ``Translation2d``). Just like the wheel locations, the ``Translation2d`` representing the center of rotation should be relative to the robot center.
+Sometimes, rotating around one specific corner might be desirable for certain evasive maneuvers. This type of behavior is also supported by the WPILib classes. The same ``toWheelVelocities()`` (Java) / ``to_wheel_velocities()`` (Python) / ``ToWheelVelocities()`` (C++) method accepts a second parameter for the center of rotation (as a ``Translation2d``). Just like the wheel locations, the ``Translation2d`` representing the center of rotation should be relative to the robot center.
 
-.. note:: Because all robots are a rigid frame, the provided ``vx`` and ``vy`` velocities from the ``ChassisSpeeds`` object will still apply for the entirety of the robot. However, the ``omega`` from the ``ChassisSpeeds`` object will be measured from the center of rotation.
+.. note:: Because all robots are a rigid frame, the provided ``vx`` and ``vy`` velocities from the ``ChassisVelocities`` object will still apply for the entirety of the robot. However, the ``omega`` from the ``ChassisVelocities`` object will be measured from the center of rotation.
 
-For example, one can set the center of rotation on a certain wheel and if the provided ``ChassisSpeeds`` object has a ``vx`` and ``vy`` of zero and a non-zero ``omega``, the robot will appear to rotate around that particular wheel.
+For example, one can set the center of rotation on a certain wheel and if the provided ``ChassisVelocities`` object has a ``vx`` and ``vy`` of zero and a non-zero ``omega``, the robot will appear to rotate around that particular wheel.
 
-## Converting wheel speeds to chassis speeds
-One can also use the kinematics object to convert a ``MecanumDriveWheelSpeeds`` object to a singular ``ChassisSpeeds`` object. The ``toChassisSpeeds(MecanumDriveWheelSpeeds speeds)`` (Java / Python) / ``ToChassisSpeeds(MecanumDriveWheelSpeeds speeds)`` (C++) method can be used to achieve this.
+## Converting wheel velocities to chassis velocities
+One can also use the kinematics object to convert a ``MecanumDriveWheelVelocities`` object to a singular ``ChassisVelocities`` object. The ``toChassisVelocities(MecanumDriveWheelVelocities wheelVelocities)`` (Java) / ``to_chassis_velocities(wheel_velocities)`` (Python) / ``ToChassisVelocities(MecanumDriveWheelVelocities wheelVelocities)`` (C++) method can be used to achieve this.
 
 .. tab-set-code::
 
    ```java
-   // Example wheel speeds
-   var wheelSpeeds = new MecanumDriveWheelSpeeds(-17.67, 20.51, -13.44, 16.26);
-   // Convert to chassis speeds
-   ChassisSpeeds chassisSpeeds = kinematics.toChassisSpeeds(wheelSpeeds);
-   // Getting individual speeds
-   double forward = chassisSpeeds.vxMetersPerSecond;
-   double sideways = chassisSpeeds.vyMetersPerSecond;
-   double angular = chassisSpeeds.omegaRadiansPerSecond;
+   // Example wheel velocities
+   var wheelVelocities = new MecanumDriveWheelVelocities(-17.67, 20.51, -13.44, 16.26);
+   // Convert to chassis velocities
+   ChassisVelocities chassisVelocities = kinematics.toChassisVelocities(wheelVelocities);
+   // Getting individual velocities
+   double forward = chassisVelocities.vx;
+   double sideways = chassisVelocities.vy;
+   double angular = chassisVelocities.omega;
    ```
 
    ```c++
-   // Example wheel speeds
-   wpi::MecanumDriveWheelSpeeds wheelSpeeds{-17.67_mps, 20.51_mps, -13.44_mps, 16.26_mps};
-   // Convert to chassis speeds. Here, we can use C++17's structured bindings
-   // feature to automatically break up the ChassisSpeeds struct into its
+   // Example wheel velocities
+   wpi::math::MecanumDriveWheelVelocities wheelVelocities{-17.67_mps, 20.51_mps, -13.44_mps, 16.26_mps};
+   // Convert to chassis velocities. Here, we can use C++17's structured bindings
+   // feature to automatically break up the ChassisVelocities struct into its
    // three components.
-   auto [forward, sideways, angular] = kinematics.ToChassisSpeeds(wheelSpeeds);
+   auto [forward, sideways, angular] = kinematics.ToChassisVelocities(wheelVelocities);
    ```
 
    ```python
-   from wpimath.kinematics import MecanumDriveWheelSpeeds
-   # Example wheel speeds
-   wheel_speeds = MecanumDriveWheelSpeeds(-17.67, 20.51, -13.44, 16.26)
-   # Convert to chassis speeds
-   chassis_speeds = self.kinematics.toChassisSpeeds(wheel_speeds)
-   # Getting individual speeds
-   forward = chassis_speeds.vx
-   sideways = chassis_speeds.vy
-   angular = chassis_speeds.omega
+   from wpimath import MecanumDriveWheelVelocities
+   # Example wheel velocities
+   wheel_velocities = MecanumDriveWheelVelocities(-17.67, 20.51, -13.44, 16.26)
+   # Convert to chassis velocities
+   chassis_velocities = self.kinematics.to_chassis_velocities(wheel_velocities)
+   # Getting individual velocities
+   forward = chassis_velocities.vx
+   sideways = chassis_velocities.vy
+   angular = chassis_velocities.omega
    ```
 

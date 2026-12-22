@@ -7,12 +7,11 @@ The example robot program below publishes incrementing X and Y values to a table
 .. tab-set-code::
 
     ```java
-    package edu.wpi.first.wpilibj.templates;
-    import edu.wpi.first.wpilibj.TimedRobot;
-    import edu.wpi.first.networktables.DoublePublisher;
-    import edu.wpi.first.networktables.NetworkTable;
-    import edu.wpi.first.networktables.NetworkTableInstance;
-    public class EasyNetworkTableExample extends TimedRobot {
+    import org.wpilib.framework.TimedRobot;
+    import org.wpilib.networktables.DoublePublisher;
+    import org.wpilib.networktables.NetworkTable;
+    import org.wpilib.networktables.NetworkTableInstance;
+    public class Robot extends TimedRobot {
       DoublePublisher xPub;
       DoublePublisher yPub;
 
@@ -45,17 +44,17 @@ The example robot program below publishes incrementing X and Y values to a table
 
     ```c++
     #include <wpi/framework/TimedRobot.hpp>
-    #include <networktables/DoubleTopic.h>
-    #include <networktables/NetworkTable.h>
-    #include <networktables/NetworkTableInstance.h>
-    class EasyNetworkExample : public wpi::TimedRobot {
+    #include <wpi/nt/DoubleTopic.hpp>
+    #include <wpi/nt/NetworkTable.hpp>
+    #include <wpi/nt/NetworkTableInstance.hpp>
+    class Robot : public wpi::TimedRobot {
      public:
-      nt::DoublePublisher xPub;
-      nt::DoublePublisher yPub;
+      wpi::nt::DoublePublisher xPub;
+      wpi::nt::DoublePublisher yPub;
       Robot() {
         // Get the default instance of NetworkTables that was created automatically
         // when the robot program starts
-        auto inst = nt::NetworkTableInstance::GetDefault();
+        auto inst = wpi::nt::NetworkTableInstance::GetDefault();
         // Get the table within that instance that contains the data. There can
         // be as many tables as you like and exist to make it easier to organize
         // your data. In this case, it's a table called datatable.
@@ -68,15 +67,17 @@ The example robot program below publishes incrementing X and Y values to a table
       }
       double x = 0;
       double y = 0;
-      void TeleopPeriodic() {
+      void TeleopPeriodic() override {
         // Publish values that are constantly increasing.
         xPub.Set(x);
         yPub.Set(y);
         x += 0.05;
-        y += 0.05;
+        y += 1.0;
       }
+    };
+    int main() {
+      return wpi::StartRobot<Robot>();
     }
-    START_ROBOT_CLASS(EasyNetworkExample)
     ```
 
     ```python

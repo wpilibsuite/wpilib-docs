@@ -7,62 +7,32 @@ Now that the simulated encoder positions, velocities, and gyro angles are being 
 The robot pose can be visualized on the Simulator GUI (during simulation) or on a dashboard such as Glass (on a real robot) by sending the odometry pose over a ``Field2d`` object. A ``Field2d`` can be trivially constructed without any constructor arguments:
 
 .. tab-set-code::
-   ```java
-   private Field2d m_field = new Field2d();
-   ```
 
-   ```c++
-   #include <frc/smartdashboard/Field2d.h>
-   ...
-   wpi::Field2d m_field;
-   ```
+   .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/simpledifferentialdrivesimulation/Drivetrain.java
+      :language: java
+      :lines: 64
 
-This ``Field2d`` instance must then be sent over NetworkTables. The best place to do this is in the constructor of your subsystem.
+   .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/include/Drivetrain.hpp
+      :language: c++
+      :lines: 105
 
-.. tab-set-code::
-   ```java
-   public Drivetrain() {
-     ...
-     SmartDashboard.putData("Field", m_field);
-   }
-   ```
+Finally, the pose from your odometry must be updated periodically into the ``Field2d`` object, which is then published to NetworkTables using the Telemetry API. Remember that this should be in a general ``periodic()`` method i.e. one that runs both during simulation and during real robot operation.
 
-   ```c++
-   #include <frc/smartdashboard/SmartDashboard.h>
-   Drivetrain() {
-     ...
-     wpi::SmartDashboard::PutData("Field", &m_field);
-   }
-   ```
+.. tab-set::
 
-Finally, the pose from your odometry must be updated periodically into the ``Field2d`` object. Remember that this should be in a general ``periodic()`` method i.e. one that runs both during simulation and during real robot operation.
+   .. tab-item:: Java
+      :sync: Java
 
-.. tab-set-code::
-   ```java
-   public void periodic() {
-     ...
-     // This will get the simulated sensor readings that we set
-     // in the previous article while in simulation, but will use
-     // real values on the robot itself.
-     m_odometry.update(m_gyro.getRotation2d(),
-                       m_leftEncoder.getDistance(),
-                       m_rightEncoder.getDistance());
-     m_field.setRobotPose(m_odometry.getPoseMeters());
-   }
-   ```
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/simpledifferentialdrivesimulation/Drivetrain.java
+         :language: java
+         :lines: 121-123, 156-160
 
-   ```c++
-   void Periodic() {
-     ...
-     // This will get the simulated sensor readings that we set
-     // in the previous article while in simulation, but will use
-     // real values on the robot itself.
-     m_odometry.Update(m_gyro.GetRotation2d(),
-                       units::meter_t(m_leftEncoder.GetDistance()),
-                       units::meter_t(m_rightEncoder.GetDistance()));
-     m_field.SetRobotPose(m_odometry.GetPose());
-   }
-   ```
+   .. tab-item:: C++
+      :sync: C++
+
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/cpp/Drivetrain.cpp
+         :language: c++
+         :lines: 33-37, 63-67
 
 .. important:: It is important that this code is placed in a regular ``periodic()`` method -- one that is called periodically regardless of mode of operation. If you are using the Commands v2 library, this method already exists. If not, you are responsible for calling this method periodically from the main ``Robot`` class.
 

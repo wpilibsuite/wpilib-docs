@@ -1,12 +1,12 @@
 # CAN Wiring Basics
 
-:external+wpilib:term:`CAN` is a two wire network that is designed to facilitate communication between multiple devices on your robot. It is recommended that CAN on your robot follow a "daisy-chain" topology. This means that the CAN wiring should usually start at your roboRIO and go into and out of each device successively until finally ending at the :external+wpilib:term:`PDP`.
+:external+wpilib:term:`CAN` is a two wire network that is designed to facilitate communication between multiple devices on your robot. It is recommended that CAN on your robot follow a "daisy-chain" topology. This means that the CAN wiring should usually start at your Systemcore and go into and out of each device successively until finally ending at a terminator. If using the :external+wpilib:term:`PDP` or :external+wpilib:term:`PDH`, one bus can terminate at the PD. Any additional buses would need to be terminated with an explicit 120 :math:`\Omega` terminating resistor.
 
 .. image:: images/can-wiring-basics/daisychain.png
 
 ## Standard Wiring
 
-CAN is generally wired with yellow and green wire with yellow acting as the CAN-High and green as the CAN-Low signals.  Many devices show this yellow and green color scheme to indicate how the wires should be plugged in.
+CAN is generally wired with yellow and green wire with yellow acting as the CAN-High and green as the CAN-Low signals.  Many devices show this yellow and green color scheme to indicate how the wires should be plugged in. Alternate colors may be used to help keep track of multiple Systemcore buses. A good practice is to generally keep one of the colors (such as green for CAN-Low) constant to be able to easily map to the correct device pins.
 
 CAN wiring from the roboRIO to the PCM.
 
@@ -18,4 +18,6 @@ CAN wiring from the PCM to the PDP.
 
 ## Termination
 
-It is recommended that the wiring starts at the roboRIO and ends at the PDP because the CAN network is required to be terminated by 120 :math:`\Omega` resistors and these are built into these two devices.  The PDP ships with the CAN bus terminating resistor jumper in the "ON" position. It is recommended to leave the jumper in this position and place any additional CAN nodes between the roboRIO and the PDP (leaving the PDP as the end of the bus). If you wish to place the PDP in the middle of the bus (utilizing both pairs of PDP CAN terminals) move the jumper to the "OFF" position and place your own 120 :math:`\Omega` terminating resistor at the end of your CAN bus chain.
+If you only use a single CAN bus, it is recommended that the wiring starts at Systemcore and ends at a PD because the CAN network is required to be terminated by 120 :math:`\Omega` resistors and these are built into these two devices. Systemcore has a built-in terminating resistor on each of its CAN buses.  The PDP and PDH ship with the CAN bus terminating resistor jumper in the "ON" position. It is recommended to leave the jumper in this position and place any additional CAN nodes between Systemcore and the PD (leaving the PD as the end of the bus). If you wish to place the PD in the middle of the bus (utilizing both pairs of PD CAN terminals) move the jumper to the "OFF" position and place your own 120 :math:`\Omega` terminating resistor at the end of your CAN bus chain.
+
+If you use more than one Systemcore CAN bus, only one bus can end at the PDP/PDH. Each other bus needs your own 120 :math:`\Omega` terminating resistor at the far end of its chain.

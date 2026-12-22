@@ -34,7 +34,7 @@ The ``srcDir``, ``classPackage``, and ``className`` parameters tell the plugin w
 To test this, run a build of your project through the WPILib menu in the top right. Once the code has finished building, there should be a file called ``BuildConstants.java`` in your ``src/main/java`` folder. The following is an example of what this file should look like:
 
 ```Java
-package frc.robot;
+package first.robot;
 /**
 * Automatically generated file containing build version information.
 */

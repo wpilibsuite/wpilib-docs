@@ -104,11 +104,11 @@ Recommended NT4 equivalent (should be):
 
       ```c++
       class Example {
-        nt::DoubleSubscriber ySub;
-        nt::DoublePublisher outPub;
+        wpi::nt::DoubleSubscriber ySub;
+        wpi::nt::DoublePublisher outPub;
        public:
         Example() {
-          nt::NetworkTableInstance inst = nt::NetworkTableInstance::GetDefault();
+          wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::GetDefault();
           // get the subtable called "datatable"
           auto datatable = inst.GetTable("datatable");
           // subscribe to the topic in "datatable" called "Y"
@@ -150,7 +150,7 @@ Recommended NT4 equivalent (should be):
 
 ## Shuffleboard
 
-In WPILib's Shuffleboard classes, usage of ``NetworkTableEntry`` has been replaced with use of ``GenericEntry``. In C++, since ``GenericEntry`` is non-copyable, return values now return a reference rather than a value.
+Shuffleboard has been removed for 2027. See :doc:`/docs/software/dashboards/dashboard-intro` for other dashboard options.
 
 ## Force Set Operations
 
@@ -164,9 +164,7 @@ While NetworkTable-level listeners were removed, table-specific listening functi
 
 ## Client/Server Operations
 
-Starting a NetworkTable server now requires specifying both the NT3 port and the NT4 port. For a NT4-only server, the NT3 port can be specified as 0.
-
-A NetworkTable client can only operate in NT3 mode or NT4 mode, not both (there is no provision for automatic fallback). As such, the ``startClient()`` call has been replaced by ``startClient3()`` and ``startClient4()``. The client must also specify a unique name for itself--the server will reject connection attempts with duplicate names.
+NT3 support has been removed for 2027, so a NetworkTable server uses a single port, and clients start with ``startClient()``. The client must specify a unique name for itself--the server will reject connection attempts with duplicate names.
 
 ## C++ Changes
 

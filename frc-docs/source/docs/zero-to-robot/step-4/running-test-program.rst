@@ -10,9 +10,9 @@ You should create and download a Test Program as described for your programming 
 
 ## Tethered Operation
 
-Running your test program while tethered to the Driver Station via ethernet or USB cable will confirm the program was successfully deployed and that the driver station and roboRIO are properly configured.
+Running your test program while tethered to the Driver Station via ethernet or USB cable will confirm the program was successfully deployed and that the driver station and Systemcore are properly configured.
 
-The roboRIO should be powered on and connected to the PC over Ethernet or USB.
+Systemcore should be powered on and connected to the PC over Ethernet or USB.
 
 ## Starting the FIRST Driver Station
 
@@ -33,27 +33,20 @@ PCs will typically have the correct network settings for the DS to connect to th
 
 ## Confirm Connectivity
 
-.. todo:: Update screenshots to show the new Driver Station UI
+.. image:: images/run-test-program/confirm-connectivity.png
+    :alt: The Driver Station status pane with the DS, Radio Ping, Robot Ping, Connection Status and Robot Code indicators green.
 
-.. figure:: images/run-test-program/confirm-connectivity-tethered.png
-
-    Tethered
-
-.. figure:: images/run-test-program/confirm-connectivity-wireless.png
-
-    Wireless
-
-Using the Driver Station software, click Diagnostics and confirm that the Enet Link (or Robot Radio led, if operating wirelessly) and Robot leds are green.
+In the :external+wpilib:doc:`Status Pane <docs/software/firstdriverstation/first-driver-station-introduction>` of the Driver Station, confirm that the Robot Ping and Connection Status indicators (and Radio Ping, if operating wirelessly) are green.
 
 ## Operate the Robot
 
 .. image:: images/run-test-program/run-robot.png
-    :alt: Highlights the different sections of the Drive Tab (1st)
+    :alt: The Driver Station Operation tab with the battery voltage, status indicators, Tele mode, Enable and Disable buttons numbered 1 to 5.
 
 Click the Operation Tab
 
 1. Confirm that battery voltage is displayed
-2. Communications, Robot Code, and Joysticks indicators are green.
+2. Robot Ping, Connection Status, Robot Code, and Gamepad Connection Status indicators are green.
 3. Put the robot in Teleop Mode
 4. Click Enable. Move the joysticks and observe how the robot responds.
 5. Click Disable

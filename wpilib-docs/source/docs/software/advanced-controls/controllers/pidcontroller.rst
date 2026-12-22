@@ -27,7 +27,7 @@ In order to use WPILib's PID control functionality, users must first construct a
   ```
 
   ```python
-  from wpimath.controller import PIDController
+  from wpimath import PIDController
     # Creates a PIDController with gains kP, kI, and kD
   pid = PIDController(kP, kI, kD)
   ```
@@ -139,7 +139,7 @@ The range limits may be increased or decreased using the ``setIntegratorRange()`
   ```python
   # The integral gain term will never add or subtract more than 0.5 from
   # the total loop output
-  pid.setIntegratorRange(-0.5, 0.5)
+  pid.set_integrator_range(-0.5, 0.5)
   ```
 
 ### Disabling Integral Gain if the Error is Too High
@@ -170,10 +170,10 @@ By default, ``IZone`` is disabled.
 
   ```python
   # Disable IZone
-  pid.setIZone(math.inf)
+  pid.set_i_zone(math.inf)
     # Integral gain will not be applied if the absolute value of the error is
   # more than 2
-  pid.setIZone(2)
+  pid.set_i_zone(2)
   ```
 
 ### Setting Continuous Input
@@ -196,7 +196,7 @@ To configure a ``PIDController`` to automatically do this, use the ``enableConti
      :lines: 25-26
      :lineno-match:
 
-  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/RapidReactCommandBot/subsystems/drive.py
+  .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/RapidReactCommandBot/subsystems/drive.py
      :language: python
      :lines: 79-80
      :lineno-match:

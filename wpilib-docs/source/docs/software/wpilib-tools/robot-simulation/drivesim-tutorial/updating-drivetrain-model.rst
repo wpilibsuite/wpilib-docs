@@ -9,64 +9,28 @@ There are three main steps to updating the model:
 2. Advance the model forward in time by the nominal periodic timestep (Usually 20 ms). This updates all of the drivetrain's states (i.e. pose, encoder positions and velocities) as if 20 ms had passed.
 3. Update simulated sensors with new positions, velocities, and angles to use in other places.
 
-.. tab-set-code::
-   ```java
-   private PWMSparkMax m_leftMotor = new PWMSparkMax(0);
-   private PWMSparkMax m_rightMotor = new PWMSparkMax(1);
-   public Drivetrain() {
-     ...
-     m_leftEncoder.setDistancePerPulse(2 * Math.PI * kWheelRadius / kEncoderResolution);
-     m_rightEncoder.setDistancePerPulse(2 * Math.PI * kWheelRadius / kEncoderResolution);
-   }
-   public void simulationPeriodic() {
-     // Set the inputs to the system. Note that we need to convert
-     // the [-1, 1] PWM signal to voltage by multiplying it by the
-     // robot controller voltage.
-     m_driveSim.setInputs(m_leftMotor.get() * RobotController.getInputVoltage(),
-                          m_rightMotor.get() * RobotController.getInputVoltage());
-     // Advance the model by 20 ms. Note that if you are running this
-     // subsystem in a separate thread or have changed the nominal timestep
-     // of TimedRobot, this value needs to match it.
-     m_driveSim.update(0.02);
-     // Update all of our sensors.
-     m_leftEncoderSim.setDistance(m_driveSim.getLeftPositionMeters());
-     m_leftEncoderSim.setRate(m_driveSim.getLeftVelocityMetersPerSecond());
-     m_rightEncoderSim.setDistance(m_driveSim.getRightPositionMeters());
-     m_rightEncoderSim.setRate(m_driveSim.getRightVelocityMetersPerSecond());
-     m_gyroSim.setAngle(-m_driveSim.getHeading().getDegrees());
-   }
-   ```
+.. tab-set::
 
-   ```c++
-   wpi::PWMSparkMax m_leftMotor{0};
-   wpi::PWMSparkMax m_rightMotor{1};
-   Drivetrain() {
-     ...
-     m_leftEncoder.SetDistancePerPulse(2 * std::numbers::pi * kWheelRadius / kEncoderResolution);
-     m_rightEncoder.SetDistancePerPulse(2 * std::numbers::pi * kWheelRadius / kEncoderResolution);
-   }
-   void SimulationPeriodic() {
-     // Set the inputs to the system. Note that we need to convert
-     // the [-1, 1] PWM signal to voltage by multiplying it by the
-     // robot controller voltage.
-     m_driveSim.SetInputs(
-       m_leftMotor.get() * units::volt_t(wpi::RobotController::GetInputVoltage()),
-       m_rightMotor.get() * units::volt_t(wpi::RobotController::GetInputVoltage()));
-     // Advance the model by 20 ms. Note that if you are running this
-     // subsystem in a separate thread or have changed the nominal timestep
-     // of TimedRobot, this value needs to match it.
-     m_driveSim.Update(20_ms);
-     // Update all of our sensors.
-     m_leftEncoderSim.SetDistance(m_driveSim.GetLeftPosition().value());
-     m_leftEncoderSim.SetRate(m_driveSim.GetLeftVelocity().value());
-     m_rightEncoderSim.SetDistance(m_driveSim.GetRightPosition().value());
-     m_rightEncoderSim.SetRate(m_driveSim.GetRightVelocity().value());
-     m_gyroSim.SetAngle(-m_driveSim.GetHeading().Degrees());
-   }
-   ```
+   .. tab-item:: Java
+      :sync: Java
+
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/simpledifferentialdrivesimulation/Drivetrain.java
+         :language: java
+         :lines: 84-85, 138-153
+
+   .. tab-item:: C++
+      :sync: C++
+
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/include/Drivetrain.hpp
+         :language: c++
+         :lines: 44-47
+
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/cpp/Drivetrain.cpp
+         :language: c++
+         :lines: 46-61
 
 .. important:: If the right side of your drivetrain is inverted, you MUST negate the right voltage in the ``SetInputs()`` call to ensure that positive voltages correspond to forward movement.
 
-.. important:: Because the drivetrain simulator model returns positions and velocities in meters and m/s respectively, these must be converted to encoder ticks and ticks/s when calling ``SetDistance()`` and ``SetRate()``. Alternatively, you can configure ``SetDistancePerPulse`` on the encoders to have the ``Encoder`` object take care of this automatically -- this is the approach that is taken in the example above.
+.. important:: Because the drivetrain simulator model returns positions and velocities in meters and m/s respectively, these must be converted to encoder ticks and ticks/s when calling ``SetDistance()`` and ``SetRate()``. Alternatively, you can configure ``SetDistancePerPulse`` on the encoders to have the ``QuadratureEncoder`` object take care of this automatically -- this is the approach that is taken in the example above.
 
 Now that the simulated encoder positions, velocities, and gyroscope angles have been set, you can call ``m_leftEncoder.GetDistance()``, etc. in your robot code as normal and it will behave exactly like it would on a real robot. This involves performing odometry calculations, running velocity PID feedback loops for trajectory tracking, etc.

@@ -8,14 +8,14 @@ Subsystems can be associated with "default commands" that will be automatically 
 
 ## Creating a Subsystem
 
-The recommended method to create a subsystem for most users is to subclass the abstract ``SubsystemBase`` class in ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/SubsystemBase.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_subsystem_base.html)), as seen in the command-based template ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/subsystems/ExampleSubsystem.java), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/wpilibcExamples/src/main/cpp/templates/commandv2/include/subsystems/ExampleSubsystem.hpp)). In Python, because Python does not have interfaces, the ``Subsystem`` class is a concrete class that can be subclassed directly (:external:py:class:`Python <commands2.Subsystem>`). The following example demonstrates how to create a simple subsystem in each of the supported languages:
+The recommended method to create a subsystem for most users is to subclass the abstract ``SubsystemBase`` class in ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/SubsystemBase.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_subsystem_base.html)), as seen in the command-based template ([Java](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/subsystems/ExampleSubsystem.java), [C++](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/commandv2/include/subsystems/ExampleSubsystem.hpp)). In Python, because Python does not have interfaces, the ``Subsystem`` class is a concrete class that can be subclassed directly (:external:py:class:`Python <commands2.Subsystem>`). The following example demonstrates how to create a simple subsystem in each of the supported languages:
 
 .. tab-set::
 
    .. tab-item:: Java
       :sync: Java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/subsystems/ExampleSubsystem.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/templates/commandv2/subsystems/ExampleSubsystem.java
          :language: java
          :lines: 7-
          :lineno-match:
@@ -23,7 +23,7 @@ The recommended method to create a subsystem for most users is to subclass the a
    .. tab-item:: C++
       :sync: C++
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibcExamples/src/main/cpp/templates/commandbased/include/subsystems/ExampleSubsystem.h
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/templates/commandv2/include/subsystems/ExampleSubsystem.hpp
          :language: c++
          :lines: 5-
          :lineno-match:
@@ -38,7 +38,7 @@ The recommended method to create a subsystem for most users is to subclass the a
           def __init__(self):
               """Creates a new ExampleSubsystem."""
               super().__init__()
-          def exampleMethodCommand()->Command:
+          def example_method_command(self)->Command:
               """
               Example command factory method.
                :return a command
@@ -46,7 +46,7 @@ The recommended method to create a subsystem for most users is to subclass the a
               return self.run_once(
                   lambda: # one-time action goes here #
               )
-          def exampleCondition(self)->bool:
+          def example_condition(self)->bool:
               """
               An example method querying a boolean state of the subsystem (for example, a digital sensor).
               :return value of some boolean subsystem state, such as a digital sensor.
@@ -61,7 +61,7 @@ The recommended method to create a subsystem for most users is to subclass the a
               pass
       ```
 
-This class contains a few convenience features on top of the basic ``Subsystem`` interface: it automatically calls the ``register()`` method in its constructor to register the subsystem with the scheduler (this is necessary for the ``periodic()`` method to be called when the scheduler runs), and also implements the ``Sendable`` interface so that it can be sent to the dashboard to display/log relevant status information.
+This class contains a few convenience features on top of the basic ``Subsystem`` interface: it automatically calls the ``register()`` method in its constructor to register the subsystem with the scheduler (this is necessary for the ``periodic()`` method to be called when the scheduler runs), and also implements the ``TelemetryLoggable`` interface so that it can be logged with the Telemetry API to display/log relevant status information.
 
 Advanced users seeking more flexibility may simply create a class that implements the ``Subsystem`` interface.
 
@@ -74,7 +74,7 @@ What might a functional subsystem look like in practice? Below is a simple pneum
    .. tab-item:: Java
       :sync: Java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/hatchbottraditional/subsystems/HatchSubsystem.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbottraditional/subsystems/HatchSubsystem.java
          :language: java
          :lines: 5-
          :lineno-match:
@@ -82,7 +82,7 @@ What might a functional subsystem look like in practice? Below is a simple pneum
    .. tab-item:: C++ (Header)
       :sync: C++ (Header)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional/include/subsystems/HatchSubsystem.h
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional/include/subsystems/HatchSubsystem.hpp
          :language: c++
          :lines: 5-
          :lineno-match:
@@ -90,7 +90,7 @@ What might a functional subsystem look like in practice? Below is a simple pneum
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional/cpp/subsystems/HatchSubsystem.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/HatchbotTraditional/cpp/subsystems/HatchSubsystem.cpp
          :language: c++
          :lines: 5-
          :lineno-match:
@@ -98,7 +98,7 @@ What might a functional subsystem look like in practice? Below is a simple pneum
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/d88ac48cd5f1d0f11ec03c493301dc2048bb314a/examples/robot//HatchbotTraditional/subsystems/hatchsubsystem.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/HatchbotTraditional/subsystems/hatchsubsystem.py
          :language: python
          :lines: 7-
          :lineno-match:
@@ -112,7 +112,7 @@ Alternatively, instead of writing ``void`` public methods that are called from c
    .. tab-item:: Java
       :sync: Java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/hatchbotinlined/subsystems/HatchSubsystem.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotinlined/subsystems/HatchSubsystem.java
          :language: java
          :lines: 5-
          :lineno-match:
@@ -120,7 +120,7 @@ Alternatively, instead of writing ``void`` public methods that are called from c
    .. tab-item:: C++ (Header)
       :sync: C++ (Header)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/include/subsystems/HatchSubsystem.h
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/include/subsystems/HatchSubsystem.hpp
          :language: c++
          :lines: 5-
          :lineno-match:
@@ -128,7 +128,7 @@ Alternatively, instead of writing ``void`` public methods that are called from c
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/cpp/subsystems/HatchSubsystem.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/HatchbotInlined/cpp/subsystems/HatchSubsystem.cpp
          :language: c++
          :lines: 5-
          :lineno-match:
@@ -136,7 +136,7 @@ Alternatively, instead of writing ``void`` public methods that are called from c
    .. tab-item:: Python
       :sync: Python
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/d88ac48cd5f1d0f11ec03c493301dc2048bb314a/examples/robot//HatchbotInlined/subsystems/hatchsubsystem.py
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/HatchbotInlined/subsystems/hatchsubsystem.py
          :language: python
          :lines: 7-
          :lineno-match:
@@ -155,25 +155,25 @@ Subsystems have a ``periodic`` method that is called once every scheduler iterat
    .. tab-item:: Java
       :sync: Java
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1-beta-4/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/statespacedifferentialdrivesimulation/subsystems/DriveSubsystem.java
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/simpledifferentialdrivesimulation/Drivetrain.java
          :language: java
-         :lines: 117-125
+         :lines: 155-160
          :lineno-match:
 
    .. tab-item:: C++ (Header)
       :sync: C++ (Header)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1-beta-4/wpilibcExamples/src/main/cpp/examples/StateSpaceDifferentialDriveSimulation/include/subsystems/DriveSubsystem.h
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/include/Drivetrain.hpp
          :language: c++
-         :lines: 30-30
+         :lines: 71
          :lineno-match:
 
    .. tab-item:: C++ (Source)
       :sync: C++ (Source)
 
-      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.1.1-beta-4/wpilibcExamples/src/main/cpp/examples/StateSpaceDifferentialDriveSimulation/cpp/subsystems/DriveSubsystem.cpp
+      .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/cpp/Drivetrain.cpp
          :language: c++
-         :lines: 30-36
+         :lines: 63-67
          :lineno-match:
 
    .. tab-item:: Python
@@ -183,10 +183,10 @@ Subsystems have a ``periodic`` method that is called once every scheduler iterat
       def periodic(self):
           #Update the odometry in the periodic block
           self.odometry.update(
-              Rotation2d.from_degrees(getHeading()),
+              self.imu.get_rotation2d(),
               self.left_encoder.get_distance(),
               self.right_encoder.get_distance())
-          self.field_sim.set_robot_pose(get_pose())
+          self.field_sim.set_robot_pose(self.odometry.get_pose())
       ```
 
 There is also a ``simulationPeriodic()`` method that is similar to ``periodic()`` except that it is only run during :doc:`Simulation </docs/software/wpilib-tools/robot-simulation/introduction>` and can be used to update the state of the robot.
@@ -206,7 +206,7 @@ Setting a default command for a subsystem is very easy; one simply calls ``Comma
    ```
 
    ```c++
-   CommandScheduler.GetInstance().SetDefaultCommand(exampleSubsystem, std::move(exampleCommand));
+   wpi::cmd::CommandScheduler::GetInstance().SetDefaultCommand(&exampleSubsystem, std::move(exampleCommand));
    ```
 
    ```python

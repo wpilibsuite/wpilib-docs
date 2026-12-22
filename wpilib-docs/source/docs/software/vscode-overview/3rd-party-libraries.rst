@@ -131,7 +131,7 @@ Vendor dependencies are installed on a per-project basis (so each robot project 
 
       Adding a vendor library dependency from the vendor URL can also be done through the command-line via a gradle task. Open a command-line instance at the project root, and enter ``gradlew vendordep --url=<url>`` where ``<url>`` is the vendor JSON URL. This will add the vendor library dependency JSON file to the ``vendordeps`` folder of the project. Vendor libraries can be updated the same way.
 
-      The ``vendordep`` gradle task can also fetch vendordep JSONs from the user ``wpilib`` folder. To do so, pass ``FIRSTLOCAL/Filename.json`` as the file URL. For example, ``gradlew vendordep --url=FIRSTLOCAL/WPILibNewCommands.json`` will fetch the JSON for the command-based framework.
+      The ``vendordep`` gradle task can also fetch vendordep JSONs from the user ``wpilib`` folder. To do so, pass ``FIRSTLOCAL/Filename.json`` as the file URL. For example, ``gradlew vendordep --url=FIRSTLOCAL/CommandsV2.json`` will fetch the JSON for the command-based framework.
 
 ### How Does It Work?
 
@@ -147,4 +147,4 @@ Vendor dependencies are installed on a per-project basis (so each robot project 
    .. tab-item:: Python
       :sync: python
 
-      Third party libraries are packaged into Python wheels and uploaded to PyPI (if pure python) and/or WPILib's artifactory. Users can enable them as dependencies by adding an explicit dependency for the PyPI package in ``requires``. The dependencies are downloaded when ``robotpy sync`` is executed, and installed on the roboRIO when ``robotpy deploy`` is executed.
+      Third party libraries are packaged into Python wheels and uploaded to PyPI (if pure python) and/or WPILib's artifactory. Users can enable them as dependencies by adding an explicit dependency for the PyPI package in ``requires``. The dependencies are downloaded when ``robotpy sync`` is executed, and installed on Systemcore when ``robotpy deploy`` is executed.

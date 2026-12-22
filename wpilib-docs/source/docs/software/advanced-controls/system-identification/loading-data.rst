@@ -1,6 +1,6 @@
 # Loading Data
 
-After downloading the WPILog containing the tests from the roboRIO, go to the ``Log Loader`` pane in SysId and click ``Open data log file...``.
+After downloading the WPILog containing the tests from Systemcore, go to the ``Log Loader`` pane in SysId and click ``Open data log file...``.
 
 After the file loads, look for a ``string`` type entry with a name containing "state". Drag this entry into the Data Selector pane's Test State slot.
 

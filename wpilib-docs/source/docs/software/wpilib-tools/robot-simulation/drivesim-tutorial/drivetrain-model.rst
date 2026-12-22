@@ -24,7 +24,7 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    ```java
    // Create the simulation model of our drivetrain.
    DifferentialDrivetrainSim m_driveSim = new DifferentialDrivetrainSim(
-     DCMotor.getNEO(2),       // 2 NEO motors on each side of the drivetrain.
+     DCMotor.getNeo(2),       // 2 NEO motors on each side of the drivetrain.
      7.29,                    // 7.29:1 gearing reduction.
      7.5,                     // MOI of 7.5 kg m^2 (from CAD model).
      60.0,                    // The mass of the robot is 60 kg.
@@ -39,11 +39,11 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    ```
 
    ```c++
-   #include <frc/simulation/DifferentialDrivetrainSim.h>
+   #include <wpi/simulation/DifferentialDrivetrainSim.hpp>
    ...
    // Create the simulation model of our drivetrain.
    wpi::sim::DifferentialDrivetrainSim m_driveSim{
-     wpi::DCMotor::GetNEO(2), // 2 NEO motors on each side of the drivetrain.
+     wpi::math::DCMotor::Neo(2), // 2 NEO motors on each side of the drivetrain.
      7.29,               // 7.29:1 gearing reduction.
      7.5_kg_sq_m,        // MOI of 7.5 kg m^2 (from CAD model).
      60_kg,              // The mass of the robot is 60 kg.
@@ -89,8 +89,8 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    // Create the simulation model of our drivetrain.
    private DifferentialDrivetrainSim m_driveSim = new DifferentialDrivetrainSim(
    // Create a linear system from our identification gains.
-     LinearSystemId.identifyDrivetrainSystem(KvLinear, KaLinear, KvAngular, KaAngular),
-     DCMotor.getNEO(2),       // 2 NEO motors on each side of the drivetrain.
+     Models.differentialDriveFromSysId(KvLinear, KaLinear, KvAngular, KaAngular),
+     DCMotor.getNeo(2),       // 2 NEO motors on each side of the drivetrain.
      7.29,                    // 7.29:1 gearing reduction.
      0.7112,                  // The track width is 0.7112 meters.
      Units.inchesToMeters(3), // The robot uses 3" radius wheels.
@@ -103,13 +103,13 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    ```
 
    ```c++
-   #include <frc/simulation/DifferentialDrivetrainSim.h>
-   #include <frc/system/plant/LinearSystemId.h>
-   #include <units/acceleration.h>
-   #include <units/angular_acceleration.h>
-   #include <units/angular_velocity.h>
-   #include <units/voltage.h>
-   #include <units/velocity.h>
+   #include <wpi/simulation/DifferentialDrivetrainSim.hpp>
+   #include <wpi/math/system/Models.hpp>
+   #include <wpi/units/acceleration.hpp>
+   #include <wpi/units/angular_acceleration.hpp>
+   #include <wpi/units/angular_velocity.hpp>
+   #include <wpi/units/voltage.hpp>
+   #include <wpi/units/velocity.hpp>
    ...
    // Create our feedforward gain constants (from the identification
    // tool). Note that these need to have correct units.
@@ -118,14 +118,14 @@ You can calculate the measurement noise of your sensors by taking multiple data 
    static constexpr auto KvAngular = 1.5_V / 1_rad_per_s;
    static constexpr auto KaAngular = 0.3_V / 1_rad_per_s_sq;
    // The track width is 0.7112 meters.
-   static constexpr auto kTrackwidth = 0.7112_m;
+   static constexpr auto kTrackWidth = 0.7112_m;
    // Create the simulation model of our drivetrain.
    wpi::sim::DifferentialDrivetrainSim m_driveSim{
      // Create a linear system from our identification gains.
-     wpi::math::LinearSystemId::IdentifyDrivetrainSystem(
+     wpi::math::Models::DifferentialDriveFromSysId(
        KvLinear, KaLinear, KvAngular, KaAngular, kTrackWidth),
      kTrackWidth,
-     wpi::DCMotor::GetNEO(2), // 2 NEO motors on each side of the drivetrain.
+     wpi::math::DCMotor::Neo(2), // 2 NEO motors on each side of the drivetrain.
      7.29,               // 7.29:1 gearing reduction.
      3_in,               // The robot uses 3" radius wheels.
      // The standard deviations for measurement noise:
@@ -155,21 +155,21 @@ You can calculate the measurement noise of your sensors by taking multiple data 
 .. tab-set-code::
    ```java
    private DifferentialDrivetrainSim m_driveSim = DifferentialDrivetrainSim.createKitbotSim(
-     KitbotMotor.kDualCIMPerSide, // 2 CIMs per side.
-     KitbotGearing.k10p71,        // 10.71:1
-     KitbotWheelSize.kSixInch,    // 6" diameter wheels.
+     KitbotMotor.DUAL_CIM_PER_SIDE, // 2 CIMs per side.
+     KitbotGearing.RATIO_10P71,     // 10.71:1
+     KitbotWheelSize.SIX_INCH,      // 6" diameter wheels.
      null                         // No measurement noise.
    );
    ```
 
    ```c++
-   #include <frc/simulation/DifferentialDrivetrainSim.h>
+   #include <wpi/simulation/DifferentialDrivetrainSim.hpp>
    ...
    wpi::sim::DifferentialDrivetrainSim m_driveSim =
      wpi::sim::DifferentialDrivetrainSim::CreateKitbotSim(
-       wpi::sim::DifferentialDrivetrainSim::KitbotMotor::DualCIMPerSide, // 2 CIMs per side.
-       wpi::sim::DifferentialDrivetrainSim::KitbotGearing::k10p71,       // 10.71:1
-       wpi::sim::DifferentialDrivetrainSim::KitbotWheelSize::kSixInch    // 6" diameter wheels.
+       wpi::sim::DifferentialDrivetrainSim::KitbotMotor::DUAL_CIM_PER_SIDE, // 2 CIMs per side.
+       wpi::sim::DifferentialDrivetrainSim::KitbotGearing::RATIO_10P71,     // 10.71:1
+       wpi::sim::DifferentialDrivetrainSim::KitbotWheelSize::SIX_INCH       // 6" diameter wheels.
    );
    ```
 

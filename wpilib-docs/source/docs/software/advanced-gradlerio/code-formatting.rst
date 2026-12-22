@@ -13,8 +13,8 @@ Necessary ``build.gradle`` changes are required to get Spotless functional. In t
 ```groovy
 plugins {
    id "java"
-   id "edu.wpi.first.GradleRIO" version "2024.1.1"
-   id 'com.diffplug.spotless' version '6.20.0'
+   id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
+   id 'com.diffplug.spotless' version '8.4.0'
 }
 ```
 
@@ -39,7 +39,7 @@ spotless {
             exclude '**/build/**', '**/build-*/**'
       }
       greclipse()
-      indentWithSpaces(4)
+      leadingTabsToSpaces(4)
       trimTrailingWhitespace()
       endWithNewline()
    }
@@ -50,7 +50,7 @@ spotless {
       }
       eclipseWtp('xml')
       trimTrailingWhitespace()
-      indentWithSpaces(2)
+      leadingTabsToSpaces(2)
       endWithNewline()
    }
    format 'misc', {
@@ -59,7 +59,7 @@ spotless {
             exclude '**/build/**', '**/build-*/**'
       }
       trimTrailingWhitespace()
-      indentWithSpaces(2)
+      leadingTabsToSpaces(2)
       endWithNewline()
    }
 }
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: 17
+          java-version: 25
       - run: ./gradlew spotlessCheck
 ```
 
@@ -185,6 +185,6 @@ An example ``.wpiformat-license`` is shown below:
 
 You can turn this into a :doc:`CI check <robot-code-ci>` by running ``git --no-pager diff --exit-code HEAD``, as shown in the example GitHub Actions workflow below:
 
-.. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.0.0-alpha-6/.github/workflows/lint-format.yml
+.. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/.github/workflows/lint-format.yml
    :language: yaml
-   :lines: 1-5, 13, 21-43
+   :lines: 1-3, 5-6, 14, 22-23, 25-44

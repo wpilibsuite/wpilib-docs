@@ -29,11 +29,11 @@ Destroying a NetworkTableInstance frees all resources related to the instance. A
 
         ```c++
         // get the default NetworkTable instance
-        nt::NetworkTableInstance defaultInst = nt::NetworkTableInstance::GetDefault();
+        wpi::nt::NetworkTableInstance defaultInst = wpi::nt::NetworkTableInstance::GetDefault();
         // create a NetworkTable instance
-        nt::NetworkTableInstance inst = nt::NetworkTableInstance::Create();
+        wpi::nt::NetworkTableInstance inst = wpi::nt::NetworkTableInstance::Create();
         // destroy a NetworkTable instance; NetworkTableInstance objects are not RAII
-        nt::NetworkTableInstance::Destroy(inst);
+        wpi::nt::NetworkTableInstance::Destroy(inst);
         ```
 
     .. tab-item:: C++ (Handle-based)
@@ -41,23 +41,11 @@ Destroying a NetworkTableInstance frees all resources related to the instance. A
 
         ```c++
         // get the default NetworkTable instance
-        NT_Instance defaultInst = nt::GetDefaultInstance();
+        NT_Inst defaultInst = wpi::nt::GetDefaultInstance();
         // create a NetworkTable instance
-        NT_Instance inst = nt::CreateInstance();
+        NT_Inst inst = wpi::nt::CreateInstance();
         // destroy a NetworkTable instance
-        nt::DestroyInstance(inst);
-        ```
-
-    .. tab-item:: C
-        :sync: C
-
-        ```c
-        // get the default NetworkTable instance
-        NT_Instance defaultInst = NT_GetDefaultInstance();
-        // create a NetworkTable instance
-        NT_Instance inst = NT_CreateInstance();
-        // destroy a NetworkTable instance
-        NT_DestroyInstance(inst);
+        wpi::nt::DestroyInstance(inst);
         ```
 
     .. tab-item:: Python

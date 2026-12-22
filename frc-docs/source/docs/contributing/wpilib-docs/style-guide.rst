@@ -112,7 +112,7 @@ When possible, instead of using code blocks, an RLI should be used.  This pulls 
    :lines: 44-54
    :lineno-match:
 
-.. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.0.0a8/examples/robot/GettingStarted/robot.py
+.. remoteliteralinclude:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/GettingStarted/robot.py
    :language: python
    :lines: 14-30
    :lineno-match:
@@ -135,10 +135,10 @@ To create code tabs in an article, you can use the ``.. tab-set-code::`` directi
    ```c++
    // Start the timer.
    m_timer.Start();
-   // Send Field2d to SmartDashboard.
-   wpi::SmartDashboard::PutData(&m_field);
+   // Send Field2d to Telemetry.
+   wpi::telemetry::Log("Field", m_field);
    // Reset the drivetrain's odometry to the starting pose of the trajectory.
-   m_drive.ResetOdometry(m_trajectory.InitialPose());
+   m_drive.ResetOdometry(m_trajectory.Start().pose);
    // Send our generated trajectory to Field2d.
    m_field.GetObject("traj")->SetTrajectory(m_trajectory);
    ```

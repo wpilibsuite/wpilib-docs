@@ -1,6 +1,6 @@
 # Transforming Trajectories
 
-Trajectories can be transformed from one coordinate system to another and moved within a coordinate system using the ``relativeTo`` and the ``transformBy`` methods. These methods are useful for moving trajectories within space, or redefining an already existing trajectory in another frame of reference.
+Trajectories can be transformed from one coordinate system to another and moved within a coordinate system using the ``relativeTo`` and the ``transformBy`` methods (``RelativeTo``/``TransformBy`` in C++, ``relative_to``/``transform_by`` in Python). These methods are useful for moving trajectories within space, or redefining an already existing trajectory in another frame of reference.
 
 .. note:: Neither of these methods changes the shape of the original trajectory.
 
@@ -14,18 +14,18 @@ For example, a trajectory defined in coordinate system A can be redefined in coo
 
    ```java
    Pose2d bOrigin = new Pose2d(3, 3, Rotation2d.fromDegrees(30));
-   Trajectory bTrajectory = aTrajectory.relativeTo(bOrigin);
+   DrivetrainSplineTrajectory bTrajectory = aTrajectory.relativeTo(bOrigin);
    ```
 
    ```c++
    wpi::math::Pose2d bOrigin{3_m, 3_m, wpi::math::Rotation2d(30_deg)};
-   wpi::math::Trajectory bTrajectory = aTrajectory.RelativeTo(bOrigin);
+   wpi::math::DrivetrainSplineTrajectory bTrajectory = aTrajectory.RelativeTo(bOrigin);
    ```
 
    ```python
-   from wpimath.geometry import Pose2d, Rotation2d
+   from wpimath import Pose2d, Rotation2d
    b_origin = Pose2d(3, 3, Rotation2d.from_degrees(30))
-   b_trajectory = a_trajectory.relativeTo(b_origin)
+   b_trajectory = a_trajectory.relative_to(b_origin)
    ```
 
 .. image:: images/relative-to.png
@@ -42,18 +42,19 @@ For example, one may want to transform a trajectory that begins at (2, 2, 30 deg
 .. tab-set-code::
 
    ```java
-   Transform2d transform = new Pose2d(4, 4, Rotation2d.fromDegrees(50)).minus(trajectory.getInitialPose());
-   Trajectory newTrajectory = trajectory.transformBy(transform);
+   Transform2d transform = new Pose2d(4, 4, Rotation2d.fromDegrees(50)).minus(trajectory.start().pose);
+   DrivetrainSplineTrajectory newTrajectory = trajectory.transformBy(transform);
    ```
 
    ```c++
-   wpi::Transform2d transform = Pose2d(4_m, 4_m, Rotation2d(50_deg)) - trajectory.InitialPose();
-   wpi::math::Trajectory newTrajectory = trajectory.TransformBy(transform);
+   wpi::math::Transform2d transform =
+     wpi::math::Pose2d{4_m, 4_m, wpi::math::Rotation2d{50_deg}} - trajectory.Start().pose;
+   wpi::math::DrivetrainSplineTrajectory newTrajectory = trajectory.TransformBy(transform);
    ```
 
    ```python
-   from wpimath.geometry import Pose2d, Rotation2d
-   transform = Pose2d(4, 4, Rotation2d.from_degrees(50)) - trajectory.initial_pose()
+   from wpimath import Pose2d, Rotation2d
+   transform = Pose2d(4, 4, Rotation2d.from_degrees(50)) - trajectory.start().pose
    new_trajectory = trajectory.transform_by(transform)
    ```
 

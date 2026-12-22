@@ -97,7 +97,7 @@ However, there is no similar API to the subsystem-level ``periodic()`` function.
     ```java
     public class Elevator extends SubsystemBase {
       private final MotorController motor = ...;
-      private final Encoder encoder = ...;
+      private final QuadratureEncoder encoder = ...;
 
       private static final double MAX_HEIGHT = ...;
       private double position;
@@ -139,7 +139,7 @@ However, there is no similar API to the subsystem-level ``periodic()`` function.
     ```java
     public class Elevator implements Mechanism {
       private final MotorController motor = ...;
-      private final Encoder encoder = ...;
+      private final QuadratureEncoder encoder = ...;
 
       private static final double MAX_HEIGHT = ...;
       private double position;

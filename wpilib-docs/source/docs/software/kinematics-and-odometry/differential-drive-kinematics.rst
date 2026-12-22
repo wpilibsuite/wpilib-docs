@@ -1,13 +1,13 @@
 # Differential Drive Kinematics
-The ``DifferentialDriveKinematics`` class is a useful tool that converts between a ``ChassisSpeeds`` object and a ``DifferentialDriveWheelSpeeds`` object, which contains velocities for the left and right sides of a differential drive robot.
+The ``DifferentialDriveKinematics`` class is a useful tool that converts between a ``ChassisVelocities`` object and a ``DifferentialDriveWheelVelocities`` object, which contains velocities for the left and right sides of a differential drive robot.
 
 ## Constructing the Kinematics Object
 The ``DifferentialDriveKinematics`` object accepts one constructor argument, which is the track width of the robot. This represents the distance between the two sets of wheels on a differential drive.
 
 .. note:: In Java and Python, the track width must be in meters. In C++, the units library can be used to pass in the track width using any length unit.
 
-## Converting Chassis Speeds to Wheel Speeds
-The ``toWheelSpeeds(ChassisSpeeds speeds)`` (Java / Python) / ``ToWheelSpeeds(ChassisSpeeds speeds)`` (C++) method should be used to convert a ``ChassisSpeeds`` object to a ``DifferentialDriveWheelSpeeds`` object. This is useful in situations where you have to convert a linear velocity (``vx``) and an angular velocity (``omega``) to left and right wheel velocities.
+## Converting Chassis Velocities to Wheel Velocities
+The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_wheel_velocities(chassis_velocities)`` (Python) / ``ToWheelVelocities(ChassisVelocities chassisVelocities)`` (C++) method should be used to convert a ``ChassisVelocities`` object to a ``DifferentialDriveWheelVelocities`` object. This is useful in situations where you have to convert a linear velocity (``vx``) and an angular velocity (``omega``) to left and right wheel velocities.
 
 .. tab-set-code::
 
@@ -15,93 +15,91 @@ The ``toWheelSpeeds(ChassisSpeeds speeds)`` (Java / Python) / ``ToWheelSpeeds(Ch
    // Creating my kinematics object: track width of 27 inches
    DifferentialDriveKinematics kinematics =
      new DifferentialDriveKinematics(Units.inchesToMeters(27.0));
-   // Example chassis speeds: 2 meters per second linear velocity,
+   // Example chassis velocities: 2 meters per second linear velocity,
    // 1 radian per second angular velocity.
-   var chassisSpeeds = new ChassisSpeeds(2.0, 0, 1.0);
-   // Convert to wheel speeds
-   DifferentialDriveWheelSpeeds wheelSpeeds = kinematics.toWheelSpeeds(chassisSpeeds);
+   var chassisVelocities = new ChassisVelocities(2.0, 0, 1.0);
+   // Convert to wheel velocities
+   DifferentialDriveWheelVelocities wheelVelocities = kinematics.toWheelVelocities(chassisVelocities);
    // Left velocity
-   double leftVelocity = wheelSpeeds.leftMetersPerSecond;
+   double leftVelocity = wheelVelocities.left;
    // Right velocity
-   double rightVelocity = wheelSpeeds.rightMetersPerSecond;
+   double rightVelocity = wheelVelocities.right;
    ```
 
    ```c++
    // Creating my kinematics object: track width of 27 inches
-   wpi::DifferentialDriveKinematics kinematics{27_in};
-   // Example chassis speeds: 2 meters per second linear velocity,
+   wpi::math::DifferentialDriveKinematics kinematics{27_in};
+   // Example chassis velocities: 2 meters per second linear velocity,
    // 1 radian per second angular velocity.
-   wpi::ChassisSpeeds chassisSpeeds{2_mps, 0_mps, 1_rad_per_s};
-   // Convert to wheel speeds. Here, we can use C++17's structured bindings
-   // feature to automatically split the DifferentialDriveWheelSpeeds
+   wpi::math::ChassisVelocities chassisVelocities{2_mps, 0_mps, 1_rad_per_s};
+   // Convert to wheel velocities. Here, we can use C++17's structured bindings
+   // feature to automatically split the DifferentialDriveWheelVelocities
    // struct into left and right velocities.
-   auto [left, right] = kinematics.ToWheelSpeeds(chassisSpeeds);
+   auto [left, right] = kinematics.ToWheelVelocities(chassisVelocities);
    ```
 
    ```python
-   from wpimath.kinematics import DifferentialDriveKinematics
-   from wpimath.kinematics import ChassisSpeeds
-   from wpimath.units import inches_to_meters
-   # Creating my kinematics object: track width of 27 inches
-   kinematics = DifferentialDriveKinematics(Units.inches_to_meters(27.0))
-   # Example chassis speeds: 2 meters per second linear velocity,
-   # 1 radian per second angular velocity.
-   chassis_speeds = ChassisSpeeds(2.0, 0, 1.0)
-   # Convert to wheel speeds
-   wheel_speeds = kinematics.toWheelSpeeds(chassis_speeds)
-   # Left velocity
-   left_velocity = wheel_speeds.left
-   # Right velocity
-   right_velocity = wheel_speeds.right
-   ```
-
-## Converting Wheel Speeds to Chassis Speeds
-One can also use the kinematics object to convert individual wheel speeds (left and right) to a singular ``ChassisSpeeds`` object. The ``toChassisSpeeds(DifferentialDriveWheelSpeeds speeds)`` (Java / Python) / ``ToChassisSpeeds(DifferentialDriveWheelSpeeds speeds)`` (C++) method should be used to achieve this.
-
-.. tab-set-code::
-
-   ```java
-   // Creating my kinematics object: track width of 27 inches
-   DifferentialDriveKinematics kinematics =
-     new DifferentialDriveKinematics(Units.inchesToMeters(27.0));
-   // Example differential drive wheel speeds: 2 meters per second
-   // for the left side, 3 meters per second for the right side.
-   var wheelSpeeds = new DifferentialDriveWheelSpeeds(2.0, 3.0);
-   // Convert to chassis speeds.
-   ChassisSpeeds chassisSpeeds = kinematics.toChassisSpeeds(wheelSpeeds);
-   // Linear velocity
-   double linearVelocity = chassisSpeeds.vxMetersPerSecond;
-   // Angular velocity
-   double angularVelocity = chassisSpeeds.omegaRadiansPerSecond;
-   ```
-
-   ```c++
-   // Creating my kinematics object: track width of 27 inches
-   wpi::DifferentialDriveKinematics kinematics{27_in};
-   // Example differential drive wheel speeds: 2 meters per second
-   // for the left side, 3 meters per second for the right side.
-   wpi::DifferentialDriveWheelSpeeds wheelSpeeds{2_mps, 3_mps};
-   // Convert to chassis speeds. Here we can use C++17's structured bindings
-   // feature to automatically split the ChassisSpeeds struct into its 3 components.
-   // Note that because a differential drive is non-holonomic, the vy variable
-   // will be equal to zero.
-   auto [linearVelocity, vy, angularVelocity] = kinematics.ToChassisSpeeds(wheelSpeeds);
-   ```
-
-   ```python
-   from wpimath.kinematics import DifferentialDriveKinematics
-   from wpimath.kinematics import DifferentialDriveWheelSpeeds
+   from wpimath import ChassisVelocities, DifferentialDriveKinematics
    from wpimath.units import inches_to_meters
    # Creating my kinematics object: track width of 27 inches
    kinematics = DifferentialDriveKinematics(inches_to_meters(27.0))
-   # Example differential drive wheel speeds: 2 meters per second
+   # Example chassis velocities: 2 meters per second linear velocity,
+   # 1 radian per second angular velocity.
+   chassis_velocities = ChassisVelocities(2.0, 0, 1.0)
+   # Convert to wheel velocities
+   wheel_velocities = kinematics.to_wheel_velocities(chassis_velocities)
+   # Left velocity
+   left_velocity = wheel_velocities.left
+   # Right velocity
+   right_velocity = wheel_velocities.right
+   ```
+
+## Converting Wheel Velocities to Chassis Velocities
+One can also use the kinematics object to convert individual wheel velocities (left and right) to a singular ``ChassisVelocities`` object. The ``toChassisVelocities(DifferentialDriveWheelVelocities wheelVelocities)`` (Java) / ``to_chassis_velocities(wheel_velocities)`` (Python) / ``ToChassisVelocities(DifferentialDriveWheelVelocities wheelVelocities)`` (C++) method should be used to achieve this.
+
+.. tab-set-code::
+
+   ```java
+   // Creating my kinematics object: track width of 27 inches
+   DifferentialDriveKinematics kinematics =
+     new DifferentialDriveKinematics(Units.inchesToMeters(27.0));
+   // Example differential drive wheel velocities: 2 meters per second
+   // for the left side, 3 meters per second for the right side.
+   var wheelVelocities = new DifferentialDriveWheelVelocities(2.0, 3.0);
+   // Convert to chassis velocities.
+   ChassisVelocities chassisVelocities = kinematics.toChassisVelocities(wheelVelocities);
+   // Linear velocity
+   double linearVelocity = chassisVelocities.vx;
+   // Angular velocity
+   double angularVelocity = chassisVelocities.omega;
+   ```
+
+   ```c++
+   // Creating my kinematics object: track width of 27 inches
+   wpi::math::DifferentialDriveKinematics kinematics{27_in};
+   // Example differential drive wheel velocities: 2 meters per second
+   // for the left side, 3 meters per second for the right side.
+   wpi::math::DifferentialDriveWheelVelocities wheelVelocities{2_mps, 3_mps};
+   // Convert to chassis velocities. Here we can use C++17's structured bindings
+   // feature to automatically split the ChassisVelocities struct into its 3 components.
+   // Note that because a differential drive is non-holonomic, the vy variable
+   // will be equal to zero.
+   auto [linearVelocity, vy, angularVelocity] = kinematics.ToChassisVelocities(wheelVelocities);
+   ```
+
+   ```python
+   from wpimath import DifferentialDriveKinematics, DifferentialDriveWheelVelocities
+   from wpimath.units import inches_to_meters
+   # Creating my kinematics object: track width of 27 inches
+   kinematics = DifferentialDriveKinematics(inches_to_meters(27.0))
+   # Example differential drive wheel velocities: 2 meters per second
    # for the left side, 3 meters per second for the right side.
-   wheel_speeds = DifferentialDriveWheelSpeeds(2.0, 3.0)
-   # Convert to chassis speeds.
-   chassis_speeds = kinematics.toChassisSpeeds(wheel_speeds)
+   wheel_velocities = DifferentialDriveWheelVelocities(2.0, 3.0)
+   # Convert to chassis velocities.
+   chassis_velocities = kinematics.to_chassis_velocities(wheel_velocities)
    # Linear velocity
-   linear_velocity = chassis_speeds.vx
+   linear_velocity = chassis_velocities.vx
    # Angular velocity
-   angular_velocity = chassis_speeds.omega
+   angular_velocity = chassis_velocities.omega
    ```
 

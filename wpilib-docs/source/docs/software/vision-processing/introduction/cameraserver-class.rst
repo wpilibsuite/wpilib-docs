@@ -22,7 +22,7 @@ To minimize CPU usage, the dashboard resolution should be set to the same resolu
 
 ### USB Bandwidth
 
-The roboRIO can only transmit and receive so much data at a time over its USB interfaces. Camera images can require a lot of data, and so it is relatively easy to run into this limit. The most common cause of a USB bandwidth error is selecting a non-JPEG video mode or running too high of a resolution, particularly when multiple cameras are connected.
+Systemcore can only transmit and receive so much data at a time over its USB interfaces. Camera images can require a lot of data, and so it is relatively easy to run into this limit. The most common cause of a USB bandwidth error is selecting a non-JPEG video mode or running too high of a resolution, particularly when multiple cameras are connected.
 
 ## Architecture
 
@@ -35,7 +35,7 @@ The CameraServer class (part of WPILib) provides a high level interface for addi
 Some key functions in CameraServer are:
 
 - ``startAutomaticCapture()``: Add a USB camera (e.g. Microsoft LifeCam) and starts a server for it so it can be viewed from the dashboard.
-- ``getVideo()``: Get OpenCV access to a camera. This allows you to get images from the camera for image processing on the roboRIO (in your robot code).
+- ``getVideo()``: Get OpenCV access to a camera. This allows you to get images from the camera for image processing on Systemcore (in your robot code).
 - ``putVideo()``: Start a server that you can feed OpenCV images to. This allows you to pass custom processed and/or annotated images to the dashboard.
 
 ## cscore Library
@@ -74,9 +74,9 @@ The above graph is what the following CameraServer snippet creates:
 .. tab-set-code::
 
     ```java
-    import edu.wpi.first.cameraserver.CameraServer;
-    import edu.wpi.cscore.CvSink;
-    import edu.wpi.cscore.CvSource;
+    import org.wpilib.vision.camera.CvSink;
+    import org.wpilib.vision.camera.CvSource;
+    import org.wpilib.vision.stream.CameraServer;
     // Creates UsbCamera and MjpegServer [1] and connects them
     CameraServer.startAutomaticCapture();
     // Creates the CvSink and connects it to the UsbCamera
@@ -86,7 +86,7 @@ The above graph is what the following CameraServer snippet creates:
     ```
 
     ```c++
-    #include "cameraserver/CameraServer.h"
+    #include "wpi/cameraserver/CameraServer.hpp"
     // Creates UsbCamera and MjpegServer [1] and connects them
     wpi::CameraServer::StartAutomaticCapture();
     // Creates the CvSink and connects it to the UsbCamera
@@ -100,10 +100,11 @@ The CameraServer implementation effectively does the following at the cscore lev
 .. tab-set-code::
 
     ```java
-    import edu.wpi.cscore.CvSink;
-    import edu.wpi.cscore.CvSource;
-    import edu.wpi.cscore.MjpegServer;
-    import edu.wpi.cscore.UsbCamera;
+    import org.wpilib.util.PixelFormat;
+    import org.wpilib.vision.camera.CvSink;
+    import org.wpilib.vision.camera.CvSource;
+    import org.wpilib.vision.camera.MjpegServer;
+    import org.wpilib.vision.camera.UsbCamera;
     // Creates UsbCamera and MjpegServer [1] and connects them
     UsbCamera usbCamera = new UsbCamera("USB Camera 0", 0);
     MjpegServer mjpegServer1 = new MjpegServer("serve_USB Camera 0", 1181);
@@ -112,13 +113,16 @@ The CameraServer implementation effectively does the following at the cscore lev
     CvSink cvSink = new CvSink("opencv_USB Camera 0");
     cvSink.setSource(usbCamera);
     // Creates the CvSource and MjpegServer [2] and connects them
-    CvSource outputStream = new CvSource("Blur", PixelFormat.kMJPEG, 640, 480, 30);
+    CvSource outputStream = new CvSource("Blur", PixelFormat.MJPEG, 640, 480, 30);
     MjpegServer mjpegServer2 = new MjpegServer("serve_Blur", 1182);
     mjpegServer2.setSource(outputStream);
     ```
 
     ```c++
-    #include "wpi/cs/cscore_oo.hpp"
+    #include "wpi/cs/CvSink.hpp"
+    #include "wpi/cs/CvSource.hpp"
+    #include "wpi/cs/MjpegServer.hpp"
+    #include "wpi/cs/UsbCamera.hpp"
     // Creates UsbCamera and MjpegServer [1] and connects them
     wpi::cs::UsbCamera usbCamera("USB Camera 0", 0);
     wpi::cs::MjpegServer mjpegServer1("serve_USB Camera 0", 1181);
@@ -127,7 +131,7 @@ The CameraServer implementation effectively does the following at the cscore lev
     wpi::cs::CvSink cvSink("opencv_USB Camera 0");
     cvSink.SetSource(usbCamera);
     // Creates the CvSource and MjpegServer [2] and connects them
-    wpi::cs::CvSource outputStream("Blur", wpi::cs::PixelFormat::kMJPEG, 640, 480, 30);
+    wpi::cs::CvSource outputStream("Blur", wpi::util::PixelFormat::MJPEG, 640, 480, 30);
     wpi::cs::MjpegServer mjpegServer2("serve_Blur", 1182);
     mjpegServer2.SetSource(outputStream);
     ```

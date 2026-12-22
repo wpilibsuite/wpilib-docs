@@ -20,7 +20,7 @@ The WPILib ``Debouncer`` can be configured in three different modes:
   // Initializes a DigitalInput on DIO 0
   DigitalInput input = new DigitalInput(0);
   // Creates a Debouncer in "both" mode.
-  Debouncer m_debouncer = new Debouncer(0.1, Debouncer.DebounceType.kBoth);
+  Debouncer m_debouncer = new Debouncer(0.1, Debouncer.DebounceType.BOTH);
   // So if currently false the signal must go true for at least .1 seconds before being read as a True signal.
   if (m_debouncer.calculate(input.get())) {
     // Do something now that the DI is True.
@@ -31,7 +31,7 @@ The WPILib ``Debouncer`` can be configured in three different modes:
   // Initializes a DigitalInput on DIO 0
   wpi::DigitalInput input{0};
   // Creates a Debouncer in "both" mode.
-  wpi::Debouncer m_debouncer{100_ms, wpi::Debouncer::DebounceType::kBoth};
+  wpi::math::Debouncer m_debouncer{100_ms, wpi::math::Debouncer::DebounceType::BOTH};
   // So if currently false the signal must go true for at least .1 seconds before being read as a True signal.
   if (m_debouncer.calculate(input.Get())) {
     // Do something now that the DI is True.
@@ -40,11 +40,11 @@ The WPILib ``Debouncer`` can be configured in three different modes:
 
   ```python
   from wpilib import DigitalInput
-  from wpimath.filter import Debouncer
+  from wpimath import Debouncer
   # Initializes a DigitalInput on DIO 0
   self.input = DigitalInput(0)
   # Creates a Debouncer in "both" mode with a debounce time of 0.1 seconds
-  self.debouncer = Debouncer(0.1, Debouncer.DebounceType.kBoth)
+  self.debouncer = Debouncer(0.1, Debouncer.DebounceType.BOTH)
   # If currently false, the signal must go true for at least 0.1 seconds before being read as a True signal.
   if self.debouncer.calculate(self.input.get()):
       # Do something now that the DI is True.

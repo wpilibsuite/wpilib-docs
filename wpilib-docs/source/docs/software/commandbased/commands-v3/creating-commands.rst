@@ -31,7 +31,7 @@ public class ExampleArm implements Mechanism {
   // This motor controller is declared private to guarantee that it can't be used
   // dangerously, outside of the command requirements system
   private final PWMSparkMax pivotMotor = new PWMSparkMax(1);
-  private final Encoder pivotEncoder = new Encoder(1, 2);
+  private final QuadratureEncoder pivotEncoder = new QuadratureEncoder(1, 2);
 
   // Triggers can be and are encouraged to be public. They can't control the mechanism,
   // and make it easier to coordinate complex actions

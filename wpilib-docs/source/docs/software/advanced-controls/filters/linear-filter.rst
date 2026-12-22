@@ -44,11 +44,11 @@ The ``singlePoleIIR()`` factory method creates a single-pole infinite impulse re
   ```
 
   ```python
-  from wpimath.filter import LinearFilter
+  from wpimath import LinearFilter
   # Creates a new Single-Pole IIR filter
   # Time constant is 0.1 seconds
   # Period is 0.02 seconds - this is the standard main loop period
-  filter = LinearFilter.singlePoleIIR(0.1, 0.02)
+  filter = LinearFilter.single_pole_iir(0.1, 0.02)
   ```
 
 The "time constant" parameter determines the "characteristic timescale" of the filter's impulse response; the filter will cancel out any signal dynamics that occur on timescales significantly shorter than this.  Relatedly, it is also the approximate timescale of the introduced :ref:`phase lag <docs/software/advanced-controls/filters/introduction:Phase Lag>`.  The reciprocal of this timescale, multiplied by 2 pi, is the "cutoff frequency" of the filter.
@@ -77,10 +77,10 @@ The ``movingAverage`` factory method creates a simple flat moving average filter
   ```
 
   ```python
-  from wpimath.filter import LinearFilter
+  from wpimath import LinearFilter
   # Creates a new flat moving average filter
   # Average will be taken over the last 5 samples
-  filter = LinearFilter.movingAverage(5)
+  filter = LinearFilter.moving_average(5)
   ```
 
 The "taps" parameter is the number of samples that will be included in the flat moving average.  This behaves similarly to the "time constant" above - the effective time constant is the number of taps times the period at which ``calculate()`` is called.
@@ -109,11 +109,11 @@ The ``highPass`` factory method creates a simple first-order infinite impulse re
   ```
 
   ```python
-  from wpimath.filter import LinearFilter
+  from wpimath import LinearFilter
   # Creates a new high-pass IIR filter
   # Time constant is 0.1 seconds
   # Period is 0.02 seconds - this is the standard main loop period
-  filter = LinearFilter.highPass(0.1, 0.02)
+  filter = LinearFilter.high_pass(0.1, 0.02)
   ```
 
 The "time constant" parameter determines the "characteristic timescale" of the filter's impulse response; the filter will cancel out any signal dynamics that occur on timescales significantly longer than this.  Relatedly, it is also the approximate timescale of the introduced :ref:`phase lead <docs/software/advanced-controls/filters/introduction:Phase lag>`.  The reciprocal of this timescale, multiplied by 2 pi, is the "cutoff frequency" of the filter.

@@ -4,7 +4,7 @@ This article aims to highlight the gradle commands supported by the WPILib team 
 
 ## Build tasks
 
-``./gradlew build`` - Assembles and tests this project. Useful for prebuilding your project without deploying to the roboRIO.
+``./gradlew build`` - Assembles and tests this project. Useful for prebuilding your project without deploying to Systemcore.
 
 ``./gradlew clean`` - Deletes the build directory.
 
@@ -17,9 +17,9 @@ This article aims to highlight the gradle commands supported by the WPILib team 
 
 ## DeployUtils tasks
 
-``./gradlew deploy`` - Deploy all artifacts on all targets. This will deploy your robot project to the available targets (IE, roboRIO).
+``./gradlew deploy`` - Deploy all artifacts on all targets. This will deploy your robot project to the available targets (IE, Systemcore).
 
-``./gradlew discoverRoborio`` - Determine the address(es) of target roboRIO. This will print out the IP address of a connected roboRIO.
+``./gradlew discoverSystemcore`` - Determine the address(es) of target Systemcore. This will print out the IP address of a connected Systemcore.
 
 ## GradleRIO tasks
 
@@ -29,9 +29,9 @@ This article aims to highlight the gradle commands supported by the WPILib team 
 
 ``./gradlew simulateExternalNativeRelease`` - Simulate External Task for native executable. Exports a JSON file for use by editors / tools
 
-``./gradlew simulateExternalJavaRelease`` - Simulate External Task for Java/Kotlin/JVM. Exports a JSON file for use by editors / tools
+``./gradlew simulateExternalJava`` - Simulate External Task for Java/Kotlin/JVM. Exports a JSON file for use by editors / tools
 
-``./gradlew simulateJava`` - Launches simulation for the Java projects
+``./gradlew run`` - Launches simulation for Java projects (replaces ``simulateJava``, which was removed)
 
 ``./gradlew simulateNative`` - Launches simulation for C++ projects
 

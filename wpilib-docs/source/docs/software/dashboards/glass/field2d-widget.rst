@@ -4,35 +4,34 @@ Glass supports displaying your robot's position on the field using the :guilabel
 
 ## Sending Robot Pose from User Code
 
-To send your robot's position (usually obtained by :ref:`odometry <docs/software/kinematics-and-odometry/intro-and-chassis-velocities:What is odometry?>` or a pose estimator), a ``Field2d`` instance must be created in robot code and sent over NetworkTables. The instance must then be updated periodically with the latest robot pose.
+To send your robot's position (usually obtained by :ref:`odometry <docs/software/kinematics-and-odometry/intro-and-chassis-velocities:What is odometry?>` or a pose estimator), a ``Field2d`` instance must be created in robot code. Then, every loop, update it with the latest robot pose and publish it to NetworkTables using the Telemetry API.
 
-.. tab-set-code::
-   ```java
-   private final Field2d m_field = new Field2d();
-   // Do this in either robot or subsystem init
-   SmartDashboard.putData("Field", m_field);
-   // Do this in either robot periodic or subsystem periodic
-   m_field.setRobotPose(m_odometry.getPoseMeters());
-   ```
+.. tab-set::
 
-   ```c++
-   #include <frc/smartdashboard/Field2d.h>
-   #include <frc/smartdashboard/SmartDashboard.h>
-   wpi::Field2d m_field;
-   // Do this in either robot or subsystem init
-   wpi::SmartDashboard::PutData("Field", &m_field);
-   // Do this in either robot periodic or subsystem periodic
-   m_field.SetRobotPose(m_odometry.GetPose());
-   ```
+   .. tab-item:: Java
+      :sync: Java
 
-   ```python
-   from wpilib import SmartDashboard, Field2d
-   self.field = Field2d()
-   # Do this in either robot or subsystem init
-   SmartDashboard.put_data("Field", self.field)
-   # Do this in either robot periodic or subsystem periodic
-   self.field.set_robot_pose(self.odometry.get_pose())
-   ```
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/simpledifferentialdrivesimulation/Drivetrain.java
+         :language: java
+         :lines: 64, 156-160
+
+   .. tab-item:: C++
+      :sync: C++
+
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/include/Drivetrain.hpp
+         :language: c++
+         :lines: 105
+
+      .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/SimpleDifferentialDriveSimulation/cpp/Drivetrain.cpp
+         :language: c++
+         :lines: 63-67
+
+   .. tab-item:: Python
+      :sync: Python
+
+      .. rli:: https://raw.githubusercontent.com/robotpy/mostrobotpy/2027.1.0b1/examples/robot/SimpleDifferentialDriveSimulation/drivetrain.py
+         :language: python
+         :lines: 61, 176-181
 
 ## Sending Trajectories to Field2d
 
@@ -75,7 +74,7 @@ Once the widget appears, you can resize and place it on the Glass workspace as y
 
 ## Selecting Field Image
 
-You can choose from an existing field layout using the :guilabel:`Image` drop-down. Or you can select a custom file by setting the :guilabel:`Image` to ``Custom`` and selecting :guilabel:`Choose JSON/image...`. You can choose to either select an image file or a PathWeaver JSON file as long as the image file is in the same directory.  Choosing the JSON file will automatically import the correct location of the field in the image and the correct size of the field.
+You can choose from an existing field layout using the :guilabel:`Image` drop-down. Or you can select a custom file by setting the :guilabel:`Image` to ``Custom`` and selecting :guilabel:`Load JSON/image...`. You can choose to either select an image file or a field image JSON file as long as the image file is in the same directory.  Choosing the JSON file will automatically import the correct location of the field in the image and the correct size of the field.
 
 .. note:: You can retrieve the latest field image and JSON files from [here](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/fields/src/main/native/resources/org/wpilib/fields).
 

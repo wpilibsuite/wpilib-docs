@@ -6,10 +6,13 @@
 
 Gyroscopes (or "gyros", for short) are devices that measure rate-of-rotation.  These are particularly useful for stabilizing robot driving, or for measuring heading or tilt by integrating (adding-up) the rate measurements to get a measurement of total angular displacement.
 
-Several popular FRC\ |reg| devices known as :ref:`IMUs <docs/hardware/sensors/accelerometers-hardware:IMUs (Inertial Measurement Units)>` (Inertial Measurement Units) combine 3-axis gyros, accelerometers, and other position sensors into one device. Some  popular examples are:
+Systemcore includes an :external+wpilib:doc:`onboard IMU <docs/software/hardware-apis/sensors/gyros-software>` (Inertial Measurement Unit) with a three-axis gyro and accelerometer, which does not need any external connections. It is a good starting point for measuring robot heading.
 
-- [CTRE Pigeon 2.0 IMU](https://store.ctr-electronics.com/pigeon-2/)
-- [Kauai Labs NavX](https://pdocs.kauailabs.com/navx-mxp/)
+Several popular FRC\ |reg| devices are also available as peripheral :ref:`IMUs <docs/hardware/sensors/accelerometers-hardware:IMUs (Inertial Measurement Units)>`, which combine 3-axis gyros, accelerometers, and other position sensors into one device. Some popular examples are:
+
+- [CTR Electronics Pigeon IMUs](https://v6.docs.ctr-electronics.com/en/stable/index.html)
+- [Studica navX](https://learn.studica.com/docs/frc/intro)
+- [Redux Robotics Boron Canandgyro](https://docs.reduxrobotics.com/canandgyro/)
 
 The most common type of Gyros used in FRC are three-axis gyros, commonly included in IMUs.
 

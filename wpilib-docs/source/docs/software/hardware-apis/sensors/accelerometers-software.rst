@@ -17,7 +17,7 @@ Three-axis accelerometers often require more complicated communications protocol
 
 ## AnalogAccelerometer
 
-The :code:`AnalogAccelerometer` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/accelerometer/AnalogAccelerometer.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_analog_accelerometer.html)) allows users to read values from a single-axis accelerometer that is connected to one of the Systemcore's Smart I/O ports.
+The :code:`AnalogAccelerometer` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/accelerometer/AnalogAccelerometer.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_analog_accelerometer.html)) allows users to read values from a single-axis accelerometer that is connected to one of Systemcore's Smart I/O ports.
 
 .. tab-set-code::
 
@@ -28,6 +28,8 @@ The :code:`AnalogAccelerometer` class ([Java](https://github.wpilib.org/allwpili
    .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/AnalogAccelerometer/cpp/Robot.cpp
       :language: c++
       :lines: 28-29, 16-19, 23-24
+
+.. warning:: Systemcore's Smart I/O analog inputs only measure up to 3.3V. Check your accelerometer's output voltage range before connecting it.
 
 If users have a 3-axis analog accelerometer, they can use three instances of this class, one for each axis.
 

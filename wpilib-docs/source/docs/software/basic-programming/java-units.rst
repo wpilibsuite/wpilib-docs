@@ -27,13 +27,13 @@ These concepts are used within the Units Library. For example, the **measure** *
 
 ## Using the Units Library
 
-The Java units library is available in the ``edu.wpi.first.units`` package. The most relevant classes are:
+The Java units library is available in the ``org.wpilib.units`` package. The most relevant classes are:
 
 - The various classes for predefined dimensions, such as [DistanceUnit](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.units/org/wpilib/units/DistanceUnit.html) and [TimeUnit](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.units/org/wpilib/units/TimeUnit.html)
 - [Units](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.units/org/wpilib/units/Units.html), which contains a set of predefined units. Take a look at the [Units javadoc](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.units/org/wpilib/units/Units.html) to browse the available units and their types.
 - [Measure](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.units/org/wpilib/units/Measure.html), which is used to tag a value with a unit, and the dimension-specific implementations like [Distance](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.units/org/wpilib/units/measure/Distance.html) and [Time](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.units/org/wpilib/units/measure/Time.html)
 
-.. note:: It is recommended to static import ``edu.wpi.first.units.Units.*`` to get full access to all the predefined units.
+.. note:: It is recommended to static import ``org.wpilib.units.Units.*`` to get full access to all the predefined units.
 
 ### Creating Measures
 
@@ -157,7 +157,7 @@ Using ``mult`` and ``per`` will store the resulting unit. Every call will return
 public void robotPeriodic() {
   // Feet.per(Millisecond) creates a new unit on the first loop,
   // which will be reused on every successive loop
-  SmartDashboard.putNumber("Speed", m_drivebase.getSpeed().in(Feet.per(Millisecond)));
+  Telemetry.log("Speed", m_drivebase.getSpeed().in(Feet.per(Millisecond)));
 }
 ```
 

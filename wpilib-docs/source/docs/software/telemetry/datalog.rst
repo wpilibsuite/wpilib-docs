@@ -6,26 +6,26 @@ By default, no telemetry data is recorded (saved) on the robot. The ``DataLogMan
 
 Similar to NetworkTables, data logs have the concept of entries with string identifiers (keys) with a specified data type.  Unlike NetworkTables, the data type cannot be changed after the entry is created, and entries also have metadata--an arbitrary (but typically JSON) string that can be used to convey additional information about the entry such as the data source or data schema.  Also unlike NetworkTables, data log operation is unidirectional--the ``DataLog`` class can only write data logs (it does not support read-back of written values) and the ``DataLogReader`` class can only read data logs (it does not support changing values in the data log).
 
-Data logs consist of a series of timestamped records.  Control records allow starting, finishing, or changing the metadata of entries, and data records record data value changes.  Timestamps are stored in integer microseconds; when running on the RoboRIO, the FPGA timestamp is used (the same timestamp returned by ``Timer.getFPGATimestamp()``).
+Data logs consist of a series of timestamped records.  Control records allow starting, finishing, or changing the metadata of entries, and data records record data value changes.  Timestamps are stored in the file in integer microseconds (the ``DataLog`` API uses integer nanoseconds); by default, the monotonic clock is used (the same time base as ``Timer.getMonotonicTimestamp()``).
 
-.. note:: For more information on the details of the data log file format, see the [WPILib Data Log File Format Specification](https://github.com/wpilibsuite/allwpilib/blob/v2027.0.0-alpha-8/datalog/doc/datalog.adoc).
+.. note:: For more information on the details of the data log file format, see the [WPILib Data Log File Format Specification](https://github.com/wpilibsuite/allwpilib/blob/v2027.1-1.0-beta/datalog/doc/datalog.adoc).
 
 ## Standard Data Logging using DataLogManager
 
-The ``DataLogManager`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/system/DataLogManager.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_data_log_manager.html), :external:py:class:`Python <wpilib.DataLogManager>`) provides a centralized data log that provides automatic data log file management.  It automatically cleans up old files when disk space is low and renames the file based either on current date/time or (if available) competition match number.  The data file will be saved to a USB flash drive in a folder called ``logs`` if one is attached, or to ``/home/lvuser/logs`` otherwise.
+The ``DataLogManager`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/system/DataLogManager.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_data_log_manager.html), :external:py:class:`Python <wpilib.DataLogManager>`) provides a centralized data log that provides automatic data log file management.  It automatically cleans up old files when disk space is low and renames the file based either on current date/time or (if available) competition match number.  The data file will be saved to a USB flash drive in a folder called ``logs`` if one is attached, or to ``/home/systemcore/logs`` otherwise.  When logging falls back to internal storage, USB storage is checked every 5 seconds; if it becomes available and the current file is at most 10 MB, the file is moved to USB storage and logging continues there.
 
-.. note:: USB flash drives need to be formatted as FAT32 to work with the roboRIO.  NTFS or exFAT formatted drives will not work. Flash drives of 32GB or smaller are recommended, as Windows doesn't format drives larger than 32GB with FAT32.
+.. note:: USB flash drives need to be formatted as FAT32 or exFAT to work with Systemcore.  NTFS formatted drives will not work.
 
-Log files are initially named ``WPILib_TBD_{random}.wpilog`` until the DS connects.  After the DS connects, the log file is renamed to ``WPILib_yyyyMMdd_HHmmss.wpilog`` (where the date/time is UTC).  If the :term:`FMS` is connected and provides a match number, the log file is renamed to ``WPILib_yyyyMMdd_HHmmss_{event}_{match}.wpilog``.
+Log files are initially named ``WPILIB_TBD_{random}.wpilog`` until the DS connects.  After the DS connects, the log file is renamed to ``WPILIB_yyyyMMdd_HHmmss.wpilog`` (where the date/time is UTC).  If the :term:`FMS` is connected and provides a match number, the log file is renamed to ``WPILIB_yyyyMMdd_HHmmss_{event}_{match}.wpilog``.
 
-On startup, all existing log files where a DS has not been connected will be deleted.  If there is less than 50 MB of free space on the target storage, ``WPILib_`` log files are deleted (oldest to newest) until there is 50 MB free OR there are 10 files remaining.
+On startup, all existing log files where a DS has not been connected (``WPILIB_TBD_`` files) will be deleted.  If there is less than 200 MB of free space on the target storage, non-match ``WPILIB_`` log files are deleted (oldest to newest) until there is 200 MB free OR there are 10 files remaining.  Competition match logs are never deleted.  An alert is shown while less than 400 MB is available.
 
 The most basic usage of DataLogManager only requires a single line of code (typically this would be called from ``Robot`` constructor). This will record all NetworkTables changes to the data log.
 
 .. tab-set-code::
 
     ```java
-    import edu.wpi.first.wpilibj.DataLogManager;
+    import org.wpilib.system.DataLogManager;
     // Starts recording to data log
     DataLogManager.start();
     ```
@@ -43,7 +43,7 @@ The most basic usage of DataLogManager only requires a single line of code (typi
 
 DataLogManager provides a convenience function (``DataLogManager.log()``) for logging of text messages to the ``messages`` entry in the data log. The message is also printed to standard output, so this can be a replacement for ``System.out.println()``.
 
-DataLogManager also records the current roboRIO system time (in UTC) to the data log every ~5 seconds to the ``systemTime`` entry in the data log.  This can be used to (roughly) synchronize the data log with other records such as DS logs or match video.
+DataLogManager also records the current Systemcore system time (in UTC) to the data log every ~5 seconds to the ``systemTime`` entry in the data log.  This can be used to (roughly) synchronize the data log with other records such as DS logs or match video.
 
 For custom logging, the managed ``DataLog`` can be accessed via ``DataLogManager.getLog()``.
 
@@ -54,8 +54,8 @@ DataLogManager by default does not record joystick data.  The ``DriverStation`` 
 .. tab-set-code::
 
     ```java
-    import edu.wpi.first.wpilibj.DataLogManager;
-    import edu.wpi.first.wpilibj.DriverStation;
+    import org.wpilib.system.DataLogManager;
+    import org.wpilib.driverstation.DriverStation;
     // Starts recording to data log
     DataLogManager.start();
     // Record both DS control and joystick data
@@ -70,9 +70,9 @@ DataLogManager by default does not record joystick data.  The ``DriverStation`` 
     // Starts recording to data log
     wpi::DataLogManager::Start();
     // Record both DS control and joystick data
-    DriverStation::StartDataLog(DataLogManager::GetLog());
+    wpi::DriverStation::StartDataLog(wpi::DataLogManager::GetLog());
     // (alternatively) Record only DS control data
-    DriverStation::StartDataLog(DataLogManager::GetLog(), false);
+    wpi::DriverStation::StartDataLog(wpi::DataLogManager::GetLog(), false);
     ```
 
     ```python
@@ -96,11 +96,11 @@ The LogEntry classes can be used in conjunction with DataLogManager to record va
 .. tab-set-code::
 
     ```java
-    import edu.wpi.first.util.datalog.BooleanLogEntry;
-    import edu.wpi.first.util.datalog.DataLog;
-    import edu.wpi.first.util.datalog.DoubleLogEntry;
-    import edu.wpi.first.util.datalog.StringLogEntry;
-    import edu.wpi.first.wpilibj.DataLogManager;
+    import org.wpilib.datalog.BooleanLogEntry;
+    import org.wpilib.datalog.DataLog;
+    import org.wpilib.datalog.DoubleLogEntry;
+    import org.wpilib.datalog.StringLogEntry;
+    import org.wpilib.system.DataLogManager;
     BooleanLogEntry myBooleanLog;
     DoubleLogEntry myDoubleLog;
     StringLogEntry myStringLog;
@@ -126,7 +126,7 @@ The LogEntry classes can be used in conjunction with DataLogManager to record va
 
     ```c++
     #include "wpi/system/DataLogManager.hpp"
-    #include "wpi/DataLog.h"
+    #include "wpi/datalog/DataLog.hpp"
     wpi::log::BooleanLogEntry myBooleanLog;
     wpi::log::DoubleLogEntry myDoubleLog;
     wpi::log::StringLogEntry myStringLog;
@@ -151,13 +151,13 @@ The LogEntry classes can be used in conjunction with DataLogManager to record va
 
     ```python
     from wpilib import DataLogManager, TimedRobot
-    from wpiutil.log import (
+    from wpilog import (
         DataLog,
         BooleanLogEntry,
         DoubleLogEntry,
         StringLogEntry,
     )
-   class MyRobot(TimedRobot):
+    class MyRobot(TimedRobot):
         def __init__(self):
             super().__init__()
             # Starts recording to data log

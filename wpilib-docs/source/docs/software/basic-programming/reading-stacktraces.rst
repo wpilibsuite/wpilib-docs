@@ -8,8 +8,6 @@ When an unhandled exception occurs, it means that your code has one or more bugs
 
 This article will explore some of the tools and techniques involved in finding and fixing those bugs.
 
-.. todo:: Update the stack traces to reflect updates from new versions and no robotInit
-
 ## What's a "Stack Trace"?
 
 The ``unexpected error has occurred`` message is a signal that a *stack trace* has been printed out.
@@ -38,12 +36,11 @@ To start, search above the ``unexpected error has occurred`` for the stack trace
       In Java, it should look something like this:
 
       ```text
-      Error at frc.robot.Robot.robotInit(Robot.java:24): Unhandled exception: java.lang.NullPointerException
-               at frc.robot.Robot.robotInit(Robot.java:24)
-               at edu.wpi.first.wpilibj.TimedRobot.startCompetition(TimedRobot.java:94)
-               at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:335)
-               at edu.wpi.first.wpilibj.RobotBase.lambda$startRobot$0(RobotBase.java:387)
-               at java.base/java.lang.Thread.run(Thread.java:834)
+      Error at first.robot.Robot.<init>(Robot.java:14): Unhandled exception instantiating robot first.robot.Robot java.lang.NullPointerException: Cannot invoke "org.wpilib.drivers.motor.PWMSparkMax.setInverted(boolean)" because "this.armMotorCtrl" is null
+              at first.robot.Robot.<init>(Robot.java:14)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
       ```
 
       There's a few important things to pick out of here:
@@ -54,30 +51,29 @@ To start, search above the ``unexpected error has occurred`` for the stack trace
 
       * The exception was a ``java.lang.NullPointerException``
 
-      * The error happened while running line ``24`` inside of ``Robot.java``
-         * ``robotInit`` was the name of the method executing when the error happened.
+      * The error happened while running line ``14`` inside of ``Robot.java``
+         * ``<init>`` means the ``Robot`` constructor was executing when the error happened.
 
-      * ``robotInit`` is a function in the ``frc.robot.Robot`` package (AKA, your team's code)
+      * The ``Robot`` constructor is in the ``first.robot.Robot`` class (AKA, your team's code)
 
-      * ``robotInit`` was called from a number of functions from the ``edu.wpi.first.wpilibj`` package (AKA, the WPILib libraries)
+      * The ``Robot`` constructor was called from a number of functions from the ``org.wpilib.framework`` package (AKA, the WPILib libraries)
 
       The list of indented lines starting with the word ``at`` represent the state of the *stack* at the time the error happened. Each line represents one method, which was *called by* the method right below it.
 
       For example, If the error happened deep inside your codebase, you might see more entries on the stack:
 
       ```text
-      Error at frc.robot.Robot.buggyMethod(TooManyBugs.java:1138): Unhandled exception: java.lang.NullPointerException
-               at frc.robot.Robot.buggyMethod(TooManyBugs.java:1138)
-               at frc.robot.Robot.barInit(Bar.java:21)
-               at frc.robot.Robot.fooInit(Foo.java:34)
-               at frc.robot.Robot.robotInit(Robot.java:24)
-               at edu.wpi.first.wpilibj.TimedRobot.startCompetition(TimedRobot.java:94)
-               at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:335)
-               at edu.wpi.first.wpilibj.RobotBase.lambda$startRobot$0(RobotBase.java:387)
-               at java.base/java.lang.Thread.run(Thread.java:834)
+      Error at first.robot.Robot.buggyMethod(Robot.java:26): Unhandled exception instantiating robot first.robot.Robot java.lang.NullPointerException: Cannot invoke "org.wpilib.drivers.motor.PWMSparkMax.setInverted(boolean)" because "this.armMotorCtrl" is null
+              at first.robot.Robot.buggyMethod(Robot.java:26)
+              at first.robot.Robot.barInit(Robot.java:22)
+              at first.robot.Robot.fooInit(Robot.java:18)
+              at first.robot.Robot.<init>(Robot.java:14)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
       ```
 
-      In this case: ``robotInit`` called ``fooInit``, which in turn called ``barInit``, which in turn called ``buggyMethod``. Then, during the execution of ``buggyMethod``, the ``NullPointerException`` occurred.
+      In this case: the ``Robot`` constructor called ``fooInit``, which in turn called ``barInit``, which in turn called ``buggyMethod``. Then, during the execution of ``buggyMethod``, the ``NullPointerException`` occurred.
 
    .. tab-item:: C++
 
@@ -101,11 +97,11 @@ To start, search above the ``unexpected error has occurred`` for the stack trace
       * The reason it paused was one thread having an ``exception``
 
       * The error happened while running line ``20`` inside of ``Robot.cpp``
-         * ``RobotInit`` was the name of the method executing when the error happened.
+         * The ``Robot`` constructor was executing when the error happened.
 
-      * ``RobotInit`` is a function in the ``Robot::`` namespace (AKA, your team's code)
+      * The ``Robot`` constructor is in the ``Robot`` class (AKA, your team's code)
 
-      * ``RobotInit`` was called from a number of functions from the ``wpi::`` namespace (AKA, the WPILib libraries)
+      * The ``Robot`` constructor was called from a number of functions from the ``wpi::`` namespace (AKA, the WPILib libraries)
 
 
       This "call stack" window represents the state of the *stack* at the time the error happened. Each line represents one method, which was *called by* the method right below it.
@@ -159,10 +155,10 @@ For example, consider the following code:
 
 
    ```Java
-   :lineno-start: 19
+   :lineno-start: 11
    PWMSparkMax armMotorCtrl;
-   @Override
-   public void robotInit() {
+
+   public Robot() {
       armMotorCtrl.setInverted(true);
    }
    ```
@@ -171,7 +167,7 @@ For example, consider the following code:
    :lineno-start: 17
    class Robot : public wpi::TimedRobot {
     public:
-     void RobotInit() override {
+     Robot() {
         motorRef->SetInverted(false);
      }
     private:
@@ -189,23 +185,31 @@ When run, you'll see output that looks like this:
 
       ```text
       ********** Robot program starting **********
-      Error at frc.robot.Robot.robotInit(Robot.java:23): Unhandled exception: java.lang.NullPointerException
-              at frc.robot.Robot.robotInit(Robot.java:23)
-              at edu.wpi.first.wpilibj.TimedRobot.startCompetition(TimedRobot.java:107)
-              at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:373)
-              at edu.wpi.first.wpilibj.RobotBase.startRobot(RobotBase.java:463)
-              at frc.robot.Main.main(Main.java:23)
-      Warning at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:388): The robot program quit unexpectedly. This is usually due to a code error.
+      Error at first.robot.Robot.<init>(Robot.java:14): Unhandled exception instantiating robot first.robot.Robot java.lang.NullPointerException: Cannot invoke "org.wpilib.drivers.motor.PWMSparkMax.setInverted(boolean)" because "this.armMotorCtrl" is null
+              at first.robot.Robot.<init>(Robot.java:14)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
+
+      Error at org.wpilib.driverstation.DriverStationErrors.reportError(DriverStationErrors.java:20): The robot program quit unexpectedly. This is usually due to a code error.
         The above stacktrace can help determine where the error occurred.
         See https://wpilib.org/stacktrace for more information.
-      Error at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:395): The startCompetition() method (or methods called by it) should have handled the exception above.
+
+      Error at org.wpilib.driverstation.DriverStationErrors.reportError(DriverStationErrors.java:20): Could not instantiate robot first.robot.Robot!
+      Program Crash: Could not instantiate robot first.robot.Robot!
+      Location: first.robot.Robot.<init>(Robot.java:14)
+      Call Stack:
+              at first.robot.Robot.<init>(Robot.java:14)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
       ```
 
-      Reading the stack trace, you can see that the issue happened inside of the ``robotInit()`` function, on line 23, and the exception involved "Null Pointer".
+      Reading the stack trace, you can see that the issue happened inside of the ``Robot`` constructor (``<init>``), on line 14, and the exception involved "Null Pointer".
 
-      By going to line 23, you can see there is only one thing which could be null - ``armMotorCtrl``. Looking further up, you can see that the ``armMotorCtrl`` object is declared, but never instantiated.
+      By going to line 14, you can see there is only one thing which could be null - ``armMotorCtrl``. Looking further up, you can see that the ``armMotorCtrl`` object is declared, but never instantiated.
 
-      Alternatively, you can step through lines of code with the single step debugger, and stop when you hit line 23. Inspecting the ``armMotorCtrl`` object at that point would show that it is null.
+      Alternatively, you can step through lines of code with the single step debugger, and stop when you hit line 14. Inspecting the ``armMotorCtrl`` object at that point would show that it is null.
 
    .. tab-item:: C++
       :sync: tabcode-c++
@@ -237,10 +241,10 @@ A functional implementation could look like this:
 
 
    ```Java
-   :lineno-start: 19
+   :lineno-start: 11
    PWMSparkMax armMotorCtrl;
-   @Override
-   public void robotInit() {
+
+   public Robot() {
       armMotorCtrl = new PWMSparkMax(0);
       armMotorCtrl.setInverted(true);
    }
@@ -250,7 +254,7 @@ A functional implementation could look like this:
    :lineno-start: 17
    class Robot : public wpi::TimedRobot {
     public:
-     void RobotInit() override {
+     Robot() {
         motorRef = &m_armMotor;
         motorRef->SetInverted(false);
      }
@@ -262,7 +266,7 @@ A functional implementation could look like this:
 
 ### Divide by Zero
 
-It is not generally possible to divide an integer by zero, and expect reasonable results. Most processors (including the roboRIO) will raise an Unhandled Exception.
+It is not generally possible to divide an integer by zero, and expect reasonable results. Most processors (including Systemcore's) will raise an Unhandled Exception.
 
 For example, consider the following code:
 
@@ -270,12 +274,12 @@ For example, consider the following code:
 
 
    ```Java
-   :lineno-start: 18
+   :lineno-start: 10
    int armLengthRatio;
    int elbowToWrist_in = 39;
-   int shoulderToElbow_in = 0; //TODO
-   @Override
-   public void robotInit() {
+   int shoulderToElbow_in = 0; // TODO
+
+   public Robot() {
       armLengthRatio = elbowToWrist_in / shoulderToElbow_in;
    }
    ```
@@ -284,13 +288,13 @@ For example, consider the following code:
    :lineno-start: 17
    class Robot : public wpi::TimedRobot {
     public:
-     void RobotInit() override {
+     Robot() {
         armLengthRatio = elbowToWrist_in / shoulderToElbow_in;
      }
     private:
      int armLengthRatio;
      int elbowToWrist_in = 39;
-     int shoulderToElbow_in = 0; //TODO
+     int shoulderToElbow_in = 0; // TODO
    };
    ```
 
@@ -302,22 +306,30 @@ When run, you'll see output that looks like this:
       :sync: tabcode-java
 
       ```text
-            ********** Robot program starting **********
-      Error at frc.robot.Robot.robotInit(Robot.java:24): Unhandled exception: java.lang.ArithmeticException: / by zero
-              at frc.robot.Robot.robotInit(Robot.java:24)
-              at edu.wpi.first.wpilibj.TimedRobot.startCompetition(TimedRobot.java:107)
-              at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:373)
-              at edu.wpi.first.wpilibj.RobotBase.startRobot(RobotBase.java:463)
-              at frc.robot.Main.main(Main.java:23)
-      Warning at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:388): The robot program quit unexpectedly. This is usually due to a code error.
+      ********** Robot program starting **********
+      Error at first.robot.Robot.<init>(Robot.java:15): Unhandled exception instantiating robot first.robot.Robot java.lang.ArithmeticException: / by zero
+              at first.robot.Robot.<init>(Robot.java:15)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
+
+      Error at org.wpilib.driverstation.DriverStationErrors.reportError(DriverStationErrors.java:20): The robot program quit unexpectedly. This is usually due to a code error.
         The above stacktrace can help determine where the error occurred.
         See https://wpilib.org/stacktrace for more information.
-      Error at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:395): The startCompetition() method (or methods called by it) should have handled the exception above.
+
+      Error at org.wpilib.driverstation.DriverStationErrors.reportError(DriverStationErrors.java:20): Could not instantiate robot first.robot.Robot!
+      Program Crash: Could not instantiate robot first.robot.Robot!
+      Location: first.robot.Robot.<init>(Robot.java:15)
+      Call Stack:
+              at first.robot.Robot.<init>(Robot.java:15)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
       ```
 
-      Looking at the stack trace, we can see a ``java.lang.ArithmeticException: / by zero`` exception has occurred on line 24. If you look at the two variables which are used on the right-hand side of the ``=`` operator, you might notice one of them has been initialized to zero. Looks like someone forgot to update it! Furthermore, the zero-value variable is used in the denominator of a division operation. Hence, the divide by zero error happens.
+      Looking at the stack trace, we can see a ``java.lang.ArithmeticException: / by zero`` exception has occurred on line 15. If you look at the two variables which are used on the right-hand side of the ``=`` operator, you might notice one of them has been initialized to zero. Looks like someone forgot to update it! Furthermore, the zero-value variable is used in the denominator of a division operation. Hence, the divide by zero error happens.
 
-      Alternatively, by running the single-step debugger and stopping on line 24, you could inspect the value of all variables to discover ``shoulderToElbow_in`` has a value of ``0``.
+      Alternatively, by running the single-step debugger and stopping on line 15, you could inspect the value of all variables to discover ``shoulderToElbow_in`` has a value of ``0``.
 
    .. tab-item:: C++
       :sync: tabcode-c++
@@ -336,7 +348,7 @@ When run, you'll see output that looks like this:
 
       Looking at the message, we see the error is described as ``Integer division by zero``. If you look at the two variables which are used on the right-hand side of the ``=`` operator on line 20, you might notice one of them has been initialized to zero. Looks like someone forgot to update it! Furthermore,  the zero-value variable is used in the denominator of a division operation. Hence, the divide by zero error happens.
 
-      Note that the error messages might look slightly different on the roboRIO, or on an operating system other than Windows.
+      Note that the error messages might look slightly different on Systemcore, or on an operating system other than Windows.
 
 
 
@@ -351,12 +363,12 @@ A functional implementation could look like this:
 .. tab-set-code::
 
    ```Java
-   :lineno-start: 18
+   :lineno-start: 10
    int armLengthRatio;
    int elbowToWrist_in = 39;
    int shoulderToElbow_in = 3;
-   @Override
-   public void robotInit() {
+
+   public Robot() {
       armLengthRatio = elbowToWrist_in / shoulderToElbow_in;
    }
    ```
@@ -365,13 +377,13 @@ A functional implementation could look like this:
    :lineno-start: 17
    class Robot : public wpi::TimedRobot {
     public:
-     void RobotInit() override {
+     Robot() {
         armLengthRatio = elbowToWrist_in / shoulderToElbow_in;
      }
     private:
      int armLengthRatio;
      int elbowToWrist_in = 39;
-     int shoulderToElbow_in = 3
+     int shoulderToElbow_in = 3;
    };
    ```
 
@@ -382,7 +394,7 @@ Finally, changing variable types to be ``float`` or ``double`` can help you get 
 
 ### HAL Resource Already Allocated
 
-A very common FRC-specific error occurs when the code attempts to put two hardware-related entities on the same HAL resource (usually, roboRIO IO pin).
+A very common FRC-specific error occurs when the code attempts to put two hardware-related entities on the same HAL resource (usually, a Smart I/O port).
 
 For example, consider the following code:
 
@@ -390,11 +402,11 @@ For example, consider the following code:
 
 
    ```Java
-   :lineno-start: 19
+   :lineno-start: 11
    PWMSparkMax leftFrontMotor;
    PWMSparkMax leftRearMotor;
-   @Override
-   public void robotInit() {
+
+   public Robot() {
       leftFrontMotor = new PWMSparkMax(0);
       leftRearMotor = new PWMSparkMax(0);
    }
@@ -404,9 +416,9 @@ For example, consider the following code:
    :lineno-start: 17
    class Robot : public wpi::TimedRobot {
     public:
-     void RobotInit() override {
-        m_frontLeftMotor.Set(0.5);
-        m_rearLeftMotor.Set(0.25);
+     Robot() {
+        m_frontLeftMotor.SetThrottle(0.5);
+        m_rearLeftMotor.SetThrottle(0.25);
      }
     private:
      wpi::PWMVictorSPX m_frontLeftMotor{0};
@@ -423,35 +435,47 @@ When run, you'll see output that looks like this:
 
       ```text
       ********** Robot program starting **********
-      Error at frc.robot.Robot.robotInit(Robot.java:25): Unhandled exception: edu.wpi.first.hal.util.AllocationException: Code: -1029
-      PWM or DIO 0 previously allocated.
+      Error at first.robot.Robot.<init>(Robot.java:16): Unhandled exception instantiating robot first.robot.Robot org.wpilib.hardware.hal.util.AllocationException: Code: -1029
+      PWM 0 previously allocated.
       Location of the previous allocation:
-              at frc.robot.Robot.robotInit(Robot.java:24)
-              at edu.wpi.first.wpilibj.TimedRobot.startCompetition(TimedRobot.java:107)
-              at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:373)
-              at edu.wpi.first.wpilibj.RobotBase.startRobot(RobotBase.java:463)
-              at frc.robot.Main.main(Main.java:23)
+              at first.robot.Robot.<init>(Robot.java:15)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
+
       Location of the current allocation:
-              at edu.wpi.first.hal.PWMJNI.initializePWMPort(Native Method)
-              at edu.wpi.first.wpilibj.PWM.<init>(PWM.java:66)
-              at edu.wpi.first.wpilibj.motorcontrol.PWMMotorController.<init>(PWMMotorController.java:27)
-              at edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax.<init>(PWMSparkMax.java:35)
-              at frc.robot.Robot.robotInit(Robot.java:25)
-              at edu.wpi.first.wpilibj.TimedRobot.startCompetition(TimedRobot.java:107)
-              at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:373)
-              at edu.wpi.first.wpilibj.RobotBase.startRobot(RobotBase.java:463)
-              at frc.robot.Main.main(Main.java:23)
-      Warning at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:388): The robot program quit unexpectedly. This is usually due to a code error.
+              at org.wpilib.hardware.hal.PWMJNI.initializePWMPort(Native Method)
+              at org.wpilib.hardware.discrete.PWM.<init>(PWM.java:38)
+              at org.wpilib.hardware.motor.PWMMotorController.<init>(PWMMotorController.java:41)
+              at org.wpilib.drivers.motor.PWMSparkMax.<init>(PWMSparkMax.java:37)
+              at first.robot.Robot.<init>(Robot.java:16)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
+
+      Error at org.wpilib.driverstation.DriverStationErrors.reportError(DriverStationErrors.java:20): The robot program quit unexpectedly. This is usually due to a code error.
         The above stacktrace can help determine where the error occurred.
         See https://wpilib.org/stacktrace for more information.
-      Error at edu.wpi.first.wpilibj.RobotBase.runRobot(RobotBase.java:395): The startCompetition() method (or methods called by it) should have handled the exception above.
+
+      Error at org.wpilib.driverstation.DriverStationErrors.reportError(DriverStationErrors.java:20): Could not instantiate robot first.robot.Robot!
+      Program Crash: Could not instantiate robot first.robot.Robot!
+      Location: first.robot.Robot.<init>(Robot.java:16)
+      Call Stack:
+              at org.wpilib.hardware.hal.PWMJNI.initializePWMPort(Native Method)
+              at org.wpilib.hardware.discrete.PWM.<init>(PWM.java:38)
+              at org.wpilib.hardware.motor.PWMMotorController.<init>(PWMMotorController.java:41)
+              at org.wpilib.drivers.motor.PWMSparkMax.<init>(PWMSparkMax.java:37)
+              at first.robot.Robot.<init>(Robot.java:16)
+              at org.wpilib.framework.RobotBase.runRobot(RobotBase.java:476)
+              at org.wpilib.framework.RobotBase.startRobot(RobotBase.java:596)
+              at first.Main.main(Main.java:23)
       ```
 
-      This stack trace shows that a ``edu.wpi.first.hal.util.AllocationException`` has occurred. It also gives the helpful message: ``PWM or DIO 0 previously allocated.``.
+      This stack trace shows that an ``org.wpilib.hardware.hal.util.AllocationException`` has occurred. It also gives the helpful message: ``PWM 0 previously allocated.``.
 
-      Looking at our stack trace, we see two stack traces. The first stack trace shows that the first allocation occurred in ``Robot.java:25``. The second stack trace shows that the error *actually* happened deep within WPILib. However, we should start by looking in our own code. Halfway through the stack trace, you can find a reference to the last line of the team's robot code that called into WPILib: ``Robot.java:25``.
+      Looking at our stack trace, we see two stack traces. The first stack trace shows that the first allocation occurred in ``Robot.java:15``. The second stack trace shows that the error *actually* happened deep within WPILib. However, we should start by looking in our own code. Halfway through the stack trace, you can find a reference to the last line of the team's robot code that called into WPILib: ``Robot.java:16``.
 
-      Taking a peek at the code, we see line 24 is where the first motor controller is declared and line 25 is where the second motor controller is declared. We can also note that *both* motor controllers are assigned to PWM output ``0``. This doesn't make logical sense, and isn't physically possible. Therefore, WPILib purposely generates a custom error message and exception to alert the software developers of a non-achievable hardware configuration.
+      Taking a peek at the code, we see line 15 is where the first motor controller is declared and line 16 is where the second motor controller is declared. We can also note that *both* motor controllers are assigned to PWM output ``0``. This doesn't make logical sense, and isn't physically possible. Therefore, WPILib purposely generates a custom error message and exception to alert the software developers of a non-achievable hardware configuration.
 
    .. tab-item:: C++
       :sync: tabcode-c++
@@ -459,43 +483,50 @@ When run, you'll see output that looks like this:
       In C++, you won't specifically see a stacktrace from this issue. Instead, you'll get messages which look like the following:
 
       ```text
-      Error at PWM [C::31]: PWM or DIO 0 previously allocated.
+      Error at wpi::PWM::PWM [PWM.cpp:20]: PWM 0 previously allocated.
       Location of the previous allocation:
-              at wpi::PWM::PWM(int, bool) + 0x50 [0xb6f01b68]
-              at wpi::PWMMotorController::PWMMotorController(std::basic_string_view<char, std::char_traits<char> >, int) + 0x70 [0xb6ef7d50]
-              at wpi::PWMVictorSPX::PWMVictorSPX(int) + 0x3c [0xb6e9af1c]
-              at void wpi::impl::RunRobot<Robot>(wpi::priority_mutex&, Robot**) + 0xa8 [0x13718]
-              at int wpi::StartRobot<Robot>() + 0x3d4 [0x13c9c]
-              at __libc_start_main + 0x114 [0xb57ec580]
+              at wpiutil!wpi::util::GetStackTrace+0x12
+              at wpilibc!wpi::PWM::PWM+0x56
+              at wpilibc!wpi::PWMMotorController::PWMMotorController+0x67
+              at drivers!wpi::PWMVictorSPX::PWMVictorSPX+0x12
+              at wpilibUserProgram+0x1123
+              at wpilibUserProgram+0x1484
+              at wpilibUserProgram+0x355F
+              at KERNEL32!BaseThreadInitThunk+0x17
+              at ntdll!RtlUserThreadStart+0x2C
+
       Location of the current allocation:: Channel 0
-              at  + 0x5fb5c [0xb6e81b5c]
-              at wpi::PWM::PWM(int, bool) + 0x334 [0xb6f01e4c]
-              at wpi::PWMMotorController::PWMMotorController(std::basic_string_view<char, std::char_traits<char> >, int) + 0x70 [0xb6ef7d50]
-              at wpi::PWMVictorSPX::PWMVictorSPX(int) + 0x3c [0xb6e9af1c]
-              at void wpi::impl::RunRobot<Robot>(wpi::priority_mutex&, Robot**) + 0xb4 [0x13724]
-              at int wpi::StartRobot<Robot>() + 0x3d4 [0x13c9c]
-              at __libc_start_main + 0x114 [0xb57ec580]
-      Error at RunRobot: Error: The robot program quit unexpectedly. This is usually due to a code error.
+              at wpilibc!wpi::MakeErrorV+0x208
+              at wpilibc!wpi::MakeError<int & __ptr64>+0x8D
+              at wpilibc!wpi::PWM::PWM+0x1FE
+              at wpilibc!wpi::PWMMotorController::PWMMotorController+0x67
+              at drivers!wpi::PWMVictorSPX::PWMVictorSPX+0x12
+              at wpilibUserProgram+0x1132
+              at wpilibUserProgram+0x1484
+              at wpilibUserProgram+0x355F
+              at KERNEL32!BaseThreadInitThunk+0x17
+              at ntdll!RtlUserThreadStart+0x2C
+
+      Error at wpi::impl::RunRobot: Error: The robot program quit unexpectedly. This is usually due to a code error.
         The above stacktrace can help determine where the error occurred.
         See https://wpilib.org/stacktrace for more information.
-              at void wpi::impl::RunRobot<Robot>(wpi::priority_mutex&, Robot**) + 0x1c8 [0x13838]
-              at int wpi::StartRobot<Robot>() + 0x3d4 [0x13c9c]
-              at __libc_start_main + 0x114 [0xb57ec580]
-      terminate called after throwing an instance of 'wpi::RuntimeError'
-        what():  PWM or DIO 0 previously allocated.
-      Location of the previous allocation:
-              at wpi::PWM::PWM(int, bool) + 0x50 [0xb6f01b68]
-              at wpi::PWMMotorController::PWMMotorController(std::basic_string_view<char, std::char_traits<char> >, int) + 0x70 [0xb6ef7d50]
-              at wpi::PWMVictorSPX::PWMVictorSPX(int) + 0x3c [0xb6e9af1c]
-              at void wpi::impl::RunRobot<Robot>(wpi::priority_mutex&, Robot**) + 0xa8 [0x13718]
-              at int wpi::StartRobot<Robot>() + 0x3d4 [0x13c9c]
-              at __libc_start_main + 0x114 [0xb57ec580]
-      Location of the current allocation:: Channel 0
+
+              at wpilibc!wpi::ReportErrorV+0x331
+              at wpilibUserProgram+0x1039
+              at wpilibUserProgram+0x3EA4
+              at VCRUNTIME140_1!_CxxFrameHandler4+0x210
+              at VCRUNTIME140_1+0x251F
+              at ntdll!RtlCaptureContext2+0x4A6
+              at wpilibUserProgram+0x1132
+              at wpilibUserProgram+0x1484
+              at wpilibUserProgram+0x355F
+              at KERNEL32!BaseThreadInitThunk+0x17
+              at ntdll!RtlUserThreadStart+0x2C
       ```
 
-      The key thing to notice here is the string, ``PWM or DIO 0 previously allocated.``. That string is your primary clue that something in code has incorrectly "doubled up" on pin 0 usage.
+      The key thing to notice here is the string, ``PWM 0 previously allocated.``. That string is your primary clue that something in code has incorrectly "doubled up" on pin 0 usage.
 
-      The message example above was generated on a roboRIO. If you are running in simulation, it might look different.
+      The message example above was generated in simulation on Windows. On Systemcore, it might look different.
 
 
 #### Fixing HAL Resource Already Allocated Issues
@@ -507,11 +538,11 @@ In the example, the left motor controllers are plugged into :term:`PWM` ports ``
 .. tab-set-code::
 
    ```Java
-   :lineno-start: 19
+   :lineno-start: 11
    PWMSparkMax leftFrontMotor;
    PWMSparkMax leftRearMotor;
-   @Override
-   public void robotInit() {
+
+   public Robot() {
       leftFrontMotor = new PWMSparkMax(0);
       leftRearMotor = new PWMSparkMax(1);
    }
@@ -521,9 +552,9 @@ In the example, the left motor controllers are plugged into :term:`PWM` ports ``
    :lineno-start: 17
    class Robot : public wpi::TimedRobot {
     public:
-     void RobotInit() override {
-        m_frontLeftMotor.Set(0.5);
-        m_rearLeftMotor.Set(0.25);
+     Robot() {
+        m_frontLeftMotor.SetThrottle(0.5);
+        m_rearLeftMotor.SetThrottle(0.25);
      }
      private:
       wpi::PWMVictorSPX m_frontLeftMotor{0};

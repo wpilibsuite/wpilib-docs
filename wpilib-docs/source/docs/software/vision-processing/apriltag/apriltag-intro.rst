@@ -40,15 +40,11 @@ For home usage, tag files may be printed off and placed around your practice are
 
 ## Software Support
 
-The main repository for the source code that detects and decodes AprilTags [is located here](https://github.com/wpilibsuite/apriltag/tree/main).
+WPILib's AprilTag support is provided by the AprilTag vendordep, which is built from the [upstream AprilTag library](https://github.com/AprilRobotics/apriltag). The vendordep adds:
 
-WPILib has forked the repository to add new features for FRC. These include:
-
-1. Building the source code for common FRC targets, including the roboRIO and Raspberry Pi.
-2. Adding Java Native Interface (JNI) support to allow invoking its functionality from Java
+1. Builds for common FRC targets, including Systemcore and coprocessors such as the Raspberry Pi.
+2. Java Native Interface (JNI) support to allow invoking its functionality from Java
 3. Gradle & Maven publishing support
-
-.. todo:: Work in this library is still ongoing, this list may change in the future.
 
 ## Processing Technique
 
@@ -159,19 +155,33 @@ This method does not require calibrating the camera or performing the homography
 
 .. image:: images/homography.png
 
-.. todo:: Code examples coming soon!
-
 A more advanced usage of AprilTags is to use their corner locations to help perform :term:`pose estimation`.
 
 Each image is searched for AprilTags using the algorithm described on this page. Using assumptions about how the camera's lens distorts the 3d world onto the 2d array of pixels in the camera, an estimate of the camera's position relative to the tag is calculated. A good camera calibration is required for the assumptions about its lens behavior to be accurate.
 
-The tag's ID is also decoded from the image. Given each tag's ID, the position of the tag on the field can be looked up.
+The tag's ID is also decoded from the image. Given each tag's ID, the position of the tag on the field can be looked up, for example with ``getTagPose()`` on a field loaded from the ``Fields`` enum.
 
 Knowing the position of the tag on the field, and the position of the camera relative to the tag, the 3D geometry classes can be used to estimate the position of the camera on the field.
 
 If the camera's position on the robot is known, the robot's position on the field can also be estimated.
 
 These estimates can be incorporated into the WPILib pose estimation classes.
+
+WPILib's ``AprilTagPoseEstimator`` performs the first step: given the tag size and the camera's focal lengths and center point (from camera calibration), it estimates the tag's position relative to the camera from each detection. The [AprilTagsVision snippet](https://github.com/wpilibsuite/allwpilib/tree/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision) shows this in a full vision thread:
+
+.. tab-set-code::
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/apriltagsvision/Robot.java
+      :language: java
+      :lines: 48-53, 127-128
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/AprilTagsVision/cpp/Robot.cpp
+      :language: c++
+      :lines: 61-69, 145-146
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/robotpyExamples/snippets/AprilTagsVision/vision.py
+      :language: python
+      :lines: 30-39, 131-132
 
 ## 2D to 3D Ambiguity
 

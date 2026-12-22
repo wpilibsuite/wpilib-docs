@@ -11,12 +11,12 @@ The ``pyproject.toml`` file looks something like this:
 ```toml
 #
 # Use this configuration file to control what RobotPy packages are installed
-# on your RoboRIO
+# on your Systemcore
 #
 [tool.robotpy]
 # Version of robotpy this project depends on
-robotpy_version = "2026.1.1"
-# Which extra RobotPy components should be installed
+robotpy_version = "2027.1.0b1"
+# Which optional robotpy components should be installed?
 # -> equivalent to `pip install robotpy[extra1, ...]
 components = [
     # "all",
@@ -27,11 +27,12 @@ components = [
     # "sim",
     # "xrp",
 ]
-# Other pip packages to install
+# Other pip packages to install, such as vendor packages (each element
+# is equivalent to a line in requirements.txt)
 requires = []
 ```
 
-Each of the following will instruct the deploy process to install packages to the roboRIO:
+Each of the following will instruct the deploy process to install packages to Systemcore:
 
 ``robotpy_version`` is the version of the ``robotpy`` PyPI package that this robot code depends on.
 
@@ -39,7 +40,7 @@ Each of the following will instruct the deploy process to install packages to th
 
 .. note:: ``components`` is equivalent to ``robotpy_extras`` in prior years
 
-``requires`` is a list of strings, and each item is equivalent to a line of a [requirements.txt](https://pip.pypa.io/en/stable/reference/requirements-file-format/) file. You can install any pure python packages on the roboRIO and they will likely work, but any packages that have binary dependencies must be cross-compiled for the roboRIO. For example, if you needed to use ``numpy`` in your robot code:
+``requires`` is a list of strings, and each item is equivalent to a line of a [requirements.txt](https://pip.pypa.io/en/stable/reference/requirements-file-format/) file. You can install any pure python packages on Systemcore and they will likely work, but any packages that have binary dependencies must have wheels built for Systemcore (64-bit ARM Linux, ``linux_aarch64``). For example, if you needed to use ``numpy`` in your robot code:
 
 ```toml
 [tool.robotpy]
@@ -47,5 +48,4 @@ Each of the following will instruct the deploy process to install packages to th
 requires = ["numpy"]
 ```
 
-Binary packages that can be installed are stored on the [WPILib Artifactory server](https://wpilib.jfrog.io/ui/native/wpilib-python-release-2026/).
-If you find that you need a package that isn't available on artifactory, consult the [roborio-wheels](https://github.com/robotpy/roborio-wheels) repository.
+Binary packages are downloaded from [PyPI](https://pypi.org) or the [WPILib Artifactory server](https://wpilib.jfrog.io/ui/native/wpilib-python-release-2027/).

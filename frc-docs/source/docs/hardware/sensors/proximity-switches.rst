@@ -8,11 +8,15 @@ One of the most common sensing tasks on a robot is detecting when an object (be 
 
 ## Proximity switch operation
 
-Proximity switches are switches - they operate a circuit between an "open" state (in which there *is not* connectivity across the circuit) and a "closed" one (in which there *is*).  Thus, proximity switches generate a digital signal, and accordingly, they are almost always connected to the roboRIO's digital input ports.
+Proximity switches are switches - they operate a circuit between an "open" state (in which there *is not* connectivity across the circuit) and a "closed" one (in which there *is*).  Thus, proximity switches generate a digital signal, and accordingly, they are almost always connected to Systemcore's Smart I/O ports as :external+wpilib:doc:`digital inputs <docs/hardware/sensors/digital-inputs-hardware>`.
 
 Proximity switches can be either "normally-open," in which activating the switch closes the circuit, or "normally closed," in which activating the switch opens the circuit.  Some switches offer *both* a NO and a NC circuit connected to the same switch.  In practice, the effective difference between a NO and a NC switch is the behavior of the system in the case that the wiring to the switch fails, as a wiring failure will almost always result in an open circuit.  NC switches are often "safer," in that a wiring failure causes the system to behave as if the switch were pressed - as switches are often used to prevent a mechanism from damaging itself, this mitigates the chance of damage to the mechanism in the case of a wiring fault.
 
-The digital inputs on the roboRIO have pull-up resistors that will make the input be high (1 value) when the switch is open, but when the switch closes the value goes to 0 since the input is now connected to ground.
+Systemcore's Smart I/O ports have pull-up resistors that will make the input be high (1 value) when the switch is open, but when the switch closes the value goes to 0 since the input is now connected to ground.
+
+.. note:: Alpha Systemcore units had pull-down resistors instead of pull-up; take care when reading any team or vendor information related to alpha units.
+
+.. note:: The Smart I/O power pin supplies 3.3V. Mechanical limit switches and reed switches don't need power, but other proximity switches do, so check that they can run on 3.3V.
 
 ## Types of Proximity Switches
 
@@ -26,8 +30,10 @@ There are several types of proximity switches that are commonly used:
 
 ### Mechanical Proximity Switches ("limit switches")
 
-.. image:: images/digital-inputs-hardware/limit-switch-to-roborio.svg
-   :alt: A normally open limit switch connected to a channel of the roboRIO DIO.
+.. image:: images/digital-inputs-hardware/limit-switch-to-systemcore.svg
+   :alt: A normally open limit switch connected to a Smart I/O port of Systemcore.
+
+The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
 Mechanical proximity switches (more commonly known as "limit switches") are probably the most commonly used proximity switches, due to their simplicity, ease-of-use, and low cost.  A limit switch is quite simply a switch attached to a mechanical arm, usually at the limits of travel.  The switch is activated when an object pushes against the switch arm, actuating the switch.
 
@@ -37,8 +43,8 @@ See this :external+wpilib:doc:`article <docs/software/hardware-apis/sensors/limi
 
 ### Magnetic Proximity Switches
 
-.. image:: images/digital-inputs-hardware/hall-effect-sensor-to-roborio.svg
-   :alt: A magnetic proximity switch hooked up to a DIO channel of the roboRIO.
+.. image:: images/digital-inputs-hardware/hall-effect-sensor-to-systemcore.svg
+   :alt: A magnetic proximity switch hooked up to a Smart I/O port of Systemcore.
 
 Magnetic proximity switches are activated when a magnet comes within a certain range of the sensor.  Accordingly, they are "no-contact" switches - they do not require contact with the object being sensed.
 
@@ -59,8 +65,8 @@ Inductive proximity switches are used for many of the same purposes as magnetic 
 
 #### Photoelectric Proximity Switches
 
-.. image:: images/proximity-switches-hardware/ir-digital-obstacle-sensor-to-roborio.svg
-   :alt: Connecting a photoelectric proximity switch to a DIO port.
+.. image:: images/proximity-switches-hardware/ir-digital-obstacle-sensor-to-systemcore.svg
+   :alt: Connecting a photoelectric proximity switch to a Smart I/O port.
 
 Photoelectric proximity switches are another type of no-contact proximity switch in widespread use in FRC.  Photoelectric proximity switches contain a light source (usually an IR laser) and a photoelectric sensor that activates the switch when the detected light (which bounces off the target) exceeds a given threshold. One such sensor is the [IR Obstacle Avoidance Module](https://www.electrodragon.com/product/infraredir-obstacle-avoidance-sensor-moduleadjust-distance/) pictured above.
 
@@ -68,12 +74,12 @@ Since photoelectric proximity switches rely on measuring the amount of reflected
 
 Photoelectric sensors are also often used in a "beam break" configuration, in which the emitter is separate from the sensor.  These typically activate when an object is interposed between the emitter and the sensor. Pictured below is a [beam break sensor with an IR LED transmitter and IR receiver](https://www.adafruit.com/product/2167).
 
-.. image:: images/proximity-switches-hardware/ir-beam-break-sensor-to-roborio.svg
-   :alt: Connecting a beam break receiver and transmitter each to one DIO channel on the roboRIO.
+.. image:: images/proximity-switches-hardware/ir-beam-break-sensor-to-systemcore.svg
+   :alt: Connecting a beam break receiver and transmitter each to one Smart I/O port on Systemcore.
 
 #### Time-of-flight Proximity Switches
 
-.. image:: images/proximity-switches-hardware/time-of-flight-i2c-distance-sensor-to-roborio.svg
-   :alt: VL53L0X time of flight sensor hooked up to the I2C port.
+.. image:: images/proximity-switches-hardware/time-of-flight-i2c-distance-sensor-to-systemcore.svg
+   :alt: VL53L0X time of flight sensor hooked up to I2C port 0 of Systemcore.
 
-Time-of-flight Proximity Switches are newer to the market and are not commonly found in FRC. They use a concentrated light source, such as a small laser, and measure the time between the emission of light and when the receiver detects it. Using the speed of light, it can produce a very accurate distance measurement for a very small target area. Measuring range on this type of sensor can vary greatly, between 30mm to around 1000mm for the [VL53L0X sensor](https://www.adafruit.com/product/3317) pictured above. There are also longer range versions available. More information about time of flight sensors can be found in [this article](https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout) and more about the circuitry can be found in [this article](https://www.allaboutcircuits.com/technical-articles/how-do-time-of-flight-sensors-work-pmdtechnologies-tof-3D-camera/).
+Time-of-flight Proximity Switches are newer to the market and are not commonly found in FRC. They use a concentrated light source, such as a small laser, and measure the time between the emission of light and when the receiver detects it. Using the speed of light, it can produce a very accurate distance measurement for a very small target area. Measuring range on this type of sensor can vary greatly, between 30mm to around 1000mm for the [VL53L0X sensor](https://www.adafruit.com/product/3317) pictured above. There are also longer range versions available.  For the meaning of the I2C pin labels, see :ref:`docs/hardware/sensors/serial-buses:I2C`. More information about time of flight sensors can be found in [this article](https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout) and more about the circuitry can be found in [this article](https://www.allaboutcircuits.com/technical-articles/how-do-time-of-flight-sensors-work-pmdtechnologies-tof-3D-camera/).

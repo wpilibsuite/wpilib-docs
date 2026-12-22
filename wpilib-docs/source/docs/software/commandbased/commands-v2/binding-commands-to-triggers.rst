@@ -12,20 +12,18 @@ To bind commands to conditions, we need a ``Trigger`` object. There are three wa
 
 ### HID Factories
 
-.. todo:: Update for CommandGamepad
-
-The command-based HID classes contain factory methods returning a ``Trigger`` for a given button. ``CommandGenericHID`` has an index-based ``button(int)`` factory ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandGenericHID.html#button(int)), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_generic_h_i_d.html#a5d8367128251961432905706b8060181)), and its subclasses ``CommandGamepad`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandGamepad.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_gamepad.html)), and ``CommandJoystick`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandJoystick.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_joystick.html)) have named factory methods for each button.
+The command-based HID classes contain factory methods returning a ``Trigger`` for a given button. ``CommandGenericHID`` has an index-based ``button(int)`` factory ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandGenericHID.html#button(int)), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_generic_h_i_d.html#a5d8367128251961432905706b8060181)). Its subclasses have named factory methods for each button: ``CommandGamepad`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandGamepad.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_gamepad.html)), ``CommandJoystick`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandJoystick.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_joystick.html)), and a class for each supported controller type, such as ``CommandXboxController`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandXboxController.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_xbox_controller.html)) and ``CommandDualShock4Controller`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/CommandDualShock4Controller.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command_dual_shock4_controller.html)). For the full list of controller classes, see the [org.wpilib.command2.button package summary](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/button/package-summary.html).
 
 .. tab-set-code::
 
   ```java
-  CommandXboxController exampleCommandController = new CommandXboxController(1); // Creates a CommandXboxController on port 1.
-  Trigger xButton = exampleCommandController.x(); // Creates a new Trigger object for the `X` button on exampleCommandController
+  CommandGamepad exampleCommandController = new CommandGamepad(1); // Creates a CommandGamepad on port 1.
+  Trigger faceLeftButton = exampleCommandController.faceLeft(); // Creates a new Trigger object for the face-left button (X on an Xbox controller) on exampleCommandController
   ```
 
   ```c++
-  wpi::cmd::CommandXboxController exampleCommandController{1} // Creates a CommandXboxController on port 1
-  wpi::cmd::Trigger xButton = exampleCommandController.X() // Creates a new Trigger object for the `X` button on exampleCommandController
+  wpi::cmd::CommandGamepad exampleCommandController{1}; // Creates a CommandGamepad on port 1
+  wpi::cmd::Trigger faceLeftButton = exampleCommandController.FaceLeft(); // Creates a new Trigger object for the face-left button (X on an Xbox controller) on exampleCommandController
   ```
 
 ### JoystickButton
@@ -36,12 +34,12 @@ Alternatively, the :ref:`regular HID classes <docs/software/basic-programming/jo
 
   ```java
   XboxController exampleController = new XboxController(2); // Creates an XboxController on port 2.
-  Trigger yButton = new JoystickButton(exampleController, XboxController.Button.kY.value); // Creates a new JoystickButton object for the `Y` button on exampleController
+  Trigger yButton = new JoystickButton(exampleController, XboxController.Button.Y.value); // Creates a new JoystickButton object for the `Y` button on exampleController
   ```
 
   ```c++
-  wpi::XboxController exampleController{2} // Creates an XboxController on port 2
-  wpi::cmd::JoystickButton yButton(&exampleStick, wpi::XboxController::Button::kY); // Creates a new JoystickButton object for the `Y` button on exampleController
+  wpi::XboxController exampleController{2}; // Creates an XboxController on port 2
+  wpi::cmd::JoystickButton yButton(&exampleController, static_cast<int>(wpi::XboxController::Button::Y)); // Creates a new JoystickButton object for the `Y` button on exampleController
   ```
 
 ### Arbitrary Triggers
@@ -176,13 +174,13 @@ To avoid rapid repeated activation, triggers (especially those originating from 
   // debounces exampleButton with a 0.1s debounce time, rising edges only
   exampleButton.debounce(0.1).onTrue(new ExampleCommand());
   // debounces exampleButton with a 0.1s debounce time, both rising and falling edges
-  exampleButton.debounce(0.1, Debouncer.DebounceType.kBoth).onTrue(new ExampleCommand());
+  exampleButton.debounce(0.1, Debouncer.DebounceType.BOTH).onTrue(new ExampleCommand());
   ```
 
   ```c++
   // debounces exampleButton with a 100ms debounce time, rising edges only
   exampleButton.Debounce(100_ms).OnTrue(ExampleCommand().ToPtr());
   // debounces exampleButton with a 100ms debounce time, both rising and falling edges
-  exampleButton.Debounce(100_ms, Debouncer::DebounceType::Both).OnTrue(ExampleCommand().ToPtr());
+  exampleButton.Debounce(100_ms, wpi::math::Debouncer::DebounceType::BOTH).OnTrue(ExampleCommand().ToPtr());
   ```
 

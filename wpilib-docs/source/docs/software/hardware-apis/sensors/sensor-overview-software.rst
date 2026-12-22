@@ -8,7 +8,7 @@ In order to be effective, it is often vital for robots to be able to gather info
 
 ## What sensors does WPILib support?
 
-The roboRIO includes an :term:`FPGA` which allows accurate real-time measuring of a variety of sensor input.  WPILib, in turn, provides a number of classes for accessing this functionality.
+Systemcore's Smart I/O ports allow accurate real-time measuring of a variety of sensor input.  WPILib, in turn, provides a number of classes for accessing this functionality.
 
 WPILib provides native support for:
 
@@ -18,4 +18,4 @@ WPILib provides native support for:
 - :ref:`Quadrature encoders <docs/software/hardware-apis/sensors/encoders-software:Encoders - Software>`
 - :ref:`Limit switches <docs/software/hardware-apis/sensors/digital-inputs-software:Digital Inputs - Software>`
 
-Additionally, WPILib includes lower-level classes for interfacing directly with the FPGA's digital and analog inputs and outputs.
+Additionally, WPILib includes lower-level classes for interfacing directly with the Smart I/O ports' digital and analog inputs and outputs.

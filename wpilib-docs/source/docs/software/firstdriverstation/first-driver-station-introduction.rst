@@ -180,8 +180,6 @@ Addtionally, a link to the Driver Station web server and the API key needed for 
 .. image:: images/driver-station/graph-tab.png
   :alt: This is the first tab from the top on the right hand side.
 
-.. todo:: Update screenshot to show graph tab in FIRST Driver Station in Alpha 7 or later
-
 The Graph tab plots and displays advanced indicators of robot status to help teams diagnose robot issues:
 
 1. The yellow line displays battery voltage.
@@ -193,8 +191,6 @@ The Graph tab plots and displays advanced indicators of robot status to help tea
 
 .. image:: images/driver-station/logs-tab.png
   :alt: This is the second tab from the top on the right hand side.
-
-.. todo:: Update screenshot to show logs tab in FIRST Driver Station in Alpha 7 or later
 
 The Logs tab displays diagnostic messages from the DS, WPILib, User Code, and/or the Systemcore. See :doc:`/docs/software/vscode-overview/viewing-console-output` for more information on the robot's console.
 
