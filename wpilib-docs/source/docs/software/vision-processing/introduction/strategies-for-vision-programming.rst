@@ -18,7 +18,7 @@ There are many options for choosing the components for vision processing and whe
 .. image:: diagrams/vision-code-on-systemcore.drawio.svg
    :alt: The chain from a USB Webcam to Systemcore to the VH-109 radio over a video stream to the driver station computer.
 
-Vision code can be embedded into the main robot program on Systemcore. Building and running the vision code is straightforward because it is built and deployed along with the robot program. The vision code can be written in C++, Java, or Python. The disadvantage of this approach is that having vision code running on the same processor as the robot program can cause performance issues. This is something you will have to evaluate depending on the requirements for your robot and vision program.
+Vision code can be embedded into the main robot program on Systemcore. Building and running the vision code is straightforward because it is built and deployed along with the robot program. The vision code can be written in C++, Java, or Python. Systemcore can usually process one or two cameras alongside the robot program, but more cameras or higher resolutions may reduce vision performance. When using the built-in Limelight vision software, the robot program always takes priority over vision processing. Watch camera frame rates as you develop your code, and lower the resolution, increase decimation, or use fewer cameras if needed to keep the frame rate you want.
 
 In this approach, the vision code simply produces results that the robot code directly uses. Be careful about synchronization issues when writing robot code that is getting values from a vision thread. The VisionRunner class in WPILib makes this easier.
 
