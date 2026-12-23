@@ -80,7 +80,7 @@ If your team has access to only one VH-109 radio, there are still viable options
 
 #### Use Systemcore's Built-in Wi-Fi
 
-Systemcore has built-in 5 GHz Wi-Fi and hosts its own access point. For testing, you can connect the driver station laptop directly to Systemcore's Wi-Fi network instead of going through a radio. On this network, Systemcore's IP address is ``172.30.0.1``. The default network name is ``Systemcore-XXXX``, where the suffix comes from the Systemcore serial number. Until a password has been set, the Wi-Fi password is shown on the Systemcore screen. The network name and password can be changed on the :external+wpilib:doc:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard>`.
+Systemcore has built-in 5 GHz Wi-Fi and hosts its own access point. For testing, you can connect the driver station laptop directly to Systemcore's Wi-Fi network instead of going through a radio. On this network, Systemcore's IP address is ``172.30.0.1``. The default network name is ``Systemcore-XXXX``, where the suffix comes from the Systemcore serial number. Until a password has been set, the Wi-Fi password is shown on the Systemcore screen. The network name and password can be changed on the :external+wpilib:ref:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard:Configure & Update>`.
 
 Advantages:
 
