@@ -79,10 +79,17 @@ versionwarning_messages = {
     #    </script>
     #    """,
     "latest": """
-        The documentation you are currently viewing is for the Systemcore Alpha Test.
-        Please see the <a href="https://docs.wpilib.org" id="versionwarning_href">stable</a> version for the current release of WPILib.
+        The documentation you are currently viewing is for Systemcore.
+        Please see the <a href="https://docs.wpilib.org" id="versionwarning_href">2026</a> version for the roboRIO documentation and 2026 WPILib.
         <script>
-            document.getElementById("versionwarning_href").setAttribute("href", location.href.replace("/latest/", "/stable/"))
+            document.getElementById("versionwarning_href").setAttribute("href", location.href.replace("/latest/", "/2026/"))
+        </script>
+        """,
+    "stable": """
+        The documentation you are currently viewing is for Systemcore.
+        Please see the <a href="https://docs.wpilib.org" id="versionwarning_href">2026</a> version for the roboRIO documentation and 2026 WPILib.
+        <script>
+            document.getElementById("versionwarning_href").setAttribute("href", location.href.replace("/stable/", "/2026/"))
         </script>
         """,
 }
