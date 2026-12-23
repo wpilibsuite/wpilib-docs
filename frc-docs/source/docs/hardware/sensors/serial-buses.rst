@@ -22,6 +22,8 @@ Systemcore supports many basic types of serial communications:
 
 The Systemcore drawings on this page are courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
+.. warning:: The Systemcore I2C pinout does not match the roboRIO; SCL and SDA are swapped relative to the roboRIO.
+
 Systemcore has two I2C ports.  To communicate to peripheral devices over :external+wpilib:term:`I2C`, each pin should be wired to its corresponding pin on the device.  The pins of each port are labeled on Systemcore as follows, from top to bottom:
 
 .. list-table::
