@@ -185,6 +185,8 @@ linkcheck_ignore = [
     r".*community.chocolatey.org.*",
     r".*reca.lc.*",
     r".*statbotics.io.*",
+    r".*reddit.com.*",
+    r".*littelfuse.com.*",
 ]
 
 linkcheck_anchors_ignore_for_url = [
