@@ -222,3 +222,4 @@
 "docs/zero-to-robot/step-2/python-setup.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/python-setup.html"
 "docs/zero-to-robot/step-2/wpilib-setup.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/wpilib-setup.html"
 "docs/zero-to-robot/step-3/openmesh.rst" "docs/zero-to-robot/step-3/radio-programming.rst"
+"docs/contributing/wpilib/index.rst" "https://docs.wpilib.org/en/stable/docs/contributing/wpilib/index.html"
