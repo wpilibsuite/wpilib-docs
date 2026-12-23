@@ -27,8 +27,9 @@ Community translations can be found in a variety of languages in the menu toward
       Find FTC assembly and wiring guides, plus setup and programming help
       for the REV control system. For Systemcore programming, use WPILib docs.
 
-      +++
-      Browse FTC Docs →
+      .. card-footer::
+
+         Browse FTC Docs →
 
    .. grid-item-card:: FRC Docs: Team, Hardware, and Vendor Resources
       :link: https://frcdocs.readthedocs.io/
@@ -38,16 +39,18 @@ Community translations can be found in a variety of languages in the menu toward
       Find FRC hardware guides, assembly and wiring instructions, vendor
       links, and team resources.
 
-      +++
-      Browse FRC Docs →
+      .. card-footer::
+
+         Browse FRC Docs →
 
    .. grid-item-card:: WPILib: Systemcore and Robot Programming
       :class-card: sw-card-shared
 
       Set up Systemcore, write robot code, and learn how to test and debug it.
 
-      +++
-      **You are here.**
+      .. card-footer::
+
+         **You are here.**
 
 .. grid:: 1 2 2 2
    :gutter: 3
@@ -55,61 +58,61 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-success sd-text-white
 
-      **Returning Teams**
+      .. card-header::
 
-      ^^^
+         **Returning Teams**
 
       If you are a returning team, please check out the overview of changes for 2027, known issues, and quick start guide for updating.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: /docs/yearly-overview/yearly-changelog
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :class: mb-1
-         :outline:
+         .. button-ref:: /docs/yearly-overview/yearly-changelog
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :class: mb-1
+            :outline:
 
-         Changelog
+            Changelog
 
-      .. button-ref:: /docs/yearly-overview/known-issues
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/yearly-overview/known-issues
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         Known Issues
+            Known Issues
 
-      .. button-ref:: /docs/yearly-overview/returning-quickstart
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/yearly-overview/returning-quickstart
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         Quick Start
+            Quick Start
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Zero to Motion**
+      .. card-header::
 
-      ^^^
+         **Zero to Motion**
 
       Set up Systemcore and prepare it to run robot code.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: /docs/zero-to-motion/index
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/zero-to-motion/index
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         Zero to Motion
+            Zero to Motion
 
 .. grid:: 1 2 2 2
    :gutter: 3
@@ -117,22 +120,22 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Software Overview**
+      .. card-header::
 
-      ^^^
+         **Software Overview**
 
       An overview of the software components and tools available to teams.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: /docs/controls-overviews/control-system-software
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/controls-overviews/control-system-software
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         Go to Software Overview
+            Go to Software Overview
 
 .. grid:: 1 2 3 3
    :gutter: 3
@@ -140,78 +143,78 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Programming Basics**
+      .. card-header::
 
-      ^^^
+         **Programming Basics**
 
       Documentation that is useful throughout a team's programming process.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: stubs/programming-basics-stub
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: stubs/programming-basics-stub
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View articles
+            View articles
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Advanced Programming**
+      .. card-header::
 
-      ^^^
+         **Advanced Programming**
 
       Documentation that is suited toward veteran teams. This includes content such as Path Planning and Kinematics.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: stubs/advanced-programming-stub
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: stubs/advanced-programming-stub
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View articles
+            View articles
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Romi and XRP Robots**
+      .. card-header::
 
-      ^^^
+         **Romi and XRP Robots**
 
       The Romi and XRP robots are low-cost platforms for practicing WPILib programming.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: docs/romi-robot/index
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: docs/romi-robot/index
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View Romi articles
+            View Romi articles
 
-      .. button-ref:: docs/xrp-robot/index
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: docs/xrp-robot/index
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View XRP articles
+            View XRP articles
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **API Documentation**
+      .. card-header::
 
-      ^^^
+         **API Documentation**
 
       Java, C++, and Python class documentation.
 
@@ -245,62 +248,62 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Software Tools**
+      .. card-header::
 
-      ^^^
+         **Software Tools**
 
       Essential tooling such as FIRST Driver Station, Dashboards, Systemcore information, and more.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: stubs/software-tools-stub
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: stubs/software-tools-stub
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View articles
+            View articles
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Example Projects**
+      .. card-header::
 
-      ^^^
+         **Example Projects**
 
       This section showcases the available example projects that teams can reference in VS Code.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: docs/software/examples-tutorials/wpilib-examples
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: docs/software/examples-tutorials/wpilib-examples
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View articles
+            View articles
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **3rd Party libraries**
+      .. card-header::
 
-      ^^^
+         **3rd Party libraries**
 
       Tutorial on adding 3rd party libraries such as CTRE and REV to your robot project.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: docs/software/vscode-overview/3rd-party-libraries
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: docs/software/vscode-overview/3rd-party-libraries
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View article
+            View article
 
 .. toctree::
    :maxdepth: 1

@@ -85,8 +85,10 @@ class WpilibRelease(SphinxDirective):
         generated_rst = f"""
 .. card:: {release["name"]} - {datetime.strptime(release['published_at'], '%Y-%m-%dT%H:%M:%SZ').strftime('%B %d, %Y')}
 
-   WPILib Installer
-   ^^^
+   .. card-header::
+
+      WPILib Installer
+
    .. button-link:: {release["html_url"]}
       :color: primary
       :shadow:

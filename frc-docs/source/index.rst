@@ -28,8 +28,9 @@ Community translations can be found in a variety of languages in the menu toward
 
       Set up Systemcore, write robot code, and learn how to test and debug it.
 
-      +++
-      Browse WPILib Docs →
+      .. card-footer::
+
+         Browse WPILib Docs →
 
    .. grid-item-card:: FTC Docs: Hardware and Setup and more
       :link: https://ftc-docs.firstinspires.org/en/latest/
@@ -39,8 +40,9 @@ Community translations can be found in a variety of languages in the menu toward
       Find FTC assembly and wiring guides, plus setup and programming help
       for the REV control system. For Systemcore programming, use WPILib docs.
 
-      +++
-      Browse FTC Docs →
+      .. card-footer::
+
+         Browse FTC Docs →
 
    .. grid-item-card:: FRC Docs: Team, Hardware, and Vendor Resources
       :link: docs/controls-overviews/control-system-hardware
@@ -50,8 +52,9 @@ Community translations can be found in a variety of languages in the menu toward
       Find FRC hardware guides, assembly and wiring instructions, vendor
       links, and team resources in FRC Docs. **You are here.**
 
-      +++
-      Browse FRC Docs →
+      .. card-footer::
+
+         Browse FRC Docs →
 
 .. grid:: 1 2 2 2
    :gutter: 3
@@ -59,61 +62,61 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-success sd-text-white
 
-      **Returning Teams**
+      .. card-header::
 
-      ^^^
+         **Returning Teams**
 
       If you are a returning team, please check out the overview of changes for 2027, known issues, and quick start guide for updating.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: /docs/yearly-overview/yearly-changelog
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :class: mb-1
-         :outline:
+         .. button-ref:: /docs/yearly-overview/yearly-changelog
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :class: mb-1
+            :outline:
 
-         Changelog
+            Changelog
 
-      .. button-ref:: /docs/yearly-overview/known-issues
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/yearly-overview/known-issues
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         Known Issues
+            Known Issues
 
-      .. button-ref:: /docs/yearly-overview/returning-quickstart
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/yearly-overview/returning-quickstart
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         Quick Start
+            Quick Start
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **New Teams**
+      .. card-header::
 
-      ^^^
+         **New Teams**
 
       The Zero-to-Robot tutorial will guide you through preparation, wiring, and programming a basic robot!
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: /docs/zero-to-robot/introduction
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/zero-to-robot/introduction
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         Go to Zero-to-Robot
+            Go to Zero-to-Robot
 
 .. grid:: 1
    :gutter: 3
@@ -121,21 +124,21 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Hardware Overview**
+      .. card-header::
 
-      ^^^
+         **Hardware Overview**
 
       An overview of the hardware components available to teams.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: /docs/controls-overviews/control-system-hardware
-         :color: primary
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: /docs/controls-overviews/control-system-hardware
+            :color: primary
+            :align: center
+            :expand:
+            :outline:
 
-         Go to Hardware Overview
+            Go to Hardware Overview
 
 .. grid:: 1 2 3 3
    :gutter: 3
@@ -143,71 +146,71 @@ Community translations can be found in a variety of languages in the menu toward
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Hardware**
+      .. card-header::
 
-      ^^^
+         **Hardware**
 
       Hardware tutorials and content available for teams.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: stubs/hardware-stub
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: stubs/hardware-stub
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View articles
+            View articles
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Romi and XRP Robots**
+      .. card-header::
 
-      ^^^
+         **Romi and XRP Robots**
 
       The Romi and XRP robots are low-cost platforms for practicing WPILib programming.
 
-      +++
+      .. card-footer::
 
-      .. button-link:: https://docs.wpilib.org/en/stable/docs/romi-robot/index.html
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-link:: https://docs.wpilib.org/en/stable/docs/romi-robot/index.html
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View Romi articles
+            View Romi articles
 
-      .. button-link:: https://docs.wpilib.org/en/stable/docs/xrp-robot/index.html
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-link:: https://docs.wpilib.org/en/stable/docs/xrp-robot/index.html
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View XRP articles
+            View XRP articles
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
 
-      **Status Light Quick Reference**
+      .. card-header::
 
-      ^^^
+         **Status Light Quick Reference**
 
       Quick reference guide for the status lights on a variety of FRC hardware.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: docs/hardware/hardware-basics/status-lights-ref
-         :color: primary
-         :shadow:
-         :align: center
-         :expand:
-         :outline:
+         .. button-ref:: docs/hardware/hardware-basics/status-lights-ref
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
 
-         View article
+            View article
 
 .. toctree::
    :maxdepth: 1
