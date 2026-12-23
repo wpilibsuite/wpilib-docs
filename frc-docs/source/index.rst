@@ -10,7 +10,7 @@
 
 # FIRST Robotics Competition Documentation
 
-Welcome to the *FIRST*\ |reg| Control System Documentation! This site contains everything you need to know for build and construct a FIRST competition robot.
+Welcome to the *FIRST*\ |reg| Robotics Competition Documentation! This site contains everything you need to know for build and construct an FRC competition robot.
 
 For *FIRST* Tech Challenge, visit the `FTC Docs <https://ftc-docs.firstinspires.org/en/latest/>`__.
 

@@ -8,9 +8,9 @@
 .. meta::
    :google-site-verification: POR_nG8b56eXGxmUIutST7jcA_Vl58ypSdJTzJ1g0zg
 
-# FIRST Control System
+# WPILib Documentation
 
-Welcome to the *FIRST*\ |reg| Control System Documentation! This site contains everything you need to know for programming a competition robot using WPILib!
+Welcome to the WPILib Documentation! This site contains everything you need to know for programming an FRC or FTC robot using WPILib!
 
 Community translations can be found in a variety of languages in the menu towards the bottom-right of the screen.
 
