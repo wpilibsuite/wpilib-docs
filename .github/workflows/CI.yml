@@ -23,14 +23,14 @@ jobs:
         sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
     - name: Build PDF
       run: |
-        uv run make latexpdf
+        uv run --directory wpilib-docs make latexpdf
     - name: Archive PDF
       uses: actions/upload-artifact@v7
       with:
         name: wpilib-docs-pdf
-        path: build/latex/wpilib.pdf
+        path: wpilib-docs/build/latex/wpilib.pdf
         if-no-files-found: error
-        
+
   build-html:
     runs-on: ubuntu-24.04
     steps:
@@ -48,26 +48,70 @@ jobs:
         sudo apt-get install -y librsvg2-bin
     - name: Build HTML
       run: |
-        uv run make html
+        uv run --directory wpilib-docs make html
     - name: Archive HTML
       uses: actions/upload-artifact@v7
       with:
         name: wpilib-docs-html
-        path: build/html/
+        path: wpilib-docs/build/html/
         if-no-files-found: error
-        
+
+  build-frc-docs:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.13"
+    - name: Install uv
+      uses: astral-sh/setup-uv@v8.1.0
+    - name: Install LaTeX
+      run: |
+        sudo apt-get -y update
+        sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra latexmk texlive-lang-greek texlive-luatex texlive-xetex texlive-fonts-extra dvipng librsvg2-bin
+    # The FRC docs link to the WPILib docs with intersphinx. Build the WPILib docs
+    # first so links resolve against this checkout instead of the published docs.
+    # Pull requests that don't change the WPILib docs use the published docs. Errors
+    # in the WPILib docs are left to the build-html job to report.
+    - name: Build WPILib docs for cross-site links
+      run: |
+        if [ "$GITHUB_EVENT_NAME" != "pull_request" ] ||
+           ! git diff --quiet "origin/$GITHUB_BASE_REF...HEAD" -- wpilib-docs/; then
+          PHOTOFINISH_DISABLED=True uv run sphinx-build -T -b html wpilib-docs/source wpilib-docs/build/html || true
+        fi
+    - name: Build PDF
+      run: |
+        uv run --directory frc-docs make latexpdf
+    - name: Archive PDF
+      uses: actions/upload-artifact@v7
+      with:
+        name: frc-docs-pdf
+        path: frc-docs/build/latex/frc-docs.pdf
+        if-no-files-found: error
+    - name: Build HTML
+      run: |
+        uv run --directory frc-docs make html
+    - name: Archive HTML
+      uses: actions/upload-artifact@v7
+      with:
+        name: frc-docs-html
+        path: frc-docs/build/html/
+        if-no-files-found: error
+
   build-html-translation:
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v6
       with:
-        repository: wpilibsuite/frc-docs-translations
+        repository: wpilibsuite/wpilib-docs-translations
     - name: Delete old submodule
       run: |
-        rm -rf ./frc-docs
+        rm -rf ./wpilib-docs
     - uses: actions/checkout@v6
       with:
-        path: frc-docs
+        path: wpilib-docs
         fetch-depth: 0
     - uses: actions/setup-python@v6
       with:
@@ -80,7 +124,7 @@ jobs:
         sudo apt-get install -y librsvg2-bin
     - name: Build HTML
       run: |
-        uv run --project frc-docs sphinx-build -D language=es -b html . _build/html
+        uv run --project wpilib-docs sphinx-build -D language=es -b html . _build/html
 
   #link-check-diff:
   #  # This job is sourced from https://github.com/aiven/devportal/blob/main/.github/workflows/linkcheck-changed-files.yaml
@@ -98,7 +142,7 @@ jobs:
   #      with:
   #        python-version: "3.13"
   #    - name: Install Dependencies
-  #      run: pip install -r source/requirements.txt
+  #      run: pip install -r requirements.txt
   #    - name: Run linkcheck on .rst files
   #      run: |
   #        for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
@@ -111,11 +155,25 @@ jobs:
   #        then
   #              echo "No *.rst changed files to check."
   #        else
-  #              make BUILDER_ARGS="$var" linkcheck
+  #              make -C wpilib-docs BUILDER_ARGS="$var" linkcheck
   #        fi
         
   check-linting:
     runs-on: ubuntu-24.04
+    needs: check-linting-project
+    if: ${{ always() }}
+    steps:
+    - name: Require both project checks to pass
+      env:
+        RESULT: ${{ needs.check-linting-project.result }}
+      run: test "$RESULT" = success
+
+  check-linting-project:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
     - uses: actions/setup-python@v6
@@ -128,10 +186,24 @@ jobs:
         uv sync
     - name: Check Lint
       run: |
-        uv run make lint
+        uv run --directory ${{ matrix.project }} make lint
         
   check-image-size:
     runs-on: ubuntu-24.04
+    needs: check-image-size-project
+    if: ${{ always() }}
+    steps:
+    - name: Require both project checks to pass
+      env:
+        RESULT: ${{ needs.check-image-size-project.result }}
+      run: test "$RESULT" = success
+
+  check-image-size-project:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [wpilib-docs, frc-docs]
     steps:
     - uses: actions/checkout@v6
     - uses: actions/setup-python@v6
@@ -144,7 +216,7 @@ jobs:
         uv sync
     - name: Check Image Size
       run: |
-        uv run make sizecheck
+        uv run --directory ${{ matrix.project }} make sizecheck
         
   check-spelling:
     runs-on: ubuntu-24.04
@@ -171,16 +243,29 @@ jobs:
         python-version: "3.13"
     - name: Install uv
       uses: astral-sh/setup-uv@v8.1.0
-    - name: Install Dependencies
-      run: |
-        uv sync
     - name: Check redirects
       run: |
-        uv run make rediraffecheckdiff
+        for project in wpilib-docs frc-docs; do
+          uv run --directory "$project" make rediraffecheckdiff
+        done
     - name: Check redirects format
       run: |
-        [[ $(grep -v '^#' source/redirects.txt) == $(git show origin/main:source/redirects.txt | grep -v '^#')* ]] || { echo "Error: redirects.txt can only be appended to. Lines cannot be modified or deleted."; exit 1; }
-        
+        for project in wpilib-docs frc-docs; do
+          redirects="$project/source/redirects.txt"
+          if ! previous_redirects=$(git show "origin/main:$redirects" 2>/dev/null); then
+            if [[ "$project" == wpilib-docs ]]; then
+              previous_redirects=$(git show origin/main:source/redirects.txt)
+            else
+              # FRC Docs has no redirect history in main before the split.
+              continue
+            fi
+          fi
+          if [[ $(grep -v '^#' "$redirects") != $(grep -v '^#' <<< "$previous_redirects")* ]]; then
+            echo "Error: $redirects can only be appended to."
+            exit 1
+          fi
+        done
+
   check-formatting:
     runs-on: ubuntu-24.04
     steps:
@@ -208,10 +293,10 @@ jobs:
         uv lock --check
     - name: Export requirements
       run: |
-        uv export --frozen --no-dev --no-editable -o source/requirements.txt
+        uv export --frozen --no-dev --no-editable -o requirements.txt
     - name: Check for changes
       run: |
-        if ! git diff --exit-code source/requirements.txt; then
-          echo "Error: source/requirements.txt is out of date. Please run 'uv export --frozen --no-dev --no-editable -o source/requirements.txt' and commit the changes."
+        if ! git diff --exit-code requirements.txt; then
+          echo "Error: requirements.txt is out of date. Please run 'uv export --frozen --no-dev --no-editable -o requirements.txt' and commit the changes."
           exit 1
         fi
