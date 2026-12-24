@@ -313,6 +313,8 @@ latex_elements = {
 }
 
 suppress_warnings = ["epub.unknown_project_files"]
+# Remove this when upgrading sphinx-design to 1.0; legacy separators are off by default then.
+sd_card_legacy_separators = False
 
 
 # Options for translation support -------------------------------------------
