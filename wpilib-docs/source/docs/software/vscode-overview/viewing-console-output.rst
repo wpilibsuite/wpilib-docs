@@ -2,9 +2,9 @@
 
 # Viewing Console Output
 
-For viewing the console output of text based programs Systemcore implements a NetConsole. There are two main ways to view the NetConsole output from Systemcore: the Logs tab in the FIRST Driver Station and the Riolog plugin in VS Code. The robot program's output is also shown in the :ref:`Robot Program Log <docs/software/systemcore-info/systemcore-web-dashboard:System>` on the web dashboard System page.
+For viewing the console output of text based programs Systemcore implements a NetConsole. There are two main ways to view the NetConsole output from Systemcore: the Logs tab in the FIRST Driver Station and the Riolog plugin in VS Code. The robot program's output is also shown in the :ref:`Robot Program Log <docs/controls-overviews/systemcore-info/systemcore-web-dashboard:System>` on the web dashboard System page.
 
-.. note:: On Systemcore, the NetConsole is only for program output.  If you want to interact with the system console you will need to use :doc:`SSH </docs/software/systemcore-info/systemcore-ssh>` or the :ref:`web dashboard Terminal <docs/software/systemcore-info/systemcore-web-dashboard:Home>`.
+.. note:: On Systemcore, the NetConsole is only for program output.  If you want to interact with the system console you will need to use :doc:`SSH </docs/controls-overviews/systemcore-info/systemcore-ssh>` or the :ref:`web dashboard Terminal <docs/controls-overviews/systemcore-info/systemcore-web-dashboard:Home>`.
 
 ## Driver Station Logs Tab
 

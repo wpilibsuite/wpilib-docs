@@ -22,7 +22,7 @@ Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
   :alt: Limelight Systemcore
   :width: 500
 
-The :external+wpilib:doc:`Limelight Systemcore <docs/software/systemcore-info/systemcore-introduction>` is the main robot controller used for FRC. The Systemcore serves as the "brain" for the robot running team-generated code that commands all of the other hardware.
+The :external+wpilib:doc:`Limelight Systemcore <docs/controls-overviews/systemcore-info/systemcore-introduction>` is the main robot controller used for FRC. The Systemcore serves as the "brain" for the robot running team-generated code that commands all of the other hardware.
 
 ## CTRE Power Distribution Panel
 

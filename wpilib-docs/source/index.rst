@@ -316,6 +316,7 @@ Community translations can be found in a variety of languages in the menu toward
    :hidden:
 
    docs/controls-overviews/control-system-software
+   docs/controls-overviews/systemcore-info/index
 
 .. toctree::
    :maxdepth: 1
@@ -363,7 +364,6 @@ Community translations can be found in a variety of languages in the menu toward
    docs/software/kinematics-and-odometry/index
    docs/software/networktables/index
    docs/software/pathplanning/index
-   docs/software/systemcore-info/index
    docs/software/advanced-gradlerio/index
    docs/software/advanced-controls/index
    docs/software/convenience-features/index

@@ -7,7 +7,7 @@ Essential tooling such as the FIRST Driver Station, Dashboards, Systemcore infor
 .. mimictoc::
    :maxdepth: 2
 
-   /docs/software/systemcore-info/index
+   /docs/controls-overviews/systemcore-info/index
    /docs/software/firstdriverstation/index
    /docs/software/dashboards/index
    /docs/software/wpilib-tools/robot-simulation/index
