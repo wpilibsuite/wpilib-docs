@@ -515,3 +515,4 @@
 "docs/software/vision-processing/roborio/cameraserver-webserver.rst" "docs/software/vision-processing/systemcore/cameraserver-webserver.rst"
 "docs/software/vision-processing/roborio/using-multiple-cameras.rst" "docs/software/vision-processing/systemcore/using-multiple-cameras.rst"
 "docs/software/vision-processing/roborio/using-the-cameraserver-on-the-roborio.rst" "docs/software/vision-processing/systemcore/using-the-cameraserver-on-systemcore.rst"
+"docs/software/convenience-features/index.rst" "docs/software/basic-programming/index.rst"

@@ -2,7 +2,7 @@
 
 # API Documentation
 
-Java and CSS class documentation.
+Java, C++, and Python class documentation.
 
 .. mimictoc::
    :maxdepth: 1

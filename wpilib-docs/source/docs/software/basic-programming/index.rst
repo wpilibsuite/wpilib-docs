@@ -16,3 +16,5 @@
    alliancecolor
    java-gc
    using-utility-mode
+   /docs/software/convenience-features/scheduling-functions
+   /docs/software/convenience-features/event-based

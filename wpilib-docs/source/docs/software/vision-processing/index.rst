@@ -4,6 +4,6 @@
    :maxdepth: 2
 
    introduction/index
-   wpilibpi/index
-   apriltag/index
    systemcore/index
+   apriltag/index
+   wpilibpi/index
