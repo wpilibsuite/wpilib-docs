@@ -1,14 +1,16 @@
 :orphan:
 
-# Software Tools
+# Tools and Telemetry
 
-Essential tooling such as the FIRST Driver Station, Dashboards, Systemcore information, and more.
+Essential tooling such as the FIRST Driver Station, dashboards, telemetry, simulation, OutlineViewer, WPIcal, and Gradle build tooling.
 
 .. mimictoc::
    :maxdepth: 2
 
-   /docs/software/systemcore-info/index
-   /docs/software/firstdriverstation/index
-   /docs/software/dashboards/index
-   /docs/software/wpilib-tools/robot-simulation/index
-   /docs/software/wpilib-tools/outlineviewer/index
+   /docs/tools/firstdriverstation/index
+   /docs/tools/dashboards/index
+   /docs/tools/telemetry/index
+   /docs/tools/robot-simulation/index
+   /docs/tools/outlineviewer/index
+   /docs/tools/wpical/index
+   /docs/tools/gradle-and-build/index

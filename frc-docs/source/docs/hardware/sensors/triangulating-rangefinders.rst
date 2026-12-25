@@ -16,7 +16,7 @@ Unlike :doc:`LIDAR <lidar>`, triangulating rangefinders do not measure the time 
 
 The Systemcore drawing in the wiring diagrams on this page is courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
 
-IR Rangefinders generally output an analog voltage proportional to the distance to the target, and thus connect to the :external+wpilib:doc:`analog input <docs/hardware/sensors/analog-inputs-hardware>` ports on Systemcore.
+IR Rangefinders generally output an analog voltage proportional to the distance to the target, and thus connect to the :external+wpilib:doc:`analog input <docs/systemcore/analog-inputs-hardware>` ports on Systemcore.
 
 ## Caveats
 

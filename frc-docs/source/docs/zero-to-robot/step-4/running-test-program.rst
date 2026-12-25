@@ -36,7 +36,7 @@ PCs will typically have the correct network settings for the DS to connect to th
 .. image:: images/run-test-program/confirm-connectivity.png
     :alt: The Driver Station status pane with the DS, Radio Ping, Robot Ping, Connection Status and Robot Code indicators green.
 
-In the :external+wpilib:doc:`Status Pane <docs/software/firstdriverstation/first-driver-station-introduction>` of the Driver Station, confirm that the Robot Ping and Connection Status indicators (and Radio Ping, if operating wirelessly) are green.
+In the :external+wpilib:doc:`Status Pane <docs/tools/firstdriverstation/first-driver-station-introduction>` of the Driver Station, confirm that the Robot Ping and Connection Status indicators (and Radio Ping, if operating wirelessly) are green.
 
 ## Operate the Robot
 

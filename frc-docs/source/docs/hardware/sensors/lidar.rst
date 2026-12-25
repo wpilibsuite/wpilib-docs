@@ -17,7 +17,7 @@ There are two types of LIDAR sensors commonly used in current FRC: 1-dimensional
 
 A 1-dimensional (1D) LIDAR sensor works much like an ultrasonic sensor - it measures the distance to the nearest object more or less along a line in front of it.  1D LIDAR sensors can often be more-reliable than ultrasonics, as they have narrower "beam profiles" and are less susceptible to interference. Pictured above is the [Garmin LIDAR-Lite Optical Distance Sensor](https://www.andymark.com/products/lidar-lite-3).
 
-1D LIDAR sensors generally output an analog voltage proportional to the measured distance, and thus connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`analog inputs <docs/hardware/sensors/analog-inputs-hardware>` or to one of :doc:`Systemcore's serial buses <serial-buses>`.
+1D LIDAR sensors generally output an analog voltage proportional to the measured distance, and thus connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`analog inputs <docs/systemcore/analog-inputs-hardware>` or to one of :doc:`Systemcore's serial buses <serial-buses>`.
 
 ### 2-Dimensional LIDAR
 
