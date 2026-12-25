@@ -97,7 +97,7 @@ If your battery charger has Maintenance Mode indicator, such as a GREEN LED, you
 
 When the robot is plugged in and connected to the driver station laptop, the battery voltage is displayed on the NI Driver Station software.
 
-After you finish a driving session, you can :external+wpilib:doc:`review the battery voltage in the Log Viewer. <docs/software/firstdriverstation/first-driver-station-log-viewer>`
+After you finish a driving session, you can :external+wpilib:doc:`review the battery voltage in the Log Viewer. <docs/tools/firstdriverstation/first-driver-station-log-viewer>`
 
 Hand-held **Voltmeter** or **Multimeter**
 
@@ -147,7 +147,7 @@ Batteries need to be kept away from both extreme heat and cold. This generally m
 
 ## Battery Best Practices
 
-- Only use a charged battery for competition matches. If you are in a situation where you have run out of charged batteries, please ask a veteran team for help! Nobody wants to see a robot dead on the field (:external+wpilib:doc:`brownout <docs/software/systemcore-info/systemcore-brownouts>`) due to a bad or uncharged battery.
+- Only use a charged battery for competition matches. If you are in a situation where you have run out of charged batteries, please ask a veteran team for help! Nobody wants to see a robot dead on the field (:external+wpilib:doc:`brownout <docs/systemcore/systemcore-brownouts>`) due to a bad or uncharged battery.
 
 - Teams are strongly recommended to use properly rated tools and stringent quality control practices for crimping processes (ask local veteran teams or a commercial electrician for help), or use vendor-made Battery Leads.
 

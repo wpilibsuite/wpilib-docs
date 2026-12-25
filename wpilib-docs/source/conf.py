@@ -49,8 +49,8 @@ exclude_patterns = [
 
 # Specify files to ignore during SizeCheck
 IMAGE_SIZE_EXCLUSIONS = [
-    "docs/networking/networking-introduction/diagrams/mixing-static-dynamic.drawio.svg",
-    "docs/software/vision-processing/introduction/diagrams/vision-code-on-a-coprocessor.drawio.svg",
+    "docs/systemcore/networking/networking-introduction/diagrams/mixing-static-dynamic.drawio.svg",
+    "docs/vision/introduction/diagrams/vision-code-on-a-coprocessor.drawio.svg",
 ]
 
 # -- Options for HTML output -------------------------------------------------

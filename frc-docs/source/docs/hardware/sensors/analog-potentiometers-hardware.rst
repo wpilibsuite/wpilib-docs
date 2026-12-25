@@ -2,7 +2,7 @@
 
 # Analog Potentiometers - Hardware
 
-.. note:: This section covers analog potentiometer hardware.  For a software guide to analog potentiometers, see :external+wpilib:doc:`Analog Potentiometers - Software <docs/software/hardware-apis/sensors/analog-potentiometers-software>`.
+.. note:: This section covers analog potentiometer hardware.  For a software guide to analog potentiometers, see :external+wpilib:doc:`Analog Potentiometers - Software <docs/programming/hardware-apis/sensors/analog-potentiometers-software>`.
 
 .. warning:: Potentiometers generally have a mechanically-limited travel range.  Users should be careful that their mechanisms do not turn their potentiometers past their maximum travel, as this will damage or destroy the potentiometer.
 
@@ -10,7 +10,7 @@ Apart from :doc:`quadrature encoders <encoders-hardware>`, another common way of
 
 ## Wiring an analog potentiometer
 
-As suggested by the names, analog potentiometers connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`analog inputs <docs/hardware/sensors/analog-inputs-hardware>`.  To understand how exactly to wire potentiometers, however, it is important to understand their internal circuitry.
+As suggested by the names, analog potentiometers connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`analog inputs <docs/systemcore/analog-inputs-hardware>`.  To understand how exactly to wire potentiometers, however, it is important to understand their internal circuitry.
 
 .. image:: images/analog-potentiometers-hardware/analog-potentiometer-to-systemcore.svg
    :alt: Wiring a potentiometer to a Smart I/O port of Systemcore.

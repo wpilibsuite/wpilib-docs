@@ -66,7 +66,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: /docs/yearly-overview/yearly-changelog
+         .. button-ref:: /docs/getting-started/yearly-overview/yearly-changelog
             :color: primary
             :shadow:
             :align: center
@@ -76,7 +76,7 @@ Community translations can be found in a variety of languages in the menu toward
 
             Changelog
 
-         .. button-ref:: /docs/yearly-overview/known-issues
+         .. button-ref:: /docs/getting-started/yearly-overview/known-issues
             :color: primary
             :shadow:
             :align: center
@@ -85,7 +85,7 @@ Community translations can be found in a variety of languages in the menu toward
 
             Known Issues
 
-         .. button-ref:: /docs/yearly-overview/returning-quickstart
+         .. button-ref:: /docs/getting-started/yearly-overview/returning-quickstart
             :color: primary
             :shadow:
             :align: center
@@ -105,7 +105,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: /docs/zero-to-motion/index
+         .. button-ref:: /docs/getting-started/zero-to-motion/index
             :color: primary
             :shadow:
             :align: center
@@ -128,7 +128,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: /docs/controls-overviews/control-system-software
+         .. button-ref:: /docs/getting-started/software-overview
             :color: primary
             :shadow:
             :align: center
@@ -148,7 +148,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: /docs/software/systemcore-info/index
+         .. button-ref:: /docs/systemcore/index
             :color: primary
             :shadow:
             :align: center
@@ -158,7 +158,7 @@ Community translations can be found in a variety of languages in the menu toward
 
             Systemcore
 
-         .. button-ref:: /docs/networking/networking-introduction/index
+         .. button-ref:: /docs/systemcore/networking/networking-introduction/index
             :color: primary
             :shadow:
             :align: center
@@ -241,7 +241,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: docs/software/vision-processing/index
+         .. button-ref:: docs/vision/index
             :color: primary
             :shadow:
             :align: center
@@ -261,7 +261,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: docs/romi-robot/index
+         .. button-ref:: docs/platforms/romi-robot/index
             :color: primary
             :shadow:
             :align: center
@@ -270,7 +270,7 @@ Community translations can be found in a variety of languages in the menu toward
 
             View Romi articles
 
-         .. button-ref:: docs/xrp-robot/index
+         .. button-ref:: docs/platforms/xrp-robot/index
             :color: primary
             :shadow:
             :align: center
@@ -329,7 +329,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: docs/software/examples-tutorials/wpilib-examples
+         .. button-ref:: docs/programming/examples-tutorials/wpilib-examples
             :color: primary
             :shadow:
             :align: center
@@ -349,7 +349,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: docs/software/vscode-overview/3rd-party-libraries
+         .. button-ref:: docs/programming/vscode-overview/3rd-party-libraries
             :color: primary
             :shadow:
             :align: center
@@ -364,84 +364,84 @@ Community translations can be found in a variety of languages in the menu toward
    :caption: Getting Started
    :hidden:
 
-   docs/zero-to-motion/index
-   docs/software/what-is-wpilib
-   docs/controls-overviews/control-system-software
-   docs/yearly-overview/index
+   docs/getting-started/zero-to-motion/index
+   docs/getting-started/what-is-wpilib
+   docs/getting-started/software-overview
+   docs/getting-started/yearly-overview/index
 
 .. toctree::
    :maxdepth: 1
    :caption: Systemcore and Networking
    :hidden:
 
-   docs/software/systemcore-info/index
-   docs/networking/networking-introduction/index
-   docs/networking/networking-utilities/index
+   docs/systemcore/index
+   docs/systemcore/networking/networking-introduction/index
+   docs/systemcore/networking/networking-utilities/index
 
 .. toctree::
    :maxdepth: 1
    :caption: Robot Programming
    :hidden:
 
-   docs/software/vscode-overview/index
-   docs/software/basic-programming/index
-   docs/software/python/index
-   docs/software/hardware-apis/index
-   docs/software/can-devices/index
-   docs/software/commandbased/index
-   docs/software/networktables/index
-   docs/software/examples-tutorials/wpilib-examples
-   docs/software/examples-tutorials/third-party-examples
+   docs/programming/vscode-overview/index
+   docs/programming/basic-programming/index
+   docs/programming/python/index
+   docs/programming/hardware-apis/index
+   docs/programming/can-devices/index
+   docs/programming/commandbased/index
+   docs/programming/networktables/index
+   docs/programming/examples-tutorials/wpilib-examples
+   docs/programming/examples-tutorials/third-party-examples
 
 .. toctree::
    :maxdepth: 1
    :caption: Tools and Telemetry
    :hidden:
 
-   docs/software/firstdriverstation/index
-   docs/software/dashboards/index
-   docs/software/telemetry/index
-   docs/software/wpilib-tools/robot-simulation/index
-   docs/software/wpilib-tools/outlineviewer/index
-   docs/software/wpilib-tools/wpical/index
-   Gradle and Build Tooling <docs/software/advanced-gradlerio/index>
+   docs/tools/firstdriverstation/index
+   docs/tools/dashboards/index
+   docs/tools/telemetry/index
+   docs/tools/robot-simulation/index
+   docs/tools/outlineviewer/index
+   docs/tools/wpical/index
+   Gradle and Build Tooling <docs/tools/gradle-and-build/index>
 
 .. toctree::
    :maxdepth: 1
    :caption: Controls and Autonomous
    :hidden:
 
-   docs/software/advanced-controls/index
-   docs/software/kinematics-and-odometry/index
-   docs/software/pathplanning/index
+   docs/controls/advanced-controls/index
+   docs/controls/kinematics-and-odometry/index
+   docs/controls/pathplanning/index
 
 .. toctree::
    :maxdepth: 1
    :caption: Vision
    :hidden:
 
-   docs/software/vision-processing/index
+   docs/vision/index
 
 .. toctree::
    :maxdepth: 1
    :caption: Practice Platforms
    :hidden:
 
-   docs/romi-robot/index
-   docs/xrp-robot/index
+   docs/platforms/romi-robot/index
+   docs/platforms/xrp-robot/index
 
 .. toctree::
    :maxdepth: 1
    :caption: Reference
    :hidden:
 
-   Glossary <docs/software/frc-glossary>
-   docs/software/support/support-resources
+   Glossary <docs/reference/glossary>
+   docs/reference/support-resources
    WPILib Java API Docs <https://github.wpilib.org/allwpilib/docs/2027/java/index.html>
    WPILib C++ API Docs <https://github.wpilib.org/allwpilib/docs/2027/cpp/index.html>
    WPILib Python API Docs <https://robotpy.readthedocs.io/projects/robotpy/en/stable/>
-   docs/contributing/wpilib-docs/index
-   docs/contributing/wpilib/index
-   docs/legal/privacy-policy
+   docs/reference/contributing/wpilib-docs/index
+   docs/reference/contributing/wpilib/index
+   docs/reference/legal/privacy-policy
    Report a Documentation Issue <https://github.com/wpilibsuite/wpilib-docs/issues>
 

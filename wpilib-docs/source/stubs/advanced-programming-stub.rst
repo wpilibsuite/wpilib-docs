@@ -7,6 +7,6 @@ Advanced controls, system identification, kinematics, odometry, and path plannin
 .. mimictoc::
    :maxdepth: 2
 
-   /docs/software/advanced-controls/index
-   /docs/software/kinematics-and-odometry/index
-   /docs/software/pathplanning/index
+   /docs/controls/advanced-controls/index
+   /docs/controls/kinematics-and-odometry/index
+   /docs/controls/pathplanning/index

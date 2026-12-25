@@ -7,10 +7,10 @@ Essential tooling such as the FIRST Driver Station, dashboards, telemetry, simul
 .. mimictoc::
    :maxdepth: 2
 
-   /docs/software/firstdriverstation/index
-   /docs/software/dashboards/index
-   /docs/software/telemetry/index
-   /docs/software/wpilib-tools/robot-simulation/index
-   /docs/software/wpilib-tools/outlineviewer/index
-   /docs/software/wpilib-tools/wpical/index
-   /docs/software/advanced-gradlerio/index
+   /docs/tools/firstdriverstation/index
+   /docs/tools/dashboards/index
+   /docs/tools/telemetry/index
+   /docs/tools/robot-simulation/index
+   /docs/tools/outlineviewer/index
+   /docs/tools/wpical/index
+   /docs/tools/gradle-and-build/index

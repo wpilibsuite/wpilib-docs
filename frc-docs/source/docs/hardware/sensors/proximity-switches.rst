@@ -2,13 +2,13 @@
 
 # Proximity Switches - Hardware
 
-.. note:: This section covers proximity switch hardware.  For a guide to using proximity switches in software, see :external+wpilib:doc:`Digital Inputs - Software <docs/software/hardware-apis/sensors/digital-inputs-software>`.
+.. note:: This section covers proximity switch hardware.  For a guide to using proximity switches in software, see :external+wpilib:doc:`Digital Inputs - Software <docs/programming/hardware-apis/sensors/digital-inputs-software>`.
 
 One of the most common sensing tasks on a robot is detecting when an object (be it a mechanism, game piece, or field element) is within a certain distance of a known point on the robot.  This type of sensing is accomplished by a "proximity switch."
 
 ## Proximity switch operation
 
-Proximity switches are switches - they operate a circuit between an "open" state (in which there *is not* connectivity across the circuit) and a "closed" one (in which there *is*).  Thus, proximity switches generate a digital signal, and accordingly, they are almost always connected to Systemcore's Smart I/O ports as :external+wpilib:doc:`digital inputs <docs/hardware/sensors/digital-inputs-hardware>`.
+Proximity switches are switches - they operate a circuit between an "open" state (in which there *is not* connectivity across the circuit) and a "closed" one (in which there *is*).  Thus, proximity switches generate a digital signal, and accordingly, they are almost always connected to Systemcore's Smart I/O ports as :external+wpilib:doc:`digital inputs <docs/systemcore/digital-inputs-hardware>`.
 
 Proximity switches can be either "normally-open," in which activating the switch closes the circuit, or "normally closed," in which activating the switch opens the circuit.  Some switches offer *both* a NO and a NC circuit connected to the same switch.  In practice, the effective difference between a NO and a NC switch is the behavior of the system in the case that the wiring to the switch fails, as a wiring failure will almost always result in an open circuit.  NC switches are often "safer," in that a wiring failure causes the system to behave as if the switch were pressed - as switches are often used to prevent a mechanism from damaging itself, this mitigates the chance of damage to the mechanism in the case of a wiring fault.
 
@@ -39,7 +39,7 @@ Mechanical proximity switches (more commonly known as "limit switches") are prob
 
 Limit switches vary in size, the geometry of the switch-arm, and in the amount of "throw" required to activate the switch.  While limit switches are quite cheap, their mechanical actuation is sometimes less-reliable than no-contact alternatives.  However, they are also extremely versatile, as they can be triggered by any physical object capable of moving the switch arm.
 
-See this :external+wpilib:doc:`article <docs/software/hardware-apis/sensors/limit-switch>` for writing the software for Limit Switches.
+See this :external+wpilib:doc:`article <docs/programming/hardware-apis/sensors/limit-switch>` for writing the software for Limit Switches.
 
 ### Magnetic Proximity Switches
 

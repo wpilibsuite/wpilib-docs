@@ -7,12 +7,12 @@ VS Code, basic programming, Python, hardware APIs, CAN devices, command-based pr
 .. mimictoc::
    :maxdepth: 2
 
-   /docs/software/vscode-overview/index
-   /docs/software/basic-programming/index
-   /docs/software/python/index
-   /docs/software/hardware-apis/index
-   /docs/software/can-devices/index
-   /docs/software/commandbased/index
-   /docs/software/networktables/index
-   /docs/software/examples-tutorials/wpilib-examples
-   /docs/software/examples-tutorials/third-party-examples
+   /docs/programming/vscode-overview/index
+   /docs/programming/basic-programming/index
+   /docs/programming/python/index
+   /docs/programming/hardware-apis/index
+   /docs/programming/can-devices/index
+   /docs/programming/commandbased/index
+   /docs/programming/networktables/index
+   /docs/programming/examples-tutorials/wpilib-examples
+   /docs/programming/examples-tutorials/third-party-examples
