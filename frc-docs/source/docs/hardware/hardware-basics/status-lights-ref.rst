@@ -22,9 +22,9 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
 
 ## Systemcore
 
-.. image:: images/status-lights/systemcore-status-lights.png
+.. image:: images/status-lights/systemcore-status-lights.svg
   :alt: Systemcore status lights highlighted.
-  :width: 400
+  :width: 600
 
 Systemcore has three status LEDs next to its display. The display shows Systemcore's IP addresses, IO status, and CAN status.
 
