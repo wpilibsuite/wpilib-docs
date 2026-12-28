@@ -2,7 +2,7 @@
 
 # Serial Buses
 
-In addition to the :external+wpilib:doc:`digital <docs/hardware/sensors/digital-inputs-hardware>` and :external+wpilib:doc:`analog <docs/hardware/sensors/analog-inputs-hardware>` inputs, Systemcore also offers several methods of serial communication with peripheral devices.
+In addition to the :external+wpilib:doc:`digital <docs/systemcore/digital-inputs-hardware>` and :external+wpilib:doc:`analog <docs/systemcore/analog-inputs-hardware>` inputs, Systemcore also offers several methods of serial communication with peripheral devices.
 
 Both the digital and analog inputs are highly limited in the amount of data that can be sent over them.  Serial buses allow users to make use of far more-robust and higher-bandwidth communications protocols with sensors that collect large amounts of data, such as inertial measurement units (IMUs) or 2D LIDAR sensors.
 
@@ -63,6 +63,6 @@ Systemcore has five CAN buses (S0-S4).  One of the advantages of using the CAN b
 .. image:: images/serial-buses/can-bus-talon-srx-chain.png
    :alt: A CAN bus topology between motor controllers.
 
-Many sensors use the CAN bus, including IMUs, encoders, distance sensors, color sensors, and the power monitoring built into power distribution devices.  FIRST-compatible CAN sensors are available from many FIRST vendors; see :external+wpilib:doc:`Third-Party CAN Devices <docs/software/can-devices/third-party-devices>` for vendors that make CAN devices.
+Many sensors use the CAN bus, including IMUs, encoders, distance sensors, color sensors, and the power monitoring built into power distribution devices.  FIRST-compatible CAN sensors are available from many FIRST vendors; see :external+wpilib:doc:`Third-Party CAN Devices <docs/programming/can-devices/third-party-devices>` for vendors that make CAN devices.
 
-More information about using devices connected to the CAN bus can be found in the article about :external+wpilib:doc:`using can devices <docs/software/can-devices/using-can-devices>`.
+More information about using devices connected to the CAN bus can be found in the article about :external+wpilib:doc:`using can devices <docs/programming/can-devices/using-can-devices>`.

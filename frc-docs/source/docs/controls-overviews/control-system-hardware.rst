@@ -22,7 +22,7 @@ Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
   :alt: Limelight Systemcore
   :width: 500
 
-The :external+wpilib:doc:`Limelight Systemcore <docs/software/systemcore-info/systemcore-introduction>` is the main robot controller used for FRC. The Systemcore serves as the "brain" for the robot running team-generated code that commands all of the other hardware.
+The :external+wpilib:doc:`Limelight Systemcore <docs/systemcore/systemcore-introduction>` is the main robot controller used for FRC. The Systemcore serves as the "brain" for the robot running team-generated code that commands all of the other hardware.
 
 ## CTRE Power Distribution Panel
 
@@ -30,7 +30,7 @@ The :external+wpilib:doc:`Limelight Systemcore <docs/software/systemcore-info/sy
   :alt: CTRE Power Distribution Panel
   :width: 500
 
-The :external+wpilib:doc:`CTRE Power Distribution Panel <docs/software/can-devices/power-distribution-module>` (PDP) is designed to distribute power from a 12VDC battery to various robot components through auto-resetting circuit breakers and a small number of special function fused connections. The PDP provides 8 output pairs rated for 40A continuous current and 8 pairs rated for 30A continuous current. The PDP provides dedicated 12V connectors for the Systemcore, as well as connectors for the Voltage Regulator Module and Pneumatics Control Module. It also includes a CAN interface for logging current, temperature, and battery voltage. For more detailed information, see the [PDP User Manual](https://ctre.download/files/user-manual/PDP%20User's%20Guide.pdf).
+The :external+wpilib:doc:`CTRE Power Distribution Panel <docs/programming/can-devices/power-distribution-module>` (PDP) is designed to distribute power from a 12VDC battery to various robot components through auto-resetting circuit breakers and a small number of special function fused connections. The PDP provides 8 output pairs rated for 40A continuous current and 8 pairs rated for 30A continuous current. The PDP provides dedicated 12V connectors for the Systemcore, as well as connectors for the Voltage Regulator Module and Pneumatics Control Module. It also includes a CAN interface for logging current, temperature, and battery voltage. For more detailed information, see the [PDP User Manual](https://ctre.download/files/user-manual/PDP%20User's%20Guide.pdf).
 
 ## CTRE Power Distribution Panel 2.0
 
@@ -40,7 +40,7 @@ The :external+wpilib:doc:`CTRE Power Distribution Panel <docs/software/can-devic
 
 The [CTRE Power Distribution Panel 2.0](https://store.ctr-electronics.com/products/pdp-2) (PDP 2.0) is designed to distribute power from a 12VDC battery to various robot components. The PDP 2.0 features 24 40A channels and can accommodate ATO breakers. The PDP 2.0 is designed to maximize efficiency.
 
-.. note:: The PDP 2.0 does not have built-in current logging and current logs will not be available in the :external+wpilib:doc:`Log Viewer <docs/software/firstdriverstation/first-driver-station-log-viewer>`
+.. note:: The PDP 2.0 does not have built-in current logging and current logs will not be available in the :external+wpilib:doc:`Log Viewer <docs/tools/firstdriverstation/first-driver-station-log-viewer>`
 
 ## REV Power Distribution Hub
 
@@ -58,7 +58,7 @@ The [REV Power Distribution Hub](https://docs.revrobotics.com/ion-control-system
 
 The [AndyMark Power Distribution Board](https://andymark.com/am-5754) (AMPD) is designed to distribute power from a 12VDC battery to various robot components. The AMPD features 24 fully insulated 40A ports that work with ATO/ATC breakers. With toolless lever connectors and 22.5 degree angled outputs for clean wiring, the AMPD is designed to simplify robot wiring.
 
-.. note:: The AMPD does not have built-in current logging and current logs will not be available in the :external+wpilib:doc:`Log Viewer <docs/software/firstdriverstation/first-driver-station-log-viewer>`
+.. note:: The AMPD does not have built-in current logging and current logs will not be available in the :external+wpilib:doc:`Log Viewer <docs/tools/firstdriverstation/first-driver-station-log-viewer>`
 
 ## Thrifty Power Hub
 
@@ -162,7 +162,7 @@ The Robot Signal Light (RSL) is required to be either Allen-Bradley 855PB-B12ME5
   :alt: CTRE Pneumatics Control Module
   :width: 500
 
-The :external+wpilib:doc:`CTRE Pneumatics Control Module <docs/software/can-devices/pneumatics-control-module>` (PCM) contains all of the inputs and outputs required to operate 12V or 24V pneumatic solenoids and the onboard compressor. The PCM contains an input for the pressure sensor and will control the compressor automatically when the robot is enabled and a solenoid has been created in the code. For more information see the [PCM User Manual](https://ctre.download/files/user-manual/PCM%20User's%20Guide.pdf).
+The :external+wpilib:doc:`CTRE Pneumatics Control Module <docs/programming/can-devices/pneumatics-control-module>` (PCM) contains all of the inputs and outputs required to operate 12V or 24V pneumatic solenoids and the onboard compressor. The PCM contains an input for the pressure sensor and will control the compressor automatically when the robot is enabled and a solenoid has been created in the code. For more information see the [PCM User Manual](https://ctre.download/files/user-manual/PCM%20User's%20Guide.pdf).
 
 ## REV Pneumatic Hub
 
@@ -176,9 +176,9 @@ Digital and analog pressure sensor ports are built into the device, increasing t
 
 ## Motor Controllers
 
-There are a variety of different :external+wpilib:doc:`motor controllers <docs/software/hardware-apis/index>` which work with the FRC Control System and are approved for use. These devices are used to provide variable voltage control of the brushed and brushless DC motors used in FRC. They are listed here in order of [usage](https://community.firstinspires.org/control-system-beta-testing-and-usage-reporting) placement is estimated for devices where data is unavailable.
+There are a variety of different :external+wpilib:doc:`motor controllers <docs/programming/hardware-apis/index>` which work with the FRC Control System and are approved for use. These devices are used to provide variable voltage control of the brushed and brushless DC motors used in FRC. They are listed here in order of [usage](https://community.firstinspires.org/control-system-beta-testing-and-usage-reporting) placement is estimated for devices where data is unavailable.
 
-.. note:: 3rd Party CAN control is not supported from WPILib. See this section on :external+wpilib:doc:`Third-Party CAN Devices <docs/software/can-devices/third-party-devices>` for more information.
+.. note:: 3rd Party CAN control is not supported from WPILib. See this section on :external+wpilib:doc:`Third-Party CAN Devices <docs/programming/can-devices/third-party-devices>` for more information.
 
 ### SPARK MAX Motor Controller
 
@@ -309,7 +309,7 @@ The [Studica Servo Power Block](https://www.studica.com/servo-power-block) (PN: 
   :alt: Microsoft Lifecam HD3000
   :width: 300
 
-The Microsoft Lifecam HD3000 is a USB webcam that can be plugged directly into the Systemcore. The camera is capable of capturing up to 1280x720 video at 30 FPS. For more information about the camera, see the [Microsoft product page](https://www.microsoft.com/en/accessories/business/lifecam-hd-3000-for-business). For more information about using the camera with the Systemcore, see the :external+wpilib:doc:`Vision Processing <docs/software/vision-processing/index>` section of this documentation.
+The Microsoft Lifecam HD3000 is a USB webcam that can be plugged directly into the Systemcore. The camera is capable of capturing up to 1280x720 video at 30 FPS. For more information about the camera, see the [Microsoft product page](https://www.microsoft.com/en/accessories/business/lifecam-hd-3000-for-business). For more information about using the camera with the Systemcore, see the :external+wpilib:doc:`Vision Processing <docs/vision/index>` section of this documentation.
 
 ## Image Credits
 

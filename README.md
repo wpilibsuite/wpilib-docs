@@ -22,4 +22,4 @@ The FIRST Tech Challenge documentation is maintained in the [FTC Docs repository
 
 We're happy to have you contributing to wpilib-docs, whether it's writing articles, fixing code, new extensions, or adding translations!
 
-All the information needed to contribute to wpilib-docs is located in the [contributing](https://docs.wpilib.org/en/latest/docs/contributing/wpilib-docs/index.html) section on wpilib-docs. Additionally, please ensure that all contributions follow the WPILib [Code of Conduct](https://github.com/wpilibsuite/allwpilib/blob/main/CODE_OF_CONDUCT.md).
+All the information needed to contribute to wpilib-docs is located in the [contributing](https://docs.wpilib.org/en/latest/docs/reference/contributing/wpilib-docs/index.html) section on wpilib-docs. Additionally, please ensure that all contributions follow the WPILib [Code of Conduct](https://github.com/wpilibsuite/allwpilib/blob/main/CODE_OF_CONDUCT.md).

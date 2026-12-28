@@ -19,7 +19,7 @@ Community translations can be found in a variety of languages in the menu toward
 .. grid:: 1 1 3 3
    :gutter: 3
 
-   .. grid-item-card:: FTC Docs: Hardware and Setup
+   .. grid-item-card:: FTC Docs: Team, Hardware and Setup Resources
       :link: https://ftc-docs.firstinspires.org/en/latest/
       :link-type: url
       :class-card: sw-card-ftc
@@ -32,7 +32,7 @@ Community translations can be found in a variety of languages in the menu toward
          Browse FTC Docs →
 
    .. grid-item-card:: FRC Docs: Team, Hardware, and Vendor Resources
-      :link: https://frcdocs.readthedocs.io/
+      :link: https://frcdocs.wpilib.org/en/latest/
       :link-type: url
       :class-card: sw-card-frc
 
@@ -66,7 +66,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: /docs/yearly-overview/yearly-changelog
+         .. button-ref:: /docs/getting-started/yearly-overview/yearly-changelog
             :color: primary
             :shadow:
             :align: center
@@ -76,7 +76,7 @@ Community translations can be found in a variety of languages in the menu toward
 
             Changelog
 
-         .. button-ref:: /docs/yearly-overview/known-issues
+         .. button-ref:: /docs/getting-started/yearly-overview/known-issues
             :color: primary
             :shadow:
             :align: center
@@ -85,7 +85,7 @@ Community translations can be found in a variety of languages in the menu toward
 
             Known Issues
 
-         .. button-ref:: /docs/yearly-overview/returning-quickstart
+         .. button-ref:: /docs/getting-started/yearly-overview/returning-quickstart
             :color: primary
             :shadow:
             :align: center
@@ -105,7 +105,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: /docs/zero-to-motion/index
+         .. button-ref:: /docs/getting-started/zero-to-motion/index
             :color: primary
             :shadow:
             :align: center
@@ -128,7 +128,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: /docs/controls-overviews/control-system-software
+         .. button-ref:: /docs/getting-started/software-overview
             :color: primary
             :shadow:
             :align: center
@@ -136,6 +136,36 @@ Community translations can be found in a variety of languages in the menu toward
             :outline:
 
             Go to Software Overview
+
+   .. grid-item-card::
+      :class-header: sd-bg-info sd-text-white
+
+      .. card-header::
+
+         **Systemcore and Networking**
+
+      Systemcore platform details, Smart I/O, web dashboard, SSH/SFTP, and robot networking.
+
+      .. card-footer::
+
+         .. button-ref:: /docs/systemcore/index
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :class: mb-1
+            :outline:
+
+            Systemcore
+
+         .. button-ref:: /docs/systemcore/networking/networking-introduction/index
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
+
+            Networking
 
 .. grid:: 1 2 3 3
    :gutter: 3
@@ -145,9 +175,9 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-header::
 
-         **Programming Basics**
+         **Robot Programming**
 
-      Documentation that is useful throughout a team's programming process.
+      VS Code, basic programming, Python, hardware APIs, CAN, command-based, and NetworkTables.
 
       .. card-footer::
 
@@ -165,13 +195,53 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-header::
 
-         **Advanced Programming**
+         **Tools and Telemetry**
 
-      Documentation that is suited toward veteran teams. This includes content such as Path Planning and Kinematics.
+      FIRST Driver Station, dashboards, telemetry, simulation, OutlineViewer, WPIcal, and build tooling.
+
+      .. card-footer::
+
+         .. button-ref:: stubs/software-tools-stub
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
+
+            View articles
+
+   .. grid-item-card::
+      :class-header: sd-bg-info sd-text-white
+
+      .. card-header::
+
+         **Controls and Autonomous**
+
+      Advanced controls, system identification, kinematics, odometry, and path planning.
 
       .. card-footer::
 
          .. button-ref:: stubs/advanced-programming-stub
+            :color: primary
+            :shadow:
+            :align: center
+            :expand:
+            :outline:
+
+            View articles
+
+   .. grid-item-card::
+      :class-header: sd-bg-info sd-text-white
+
+      .. card-header::
+
+         **Vision Processing**
+
+      Camera streaming, Systemcore vision, AprilTags, and coprocessor vision guides.
+
+      .. card-footer::
+
+         .. button-ref:: docs/vision/index
             :color: primary
             :shadow:
             :align: center
@@ -191,7 +261,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: docs/romi-robot/index
+         .. button-ref:: docs/platforms/romi-robot/index
             :color: primary
             :shadow:
             :align: center
@@ -200,7 +270,7 @@ Community translations can be found in a variety of languages in the menu toward
 
             View Romi articles
 
-         .. button-ref:: docs/xrp-robot/index
+         .. button-ref:: docs/platforms/xrp-robot/index
             :color: primary
             :shadow:
             :align: center
@@ -245,25 +315,8 @@ Community translations can be found in a variety of languages in the menu toward
 
          Python
 
-   .. grid-item-card::
-      :class-header: sd-bg-info sd-text-white
-
-      .. card-header::
-
-         **Software Tools**
-
-      Essential tooling such as FIRST Driver Station, Dashboards, Systemcore information, and more.
-
-      .. card-footer::
-
-         .. button-ref:: stubs/software-tools-stub
-            :color: primary
-            :shadow:
-            :align: center
-            :expand:
-            :outline:
-
-            View articles
+.. grid:: 1 2 2 2
+   :gutter: 3
 
    .. grid-item-card::
       :class-header: sd-bg-info sd-text-white
@@ -276,7 +329,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: docs/software/examples-tutorials/wpilib-examples
+         .. button-ref:: docs/programming/examples-tutorials/wpilib-examples
             :color: primary
             :shadow:
             :align: center
@@ -296,7 +349,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-footer::
 
-         .. button-ref:: docs/software/vscode-overview/3rd-party-libraries
+         .. button-ref:: docs/programming/vscode-overview/3rd-party-libraries
             :color: primary
             :shadow:
             :align: center
@@ -308,112 +361,87 @@ Community translations can be found in a variety of languages in the menu toward
 .. toctree::
    :maxdepth: 1
    :titlesonly:
-   :caption: Zero to Motion
+   :caption: Getting Started
    :hidden:
 
-   docs/zero-to-motion/index
+   docs/getting-started/zero-to-motion/index
+   docs/getting-started/what-is-wpilib
+   docs/getting-started/software-overview
+   docs/getting-started/yearly-overview/index
 
 .. toctree::
    :maxdepth: 1
-   :caption: Control System Overviews
+   :caption: Systemcore and Networking
    :hidden:
 
-   docs/controls-overviews/control-system-software
+   docs/systemcore/index
+   docs/systemcore/networking/networking-introduction/index
+   docs/systemcore/networking/networking-utilities/index
 
 .. toctree::
    :maxdepth: 1
-   :caption: Programming Basics
+   :caption: Robot Programming
    :hidden:
 
-   docs/software/what-is-wpilib
-   docs/yearly-overview/index
-   docs/software/vscode-overview/index
-   docs/software/dashboards/index
-   docs/software/telemetry/index
-   docs/software/python/index
-   docs/software/hardware-apis/index
-   docs/software/can-devices/index
-   docs/software/basic-programming/index
-   docs/software/support/support-resources
-   docs/software/frc-glossary
+   docs/programming/vscode-overview/index
+   docs/programming/basic-programming/index
+   docs/programming/python/index
+   docs/programming/hardware-apis/index
+   docs/programming/can-devices/index
+   docs/programming/commandbased/index
+   docs/programming/networktables/index
+   docs/programming/examples-tutorials/wpilib-examples
+   docs/programming/examples-tutorials/third-party-examples
 
 .. toctree::
    :maxdepth: 1
-   :caption: API Docs
+   :caption: Tools and Telemetry
    :hidden:
 
+   docs/tools/firstdriverstation/index
+   docs/tools/dashboards/index
+   docs/tools/telemetry/index
+   docs/tools/robot-simulation/index
+   docs/tools/outlineviewer/index
+   docs/tools/wpical/index
+   Gradle and Build Tooling <docs/tools/gradle-and-build/index>
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Controls and Autonomous
+   :hidden:
+
+   docs/controls/advanced-controls/index
+   docs/controls/kinematics-and-odometry/index
+   docs/controls/pathplanning/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Vision
+   :hidden:
+
+   docs/vision/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Practice Platforms
+   :hidden:
+
+   docs/platforms/romi-robot/index
+   docs/platforms/xrp-robot/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Reference
+   :hidden:
+
+   Glossary <docs/reference/glossary>
+   docs/reference/support-resources
    WPILib Java API Docs <https://github.wpilib.org/allwpilib/docs/2027/java/index.html>
    WPILib C++ API Docs <https://github.wpilib.org/allwpilib/docs/2027/cpp/index.html>
    WPILib Python API Docs <https://robotpy.readthedocs.io/projects/robotpy/en/stable/>
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Software Tools
-   :hidden:
-
-   docs/software/firstdriverstation/index
-   docs/software/wpilib-tools/robot-simulation/index
-   docs/software/wpilib-tools/outlineviewer/index
-   docs/software/wpilib-tools/wpical/index
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Advanced Programming
-   :hidden:
-
-   docs/software/vision-processing/index
-   docs/software/commandbased/index
-   docs/software/kinematics-and-odometry/index
-   docs/software/networktables/index
-   docs/software/pathplanning/index
-   docs/software/systemcore-info/index
-   docs/software/advanced-gradlerio/index
-   docs/software/advanced-controls/index
-   docs/software/convenience-features/index
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Examples and Tutorials
-   :hidden:
-
-   docs/software/examples-tutorials/wpilib-examples
-   docs/software/examples-tutorials/third-party-examples
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Romi and XRP Support
-   :hidden:
-
-   docs/romi-robot/index
-   docs/xrp-robot/index
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Robot Networking
-   :hidden:
-
-   docs/networking/networking-introduction/index
-   docs/networking/networking-utilities/index
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Contributing
-   :hidden:
-
-   docs/contributing/wpilib-docs/index
-   docs/contributing/wpilib/index
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Legal
-   :hidden:
-
-   docs/legal/privacy-policy
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Issues
-   :hidden:
-
+   docs/reference/contributing/wpilib-docs/index
+   docs/reference/contributing/wpilib/index
+   docs/reference/legal/privacy-policy
    Report a Documentation Issue <https://github.com/wpilibsuite/wpilib-docs/issues>
 

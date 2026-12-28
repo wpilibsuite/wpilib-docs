@@ -27,6 +27,6 @@
     }
   ],
   "ignoredFiles": [
-    "wpilib-docs/source/docs/software/dashboards/glass/field2d-widget.rst"
+    "wpilib-docs/source/docs/tools/dashboards/glass/field2d-widget.rst"
   ]
 }

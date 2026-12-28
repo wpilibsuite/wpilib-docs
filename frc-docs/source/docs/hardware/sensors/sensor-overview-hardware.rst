@@ -2,7 +2,7 @@
 
 # Sensor Overview - Hardware
 
-.. note:: This section covers sensor hardware, not the use of sensors in code. For a software sensor guide, see :external+wpilib:doc:`Sensor Overview - Software <docs/software/hardware-apis/sensors/sensor-overview-software>`.
+.. note:: This section covers sensor hardware, not the use of sensors in code. For a software sensor guide, see :external+wpilib:doc:`Sensor Overview - Software <docs/programming/hardware-apis/sensors/sensor-overview-software>`.
 
 In order to be effective, it is often vital for robots to be able to gather information about their surroundings.  Devices that provide feedback to the robot on the state of its environment are called "sensors."  There are a large variety of sensors available, for measuring everything from on-field positioning to robot orientation to motor/mechanism positioning.  Making use of sensors is an absolutely crucial skill for on-field success; while most games do have tasks that can be accomplished by a "blind" robot, the best robots rely heavily on sensors to accomplish game tasks as quickly and reliably as possible.
 

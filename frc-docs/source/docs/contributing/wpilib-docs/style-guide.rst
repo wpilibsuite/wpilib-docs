@@ -38,7 +38,7 @@ Use literals for filenames, function, and variable names.
 
 Use of the registered trademarks *FIRST*\ |reg|, FRC\ |reg| and FTC\ |reg| should follow the Policy from [this page](https://www.firstinspires.org/about/brand). Specifically, where possible (i.e. not nested inside other markup or in a document title), the first use of the trademarks should have the |reg| symbol and all instances of *FIRST* should be italicized. The |reg| symbol can be added by using ``.. include:: <isonum.txt>`` at the top of the document and then using ``*FIRST*\ |reg|`` or ``FRC\ |reg|``.
 
-For definitions of commonly used terms, see the :external+wpilib:doc:`WPILib FRC Glossary <docs/software/frc-glossary>`.
+For definitions of commonly used terms, see the :external+wpilib:doc:`WPILib Glossary <docs/reference/glossary>`.
 
 ## Whitespace
 
@@ -195,8 +195,8 @@ When using ``:ref:`` or ``:doc:`` you may customize the displayed text by surrou
 The WPILib docs are a separate site. To link to them, use the formats below instead of the full URL, so that the build reports links to missing pages.
 
 ```ReST
-:external+wpilib:doc:`custom text <docs/software/can-devices/using-can-devices>`
-:external+wpilib:ref:`custom text <docs/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`
+:external+wpilib:doc:`custom text <docs/programming/can-devices/using-can-devices>`
+:external+wpilib:ref:`custom text <docs/systemcore/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`
 :external+wpilib:term:`PWM`
 ```
 

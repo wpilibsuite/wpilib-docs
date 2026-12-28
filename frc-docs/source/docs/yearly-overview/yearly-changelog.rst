@@ -2,13 +2,13 @@
 
 # New for 2027
 
-The change from the roboRIO to Systemcore is the biggest control system update since the introduction of the cRIO. A number of improvements have been made to WPILib to take advantage of Systemcore. This article will describe and provide a brief overview of the new changes and features as well as a more complete changelog for Java/C++ WPILib changes. This document only includes the most relevant changes for end users, the full list of changes can be viewed on the various [WPILib](https://github.com/wpilibsuite/) GitHub repositories. There's more information about Systemcore in the :external+wpilib:doc:`Systemcore Introduction <docs/software/systemcore-info/systemcore-introduction>`.
+The change from the roboRIO to Systemcore is the biggest control system update since the introduction of the cRIO. A number of improvements have been made to WPILib to take advantage of Systemcore. This article will describe and provide a brief overview of the new changes and features as well as a more complete changelog for Java/C++ WPILib changes. This document only includes the most relevant changes for end users, the full list of changes can be viewed on the various [WPILib](https://github.com/wpilibsuite/) GitHub repositories. There's more information about Systemcore in the :external+wpilib:doc:`Systemcore Introduction <docs/systemcore/systemcore-introduction>`.
 
 It's recommended to also review the list of :doc:`known issues <known-issues>`.
 
 ## Importing Projects from Previous Years
 
-Due to internal GradleRIO changes, it is necessary to update projects from previous years. After :external+wpilib:doc:`Installing WPILib for 2027 <docs/zero-to-motion/wpilib-setup>`, any 2026 or 2027 Alpha projects must be :external+wpilib:doc:`imported <docs/software/vscode-overview/importing-last-years-robot-code>` to be compatible. Projects from 2027 Alpha 6 or earlier also need the ``Main`` class updated to use ``Robot::new`` instead of ``Robot.class``.
+Due to internal GradleRIO changes, it is necessary to update projects from previous years. After :external+wpilib:doc:`Installing WPILib for 2027 <docs/getting-started/zero-to-motion/wpilib-setup>`, any 2026 or 2027 Alpha projects must be :external+wpilib:doc:`imported <docs/programming/vscode-overview/importing-last-years-robot-code>` to be compatible. Projects from 2027 Alpha 6 or earlier also need the ``Main`` class updated to use ``Robot::new`` instead of ``Robot.class``.
 
 ## Versioning
 
@@ -20,17 +20,17 @@ Starting with 2027.1-1.0-beta, WPILib uses a new versioning approach:
 
 ## Major Changes (Java/C++/Python)
 
-In order to more closely track C++ compiler feature support, the supported Linux distribution has changed to only the latest Ubuntu LTS. See :external+wpilib:doc:`Supported Operating Systems and Architectures <docs/software/what-is-wpilib>` for more information.
+In order to more closely track C++ compiler feature support, the supported Linux distribution has changed to only the latest Ubuntu LTS. See :external+wpilib:doc:`Supported Operating Systems and Architectures <docs/getting-started/what-is-wpilib>` for more information.
 
 .. warning:: [Windows 10 support from Microsoft ended in October 2025](https://www.microsoft.com/en-us/windows/end-of-support). While we will not explicitly block Windows 10 from being used, future releases may inadvertently break compatibility with Windows 10. We will not postpone these changes in order to maintain Windows 10 compatibility, and Windows 10 support may break as a result.
 
 - Use Java 25 and C++ 23. Visual Studio 2026 on Windows and GCC 14.x on Linux are required for C++ teams for simulation.
 - 2027 Alpha 5: Add Commands v3 framework for Java. Documentation is in work. In the meantime, see the [Commands v3 Conference](https://www.chiefdelphi.com/t/wpilib-commands-v3-championship-conference/519702), [Design Document](https://github.com/wpilibsuite/allwpilib/blob/main/design-docs/commands-v3.md) and the port of the [Hatchbot example to Commands v3](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3).
-- 2027 Alpha 5: Add OpMode framework, similar to FTC. See :external+wpilib:doc:`OpMode Framework <docs/software/basic-programming/opmodes>` for documentation.
+- 2027 Alpha 5: Add OpMode framework, similar to FTC. See :external+wpilib:doc:`OpMode Framework <docs/programming/basic-programming/opmodes>` for documentation.
 - 2027 Alpha 6: Support for the [2027 FIRST Driver Station](https://wpilib.org/blog/the-2027-first-driver-station) bringing multi-platform support.
-- 2027 Alpha 5: Reorganize java packages from ``edu.wpi.first`` to ``org.wpilib`` and c++ namespaces from ``frc::`` to ``wpi::`` and create new subpackages for better organization. The :external+wpilib:doc:`VS Code importer <docs/software/vscode-overview/importing-last-years-robot-code>` will attempt to update code for these changes as part of the import process.
+- 2027 Alpha 5: Reorganize java packages from ``edu.wpi.first`` to ``org.wpilib`` and c++ namespaces from ``frc::`` to ``wpi::`` and create new subpackages for better organization. The :external+wpilib:doc:`VS Code importer <docs/programming/vscode-overview/importing-last-years-robot-code>` will attempt to update code for these changes as part of the import process.
 - 2027 Alpha 2: Systemcore has different hardware support. Support multiple CAN buses, Smart IO, onboard IMU, Expansion Hub. Removed relay, analog output, SPI and SPI IMUs (ADIS16448, ADIS16470, ADXL345, ADXRS450), analog gyro, DMA, built-in accelerometer, Digital Glitch Filter, interrupts, counter, ultrasonic, analog trigger, Nidec Brushless, Servo, Jaguar
-- 2027 Alpha 2: Removed Network Tables v3 support. See the :external+wpilib:doc:`Network Tables v4 migration guide <docs/software/networktables/nt4-migration-guide>` for details on how to update your code from Network Tables v3 to v4. Users of pynetworktables will need to update to pyntcore.
+- 2027 Alpha 2: Removed Network Tables v3 support. See the :external+wpilib:doc:`Network Tables v4 migration guide <docs/programming/networktables/nt4-migration-guide>` for details on how to update your code from Network Tables v3 to v4. Users of pynetworktables will need to update to pyntcore.
 - 2027 Alpha 6: Python functions and variables have been renamed to use snake_case instead of camelCase for consistency with Python naming conventions.
 - 2027 Alpha 6: Many of the simple examples were moved to snippets to de-clutter the VS Code examples. The snippets are available here: [Java](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/snippets) / [C++](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibcExamples/src/main/cpp/snippets). We're thinking of ways to make these easier to discover.
 - 2027 Alpha 7: SmartDashboard, SendableChooser, and Sendable APIs have been replaced with Telemetry and Tunables APIs.  The new version of SendableChooser is called Selectable.  While wpilib-docs has not yet been updated, API documentation and initial migration guides from the 2026 APIs are available for [telemetry](https://github.com/wpilibsuite/allwpilib/blob/main/telemetry/doc/telemetry.md#migration-from-wpilib-2026) and [tunables](https://github.com/wpilibsuite/allwpilib/blob/main/tunables/doc/tunables.md#migration-from-wpilib-2026)
@@ -505,15 +505,15 @@ In order to more closely track C++ compiler feature support, the supported Linux
 
 ## Shuffleboard
 
-.. warning:: Shuffleboard has been removed for 2027 due to its lack of a maintainer and resource utilization issues. Users can find :external+wpilib:doc:`additional modern dashboard options here <docs/software/dashboards/dashboard-intro>`
+.. warning:: Shuffleboard has been removed for 2027 due to its lack of a maintainer and resource utilization issues. Users can find :external+wpilib:doc:`additional modern dashboard options here <docs/tools/dashboards/dashboard-intro>`
 
 ## SmartDashboard
 
-.. warning:: SmartDashboard has been removed for 2027 due to its usage of Network Tables v3. Users can find :external+wpilib:doc:`additional modern dashboard options here <docs/software/dashboards/dashboard-intro>`
+.. warning:: SmartDashboard has been removed for 2027 due to its usage of Network Tables v3. Users can find :external+wpilib:doc:`additional modern dashboard options here <docs/tools/dashboards/dashboard-intro>`
 
 ## PathWeaver
 
-.. warning:: PathWeaver has been removed for 2027 due to its lack of swerve support and lack of a maintainer. Users may find :external+wpilib:doc:`Choreo <docs/software/pathplanning/choreo/index>`, [PathPlanner](https://pathplanner.dev), or [Bline](https://www.chiefdelphi.com/t/introducing-bline-a-new-rapid-polyline-autonomous-path-planning-suite/509778) more useful. They have an intuitive user interface and swerve support.
+.. warning:: PathWeaver has been removed for 2027 due to its lack of swerve support and lack of a maintainer. Users may find :external+wpilib:doc:`Choreo <docs/controls/pathplanning/choreo/index>`, [PathPlanner](https://pathplanner.dev), or [Bline](https://www.chiefdelphi.com/t/introducing-bline-a-new-rapid-polyline-autonomous-path-planning-suite/509778) more useful. They have an intuitive user interface and swerve support.
 
 ## RobotBuilder
 

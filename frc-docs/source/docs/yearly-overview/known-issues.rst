@@ -19,7 +19,7 @@ sudo defaults write com.apple.network.local-network AllowedEthernetLocalNetworkA
 sudo defaults write com.apple.network.local-network AllowedWiFiLocalNetworkAddresses -array "10.0.0.0/8"
 ```
 
-.. warning:: This also allows any program to access any network with the address in the range of ``10.x.x.x``, which may be undesirable if you connect to other networks in that range besides the robot's network. If you only access a robot with a single team number, you can substitute ``10.TE.AM.0/24`` (:external+wpilib:ref:`TE.AM IP Notation <docs/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`). If you only access the robot's network over Ethernet or WiFi, you can only run the appropriate command.
+.. warning:: This also allows any program to access any network with the address in the range of ``10.x.x.x``, which may be undesirable if you connect to other networks in that range besides the robot's network. If you only access a robot with a single team number, you can substitute ``10.TE.AM.0/24`` (:external+wpilib:ref:`TE.AM IP Notation <docs/systemcore/networking/networking-introduction/ip-configurations:TE.AM IP Address Notation>`). If you only access the robot's network over Ethernet or WiFi, you can only run the appropriate command.
 
 ### Driver Station randomly disabled
 
@@ -32,7 +32,7 @@ sudo defaults write com.apple.network.local-network AllowedWiFiLocalNetworkAddre
 Some teams have seen this happen only when the robot is operated wirelessly, but not when operated via USB or ethernet tether. Some potential mitigations:
 
 1. Try relocating the robot radio to a better location (high in the robot and away from motors or large amounts of metal). Follow the `manufacturer's recommended mounting <https://frc-radio.vivid-hosting.net/getting-started/usage/mounting-your-radio>`__
-2. :external+wpilib:doc:`Measure your robot's bandwidth <docs/networking/networking-introduction/measuring-bandwidth-usage>` and ensure you have margin under the 7 Mbps bandwidth limit
+2. :external+wpilib:doc:`Measure your robot's bandwidth <docs/systemcore/networking/networking-introduction/measuring-bandwidth-usage>` and ensure you have margin under the 7 Mbps bandwidth limit
 3. See if the Wi-Fi environment is congested using a tool like [WiFi Analyzer](https://apps.microsoft.com/detail/9NBLGGH33N0N?hl=en-US&gl=US).
 4. Utilize the recommended :doc:`2 radio setup </docs/zero-to-robot/step-3/radio-programming>`.
    1. Ensure the DS Radio is mounted high, away from interference and humans walking between the DS radio and the robot.
@@ -43,7 +43,7 @@ Some teams have seen this happen due to software that is running on the driver s
 
 1. Reboot the driver station computer
 2. Close software that is running in the background
-3. Follow the :external+wpilib:doc:`Driver Station Best Practices <docs/software/firstdriverstation/first-driver-station-best-practices>`
+3. Follow the :external+wpilib:doc:`Driver Station Best Practices <docs/tools/firstdriverstation/first-driver-station-best-practices>`
 
 While rare, this can be caused by robot code that oversaturates the Systemcore processor or network connection. If all other troubleshooting steps fail, you can try running with one of the WPILib example programs to see if the problem still occurs.
 
@@ -114,4 +114,4 @@ Use DutyCycle.getHighTime() or DutyCycleEncoder.setAssumedFrequency(), and use t
 
 Due to the change in Hostname, the radio will not hand out .2 to Systemcore. Use the IP address displayed on the Systemcore screen if you need to know the IP address.
 
-Generally, everything should work in this configuration. But if you run into issues where the DS cannot connect (and you're sure the team number is set, it's required to connect the DS and can be verified on the :external+wpilib:doc:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard>`), you can manually type the IP address into the team number selector in the DS.
+Generally, everything should work in this configuration. But if you run into issues where the DS cannot connect (and you're sure the team number is set, it's required to connect the DS and can be verified on the :external+wpilib:doc:`Systemcore web dashboard <docs/systemcore/systemcore-web-dashboard>`), you can manually type the IP address into the team number selector in the DS.

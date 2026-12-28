@@ -1,18 +1,18 @@
 :orphan:
 
-# Programming Basics
+# Robot Programming
 
-Documentation that is useful throughout a team’s programming process.
+VS Code, basic programming, Python, hardware APIs, CAN devices, command-based programming, NetworkTables, and example projects.
 
 .. mimictoc::
    :maxdepth: 2
 
-   /docs/software/what-is-wpilib
-   /docs/yearly-overview/index
-   /docs/software/vscode-overview/index
-   /docs/software/dashboards/index
-   /docs/software/hardware-apis/index
-   /docs/software/can-devices/index
-   /docs/software/basic-programming/index
-   /docs/software/support/support-resources
-   /docs/software/frc-glossary
+   /docs/programming/vscode-overview/index
+   /docs/programming/basic-programming/index
+   /docs/programming/python/index
+   /docs/programming/hardware-apis/index
+   /docs/programming/can-devices/index
+   /docs/programming/commandbased/index
+   /docs/programming/networktables/index
+   /docs/programming/examples-tutorials/wpilib-examples
+   /docs/programming/examples-tutorials/third-party-examples

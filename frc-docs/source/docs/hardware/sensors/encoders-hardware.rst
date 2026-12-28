@@ -2,7 +2,7 @@
 
 # Encoders - Hardware
 
-.. note:: This section covers encoder hardware.  For a software guide to encoders, see :external+wpilib:doc:`Encoders - Software <docs/software/hardware-apis/sensors/encoders-software>`.
+.. note:: This section covers encoder hardware.  For a software guide to encoders, see :external+wpilib:doc:`Encoders - Software <docs/programming/hardware-apis/sensors/encoders-software>`.
 
 Encoders are by far the most common method for measuring rotational motion in FRC\ |reg|, and for good reason - they are cheap, easy-to-use, and reliable.  As they produce digital signals, they are less-prone to noise and interference than analog devices (such as :doc:`potentiometers <analog-potentiometers-hardware>`).
 
@@ -78,7 +78,7 @@ The term "quadrature" refers to the method by which the motion is measured/encod
 
 Thus, across both channels, there are four total "edges" per period (hence "quad").  The use of two out-of-phase pulses allows the direction of motion to be unambiguously determined from which pulse "leads" the other.
 
-As each square wave pulse is a digital signal, quadrature encoders connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`digital inputs <docs/hardware/sensors/digital-inputs-hardware>`.
+As each square wave pulse is a digital signal, quadrature encoders connect to Systemcore's Smart I/O ports as :external+wpilib:doc:`digital inputs <docs/systemcore/digital-inputs-hardware>`.
 
 Examples of quadrature encoders:
 
