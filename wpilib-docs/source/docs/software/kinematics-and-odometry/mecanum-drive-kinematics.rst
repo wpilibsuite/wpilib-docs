@@ -97,7 +97,7 @@ The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_whe
 
    ```java
    // The desired field relative velocity here is 2 meters per second
-   // toward the opponent's alliance station wall, and 2 meters per
+   // toward the blue alliance wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
@@ -109,7 +109,7 @@ The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_whe
 
    ```c++
    // The desired field relative velocity here is 2 meters per second
-   // toward the opponent's alliance station wall, and 2 meters per
+   // toward the blue alliance wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
@@ -125,7 +125,7 @@ The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_whe
    import math
    from wpimath import ChassisVelocities, Rotation2d
    # The desired field relative velocity here is 2 meters per second
-   # toward the opponent's alliance station wall, and 2 meters per
+   # toward the blue alliance wall, and 2 meters per
    # second toward the left field boundary. The desired rotation
    # is a quarter of a rotation per second counterclockwise. The current
    # robot angle is 45 degrees.
@@ -134,6 +134,8 @@ The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_whe
    # Now use this in our kinematics
    wheel_velocities = self.kinematics.to_wheel_velocities(velocities)
    ```
+
+When driving from a joystick, the inputs also need to account for your alliance. See :ref:`docs/software/basic-programming/coordinate-system:Dealing with red or blue alliance`.
 
 #### Using custom centers of rotation
 Sometimes, rotating around one specific corner might be desirable for certain evasive maneuvers. This type of behavior is also supported by the WPILib classes. The same ``toWheelVelocities()`` (Java) / ``to_wheel_velocities()`` (Python) / ``ToWheelVelocities()`` (C++) method accepts a second parameter for the center of rotation (as a ``Translation2d``). Just like the wheel locations, the ``Translation2d`` representing the center of rotation should be relative to the robot center.

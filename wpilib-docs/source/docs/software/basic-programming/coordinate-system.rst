@@ -325,6 +325,7 @@ Swerve:
         wpi::units::meters_per_second_t{xSpeed * invert},
         wpi::units::meters_per_second_t{ySpeed * invert},
         wpi::units::radians_per_second_t{zRotation}};
+    chassisVelocities = chassisVelocities.ToRobotRelative(gyroAngle);
    ```
 
    ```python

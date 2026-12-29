@@ -14,7 +14,7 @@ The mandatory arguments are:
 
 The fourth optional argument is the starting pose of your robot on the field (as a ``Pose2d``). By default, the robot will start at ``x = 0, y = 0, theta = 0``.
 
-.. note:: 0 degrees / radians represents the robot angle when the robot is facing directly toward your opponent's alliance station. As your robot turns to the left, your gyroscope angle should increase.  Gyroscopes should supply a ``getRotation2d``/``GetRotation2d`` method that you can use for this purpose. See :doc:`/docs/software/basic-programming/coordinate-system` for more information about the coordinate system.
+.. note:: 0 degrees / radians represents the robot angle when the robot is facing directly toward the blue alliance wall, whichever alliance you are on. As your robot turns to the left, your gyroscope angle should increase.  Gyroscopes should supply a ``getRotation2d``/``GetRotation2d`` method that you can use for this purpose. See :doc:`/docs/software/basic-programming/coordinate-system` for more information about the coordinate system.
 
 .. tab-set-code::
 
@@ -29,8 +29,8 @@ The fourth optional argument is the starting pose of your robot on the field (as
      m_frontLeftLocation, m_frontRightLocation, m_backLeftLocation, m_backRightLocation
    );
    // Creating my odometry object from the kinematics object and the initial wheel positions.
-   // Here, our starting pose is 5 meters along the long end of the field and in the
-   // center of the field along the short end, facing the opposing alliance wall.
+   // Here, our starting pose is 5 meters from the center of the field toward the
+   // red alliance wall, facing the blue alliance wall.
    MecanumDriveOdometry m_odometry = new MecanumDriveOdometry(
      m_kinematics,
      m_gyro.getRotation2d(),
@@ -38,7 +38,7 @@ The fourth optional argument is the starting pose of your robot on the field (as
        m_frontLeftEncoder.getDistance(), m_frontRightEncoder.getDistance(),
        m_backLeftEncoder.getDistance(), m_backRightEncoder.getDistance()
      ),
-     new Pose2d(5.0, 13.5, new Rotation2d())
+     new Pose2d(-5.0, 0.0, new Rotation2d())
    );
    ```
 
@@ -54,8 +54,8 @@ The fourth optional argument is the starting pose of your robot on the field (as
      m_backLeftLocation, m_backRightLocation
    };
    // Creating my odometry object from the kinematics object. Here,
-   // our starting pose is 5 meters along the long end of the field and in the
-   // center of the field along the short end, facing forward.
+   // our starting pose is 5 meters from the center of the field toward the
+   // red alliance wall, facing the blue alliance wall.
    wpi::math::MecanumDriveOdometry m_odometry{
      m_kinematics,
      m_gyro.GetRotation2d(),
@@ -65,7 +65,7 @@ The fourth optional argument is the starting pose of your robot on the field (as
        wpi::units::meter_t{m_backLeftEncoder.GetDistance()},
        wpi::units::meter_t{m_backRightEncoder.GetDistance()}
      },
-     wpi::math::Pose2d{5_m, 13.5_m, 0_rad}};
+     wpi::math::Pose2d{-5_m, 0_m, 0_rad}};
    ```
 
    ```python
@@ -82,8 +82,8 @@ The fourth optional argument is the starting pose of your robot on the field (as
      front_left_location, front_right_location, back_left_location, back_right_location
    )
    # Creating my odometry object from the kinematics object and the initial wheel positions.
-   # Here, our starting pose is 5 meters along the long end of the field and in the
-   # center of the field along the short end, facing the opposing alliance wall.
+   # Here, our starting pose is 5 meters from the center of the field toward the
+   # red alliance wall, facing the blue alliance wall.
    self.odometry = MecanumDriveOdometry(
      self.kinematics,
      self.gyro.get_rotation2d(),
@@ -91,7 +91,7 @@ The fourth optional argument is the starting pose of your robot on the field (as
        self.front_left_encoder.get_distance(), self.front_right_encoder.get_distance(),
        self.back_left_encoder.get_distance(), self.back_right_encoder.get_distance()
      ),
-     Pose2d(5.0, 13.5, Rotation2d())
+     Pose2d(-5.0, 0.0, Rotation2d())
    )
    ```
 

@@ -266,6 +266,8 @@ The use of field-oriented driving often makes the robot much easier to drive, es
 
 Just remember to get the gyro angle each time ``driveCartesian()`` is called.
 
+If the gyro angle uses WPILib's field coordinates, the joystick inputs also need to be inverted on the blue alliance. See :ref:`docs/software/basic-programming/coordinate-system:Dealing with red or blue alliance`.
+
 .. note:: Many teams also like to ramp the joysticks inputs over time to promote a smooth acceleration and reduce jerk.  This can be accomplished with a :ref:`Slew Rate Limiter <docs/software/advanced-controls/filters/slew-rate-limiter:Slew Rate Limiter>`.
 
 ## Swerve Drive SW
