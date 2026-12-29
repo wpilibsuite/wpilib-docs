@@ -12,4 +12,4 @@ The Systemcore comes shipped with 4 GB of RAM and 16 GB of EMMC storage, and als
 
 The Systemcore also comes with integrated 2.4 and 5 GHz WiFi and Bluetooth 5.0 with BLE.
 
-Detailed information on the Systemcore can be found in the [Systemcore technical specifications](https://downloads.limelightvision.io/documents/systemcore_specifications_june15_2025_alpha.pdf).
+Detailed information on the Systemcore can be found in the [Systemcore datasheet](https://downloads.limelightvision.io/documents/systemcore_datasheet.pdf).
