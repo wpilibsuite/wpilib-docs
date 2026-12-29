@@ -53,5 +53,5 @@ Some sensors (such as quadrature encoders) may need to connect to multiple DIO p
 
 ## Footnotes
 
-.. [1] More precisely, the signal reads "high" when it rises above 2.0V, and reads "low" when it falls back below 0.8V - behavior between these two thresholds is not guaranteed to be consistent.
+.. [1] More precisely, the signal typically reads "high" when it rises above 2.25V, and reads "low" when it falls back below 0.9V - behavior between these two thresholds is not guaranteed to be consistent.
 .. [2] All power pins are actually connected to a single rail, as are all ground pins - there is no need to use the power/ground pins corresponding to a given signal pin.

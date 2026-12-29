@@ -7,4 +7,4 @@ The Limelight Systemcore is designed specifically with FIRST in mind. The System
 
 The Systemcore is a reconfigurable robotics controller that includes built-in ports for Controller Area Network (CAN), Inter-Integrated Circuit (I2C), USB, Ethernet, and reconfigurable I/O for Pulse Width Modulation (PWM), Digital I/O, and Analog Input to quickly connect the common sensors and actuators used in robotics. The controller features LEDs, a display, and an onboard IMU. It has an onboard quad-core ARM real-time Cortex‑A76 processor.
 
-Detailed information on the Systemcore can be found in the [Systemcore technical specifications](https://downloads.limelightvision.io/documents/systemcore_specifications_june15_2025_alpha.pdf).
+Detailed information on Systemcore can be found in the [Systemcore datasheet](https://downloads.limelightvision.io/documents/systemcore_datasheet.pdf).
