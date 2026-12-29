@@ -11,7 +11,8 @@ The Systemcore drawings on this page are courtesy of FRC\ |reg| Team 3161 and St
 These differences are the most likely to cause problems if you move your existing wiring to Systemcore.
 
 - The `power <Power Connector_>`_ and `CAN <CAN Buses_>`_ connectors are different, so your roboRIO wiring won't plug in.
-- `Smart I/O ports <Smart I/O Ports_>`_ supply 3.3V instead of 5V, and analog inputs only measure up to 3.3V.
+- `Smart I/O ports <Smart I/O Ports_>`_ supply 3.3V instead of 5V, so servos and some sensors need a separate power source.
+- Analog inputs only measure up to 3.3V. Sensors that run on 5V may need a voltage divider, or may only be readable over part of their range.
 - There are 6 Smart I/O ports in total for PWM, digital, and analog devices.
 - The clock and data pins on the `I2C ports <I2C Ports_>`_ are in a different order.
 - Each `CAN bus <CAN Buses_>`_ you use needs a terminating resistor at the far end.
