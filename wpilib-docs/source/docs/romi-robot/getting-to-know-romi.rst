@@ -65,6 +65,8 @@ The encoder channels are listed in the table below.
 
 The Romi includes an STMicroelectronics LSM6DS33 Inertial Measurement Unit (IMU) which contains a 3-axis gyro and a 3-axis accelerometer.
 
+To read the IMU in robot code, create an ``OnboardIMU`` object with the ``FLAT`` mount orientation. This is the same class that reads the IMU built into Systemcore. See :ref:`docs/software/hardware-apis/sensors/gyros-software:OnboardIMU`.
+
 The accelerometer has selectable sensitivity of 2G, 4G, 8G, and 16G. The gyro has selectable sensitivity of 125 Degrees Per Second (DPS), 250 DPS, 500 DPS, 1000 DPS, and 2000 DPS.
 
 The Romi Web UI also provides a means to calibrate the gyro and measure its zero-offsets before use with robot code.
