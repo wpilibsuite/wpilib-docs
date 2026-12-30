@@ -89,17 +89,22 @@ The Operation tab (rocket icon) is used to control the mode of the robot and pro
 
 The Gamepad Tab includes information about all of the Gamepads connected to the DS.
 
-1. Connected Devices - Shows the list of connected Gamepads/devices, there is an option to lock a device to a specific slot. The DS will save the slot assignment and use in future connections (this can be unreliable if the gamepad is not **uniquely identifiable**).
+1. Connected Devices - Shows the list of connected devices. You can lock a device to a specific slot so the DS remembers the assignment the next time you connect it. See `Re-Arranging and Locking Devices`_.
 2. Gamepad Mapping - Built-in button mappings for common controllers using [SDL](https://www.libsdl.org/).
 
 ### Re-Arranging and Locking Devices
 
 .. image:: images/driver-station/gamepad-locking.png
-   :alt: A controller in slot 1 with the Locked switch on and its name underlined.
+   :alt: Driver and Operator are underlined in slots 0 and 1. The fingerprint icon next to the Locked switch is highlighted for Operator.
+   :width: 480
 
 The Driver Station has the capability of "locking" a USB device into a specific slot. To move a device, select it in the list and click the up or down arrow. This automatically locks the device to its new slot. You can also turn on :guilabel:`Locked` to keep a device in its current slot. "Locked" devices will show up with an underline under the device. A locked device will reserve its slot even when the device is not connected to the computer (shown crossed out). Devices can be unlocked (and unconnected devices removed) by turning off :guilabel:`Locked`.
 
-.. note:: If you have two or more of the same device, they should maintain their position as long as all devices remain plugged into the computer in the same ports they were locked in. If you switch the ports of two identical devices the lock should follow the port, not the device. If you re-arrange the ports (take one device and plug it into a new port instead of swapping) the behavior is not determinate (the devices may swap slots). If you unplug one or more of the set of devices, the positions of the others may move; they should return to the proper locked slots when all devices are reconnected.
+Select a gamepad and look for the **fingerprint icon** next to :guilabel:`Locked`. It means the DS can read the gamepad's serial number. If you have two gamepads of the same model, hover over each name in the list to compare their serial numbers. When the numbers are different, each gamepad returns to its own locked slot even if you swap USB ports.
+
+To give a gamepad with a fingerprint icon a name such as "Driver" or "Operator", turn on :guilabel:`Locked`, click the pencil icon, enter the name and click the check mark.
+
+.. note:: If identical gamepads have no serial number or report the same one, the DS fills matching locked slots in the order it detects the gamepads. They can swap slots even if you use the same USB ports. After reconnecting, open the Gamepad tab with the robot disabled and press a button on each gamepad in turn. Check that the DS selects the expected slot each time.
 
 ## Settings Tab
 
