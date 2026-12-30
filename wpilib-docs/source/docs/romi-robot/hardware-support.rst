@@ -25,15 +25,15 @@ Due to hardware limitations, the Romi Robot is not compatible with the following
 All classes listed here are supported by the Romi Robot. If a class is not listed here, assume that it is not supported and *will not* work.
 
 - PWM Motor Controllers (i.e. ``Spark``)
-- ``Encoder``
+- ``QuadratureEncoder``
 - ``AnalogInput``
 - ``DigitalInput``
 - ``DigitalOutput``
 - ``Servo``
-- ``BuiltInAccelerometer``
+- ``OnboardIMU``
 
-The following classes are provided by the [Romi Vendordep](https://raw.githubusercontent.com/wpilibsuite/romi-vendordep/main/RomiVendordep.json).
+The following classes are provided by the Romi Vendordep (built-in to WPILib).
 
-- ``RomiGyro``
 - ``RomiMotor``
-- ``OnboardIO``
+- ``RomiServo``
+- ``OnBoardIO``
