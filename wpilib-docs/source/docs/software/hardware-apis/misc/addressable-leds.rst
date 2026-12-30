@@ -89,6 +89,8 @@ Set the color order once, before the first call to ``setData()``.
    self.led.set_color_order(wpilib.AddressableLED.ColorOrder.RGB)
    ```
 
+.. note:: Simulation always displays the colors written to the LED buffer, including when ``setColorOrder()`` is left at the default or set to another order. Color order only changes the byte order sent to physical LEDs. If the simulation GUI shows the expected colors and the real LEDs do not, set the color order to match the connected strip.
+
 ## Controlling Sections of an LED Strip
 
 Individual sections can be accessed in Java using ``AddressableLEDBufferView``. Buffer views behave like subsections of the larger buffer, and can be accessed using indices in the typical [0, length) range. They can also be reversed, to allow for parallel serpentine sections to be animated in the same physical orientation (i.e. both sections would animate "forward" in the same direction, even if the strips are physically tip-to-tail).
