@@ -154,7 +154,7 @@ The power supply for an FRC robot is a single 12V 18Ah Sealed Lead Acid (SLA) ba
 
          AndyMark am-3583
 
-The Robot Signal Light (RSL) is required to be either Allen-Bradley 855PB-B12ME522 or AndyMark am-3583.  It is directly controlled by the Systemcore and will flash when enabled and stay solid while disabled.
+The Robot Signal Light (RSL) is required to be either Allen-Bradley 855PB-B12ME522 or AndyMark am-3583.  It is directly controlled by Systemcore and will flash when enabled and stay solid while disabled. It connects to the RSL port on Systemcore, which has a 2-pin Molex SL connector.
 
 ## CTRE Pneumatics Control Module
 
