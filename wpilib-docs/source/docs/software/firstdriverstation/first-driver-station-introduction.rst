@@ -92,6 +92,8 @@ The Gamepad Tab includes information about all of the Gamepads connected to the 
 1. Connected Devices - Shows the list of connected devices. You can lock a device to a specific slot so the DS remembers the assignment the next time you connect it. See `Re-Arranging and Locking Devices`_.
 2. Gamepad Mapping - Built-in button mappings for common controllers using [SDL](https://www.libsdl.org/).
 
+.. note:: The Driver Station and Steam both use SDL for gamepad support. To prevent Steam Input from interfering with your gamepads, **exit Steam completely** before using the Driver Station. On Windows, Steam can keep running after you close its window. Right-click the Steam icon in the system tray and select :guilabel:`Exit Steam`.
+
 ### Re-Arranging and Locking Devices
 
 .. image:: images/driver-station/gamepad-locking.png
