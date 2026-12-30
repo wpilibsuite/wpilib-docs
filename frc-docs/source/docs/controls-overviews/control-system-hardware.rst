@@ -2,9 +2,9 @@
 
 # Hardware Component Overview
 
-The goal of this document is to provide a brief overview of the hardware components that make up the FRC\ |reg| Control System. Each component will contain a brief description of the component function and a link to more documentation.
+The goal of this document is to provide a brief overview of the hardware components that make up the robot control system. Each component will contain a brief description of the component function and a link to more documentation.
 
-.. note:: For wiring instructions/diagrams, please see the :doc:`Wiring the FRC Control System </docs/zero-to-robot/step-1/intro-to-frc-robot-wiring>` document.
+.. note:: For wiring instructions/diagrams, please see the :doc:`robot wiring </docs/zero-to-robot/step-1/intro-to-frc-robot-wiring>` document.
 
 ## Overview of Control System
 
@@ -12,7 +12,7 @@ The goal of this document is to provide a brief overview of the hardware compone
   :alt: Layout of the core components of the control system, including Systemcore, and introductory information for them.
   :width: 600
 
-Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
+Diagram courtesy of *FIRST*\ |reg| Robotics Competition Team 3161 and Stefen Acepcion.
 
 .. todo:: Add the full control system diagrams (formerly REV and CTRE versions) back if Systemcore versions are published. The roboRIO versions were removed.
 
@@ -22,7 +22,7 @@ Diagram courtesy of FRC\ |reg| Team 3161 and Stefen Acepcion.
   :alt: Limelight Systemcore
   :width: 500
 
-The :external+wpilib:doc:`Limelight Systemcore <docs/software/systemcore-info/systemcore-introduction>` is the main robot controller used for FRC. The Systemcore serves as the "brain" for the robot running team-generated code that commands all of the other hardware.
+The :external+wpilib:doc:`Limelight Systemcore <docs/software/systemcore-info/systemcore-introduction>` is the main robot controller. The Systemcore serves as the "brain" for the robot running team-generated code that commands all of the other hardware.
 
 ## CTRE Power Distribution Panel
 
@@ -62,7 +62,9 @@ The [AndyMark Power Distribution Board](https://andymark.com/am-5754) (AMPD) is 
 
 ## Thrifty Power Hub
 
-.. todo:: Add an image of the Thrifty Power Hub.
+.. image:: images/control-system-hardware/thrifty-power-hub.jpg
+  :alt: Thrifty Power Hub
+  :width: 500
 
 The [Thrifty Power Hub](https://www.thethriftybot.com/products/thrifty-powerhub) from The Thrifty Bot is designed to distribute power from a 12VDC battery to various robot components. It has 24 ATO-sized channels with spring-loaded lever lock connectors and a screw terminal input that accepts up to 0 AWG wire. It logs the current on every channel over CAN or USB to help with debugging.
 
@@ -80,7 +82,7 @@ The CTRE Voltage Regulator Module (VRM) is an independent module that is powered
   :alt: VH-109 Radio on a white background with nothing plugged in.
   :width: 500
 
-The [Vivid-Hosting VH-109 radio](https://frc-radio.vivid-hosting.net/) is designed specifically for FRC.  It uses Wi-Fi 6E to avoid the common congestion problems that plague 2.4 GHz Wi-Fi networks.  The ruggedized design allows for unfiltered power input coming directly from a power distribution device.  It also has 4 Ethernet ports reducing the need for an additional network switch.
+The [Vivid-Hosting VH-109 radio](https://frc-radio.vivid-hosting.net/) is designed specifically for *FIRST* Robotics Competition.  It uses Wi-Fi 6E to avoid the common congestion problems that plague 2.4 GHz Wi-Fi networks.  The ruggedized design allows for unfiltered power input coming directly from a power distribution device.  It also has 4 Ethernet ports reducing the need for an additional network switch.
 
 The [VH-109 Robot Radio V2](https://wcproducts.com/products/frc-radio-v2) adds 5 GHz Wi-Fi, improved thermal management, more visible status LEDs, improved wireless performance, and active :external+wpilib:term:`PoE` (802.3at). The original VH-109 radios (V1 and V1.5) remain supported at official events outside China.
 
@@ -130,9 +132,9 @@ The [Thrifty Breakers](https://www.thethriftybot.com/products/breakers) from The
   :alt: Robot Battery
   :width: 500
 
-The power supply for an FRC robot is a single 12V 18Ah Sealed Lead Acid (SLA) battery, capable of meeting the high current demands of an FRC robot. For more information, see the :ref:`Robot Battery page. <docs/hardware/hardware-basics/robot-battery:Robot Battery Basics>`
+The power supply for a robot is a single 12V 18Ah Sealed Lead Acid (SLA) battery, capable of meeting the high current demands of a robot. For more information, see the :ref:`Robot Battery page. <docs/hardware/hardware-basics/robot-battery:Robot Battery Basics>`
 
-.. note:: Multiple battery part numbers may be legal, consult the [FRC Manual](https://www.firstinspires.org/resources/library/frc/season-materials?view=calendar) for a complete list.
+.. note:: Multiple battery part numbers may be legal, consult the [game manual](https://www.firstinspires.org/resources/library/frc/season-materials?view=calendar) for a complete list.
 
 ## Robot Signal Light
 
@@ -176,7 +178,7 @@ Digital and analog pressure sensor ports are built into the device, increasing t
 
 ## Motor Controllers
 
-There are a variety of different :external+wpilib:doc:`motor controllers <docs/software/hardware-apis/index>` which work with the FRC Control System and are approved for use. These devices are used to provide variable voltage control of the brushed and brushless DC motors used in FRC. They are listed here in order of [usage](https://community.firstinspires.org/control-system-beta-testing-and-usage-reporting) placement is estimated for devices where data is unavailable.
+There are a variety of different :external+wpilib:doc:`motor controllers <docs/software/hardware-apis/index>` which work with the control system and are approved for use. These devices are used to provide variable voltage control of the brushed and brushless DC motors used on robots. They are listed here in order of [usage](https://community.firstinspires.org/control-system-beta-testing-and-usage-reporting) placement is estimated for devices where data is unavailable.
 
 .. note:: 3rd Party CAN control is not supported from WPILib. See this section on :external+wpilib:doc:`Third-Party CAN Devices <docs/software/can-devices/third-party-devices>` for more information.
 
@@ -218,7 +220,7 @@ The [Talon SRX Motor Controller](https://store.ctr-electronics.com/talon-srx/) i
   :alt: SPARK Motor Controller
   :width: 400
 
-.. warning:: While this motor controller is still legal for FRC use, the manufacturer has discontinued this product.
+.. warning:: While this motor controller is still legal for use, the manufacturer has discontinued this product.
 
 The [SPARK Motor Controller](https://www.revrobotics.com/content/docs/REV-11-1200-UM.pdf) from REV Robotics is an inexpensive brushed DC motor controller. The SPARK is controlled using the PWM interface. Limit switches may be wired directly to the SPARK to limit motor travel in one or both directions.
 
@@ -269,7 +271,7 @@ The [Koors 40 Brushed DC Motor Controller](https://www.andymark.com/products/koo
   :alt: SPARK Lite Motor Controller
   :width: 400
 
-The [SPARK Lite Motor Controller](https://www.revrobotics.com/rev-11-3350/) from REV Robotics is a low-cost motor controller designed to provide the essential features needed to drive high-powered motors. It can drive any standalone FRC brushless or brushed motor. Its 1/2in grid mounting holes make the compact controller compatible with many standard FRC building systems.
+The [SPARK Lite Motor Controller](https://www.revrobotics.com/rev-11-3350/) from REV Robotics is a low-cost motor controller designed to provide the essential features needed to drive high-powered motors. It can drive any standalone *FIRST* Robotics Competition brushless or brushed motor. Its 1/2in grid mounting holes make the compact controller compatible with many standard robot building systems.
 
 ## Servo Hub
 
