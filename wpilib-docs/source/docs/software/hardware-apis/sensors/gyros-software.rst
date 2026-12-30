@@ -16,7 +16,48 @@ There are getters for the current angular rate and heading and functions for zer
 
 Systemcore has an onboard :term:`IMU` that is used through the :code:`OnboardIMU` class.  The mounting orientation of the IMU is specified when the object is created.
 
-The OnboardIMU constructor takes a Mount Orientation. ``FLAT`` means the Systemcore is mounted parallel to the ground. ``PORTRAIT`` means the narrower end of the Systemcore is pointed to the ground. ``LANDSCAPE`` means the longer end of the Systemcore is pointed to the ground.
+The OnboardIMU constructor takes a Mount Orientation. Mount Systemcore in one of these positions:
+
+.. image:: images/gyros-software/systemcore-mount-orientations.svg
+  :alt: Three Systemcores. Flat lies parallel to the ground, with +X pointing toward the RSL connector end, +Y toward the USB port side and +Z up. Landscape stands on its long edge with the CAN connectors at the top, with +X pointing out of the face with the connectors, +Y toward the Ethernet port end and +Z up. Portrait stands on its short edge with the Ethernet port at the top, with +X pointing out of the face with the connectors, +Y toward the USB port side and +Z up.
+
+- ``FLAT``: parallel to the ground
+- ``LANDSCAPE``: standing up, with the long edge parallel to the ground
+- ``PORTRAIT``: standing up, with the short edge parallel to the ground
+
+The axes depend on the position. These directions are for Systemcore as drawn above, looking at the face with the connectors:
+
+.. list-table::
+   :header-rows: 1
+
+   * -
+     - ``FLAT``
+     - ``LANDSCAPE``
+     - ``PORTRAIT``
+   * - **+X axis**
+     - Toward the end with the Robot Signal Light (RSL) connector
+     - Out of the face with the connectors
+     - Out of the face with the connectors
+   * - **+Y axis**
+     - Toward the side with the USB ports
+     - Toward the end with the Ethernet port
+     - Toward the side with the USB ports
+   * - **+Z axis**
+     - Up, out of the face with the connectors
+     - Up, toward the side with the CAN connectors
+     - Up, toward the end with the Ethernet port
+   * - **Positive roll**
+     - The side with the USB ports is raised
+     - The end with the Ethernet port is raised
+     - The side with the USB ports is raised
+   * - **Positive pitch**
+     - The end with the Ethernet port is raised
+     - The side with the CAN connectors tips toward you
+     - The end with the Ethernet port tips toward you
+
+.. note:: If Systemcore is mounted upside down compared to the drawing, yaw flips automatically, so turning counterclockwise is still positive. The raw X, Y and Z values do not flip. They always use the axes shown.
+
+To line up these axes with the :doc:`WPILib coordinate system </docs/software/basic-programming/coordinate-system>`, mount Systemcore with the +X axis pointing toward the front of the robot.
 
 The following examples create an :code:`OnboardIMU` object and read its current angles:
 
