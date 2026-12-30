@@ -22,7 +22,7 @@ project = "FRC Documentation"
 # -- General configuration ---------------------------------------------------
 
 # Configure OpenGraph support
-ogp_site_url = "https://frcdocs.wpilib.org/en/latest/"
+ogp_site_url = "https://frcdocs.wpilib.org/en/stable/"
 ogp_site_name = "FRC Documentation"
 ogp_custom_meta_tags = ogp_meta_tags("#003974")
 
@@ -63,7 +63,7 @@ html_logo = "assets/first-robotics-competition-logo.png"
 
 # Specify canonical root
 # This tells search engines that this domain is preferred
-html_baseurl = "https://frcdocs.wpilib.org/en/latest/"
+html_baseurl = "https://frcdocs.wpilib.org/en/stable/"
 
 html_theme_options = {
     "announcement": (

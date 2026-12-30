@@ -34,10 +34,14 @@ ogp_custom_meta_tags = ogp_meta_tags("#AC2B37")
 delta_doc_path = "wpilib-docs/source"
 
 # Link to the FRC docs with :external+frc:doc:, :external+frc:ref: and
-# :external+frc:term:
+# :external+frc:term:. Links point at the stable FRC docs, but resolve against
+# the latest inventory, which is built from the same branch as these docs.
 intersphinx_mapping = {
     **intersphinx_mapping,
-    "frc": ("https://frcdocs.wpilib.org/en/latest/", None),
+    "frc": (
+        "https://frcdocs.wpilib.org/en/stable/",
+        "https://frcdocs.wpilib.org/en/latest/objects.inv",
+    ),
 }
 
 # List of patterns, relative to source directory, that match files and
