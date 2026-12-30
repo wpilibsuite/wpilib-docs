@@ -48,8 +48,8 @@ Systemcore has three status LEDs next to its display.
 
 ### Systemcore Display
 
-.. image:: images/status-lights/systemcore-display.svg
-  :alt: The Systemcore display showing battery voltage, team number, three IP addresses, CAN status, IO status and three heartbeat squares.
+.. image:: images/status-lights/systemcore-display-wifi-password.svg
+  :alt: The Systemcore display showing battery voltage, Wi-Fi password, three IP addresses, CAN status, IO status and three heartbeat squares.
   :width: 408
 
 .. list-table::
@@ -60,8 +60,8 @@ Systemcore has three status LEDs next to its display.
      - What it shows
    * - ``12.3V``
      - Input voltage
-   * - ``01234``
-     - Team number. Until you set a Wi-Fi password, this shows ``P:`` and the Wi-Fi password instead.
+   * - ``P:a1b2c3d4``
+     - ``P:`` followed by the Wi-Fi password, ``a1b2c3d4`` in this example. After you set your own Wi-Fi password, this shows the team number instead.
    * - ``WiFi``
      - IP address of Systemcore's own Wi-Fi network
    * - ``Eth``
@@ -75,11 +75,15 @@ Systemcore has three status LEDs next to its display.
    * - Right side
      - Three heartbeats, which should blink continuously. If they don't, reboot Systemcore. If it keeps happening, collect a :external+wpilib:ref:`Support Bundle <docs/software/systemcore-info/systemcore-web-dashboard:Support Bundle>` and report it to [Limelight](https://limelightvision.io/pages/contact-us).
 
-These examples show how the ``CAN`` and ``IO`` lines change:
+These examples show how the display changes:
 
 .. list-table::
    :widths: 45 55
 
+   * - .. image:: images/status-lights/systemcore-display.svg
+          :alt: The Systemcore display with a team number in place of the Wi-Fi password.
+          :width: 272
+     - **Wi-Fi password set:** The top line shows the team number, ``01234`` in this example.
    * - .. image:: images/status-lights/systemcore-display-can-fault.svg
           :alt: The Systemcore display with an X on the CAN line and the second CAN square different from the others.
           :width: 272
