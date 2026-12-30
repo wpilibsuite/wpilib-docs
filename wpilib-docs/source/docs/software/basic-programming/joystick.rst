@@ -22,11 +22,11 @@ The :ref:`Gamepad Tab <docs/software/firstdriverstation/first-driver-station-int
 
 The **fingerprint icon** means the DS can read the selected gamepad's serial number. If you use two gamepads of the same model, see :ref:`Re-Arranging and Locking Devices <docs/software/firstdriverstation/first-driver-station-introduction:Re-Arranging and Locking Devices>` to check how the DS assigns their slots when they reconnect.
 
-When the Driver Station is in disabled mode, it is routinely looking for status changes on the joystick devices.  Unplugged devices are removed from the list unless they are locked. New devices are opened and added. When not connected to the FMS, unplugging a joystick will force the Driver Station into disabled mode. To start using the joystick again: plug the joystick in, check that it shows up in the right spot, then re-enable the robot. While the Driver Station is in enabled mode, it will not scan for new devices.  This is a time consuming operation and timely update of signals from attached devices takes priority.
+When the Driver Station is in disabled mode, it is routinely looking for status changes on the joystick devices.  Unplugged devices are removed from the list unless they are locked. New devices are opened and added. Unplugging a joystick does not disable the robot. To start using the joystick again, plug it in and check that it shows up in the right spot. While the Driver Station is in enabled mode and not connected to the FMS, it will not scan for new devices unless the Gamepad tab is open or you press :kbd:`Left_Control`.  This is a time consuming operation and timely update of signals from attached devices takes priority.
 
 .. note:: For some joysticks the startup routine will read whatever position the joysticks are in as the center position, therefore, when the computer is turned on (or when the joystick is plugged in) the joysticks should be at their center position.
 
-When the robot is connected to the Field Management System at competition, the Driver Station mode is dictated by the :term:`FMS`. This means that you cannot disable your robot and the DS cannot disable itself in order to detect joystick changes. A manual complete refresh of the joysticks can be initiated by pressing the F1 key on the keyboard. Note that this will close and re-open all devices, so all devices should be in their center position as noted above.
+When the robot is connected to the Field Management System at competition, the Driver Station mode is dictated by the :term:`FMS`. This means that you cannot disable your robot in order to detect joystick changes. A manual refresh of the joysticks can be initiated by pressing :kbd:`Left_Control`.
 
 ## ``Joystick`` Class
 

@@ -69,12 +69,12 @@ The Status Pane of the Driver Station is located in the center of the display an
 The Operation tab (rocket icon) is used to control the mode of the robot and provide additional key status indicators while the robot is running.
 
 1. OpMode (operational mode) - This section allows you to select an existing OpMode to run during a specific match period.
-2. Robot Mode - Select which OpMode to run or choose Match to practice a full match.
+2. Robot Mode - Select which robot mode to run when enabled or choose Match to practice a full match.
 
    - Teleoperated Mode causes the robot to run the code in the Teleoperated portion of the match.
    - Autonomous Mode causes the robot to run the code in the Autonomous portion of the match.
    - Utility Mode is an additional mode where code that doesn't run in a regular match can be tested.
-   - Match Mode (formerly called Practice Mode) causes the robot to cycle through the same transitions as an FRC match after the Enable button is pressed (you can configure match timing under :guilabel:`Settings` > :guilabel:`Match & Timing`). When Match Mode is in use, the DS will flash the background orange to indicate a pending automatic enable at the start of Autonomous or Teleop.
+   - Match Mode (formerly called Practice Mode) causes the robot to cycle through the same transitions as an FRC match after the Enable button is pressed (you can configure match timing under :guilabel:`Settings` > :guilabel:`Match & Timing`).
 
 3. Timer & Team Station - Shows the time remaining in the current period. When you are not connected to the FMS, use the drop-down next to your team number to select the alliance and team station to transmit to the robot.
 4. Enable/Disable - These controls enable and disable the robot. See also :ref:`docs/software/firstdriverstation/first-driver-station-introduction:Driver Station Key Shortcuts`.
