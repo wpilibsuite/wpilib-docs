@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.15"
 resolution-markers = [
     "python_full_version < '3.13'",
@@ -1483,14 +1483,14 @@ wheels = [
 
 [[package]]
 name = "sphinx-design"
-version = "0.7.0"
+version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/13/7b/804f311da4663a4aecc6cf7abd83443f3d4ded970826d0c958edc77d4527/sphinx_design-0.7.0.tar.gz", hash = "sha256:d2a3f5b19c24b916adb52f97c5f00efab4009ca337812001109084a740ec9b7a", size = 2203582, upload-time = "2026-01-19T13:12:53.297Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/c3/5d0f3aff52337edea9fe1d3f35ecba8a235b0490afb185544299a03a97d0/sphinx_design-0.8.0.tar.gz", hash = "sha256:57fa4d96378525122947ab6109c6e490190e3119dc10f3e3adf6b71444bf3bb4", size = 2254778, upload-time = "2026-11-10T17:16:39.673Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/cf/45dd359f6ca0c3762ce0490f681da242f0530c49c81050c035c016bfdd3a/sphinx_design-0.7.0-py3-none-any.whl", hash = "sha256:f82bf179951d58f55dca78ab3706aeafa496b741a91b1911d371441127d64282", size = 2220350, upload-time = "2026-01-19T13:12:51.077Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/9a/e929b7fb9497d8e12bcda1777a7076f7c38d644216e91665bcfff6cab90d/sphinx_design-0.8.0-py3-none-any.whl", hash = "sha256:861fecb064c3da5ff48031a237692ccb7c2e671f8c4aa84d4b9eef3cb8fd9c91", size = 2288922, upload-time = "2026-11-10T17:16:37.538Z" },
 ]
 
 [[package]]
@@ -1711,16 +1711,16 @@ wheels = [
 
 [[package]]
 name = "sphinxext-delta"
-version = "0.4.1"
+version = "0.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "six" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/87/ac/f754400a815c80af51852086d114ed4603f4e31a00a35eff19a6d6ffd648/sphinxext_delta-0.4.1.tar.gz", hash = "sha256:9a2c377c7459f83510acdd96d687ed9e0fb01bc873f30f4d4db1471e61cdaffe", size = 4792, upload-time = "2026-05-18T01:08:24.76Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/96/68/d4f9b167807c219436be831a00e7c3e4b6df827fe59d8d0c7d97ab9521f3/sphinxext_delta-0.4.2.tar.gz", hash = "sha256:302cda373fb2e6698ac8c14feb8eee9243e1fd4b574277c10183391d0da7354d", size = 5131, upload-time = "2026-12-11T05:45:48.345Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/11/62/f2579bc3b573fca607c850269f9a798e50b9e7809aae3fa7d47119149887/sphinxext_delta-0.4.1-py3-none-any.whl", hash = "sha256:edd12e1c9036e6bd59c42e91c34884d4d3cbaa28e4bc5beb170820e5f1b56614", size = 4629, upload-time = "2026-05-18T01:08:23.45Z" },
+    { url = "https://files.pythonhosted.org/packages/de/fb/1f71207d4adfa5bc4ae8ffeefdd5d551f7e1bc78567bd64d9dfb416f1a2e/sphinxext_delta-0.4.2-py3-none-any.whl", hash = "sha256:ed609545a2eedccccf8d0b4daa8fdb19f807fca9e49110253fbadd25a7dbc730", size = 4793, upload-time = "2026-12-11T05:45:47.367Z" },
 ]
 
 [[package]]
@@ -1919,7 +1919,7 @@ requires-dist = [
     { name = "sphinx-build-compatibility", git = "https://github.com/readthedocs/sphinx-build-compatibility?rev=4f304bd4562cdc96316f4fec82b264ca379d23e0" },
     { name = "sphinx-contributors", specifier = "==0.3.0" },
     { name = "sphinx-copybutton", specifier = "==0.5.2" },
-    { name = "sphinx-design", specifier = "==0.7.0" },
+    { name = "sphinx-design", specifier = "==0.8.0" },
     { name = "sphinx-hoverxref", specifier = "==1.4.2" },
     { name = "sphinx-last-updated-by-git", specifier = "==0.3.8" },
     { name = "sphinx-notfound-page", specifier = "==1.1.0" },
@@ -1930,7 +1930,7 @@ requires-dist = [
     { name = "sphinxcontrib-svg2pdfconverter", specifier = "==2.1.0" },
     { name = "sphinxcontrib-video", specifier = "==0.4.2" },
     { name = "sphinxcontrib-youtube", specifier = "==1.5.0" },
-    { name = "sphinxext-delta", specifier = "==0.4.1" },
+    { name = "sphinxext-delta", specifier = "==0.4.2" },
     { name = "sphinxext-mimic", specifier = "==0.1.1" },
     { name = "sphinxext-opengraph", specifier = "==0.13.0" },
     { name = "sphinxext-photofinish", specifier = "==0.1.13" },
