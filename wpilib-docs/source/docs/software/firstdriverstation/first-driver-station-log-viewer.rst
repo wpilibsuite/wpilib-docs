@@ -2,7 +2,7 @@
 
 # Driver Station Log File Viewer
 
-The Driver Station records diagnostic data in ``.wpilog`` files. To review a log in AdvantageScope Lite, open :guilabel:`Settings` > :guilabel:`More`, scroll down and select :guilabel:`Open Log Viewer In Browser`. You can also visit ``http://localhost:6768/ascope`` while the DS is running.
+In an effort to provide information to aid in debugging, the FIRST Driver Station creates log files of important diagnostic data while running. These logs are saved as files with extension ``.wpilog`` and they can be reviewed later using AdvantageScope Lite. You can launch AdvantageScope Lite by navigating to ``http://localhost:6768/ascope`` or clicking the :guilabel:`Open Log Viewer In Browser` button under :guilabel:`Settings` > :guilabel:`More` (see below).
 
 .. image:: images/driver-station-log-viewer/logging.png
    :alt: Open Log Viewer In Browser under Settings, More, just above Open Logs Folder.
@@ -10,12 +10,12 @@ The Driver Station records diagnostic data in ``.wpilog`` files. To review a log
 
 ## Event Logs
 
-Select :guilabel:`Open Logs Folder` to find your log files. Each log filename starts with ``FIRST_DS`` and ends in ``.wpilog``. On Windows, the default log folder is ``C:\Users\Public\Documents\FIRSTDriverStation\Logs``.
+The Driver Station logs messages sent to the Logs tab. To find these log files, click :guilabel:`Open Logs Folder` under :guilabel:`Settings` > :guilabel:`More`. On Windows the default folder is ``C:\Users\Public\Documents\FIRSTDriverStation\Logs``. Each log has ``FIRST_DS`` in the file name with extension ``.wpilog``.
 
 .. image:: images/driver-station-log-viewer/first-ds-webpage.png
    :alt: The Driver Station web page with links to log files, the log viewer and override files.
 
-The DS web server at ``http://localhost:6768`` provides three quick links.
+There is also a DS web server at ``http://localhost:6768`` that can be used to access log files. There are a few different helpful links on the home page:
 
 1. Log Files - allows you to see and download DS log files.
 2. Log Viewer (AdvantageScope) - opens AdvantageScope Lite in your browser.
@@ -37,7 +37,7 @@ The AdvantageScope contains a number of controls and displays to aid in the anal
 .. image:: images/driver-station-log-viewer/advantage-scope-open-logs.png
    :alt: Showing how to open a log file.
 
-Choose :guilabel:`File` > :guilabel:`Open Log` in AdvantageScope Lite, or press :kbd:`Ctrl+Shift+O` on Windows or Linux (:kbd:`Cmd+Shift+O` on macOS).
+As shown above, you can open log files in AdvantageScope Lite by clicking :guilabel:`File` in the menu bar, then clicking :guilabel:`Open Log`. Alternatively, you can open logs by pressing :kbd:`Ctrl+Shift+O` on Windows or Linux or :kbd:`Cmd+Shift+O` on macOS.
 
 .. note:: For more information about AdvantageScope, either navigate to the docs tab on AdvantageScope, or go to the docs page: :ref:`AdvantageScope <docs/software/dashboards/advantagescope:AdvantageScope>`
 

@@ -27,7 +27,7 @@ The FIRST Driver Station can be launched by double-clicking the icon on the Desk
    :alt: The gear icon and Team Number field highlighted in the General section of Settings.
    :width: 480
 
-Select :guilabel:`Settings` (the gear icon) and open :guilabel:`General`. Enter your team number in :guilabel:`Team Number` and press :kbd:`Enter` or click outside the field. You can also choose a discovered robot from the drop-down.
+The DS must be set to your team number in order to connect to your robot. Click the :guilabel:`Settings` tab (gear icon), select :guilabel:`General` and enter your team number in the :guilabel:`Team Number` box. Press Enter or click outside the box for the setting to take effect. You can also use the drop-down to select a robot the DS has discovered on the network.
 
 PCs will typically have the correct network settings for the DS to connect to the robot already, but if not, make sure your Network adapter is set to :external+wpilib:term:`DHCP`.
 
@@ -45,13 +45,13 @@ In the :external+wpilib:doc:`Status Pane <docs/software/firstdriverstation/first
    :alt: Battery voltage (1), status indicators (2), Tele mode (3), Enable (4) and the disable control (5) on the Operation tab.
    :width: 845
 
-Open the Operation tab (the rocket icon).
+Click the Operation tab (rocket icon).
 
-1. Confirm that the DS displays the robot battery voltage.
-2. Check that the Robot Ping, Connection Status, Robot Code and Gamepad Connection Status indicators are green.
-3. Select :guilabel:`Tele` and choose your test program under :guilabel:`TeleOperated`.
-4. Select :guilabel:`Enable`. Move the joysticks and observe how the robot responds.
-5. Select :guilabel:`Tap To Disable`. The button returns to :guilabel:`Disabled`, as shown above.
+1. Confirm that battery voltage is displayed.
+2. Check that the Robot Ping, Connection Status, Robot Code, and Gamepad Connection Status indicators are green.
+3. Put the robot in Teleop mode by selecting :guilabel:`Tele` and choose your test program from the :guilabel:`TeleOperated` drop-down.
+4. Click Enable. Move the joysticks and observe how the robot responds.
+5. Click :guilabel:`Tap To Disable`. The button will return to :guilabel:`Disabled` as shown above.
 
 ## Wireless Operation
 

@@ -1,10 +1,10 @@
 # Driver Station Debug Graph
 
-The debug graph shows the timing of the Driver Station control loop and user interface (UI) loop alongside the network ping time.
+The FIRST Driver Station has a debug graph to help diagnose robot control issues.
 
 ## Opening Debug Graph
 
-Open :guilabel:`Settings` (the gear icon), select :guilabel:`More` and scroll down to :guilabel:`Show Debug Graph`. Turn it on to replace the standard graph on the Graph tab. Turn it off to return to the battery and connection data.
+To show the debug graph, select the gear icon for the Settings tab, click :guilabel:`More` and turn on :guilabel:`Show Debug Graph`. The debug graph will replace the default graph on the Graph tab.
 
 .. image:: images/debug-graph/show-debug-graph.png
    :alt: Show Debug Graph switched on under Settings, More.
@@ -12,14 +12,16 @@ Open :guilabel:`Settings` (the gear icon), select :guilabel:`More` and scroll do
 
 ## Viewing Debug Graph
 
+The Debug Graph shows the timing of the driver station control-loops, UI loops, and ping, as shown below. When the Driver Station and Robot Controller are operating as expected, the graph should show generally low and consistent values, potentially with occasional spikes.
+
 .. image:: images/debug-graph/debug-graph.png
    :alt: The debug graph with Loop and UI on the left scale and Loop D, UI D and Ping on the right scale.
    :width: 480
 
-All five traces show times in milliseconds. The arrows in the legend indicate which scale to read.
+All times are shown in milliseconds. The arrows in the legend indicate which axis to read for each line.
 
-- **Loop** (red) and **UI** (purple) use the left axis. They show how long the control loop and UI loop take to run.
-- **Loop D** (orange) and **UI D** (yellow) use the right axis. They show the time between the starts of consecutive iterations of each loop.
-- **Ping** (green) also uses the right axis. It shows the round-trip time between the DS and the robot controller.
-
-Look for changes in the spacing between loop iterations or sustained increases in runtime. Occasional spikes can occur during normal operation.
+1. Control-loop runtime (red, **Loop**) - displays the time each control loop takes.
+2. UI loop runtime (purple, **UI**) - displays the time each UI loop takes.
+3. Control-loop period (orange, **Loop D**) - displays the time between the starts of consecutive control loops.
+4. UI loop period (yellow, **UI D**) - displays the time between the starts of consecutive UI loops.
+5. Ping (green) - displays the round-trip time between the Driver Station and Robot Controller.

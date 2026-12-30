@@ -8,7 +8,7 @@ Utility mode is designed to enable programmers to have a place to put code to ve
    :alt: The Util button and the selected Utility OpMode, Sensor Test, highlighted on the Operation tab.
    :width: 845
 
-On the Operation tab, select :guilabel:`Util` and choose the desired OpMode from the :guilabel:`Utility` drop-down. Select :guilabel:`Enable` to run it.
+Utility mode on the robot can be enabled from the Driver Station just like autonomous or teleop. To enable utility mode in the Driver Station, select the :guilabel:`Util` button on the Operation tab, choose an OpMode from the :guilabel:`Utility` drop-down and click :guilabel:`Enable`. The utility mode code will then run.
 
 ## Adding Utility mode code to your robot code
 

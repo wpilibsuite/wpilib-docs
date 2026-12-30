@@ -10,17 +10,17 @@
    :alt: The Dashboard selector on the General tab below the robot controls.
    :width: 480
 
-Open :guilabel:`Settings` (the gear icon) and select :guilabel:`General`. Choose an installed application from the :guilabel:`Dashboard` drop-down. Select :guilabel:`None` to start the Driver Station without a dashboard.
+Open the FIRST Driver Station, click on the :guilabel:`Settings` tab, then select :guilabel:`General`. Choose the dashboard you want to launch from the :guilabel:`Dashboard` drop-down.
 
 ## Configuring Custom Dashboards
 
-Use ``DriverStationDashboardOverrides.json`` to add custom dashboards or change the WPILib year the DS uses to find dashboard applications.
+The FIRST Driver Station allows users to configure custom dashboards or change the default WPILib year used for dashboard lookups. These changes can be made in ``DriverStationDashboardOverrides.json``.
 
-### File Location
+### File location
 
-With the DS running, visit ``http://localhost:6768/overrides.html`` and find ``DriverStationDashboardOverrides.json``. Select :guilabel:`Save` after editing the file, then restart the DS for the changes to take effect.
+On Windows, the default location is ``C:\Users\Public\Documents\FIRSTDriverStation\DriverStationDashboardOverrides.json``. On any desktop platform, you can find the configuration directory by clicking :guilabel:`Settings` > :guilabel:`More` > :guilabel:`Open Logs Folder` and going up one directory. If the file does not already exist, you can create it there.
 
-To find the file on disk, open :guilabel:`Settings` > :guilabel:`More` > :guilabel:`Open Logs Folder` and go up one directory. If the file does not exist yet, saving it on the web page creates it.
+.. note:: While the DS is running, you can also access and change this file through the web server at ``http://localhost:6768/overrides.html``. Select :guilabel:`Save` to create or update the file, then restart the DS for the changes to take effect.
 
 ### Configuration
 

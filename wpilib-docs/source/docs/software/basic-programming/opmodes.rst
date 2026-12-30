@@ -12,7 +12,7 @@ Common use cases include:
 
 You can select an autonomous, teleop, or utility opmode directly on the DS, or use match mode to select both an autonomous and teleop opmode with match timing.
 
-In this example, :guilabel:`Match` is selected. The center pane shows the autonomous opmode (Leave) followed by the teleoperated opmode (Drive).
+Here's an example of what opmode selection looks like on the Driver Station:
 
 .. image:: images/opmodes/opmodes.png
    :alt: Match mode with Leave selected for autonomous and Drive selected for teleop.
