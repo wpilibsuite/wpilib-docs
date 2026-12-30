@@ -22,7 +22,7 @@ The XRP uses a Raspberry Pi Pico W as its main processor. A special firmware wil
 
 There are different firmware versions for each version of the XRP robot. Use [this link](https://docs.sparkfun.com/SparkFun_XRP_Controller/introduction/) to identify which one you have.
 
-.. important:: WPILib 2027 needs version 3.0.0 or later of the XRP firmware, which connects to your computer with Bluetooth. Earlier versions connect with WiFi and don't work with WPILib 2027.
+.. important:: WPILib 2027 needs version 3.1.0 or later of the XRP firmware, which connects to your computer with Bluetooth. Earlier versions connect with WiFi and don't work with WPILib 2027.
 
 The XRP firmware must be downloaded and written to the Pico W. Click on ``Assets`` at the bottom of the description to see the available image files:
 
