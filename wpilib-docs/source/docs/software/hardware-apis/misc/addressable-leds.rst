@@ -63,6 +63,32 @@ After the length of the strip has been set, you'll have to create an ``Addressab
          :lines: 7-11
          :lineno-match:
 
+### Color Order
+
+LED products don't all expect the red, green, and blue values in the same order. The default order is GRB, which most WS2812B strips use. If your LEDs show the wrong colors, they may need a different color order. This is easiest to see with plain red, green, and blue.
+
+Check the documentation for your LEDs to find their color order, or test them:
+
+1. Leave the color order set to the default.
+2. Set the LEDs to green, then red, then blue. Write down the color that appears each time.
+3. The colors you wrote down are the color order to use. For example, if you saw blue, then green, then red, use ``BGR``.
+
+Set the color order once, before the first call to ``setData()``.
+
+.. tab-set-code::
+
+   ```java
+   m_led.setColorOrder(AddressableLED.ColorOrder.RGB);
+   ```
+
+   ```c++
+   m_led.SetColorOrder(wpi::AddressableLED::ColorOrder::RGB);
+   ```
+
+   ```python
+   self.led.set_color_order(wpilib.AddressableLED.ColorOrder.RGB)
+   ```
+
 ## Controlling Sections of an LED Strip
 
 Individual sections can be accessed in Java using ``AddressableLEDBufferView``. Buffer views behave like subsections of the larger buffer, and can be accessed using indices in the typical [0, length) range. They can also be reversed, to allow for parallel serpentine sections to be animated in the same physical orientation (i.e. both sections would animate "forward" in the same direction, even if the strips are physically tip-to-tail).
