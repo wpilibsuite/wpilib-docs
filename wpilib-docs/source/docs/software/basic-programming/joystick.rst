@@ -137,7 +137,7 @@ An axis can be used with ``.getRawAxis(int index)`` (if not using any of the cla
    private final PWMSparkMax m_leftMotor = new PWMSparkMax(Constants.kLeftMotorPort);
    private final PWMSparkMax m_rightMotor = new PWMSparkMax(Constants.kRightMotorPort);
    private final DifferentialDrive m_robotDrive = new DifferentialDrive(m_leftMotor::setThrottle, m_rightMotor::setThrottle);
-   private final GenericHID m_stick = new GenericHID(Constants.kJoystickPort);
+   private final GenericHID m_stick = DriverStation.getGenericHID(Constants.kJoystickPort);
    m_robotDrive.arcadeDrive(-m_stick.getRawAxis(0), m_stick.getRawAxis(1));
    ```
 
@@ -146,7 +146,7 @@ An axis can be used with ``.getRawAxis(int index)`` (if not using any of the cla
    wpi::PWMVictorSPX m_rightMotor{Constants::kRightMotorPort};
    wpi::DifferentialDrive m_robotDrive{[&](double output) { m_leftMotor.SetThrottle(output); },
                                        [&](double output) { m_rightMotor.SetThrottle(output); }};
-   wpi::GenericHID m_stick{Constants::kJoystickPort};
+   wpi::GenericHID& m_stick = wpi::DriverStation::GetGenericHID(Constants::kJoystickPort);
    m_robotDrive.ArcadeDrive(-m_stick.GetRawAxis(0), m_stick.GetRawAxis(1));
    ```
 
@@ -154,7 +154,7 @@ An axis can be used with ``.getRawAxis(int index)`` (if not using any of the cla
    left_motor = wpilib_drivers.PWMVictorSPX(LEFT_MOTOR_PORT)
    right_motor = wpilib_drivers.PWMVictorSPX(RIGHT_MOTOR_PORT)
    self.robot_drive = wpilib.DifferentialDrive(left_motor, right_motor)
-   self.stick = wpilib.GenericHID(JOYSTICK_PORT)
+   self.stick = wpilib.DriverStation.get_generic_hid(JOYSTICK_PORT)
    self.robot_drive.arcade_drive(-self.stick.get_raw_axis(0), self.stick.get_raw_axis(1))
    ```
 

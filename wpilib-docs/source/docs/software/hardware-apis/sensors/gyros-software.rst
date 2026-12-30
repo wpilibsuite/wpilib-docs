@@ -2,8 +2,6 @@
 
 # Gyroscopes - Software
 
-.. note:: This section covers gyros in software.
-
 A gyroscope, or "gyro," is an angular rate sensor typically used in robotics to measure and/or stabilize robot headings.  WPILib natively provides support for the :term:`IMU` built-in to the Systemcore.
 
 Gyros measure rate rather than position. Position is inferred by integrating (adding up) the rate signal to get the total change in angle.  Thus, gyro angle measurements are always relative to some arbitrary zero angle (determined by the angle of the gyro when either the robot was turned on or a zeroing method was called), and are also subject to accumulated errors (called "drift") that increase in magnitude the longer the gyro is used.  The amount of drift varies with the type of gyro.
@@ -22,23 +20,17 @@ The following examples create an :code:`OnboardIMU` object and read its current 
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/onboardimu/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/onboardimu/Robot.java
       :language: java
-      :lines: 17, 31-42
+      :lines: 18, 32-43
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/OnboardIMU/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/OnboardIMU/cpp/Robot.cpp
       :language: c++
-      :lines: 41, 25-36
+      :lines: 45, 26-37
 
-   ```python
-   import wpilib
-
-   imu = wpilib.OnboardIMU(wpilib.OnboardIMU.MountOrientation.FLAT)
-   yaw = imu.get_rotation2d().degrees()  # yaw in degrees
-   angle_z = imu.get_angle_z()  # angle about the Z axis in radians
-   ```
-
-.. todo:: Replace the inline Python example above with a remote literal include once an OnboardIMU snippet is available in mostrobotpy.
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/robotpyExamples/snippets/OnboardIMU/robot.py
+      :language: python
+      :lines: 22-23, 34-45
 
 ## ADIS16448
 
@@ -70,11 +62,27 @@ See the [Redux Robotics documentation](https://docs.reduxrobotics.com/canandgyro
 
 ## Using gyros in code
 
-Gyros are extremely useful in FRC for both measuring and controlling robot heading.  Since FRC matches are generally short, total gyro drift over the course of an FRC match tends to be manageably small (on the order of a couple of degrees for a good-quality gyro).  Moreover, not all useful gyro applications require the absolute heading measurement to remain accurate over the course of the entire match.
+Gyros are extremely useful for both measuring and controlling robot heading.  Since matches are generally short, total gyro drift over the course of a match tends to be manageably small (on the order of a couple of degrees for a good-quality gyro).  Moreover, not all useful gyro applications require the absolute heading measurement to remain accurate over the course of the entire match.
 
 ### Displaying the robot heading on the dashboard
 
-To view the robot heading on a dashboard, record the heading value with a Telemetry call and add a widget for that value to your :doc:`dashboard </docs/software/dashboards/dashboard-intro>`.  This can be helpful for viewing the robot heading when sight lines to the robot are obscured.
+To view the robot heading on a dashboard, log the :code:`OnboardIMU` object with Telemetry and add a gyro widget for that value to your :doc:`dashboard </docs/software/dashboards/dashboard-intro>`.  This can be helpful for viewing the robot heading when sight lines to the robot are obscured.
+
+.. tab-set-code::
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/onboardimu/Robot.java
+      :language: java
+      :lines: 45-46
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/OnboardIMU/cpp/Robot.cpp
+      :language: c++
+      :lines: 39-40
+
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/robotpyExamples/snippets/OnboardIMU/robot.py
+      :language: python
+      :lines: 47-48
+
+The heading is logged in degrees and increases as the robot turns counterclockwise.  In Elastic, turn on :guilabel:`Counter Clockwise Positive` in the properties of the Gyro widget so that the compass turns the same way as the robot.
 
 ### Stabilizing heading while driving
 
