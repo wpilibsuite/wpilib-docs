@@ -16,10 +16,13 @@ The alliance will be provided as a single character representing the color of th
 
 ## Testing Game Specific Data
 
-You can test your Game Specific Data code without :external+wpilib:term:`FMS` by using the Driver Station. Click on the Settings tab of the Driver Station, then enter the desired test string into the :guilabel:`Game Data` text field. The data will be transmitted to the robot in one of two conditions: Enable the robot in Teleop mode, or when the DS reaches the End Game time in a Practice Match (times are configurable on the Settings tab). It is recommended to run at least one match using the Practice functionality to verify that your code works correctly in a full match flow.
+To test without :external+wpilib:term:`FMS`, open :guilabel:`Settings` > :guilabel:`General` on the Driver Station. Enter ``R`` or ``B`` in :guilabel:`Game Data`. Clear the field to test how your code handles an empty string.
+
+The pop-out button beside the field shows the current game data in a separate window. In :guilabel:`Match` mode, changes made while disabled take effect the next time the robot is enabled.
 
 .. image:: images/2020-Game-Data/ds-game-data.png
-  :alt: Game Data text box on the Driver Station.
+   :alt: The Game Data field on the General tab containing the example value R.
+   :width: 480
 
 ## Accessing the Data
 

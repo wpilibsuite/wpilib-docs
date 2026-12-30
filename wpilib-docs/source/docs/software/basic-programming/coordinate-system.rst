@@ -283,7 +283,7 @@ Because the field coordinate system doesn't change with your alliance, AprilTags
 
 .. warning:: There are cases where your alliance may change (or appear to change) after the code is initialized. When you are not connected to the :term:`FMS` at an FRC competition, you can change your alliance station in the Driver Station application at any time. At an FRC competition, your robot will usually initialize before you connect to the FMS, so the alliance state will not load until FMS is connected.
 
-.. note:: At FRC competition events, the FMS will automatically report your Team Station and alliance color. When you are not connected to an FMS, you can choose your Team Station and alliance color on the Driver Station :ref:`docs/software/firstdriverstation/first-driver-station-introduction:Settings Tab`.
+.. note:: At FRC competition events, the FMS will automatically report your Team Station and alliance color. When you are not connected to an FMS, you can choose your Team Station and alliance color on the Driver Station :ref:`docs/software/firstdriverstation/first-driver-station-introduction:Operation Tab`.
 
 Field oriented driving needs to consider the alliance color, because the driver's perspective changes. The blue alliance wall is at positive X. When your alliance is red and the driver is standing behind the red alliance wall, they will want the robot to move downfield toward the blue alliance wall, which is the positive X direction. However, when your alliance is blue, the driver will want the robot to go downfield toward the red alliance wall, which is the negative X direction.
 

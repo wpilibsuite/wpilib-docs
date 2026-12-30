@@ -9,14 +9,15 @@ The command based way to use these classes is detailed in :ref:`docs/software/co
 ## Driver Station Joysticks
 
 .. image:: /docs/software/firstdriverstation/images/driver-station/gamepad-tab.png
-   :alt: The 2nd tab down on the left hand side is the gamepad tab.
+   :alt: The Gamepad tab with the device list (1) and the selected controller's inputs (2).
+   :width: 480
 
-The :ref:`Gamepad Tab <docs/software/firstdriverstation/first-driver-station-introduction:Gamepad Tab>` of the Driver Station is used to setup and configure the joystick for use with the robot.  Pressing a button on a gamepad selects that gamepad.  Selecting the joystick will show a representation of axes, buttons, and the POV that can be used to determine the mapping between physical joystick features and the name and axis or button numbers.
+Open the :ref:`Gamepad Tab <docs/software/firstdriverstation/first-driver-station-introduction:Gamepad Tab>` and select a device in the list (1). Move a stick or press a button to see which axis, button or POV indicator responds (2).
 
 .. image:: /docs/software/firstdriverstation/images/driver-station/gamepad-locking.png
-   :alt: On the gamepad tab the indicators light up to show what is currently being pressed.
+   :alt: A locked controller in slot 1 with an underline beneath its name.
 
-The :ref:`Gamepad Tab <docs/software/firstdriverstation/first-driver-station-introduction:Gamepad Tab>` also assigns a joystick index to each joystick.  To reorder the joysticks simply click and drag.  The Driver Station software will try to preserve the ordering of devices between runs.  It is a good idea to note what order your devices should be in and check each time you start the Driver Station software that they are correct.
+The number beside each device is its joystick index. Select a device and use the up or down arrow to move it to another slot. The DS locks the device to the new slot. Check the order each time you start the DS.
 
 When the Driver Station is in disabled mode, it is routinely looking for status changes on the joystick devices.  Unplugged devices are removed from the list and new devices are opened and added. When not connected to the FMS, unplugging a joystick will force the Driver Station into disabled mode. To start using the joystick again: plug the joystick in, check that it shows up in the right spot, then re-enable the robot. While the Driver Station is in enabled mode, it will not scan for new devices.  This is a time consuming operation and timely update of signals from attached devices takes priority.
 

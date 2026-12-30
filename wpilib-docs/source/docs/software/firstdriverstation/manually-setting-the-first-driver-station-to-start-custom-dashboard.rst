@@ -7,23 +7,24 @@
 ## Selecting Driver Station Dashboard from Default Options
 
 .. image:: images/manually-setting-the-first-driver-station-to-start-smartdashboard/select-dashboard.png
-   :alt: Click on the Settings tab (gear icon) and then change the "Dashboard".
+   :alt: The Dashboard selector on the General tab below the robot controls.
+   :width: 480
 
-Open the FIRST Driver Station, click on the Settings tab, and select your desired available dashboard.
+Open :guilabel:`Settings` (the gear icon) and select :guilabel:`General`. Choose an installed application from the :guilabel:`Dashboard` drop-down. Select :guilabel:`None` to start the Driver Station without a dashboard.
 
 ## Configuring Custom Dashboards
 
-The FIRST Driver Station allows users to configure custom dashboards or change the default WPILib year used for dashboard lookups. These changes can be made in the ``DriverStationDashboardSettings.json``.
+Use ``DriverStationDashboardOverrides.json`` to add custom dashboards or change the WPILib year the DS uses to find dashboard applications.
 
-### File location
+### File Location
 
-The configuration files are located at ``C:\Users\Public\Public Documents\FIRSTDriverStation\DriverStationDashboardSettings.json`` for Windows systems, or ``~/.firstds/DriverStationDashboardSettings.json`` for Unix systems. If this file does not already exist, you can create one yourself and place it in the correct DS configuration directory as mentioned previously.
+With the DS running, visit ``http://localhost:6768/overrides.html`` and find ``DriverStationDashboardOverrides.json``. Select :guilabel:`Save` after editing the file, then restart the DS for the changes to take effect.
 
-.. note:: While DS is running, you can also access and change this file through the web server at ``http://localhost:6768/overrides.html```.
+To find the file on disk, open :guilabel:`Settings` > :guilabel:`More` > :guilabel:`Open Logs Folder` and go up one directory. If the file does not exist yet, saving it on the web page creates it.
 
 ### Configuration
 
-The configuration file has two top-level optional keys, ``CustomDashboard`` and ``DashboardYearOverrides``
+The configuration file has two top-level optional keys, ``CustomDashboards`` and ``DashboardYearOverrides``.
 
 ```json
 {
@@ -39,7 +40,7 @@ The configuration file has two top-level optional keys, ``CustomDashboard`` and 
 
 #### CustomDashboards
 
-The CustomDashboard key is an array of custom dashboards to add to the dashboard selector in the DS. Each entry has a ``Name`` field with the display name shown in the DS dashboard selector and an ``Executable`` field with the full path to the dashboard executable to launch.
+The ``CustomDashboards`` key is an array of custom dashboards to add to the dashboard selector in the DS. Each entry has a ``Name`` field with the display name shown in the DS dashboard selector and an ``Executable`` field with the full path to the dashboard executable to launch.
 
 #### DashboardYearOverrides
 
