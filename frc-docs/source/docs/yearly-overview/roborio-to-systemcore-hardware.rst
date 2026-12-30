@@ -69,7 +69,7 @@ Power connects to the + and - pins of the port labeled PWR/BRIDGE, which is a Mo
 - **Micro-Fit+ to bare wires:** use this cable to connect Systemcore to your power distribution device.
 - **Micro-Fit+ to XT30:** this cable is intended for *FIRST* Tech Challenge. You can cut off the XT30 connector to make a spare.
 
-More cables may be available from vendors such as REV Robotics or Limelight.
+You can also use the [Motioncore cable harness](https://www.thethriftybot.com/products/systemcore-motioncore-cables) from The Thrifty Bot as a spare power cable. More cables may be available from vendors such as REV Robotics or Limelight.
 
 The H and L pins on this port are for CAN. See the warning in `CAN Buses`_ before you use them.
 
@@ -80,7 +80,7 @@ The H and L pins on this port are for CAN. See the warning in `CAN Buses`_ befor
 
 Each Smart I/O port can be a PWM output, a digital input or output, or an analog input. Your robot code sets the type of each port. The ports are numbered 0 to 5, so devices that were on a higher number, or that shared a number (such as PWM 0 and DIO 0), need a new one.
 
-Each port has a 3-pin Molex SL connector. AndyMark sells [3-pin Molex SL cables and parts](https://andymark.com/pages/search-results-page?q=molex%20sl%203-pin).
+Each port has a 3-pin Molex SL connector. AndyMark sells [3-pin Molex SL cables and parts](https://andymark.com/pages/search-results-page?q=molex%20sl%203-pin), and The Thrifty Bot sells an [IO cable](https://www.thethriftybot.com/products/systemcore-motioncore-cables) with gold contacts.
 
 Quadrature encoders use two ports, which must be 0 and 1, 2 and 3, or 4 and 5. Connect channel A to the lower number.
 
@@ -102,6 +102,8 @@ For more information, see :external+wpilib:doc:`docs/hardware/sensors/digital-in
 
 .. image:: /docs/hardware/sensors/images/systemcore/systemcore-i2c.svg
    :alt: The two I2C ports on Systemcore, highlighted.
+
+Each port has a 4-pin Molex SL connector. The Thrifty Bot sells an [I2C cable](https://www.thethriftybot.com/products/systemcore-motioncore-cables) with gold contacts. Check the pin order of your sensor before you connect it.
 
 The clock (SCL) and data (SDA) pins are swapped compared to the roboRIO. A cable made for the roboRIO won't work until you swap those two wires.
 
@@ -148,6 +150,7 @@ You can get cables and connector parts from these sources:
 - The Molex component kit in the Black Tote of the Kit of Parts
 - [AndyMark](https://andymark.com/pages/search-results-page?q=molex%20sl), which sells parts and cables
 - [CTR Electronics](https://store.ctr-electronics.com/products/can-bus-power-cable-kit-2-pin-molex%C2%AE-sl%E2%84%A2-12), which sells cables. The linked cable has gold contacts, but some of their other Molex SL cables have tin contacts.
+- [The Thrifty Bot](https://www.thethriftybot.com/products/systemcore-motioncore-cables), which sells a CAN cable with gold contacts
 
 .. warning:: The CAN pins on the PWR/BRIDGE port and the S0 port are the same CAN bus. Use only one of the two for CAN. If you connect devices to both, Systemcore and its built-in terminating resistor are in the middle of the bus instead of at the end.
 
@@ -155,6 +158,13 @@ When you wire your CAN buses:
 
 - Systemcore has a terminating resistor built in for each bus. The far end of each bus that you use also needs one.
 - Only one bus can end at the PDP or PDH. Add your own 120 :math:`\Omega` resistor to the end of each other bus. See :doc:`/docs/hardware/hardware-basics/can-wiring-basics`.
+
+  You can make your own, or use a product with the resistor built in:
+
+  - [REV CAN Terminator Pack](https://www.revrobotics.com/rev-11-3324/), which has one pin-side and one receptacle-side terminator
+  - [SWYFT CANender](https://swyftrobotics.com/electrical/swyft-canender), with a WAGO or Molex SL connector
+  - [The Thrifty Bot CAN Termination Board](https://www.thethriftybot.com/products/can-termination-board), with a WAGO connector
+
 - Your code must say which bus each device is on. See :ref:`docs/yearly-overview/roborio-to-systemcore-software:CAN Devices`.
 
 ## Robot Signal Light
