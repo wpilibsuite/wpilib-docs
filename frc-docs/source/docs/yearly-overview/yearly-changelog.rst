@@ -25,8 +25,8 @@ In order to more closely track C++ compiler feature support, the supported Linux
 .. warning:: [Windows 10 support from Microsoft ended in October 2025](https://www.microsoft.com/en-us/windows/end-of-support). While we will not explicitly block Windows 10 from being used, future releases may inadvertently break compatibility with Windows 10. We will not postpone these changes in order to maintain Windows 10 compatibility, and Windows 10 support may break as a result.
 
 - Use Java 25 and C++ 23. Visual Studio 2026 on Windows and GCC 14.x on Linux are required for C++ teams for simulation.
-- 2027 Alpha 5: Add Commands v3 framework for Java. Documentation is in work. In the meantime, see the [Commands v3 Conference](https://www.chiefdelphi.com/t/wpilib-commands-v3-championship-conference/519702), [Design Document](https://github.com/wpilibsuite/allwpilib/blob/main/design-docs/commands-v3.md) and the port of the [Hatchbot example to Commands v3](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3).
-- 2027 Alpha 5: Add OpMode framework, similar to FTC. See :external+wpilib:doc:`OpMode Framework <docs/software/basic-programming/opmodes>` for documentation.
+- 2027 Alpha 5: Add Commands v3 framework for Java. See the :external+wpilib:doc:`Commands v3 documentation <docs/software/commandbased/commands-v3/index>`, [Commands v3 Conference](https://www.chiefdelphi.com/t/wpilib-commands-v3-championship-conference/519702), [Design Document](https://github.com/wpilibsuite/allwpilib/blob/main/design-docs/commands-v3.md) and the port of the [Hatchbot example to Commands v3](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3).
+- 2027 Alpha 5: Add OpMode framework, similar to *FIRST*\ |reg| Tech Challenge. See :external+wpilib:doc:`OpMode Framework <docs/software/basic-programming/opmodes>` for documentation.
 - 2027 Alpha 6: Support for the [2027 FIRST Driver Station](https://wpilib.org/blog/the-2027-first-driver-station) bringing multi-platform support.
 - 2027 Alpha 5: Reorganize java packages from ``edu.wpi.first`` to ``org.wpilib`` and c++ namespaces from ``frc::`` to ``wpi::`` and create new subpackages for better organization. The :external+wpilib:doc:`VS Code importer <docs/software/vscode-overview/importing-last-years-robot-code>` will attempt to update code for these changes as part of the import process.
 - 2027 Alpha 2: Systemcore has different hardware support. Support multiple CAN buses, Smart IO, onboard IMU, Expansion Hub. Removed relay, analog output, SPI and SPI IMUs (ADIS16448, ADIS16470, ADXL345, ADXRS450), analog gyro, DMA, built-in accelerometer, Digital Glitch Filter, interrupts, counter, ultrasonic, analog trigger, Nidec Brushless, Servo, Jaguar
@@ -66,7 +66,7 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 5: Rename constants to all caps style
 - 2027 Alpha 5: Fix HSV to RGB conversion off-by-one error
 - 2027 Alpha 5: Rename ``MotorController`` ``set()`` to ``setThrottle()``
-- 2027 Alpha 5: Add FTC fields
+- 2027 Alpha 5: Add *FIRST* Tech Challenge fields
 - 2027 Alpha 5: Make swerve and differential kinematics functions immutable
 - 2027 Alpha 5: Rename "Test" robot mode to "Utility" to emphasize that it can be used for more than just testing
 - 2027 Alpha 5: Split ``DriverStation`` into smaller classes, ``MatchState`` and ``RobotState`` primarily.
