@@ -112,7 +112,7 @@ These changes need more than a new name:
    * - ``setRumble()`` with ``RumbleType.kBothRumble``
      - Call ``setRumble()`` twice, with ``LEFT_RUMBLE`` and ``RIGHT_RUMBLE``
    * - ``DriverStation.silenceJoystickConnectionWarning()``
-     - Removed, with no replacement
+     - Removed. Joystick connection warnings are now :external+wpilib:doc:`Alerts <docs/software/telemetry/persistent-alerts>`, so you don't need to silence them.
 
 The new ``Gamepad`` class works with any gamepad and names the buttons by position, such as ``faceDown`` for A on an Xbox controller. See :external+wpilib:doc:`docs/software/basic-programming/joystick` for more information.
 
@@ -319,7 +319,7 @@ The Shuffleboard and SmartDashboard programs were removed. See :external+wpilib:
 - Motor controller ``disable()`` and ``stopMotor()`` were removed. Use ``setThrottle(0)``.
 - The PWM motor controller classes moved to a new package. The importer handles this for Java and C++. In Python, they are in the ``wpilib_drivers`` package.
 - ``MotorControllerGroup`` was removed. Use ``addFollower()`` for PWM motor controllers, or the follower feature in your vendor's library.
-- ``Talon`` and ``VictorSP`` were removed.
+- ``Talon`` and ``VictorSP`` were removed since they are no longer legal.
 
 These changes apply to WPILib classes. Check your vendor's documentation for changes to CAN motor controllers.
 

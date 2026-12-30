@@ -39,8 +39,8 @@ These differences are the most likely to cause problems if you move your existin
      - 4, up to 5V
      - Uses Smart I/O, up to 3.3V
    * - CAN
-     - 1 bus
-     - 5 buses
+     - 1 CAN 2.0 bus
+     - 5 CAN FD buses
    * - I2C
      - 1, plus 1 on the MXP port
      - 2
