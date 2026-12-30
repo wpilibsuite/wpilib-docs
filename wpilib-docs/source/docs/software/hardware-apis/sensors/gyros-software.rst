@@ -25,7 +25,7 @@ The OnboardIMU constructor takes a Mount Orientation. Mount Systemcore in one of
 - ``LANDSCAPE``: standing up, with the long edge parallel to the ground
 - ``PORTRAIT``: standing up, with the short edge parallel to the ground
 
-The axes depend on the position. These directions are for Systemcore as drawn above, looking at the face with the connectors:
+The axes depend on the position. Roll is rotation around the X axis, pitch is around the Y axis and yaw is around the Z axis. Positive yaw is counterclockwise when seen from above. These directions are for Systemcore as drawn above, looking at the face with the connectors:
 
 .. list-table::
    :header-rows: 1
@@ -55,7 +55,7 @@ The axes depend on the position. These directions are for Systemcore as drawn ab
      - The side with the CAN connectors tips toward you
      - The end with the Ethernet port tips toward you
 
-.. note:: If Systemcore is mounted upside down compared to the drawing, yaw flips automatically, so turning counterclockwise is still positive. The raw X, Y and Z values do not flip. They always use the axes shown.
+.. note:: The IMU uses gravity to set its starting orientation. If Systemcore is mounted upside down compared to the drawing, roll or pitch starts at about 180 degrees. Yaw is still positive when turning counterclockwise. The raw X, Y and Z values always use the axes shown.
 
 To line up these axes with the :doc:`WPILib coordinate system </docs/software/basic-programming/coordinate-system>`, mount Systemcore with the +X axis pointing toward the front of the robot.
 
