@@ -68,6 +68,7 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
 .. tab-set-code::
    ```java
    import org.wpilib.command2.Command;
+   import org.wpilib.command2.CommandScheduler;
 
    private final Selectable<Command> m_auto = new Selectable<>();
    private Command m_autonomousCommand;
@@ -78,15 +79,15 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
    Tunables.publish("Auto", m_auto);
 
    @Override
-   public void autonomousInit() {
+   public void autonomousStart() {
      m_autonomousCommand = m_auto.getSelected();
      if (m_autonomousCommand != null) {
-       m_autonomousCommand.schedule();
+       CommandScheduler.getInstance().schedule(m_autonomousCommand);
      }
    }
 
    @Override
-   public void autonomousExit() {
+   public void autonomousEnd() {
      if (m_autonomousCommand != null) {
        m_autonomousCommand.cancel();
      }
@@ -105,14 +106,14 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
    m_auto.Add("Score Preload", &m_scorePreload);
    wpi::tunables::Publish("Auto", m_auto);
 
-   void AutonomousInit() override {
+   void AutonomousStart() override {
      m_autonomousCommand = m_auto.GetSelected();
      if (m_autonomousCommand) {
        wpi::cmd::CommandScheduler::GetInstance().Schedule(m_autonomousCommand);
      }
    }
 
-   void AutonomousExit() override {
+   void AutonomousEnd() override {
      if (m_autonomousCommand) {
        m_autonomousCommand->Cancel();
      }
@@ -129,17 +130,17 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
    tunables.publish("Auto", self.auto)
    self.autonomous_command = None
 
-   def autonomous_init(self):
+   def autonomous_start(self):
        self.autonomous_command = self.auto.get_selected()
        if self.autonomous_command is not None:
            self.autonomous_command.schedule()
 
-   def autonomous_exit(self):
+   def autonomous_end(self):
        if self.autonomous_command is not None:
            self.autonomous_command.cancel()
    ```
 
-Read and save the selection when autonomous starts. This ensures a later dashboard selection change does not change which command is canceled when teleop starts. Continue running the Commands v2 scheduler from the robot's periodic method as usual.
+Read and save the selection when autonomous starts. This ensures a later dashboard selection change does not change which command is canceled when autonomous ends. Continue running the Commands v2 scheduler from the robot's periodic method as usual.
 
 C++ ``Selectable<T>`` requires a copy-constructible, default-initializable value type. A ``CommandPtr`` owns its command and is not copyable, so retain the ``CommandPtr`` in robot code and add its ``.get()`` pointer to a ``Selectable<Command*>``. Do not add pointers to temporary commands. If the selectable stores ``std::shared_ptr<T>``, ``GetSelected()`` returns ``std::weak_ptr<T>``.
 
@@ -149,6 +150,6 @@ For robots using :doc:`/docs/software/basic-programming/opmodes`, multiple auton
 
 Use ``remove()`` / ``Remove()`` / ``remove()`` to remove an option, ``setDefault()`` / ``SetDefault()`` / ``set_default()`` to set an existing option by name as the default, and ``clear()`` / ``Clear()`` / ``clear()`` to remove all options. These changes update an already-published selectable.
 
-An optional ``onChange()`` / ``OnChange()`` / ``on_change()`` listener receives the selected value when a dashboard selection change is applied. Only one listener can be registered; registering another replaces it. It runs during the tunable registry update, normally on the main robot thread. For autonomous routines, schedule the selected command in autonomous initialization rather than from this callback.
+An optional ``onChange()`` / ``OnChange()`` / ``on_change()`` listener receives the name and value of the selected option when a dashboard selection change is applied. Only one listener can be registered; registering another replaces it. It runs during the tunable registry update, normally on the main robot thread. For autonomous routines, schedule the selected command when autonomous starts rather than from this callback.
 
 .. note:: Selectable uses a different dashboard protocol from SendableChooser. Use a dashboard version that supports Selectable; Elastic requires 2027 alpha 9 or newer. Existing chooser widgets and saved paths may need to be recreated for ``/Tunables``.

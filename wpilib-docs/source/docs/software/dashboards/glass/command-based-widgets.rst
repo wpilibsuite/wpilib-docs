@@ -25,7 +25,7 @@ The :guilabel:`Command Selector` widget lets you start and cancel a command. Kee
    tunables.publish("My Command", self.command)
    ```
 
-In C++, publish the command object by reference. If it is owned by a ``CommandPtr``, publish ``*m_command`` and keep the owning ``CommandPtr`` alive.
+In C++, publish the command object by reference. If it is owned by a ``CommandPtr``, publish ``*m_command.get()`` and keep the owning ``CommandPtr`` alive.
 
 With the default backend, open :guilabel:`NetworkTables` -> :guilabel:`Tunables` -> :guilabel:`My Command`.
 

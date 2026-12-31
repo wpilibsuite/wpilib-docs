@@ -26,7 +26,7 @@ The SmartDashboard, Sendable, and SendableChooser APIs have been replaced by :do
      - Implement ``logTo()`` / ``LogTo()`` / ``log_to()`` and log the object periodically.
    * - ``Sendable`` setters used for dashboard input
      - ``ComplexTunable``
-     - Implement ``publishTunable()`` / ``PublishTunable()`` / ``publish_tunables()`` and publish the object once.
+     - Implement ``publishTunable()`` / ``PublishTunable()`` / ``publish_tunable()`` and publish the object once.
    * - ``SendableChooser``
      - ``Selectable``
      - Add options, publish once through Tunables, then read the selection where needed.

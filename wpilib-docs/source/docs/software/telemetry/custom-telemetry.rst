@@ -73,7 +73,7 @@ An optional ``getTelemetryType()`` / ``GetTelemetryType() const`` / ``get_teleme
 
 ## Implementing ComplexTunable
 
-Store editable values in tunable members and publish those members from ``publishTunable()`` (Java), ``PublishTunable()`` (C++), or ``publish_tunables()`` (Python):
+Store editable values in tunable members and publish those members from ``publishTunable()`` (Java), ``PublishTunable()`` (C++), or ``publish_tunable()`` (Python):
 
 .. tab-set-code::
    ```java
@@ -113,10 +113,10 @@ Store editable values in tunable members and publish those members from ``publis
        def __init__(self):
            self.speed = tunables.Tunable(0.5)
 
-       def publish_tunables(self, table):
+       def publish_tunable(self, table):
            table.publish("speed", self.speed)
    ```
 
 Publish the settings object once during initialization with ``Tunables.publish("Intake", m_settings)``, ``wpi::tunables::Publish("Intake", m_settings)``, or ``tunables.publish("Intake", self.settings)``. Read the speed using the member's ``get()`` / ``Get()`` method where the robot uses it. The default backend exposes the setting at ``/Tunables/Intake/speed``.
 
-The optional ``getTunableType()`` / ``GetTunableType() const`` / ``get_tunable_type()`` method supplies a dashboard widget type. If derived values need refreshing during registry updates, implement ``updateTunable()`` / ``UpdateTunable() const`` / ``update_tunables()``. Publishing and update methods must not throw exceptions. The publish method should describe all current children, since the backend can request it again when an object is republished.
+The optional ``getTunableType()`` / ``GetTunableType() const`` / ``get_tunable_type()`` method supplies a dashboard widget type. If derived values need refreshing during registry updates, implement ``updateTunable()`` / ``UpdateTunable() const`` / ``update_tunable()``. Publishing and update methods must not throw exceptions. The publish method should describe all current children, since the backend can request it again when an object is republished.
