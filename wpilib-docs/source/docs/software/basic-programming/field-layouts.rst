@@ -4,6 +4,8 @@
 
 WPILib includes the size of the field for current and past games. For *FIRST*\ |reg| Robotics Competition games since 2022, it also includes the position of each AprilTag. Use them to find where a tag is on the field, instead of typing the numbers into your code.
 
+.. note:: In 2026, AprilTag layouts (``AprilTagFieldLayout``) were separate from field layouts. For 2027, they are combined into ``Field``.
+
 ## Loading a Field
 
 Each field has an entry in the ``Fields`` enum in Java, or ``FieldId`` in C++ and Python. Some games have more than one entry because the AprilTags are in slightly different places on the welded field and the AndyMark field. Use the one that matches the field at your event.
