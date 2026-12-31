@@ -7,11 +7,11 @@
 
 AprilTags are a system of visual tags developed by researchers at the University of Michigan to provide low overhead, high accuracy localization for many different applications.
 
-Additional information about the tag system and its creators [can be found on their website](https://april.eecs.umich.edu/software/apriltag). This document attempts to summarize the content for FIRST robotics related purposes.
+Additional information about the tag system and its creators [can be found on their website](https://april.eecs.umich.edu/software/apriltag). This document attempts to summarize the content for *FIRST*\ |reg| robotics related purposes.
 
-## Application to FRC
+## Application to *FIRST* Robotics
 
-In the context of FRC, AprilTags are useful for helping your robot know where it is at on the field, so it can align itself to some goal position.
+In the context of *FIRST* robotics, AprilTags are useful for helping your robot know where it is at on the field, so it can align itself to some goal position.
 
 AprilTags have been in development since 2011, and have been refined over the years to increase the robustness and speed of detection.
 
@@ -33,7 +33,7 @@ Starting in 2023, FIRST is providing a number of tags, scattered throughout the 
 All tags will be printed such that the tag's main "body" is 6.5 inches in length.
 
 .. image:: images/tag_size.png
-   :alt: Diagram showing the dimensions of an FRC AprilTag fiducial target.
+   :alt: Diagram showing the dimensions of a FIRST Robotics Competition AprilTag fiducial target.
 
 
 For home usage, tag files may be printed off and placed around your practice area. Mount them to a rigid backing material to ensure the tag stays flat, as the processing algorithm assumes the tags are flat.
@@ -42,13 +42,13 @@ For home usage, tag files may be printed off and placed around your practice are
 
 WPILib's AprilTag support is provided by the AprilTag vendordep, which is built from the [upstream AprilTag library](https://github.com/AprilRobotics/apriltag). The vendordep adds:
 
-1. Builds for common FRC targets, including Systemcore and coprocessors such as the Raspberry Pi.
+1. Builds for common robot targets, including Systemcore and coprocessors such as the Raspberry Pi.
 2. Java Native Interface (JNI) support to allow invoking its functionality from Java
 3. Gradle & Maven publishing support
 
 ## Processing Technique
 
-While most FRC teams should not have to implement their own code to identify AprilTags in a camera image, it is useful to know the basics of how the underlying libraries function.
+While most teams should not have to implement their own code to identify AprilTags in a camera image, it is useful to know the basics of how the underlying libraries function.
 
 .. tab-set::
 
@@ -128,7 +128,7 @@ While most FRC teams should not have to implement their own code to identify Apr
 
       Now that we have a tag ID for the region of pixels, we need to do something useful with it.
 
-      For most FRC applications, we care about knowing the precise location of the corners of the tag, or its center. In both cases, we expect the resolution-lowering operation we did at the beginning to have distorted the image, and we want to undo those effects.
+      For most robot applications, we care about knowing the precise location of the corners of the tag, or its center. In both cases, we expect the resolution-lowering operation we did at the beginning to have distorted the image, and we want to undo those effects.
 
       The algorithm to do this is:
 
@@ -159,7 +159,7 @@ A more advanced usage of AprilTags is to use their corner locations to help perf
 
 Each image is searched for AprilTags using the algorithm described on this page. Using assumptions about how the camera's lens distorts the 3d world onto the 2d array of pixels in the camera, an estimate of the camera's position relative to the tag is calculated. A good camera calibration is required for the assumptions about its lens behavior to be accurate.
 
-The tag's ID is also decoded from the image. Given each tag's ID, the position of the tag on the field can be looked up, for example with ``getTagPose()`` on a field loaded from the ``Fields`` enum.
+The tag's ID is also decoded from the image. Given each tag's ID, the position of the tag on the field can be looked up, for example with ``getTagPose()`` on a :doc:`field layout </docs/software/basic-programming/field-layouts>`.
 
 Knowing the position of the tag on the field, and the position of the camera relative to the tag, the 3D geometry classes can be used to estimate the position of the camera on the field.
 
