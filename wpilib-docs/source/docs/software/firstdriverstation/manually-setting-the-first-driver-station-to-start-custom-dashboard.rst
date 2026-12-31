@@ -56,7 +56,7 @@ By default, the DS looks for dashboards in the WPILib folder for the current yea
 
 To launch a runnable JAR with the Java runtime included with WPILib, set ``Executable`` to the Java launcher and pass ``-jar`` and the path to the JAR as two separate arguments.
 
-These examples assume ``My Dashboard.jar`` is in the WPILib folder next to the ``jdk`` directory. If you keep the JAR elsewhere, replace the second argument with its full path.
+These examples use JDK 25 from WPILib 2027 and assume ``My Dashboard.jar`` is in the WPILib year folder next to the ``jdk`` directory. If you keep the JAR elsewhere, replace the second argument with its full path.
 
 .. tab-set::
 
@@ -70,7 +70,7 @@ These examples assume ``My Dashboard.jar`` is in the WPILib folder next to the `
          "CustomDashboards": [
             {
                "Name": "My Dashboard",
-               "Executable": "{WPILibDirectory}\\jdk\\bin\\javaw.exe",
+               "Executable": "{WPILibDirectory}\\jdk\\25\\bin\\javaw.exe",
                "Arguments": ["-jar", "{WPILibDirectory}\\My Dashboard.jar"]
             }
          ]
@@ -87,7 +87,7 @@ These examples assume ``My Dashboard.jar`` is in the WPILib folder next to the `
          "CustomDashboards": [
             {
                "Name": "My Dashboard",
-               "Executable": "{WPILibDirectory}/jdk/bin/java",
+               "Executable": "{WPILibDirectory}/jdk/25/bin/java",
                "Arguments": ["-jar", "{WPILibDirectory}/My Dashboard.jar"]
             }
          ]
@@ -104,7 +104,7 @@ These examples assume ``My Dashboard.jar`` is in the WPILib folder next to the `
          "CustomDashboards": [
             {
                "Name": "My Dashboard",
-               "Executable": "{WPILibDirectory}/jdk/bin/java",
+               "Executable": "{WPILibDirectory}/jdk/25/bin/java",
                "Arguments": ["-jar", "{WPILibDirectory}/My Dashboard.jar"]
             }
          ]
