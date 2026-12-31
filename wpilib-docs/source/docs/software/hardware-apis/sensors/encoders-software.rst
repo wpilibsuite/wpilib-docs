@@ -2,8 +2,6 @@
 
 # Encoders - Software
 
-.. note:: This section covers encoders in software.
-
 Encoders are devices used to measure motion (usually, the rotation of a shaft).
 
 .. important:: The classes in this document are only used for encoders that are plugged directly into Systemcore! Please reference the appropriate vendors' documentation for using encoders plugged into motor controllers.
@@ -37,13 +35,13 @@ A quadrature encoder can be instantiated as follows:
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
       :lines: 16-18
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 44-46
+      :lines: 49-51
 
 #### Decoding Type
 
@@ -57,13 +55,13 @@ Systemcore always decodes encoders in full quadrature (4X) in hardware. 1X and 2
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
       :lines: 20-23
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 48-51
+      :lines: 53-56
 
 ### Configuring Quadrature Encoder Parameters
 
@@ -75,13 +73,13 @@ The :code:`QuadratureEncoder` class offers a number of configuration methods:
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
-      :lines: 27-31
+      :lines: 27-34
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 17-21
+      :lines: 18-26
 
 ### Reading information from Quadrature Encoders
 
@@ -95,31 +93,31 @@ Users can obtain the total distance traveled by the encoder with the :code:`getD
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
-      :lines: 38-39
+      :lines: 41-42
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 25-26
+      :lines: 30-31
 
 #### Rate
 
-.. note:: Units of time for the :code:`QuadratureEncoder` class are *always* in seconds.
+.. note:: Encoder rates are *always* per second.
 
 Users can obtain the current rate of change of the encoder with the :code:`getRate()` method:
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
-      :lines: 41-42
+      :lines: 44-45
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 28-29
+      :lines: 33-34
 
-.. todo:: Document ``setRateWindow()``, which sets the time window used to calculate the encoder rate, once an upstream snippet or example uses it.
+The rate is calculated over a time window, which is 50 milliseconds by default.  Use the :code:`setRateWindow()` method to change it to any value from 5 to 255 milliseconds, as shown in `Configuring Quadrature Encoder Parameters`_.  A longer window gives a smoother rate, but responds more slowly to changes.
 
 #### Stopped
 
@@ -127,13 +125,13 @@ Users can obtain whether the encoder is stationary with the :code:`getStopped()`
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
-      :lines: 44-45
+      :lines: 47-48
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 31-32
+      :lines: 36-37
 
 #### Direction
 
@@ -141,13 +139,13 @@ Users can obtain the direction in which the encoder last moved with the :code:`g
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
-      :lines: 47-48
+      :lines: 50-51
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 34-35
+      :lines: 39-40
 
 ### Resetting a Quadrature Encoder
 
@@ -155,13 +153,13 @@ To reset a quadrature encoder to a distance reading of zero, call the :code:`res
 
 .. tab-set-code::
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/snippets/quadratureencoder/Robot.java
       :language: java
-      :lines: 52-53
+      :lines: 55-56
 
-   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/snippets/QuadratureEncoder/cpp/Robot.cpp
       :language: c++
-      :lines: 39-40
+      :lines: 44-45
 
 ## Duty Cycle Encoders - The :code:`DutyCycleEncoder` class
 
@@ -303,7 +301,7 @@ Users can obtain the rotation measured by the encoder with the :code:`get()` met
 
 ## Using Encoders in Code
 
-Encoders are some of the most useful sensors in FRC\ |reg|; they are very nearly a requirement to make a robot capable of nontrivially-automated actuations and movement.  The potential applications of encoders in robot code are too numerous to summarize fully here, but an example is provided below:
+Encoders are some of the most useful sensors in *FIRST*\ |reg|; they are very nearly a requirement to make a robot capable of nontrivially-automated actuations and movement.  The potential applications of encoders in robot code are too numerous to summarize fully here, but an example is provided below:
 
 ### Driving to a Distance
 

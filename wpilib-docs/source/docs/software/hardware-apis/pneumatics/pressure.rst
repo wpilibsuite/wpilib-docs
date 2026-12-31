@@ -30,16 +30,18 @@ Construct a ``Compressor`` object:
            .. tab-item:: Java
                :sync: Java
 
-               .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/rapidreactcommandbot/subsystems/Pneumatics.java
-                  :language: java
-                  :lines: 28-30
+               .. code-block:: java
+
+                  // Compressor connected to a PCM with a default CAN ID (0)
+                  private final Compressor compressor = new Compressor(CANPort.CAN_S0, PneumaticsModuleType.CTRE_PCM);
 
            .. tab-item:: C++ (Header)
               :sync: C++ (Header)
 
-              .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/RapidReactCommandBot/include/subsystems/Pneumatics.hpp
-                 :language: c++
-                 :lines: 41-42
+              .. code-block:: c++
+
+                 // Compressor connected to a PCM with a default CAN ID (0)
+                 wpi::Compressor compressor{wpi::CANPort::CAN_S0, wpi::PneumaticsModuleType::CTRE_PCM};
 
 
 Querying compressor current and state:
@@ -68,14 +70,14 @@ Enable/disable digital closed-loop compressor control (enabled by default):
     .. tab-item:: Java
        :sync: Java
 
-       .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/rapidreactcommandbot/subsystems/Pneumatics.java
+       .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibjExamples/src/main/java/org/wpilib/examples/rapidreactcommandbot/subsystems/Pneumatics.java
           :language: java
-          :lines: 51-52, 53-56
+          :lines: 38-46
 
     .. tab-item:: C++ (Source)
        :sync: C++ (Source)
 
-       .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/examples/RapidReactCommandBot/cpp/subsystems/Pneumatics.cpp
+       .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/bce72ee270a4b12ab51e6e38ee6fe03abbad8580/wpilibcExamples/src/main/cpp/examples/RapidReactCommandBot/cpp/subsystems/Pneumatics.cpp
           :language: c++
           :lines: 12-13, 16-19
 

@@ -45,7 +45,7 @@ Each ``MechanismLigament2d`` object represents a stage of the mechanism. It has 
          :lines: 43-50
          :lineno-match:
 
-Then, publish the ``Mechanism2d`` object to NetworkTables using the Telemetry API:
+Then, publish the ``Mechanism2d`` object to NetworkTables using the :doc:`Telemetry API </docs/software/telemetry/telemetry>`:
 
 .. tab-set-code::
 
@@ -83,9 +83,11 @@ To manipulate a ligament angle or length, call ``setLength()`` or ``setAngle()``
       :lines: 52-58
       :lineno-match:
 
+With the default backend, these examples produce ``/Telemetry/Mech2d``. ``Mechanism2d`` implements ``TelemetryLoggable``; changing a ligament does not publish the change until the mechanism is logged again, so log it in every periodic cycle.
+
 ## Viewing the Mechanism2d in Glass
 
-After sending the ``Mechanism2d`` instance over NetworkTables, the :guilabel:`Mechanism2d` widget can be added to Glass by selecting :guilabel:`NetworkTables` in the menu bar, choosing the table name that the instance was sent over, and then clicking on the :guilabel:`Field` button.
+After sending the ``Mechanism2d`` instance over NetworkTables, the :guilabel:`Mechanism2d` widget can be added to Glass by selecting :guilabel:`NetworkTables` in the menu bar, choosing :guilabel:`Telemetry`, and then clicking on :guilabel:`Mech2d`.
 
 .. image:: images/select-mechanism2d.png
 

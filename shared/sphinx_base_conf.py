@@ -80,17 +80,11 @@ versionwarning_messages = {
     #    """,
     "latest": """
         The documentation you are currently viewing is for Systemcore.
-        Please see the <a href="https://docs.wpilib.org" id="versionwarning_href">2026</a> version for the roboRIO documentation and 2026 WPILib.
-        <script>
-            document.getElementById("versionwarning_href").setAttribute("href", location.href.replace("/latest/", "/2026/"))
-        </script>
+        Please see the <a href="https://docs.wpilib.org/en/2026/">2026</a> version for the roboRIO documentation and 2026 WPILib.
         """,
     "stable": """
         The documentation you are currently viewing is for Systemcore.
-        Please see the <a href="https://docs.wpilib.org" id="versionwarning_href">2026</a> version for the roboRIO documentation and 2026 WPILib.
-        <script>
-            document.getElementById("versionwarning_href").setAttribute("href", location.href.replace("/stable/", "/2026/"))
-        </script>
+        Please see the <a href="https://docs.wpilib.org/en/2026/">2026</a> version for the roboRIO documentation and 2026 WPILib.
         """,
 }
 
@@ -185,6 +179,8 @@ linkcheck_ignore = [
     r".*community.chocolatey.org.*",
     r".*reca.lc.*",
     r".*statbotics.io.*",
+    r".*reddit.com.*",
+    r".*littelfuse.com.*",
 ]
 
 linkcheck_anchors_ignore_for_url = [
@@ -311,6 +307,8 @@ latex_elements = {
 }
 
 suppress_warnings = ["epub.unknown_project_files"]
+# Remove this when upgrading sphinx-design to 1.0; legacy separators are off by default then.
+sd_card_legacy_separators = False
 
 
 # Options for translation support -------------------------------------------

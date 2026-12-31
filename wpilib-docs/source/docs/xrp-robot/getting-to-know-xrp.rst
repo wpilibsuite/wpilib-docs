@@ -6,7 +6,7 @@ Upon start up (when power is applied to the XRP either via battery or USB), the 
 
 1. The IMU will calibrate itself. This lasts approximately 3-5 seconds, and will be indicated by the green LED blinking rapidly. Ideally, the XRP should be placed on a flat surface prior to power up, and if necessary, users can hit the reset button to restart the firmware and IMU calibration process.
 
-2. The network will be configured, depending on the configuration settings. See the section on :doc:`the Web UI </docs/xrp-robot/web-ui>` for more information on how to configure the network settings. By default the XRP will broadcast its own WiFi Access Point.
+2. Bluetooth will turn on, so that a computer can connect to the XRP. See :doc:`connecting-to-xrp`.
 
 3. After this, the XRP is ready for use.
 
@@ -16,7 +16,7 @@ The XRP has the following built-in hardware/peripherals:
 
 - 2x geared drive motors with encoders
 - 2x additional geared motor connectors with encoder support (marked Motor3 and Motor4)
-- 2x Servo connectors (marked Servo1 and Servo2)
+- 4x Servo connectors (marked Servo1 through Servo4). Beta versions of the XRP only have Servo1 and Servo2.
 - 1x Inertial Measurement Unit (IMU)
 - 1x LED (green)
 - 1x pushbutton (marked USER)
@@ -60,6 +60,10 @@ The servo channels are listed in the table below.
 +---------------+------------------------+
 | XRPServo 5    | Servo 2                |
 +---------------+------------------------+
+| XRPServo 6    | Servo 3 (not on Beta)  |
++---------------+------------------------+
+| XRPServo 7    | Servo 4 (not on Beta)  |
++---------------+------------------------+
 
 The encoder channels are listed in the table below.
 
@@ -88,6 +92,8 @@ The encoder channels are listed in the table below.
 ### Inertial Measurement Unit
 
 The XRP includes an STMicroelectronics LSM6DSOX Inertial Measurement Unit (IMU) which contains a 3-axis gyro and a 3-axis accelerometer.
+
+To read the IMU in robot code, create an ``OnboardIMU`` object with the ``FLAT`` mount orientation. This is the same class that reads the IMU built into Systemcore. See :ref:`docs/software/hardware-apis/sensors/gyros-software:OnboardIMU`.
 
 The XRP will calibrate the gyro and accelerometer upon each boot (the onboard LED will quickly flash for about 3-5 seconds at startup time).
 
