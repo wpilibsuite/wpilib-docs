@@ -124,16 +124,14 @@ Individual sections can be accessed in Java using ``AddressableLEDBufferView``. 
 
       // Create the view for the section of the strip on the left side of the robot.
       // This section spans LEDs from index 0 through index 59, inclusive.
-      std::view<wpi::AddressableLED::LEDData> m_left =
-         std::ranges::take_view(m_buffer, 60);
+      std::span<wpi::AddressableLED::LEDData> m_left = std::span{m_buffer}.first(60);
 
       // The section of the strip on the right side of the robot.
       // This section spans LEDs from index 60 through index 119, inclusive.
-      // This view is reversed to cancel out the serpentine arrangement of the
-      // physical LED strip on the robot.
-      std::view<wpi::AddressableLED::LEDData> m_right =
-         std::ranges::reverse_view(
-            std::ranges::drop_view(m_buffer, 60));
+      // A span can't be reversed. To cancel out the serpentine arrangement of the
+      // physical LED strip on the robot, reverse the pattern when applying it:
+      // pattern.Reversed().ApplyTo(m_right);
+      std::span<wpi::AddressableLED::LEDData> m_right = std::span{m_buffer}.subspan(60);
       ```
 
 ## LED Patterns
@@ -147,7 +145,7 @@ The ``LEDPattern`` API simplifies setting LED data. Rather than needing to manua
 
       ```Java
       // Create an LED pattern that sets the entire strip to solid red
-      LEDPattern red = LEDPattern.solid(Color.kRed);
+      LEDPattern red = LEDPattern.solid(Color.RED);
 
       // Apply the LED pattern to the data buffer
       red.applyTo(m_ledBuffer);
@@ -161,7 +159,7 @@ The ``LEDPattern`` API simplifies setting LED data. Rather than needing to manua
 
       ```C++
       // Create an LED pattern that sets the entire strip to solid red
-      LEDPattern red = LEDPattern.Solid(Color::kRed);
+      LEDPattern red = LEDPattern::Solid(Color::RED);
 
       // Apply the LED pattern to the data buffer
       red.ApplyTo(m_ledBuffer);
@@ -172,7 +170,7 @@ The ``LEDPattern`` API simplifies setting LED data. Rather than needing to manua
 
 ### Creating a Rainbow Effect
 
-Using the built in ``LEDPattern.rainbow`` method, we can create a pattern that displays a full rainbow across an entire LED strip. Then, by calling ``scrollAtAbsoluteSpeed`` we can make it animate and cycle around the strip. ``rainbow`` accepts two arguments - one for the saturation and one for the value, expressed as a number from 0 to 255.
+Using the built in ``LEDPattern.rainbow`` method, we can create a pattern that displays a full rainbow across an entire LED strip. Then, by calling ``scrollAtAbsoluteVelocity`` we can make it animate and cycle around the strip. ``rainbow`` accepts two arguments - one for the saturation and one for the value, expressed as a number from 0 to 255.
 
 .. note:: Animating effects like scrolling use the :ref:`Java units library <docs/software/basic-programming/java-units:The Java Units Library>` and the :ref:`C++ units library <docs/software/basic-programming/cpp-units:The C++ Units Library>` for speeds and durations.
 
@@ -189,7 +187,7 @@ The base rainbow pattern will look like this:
 
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/snippets/addressableled/Robot.java
          :language: java
-         :lines: 20-30
+         :lines: 20-31
          :lineno-match:
 
    .. tab-item:: C++
@@ -197,7 +195,7 @@ The base rainbow pattern will look like this:
 
       .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibcExamples/src/main/cpp/snippets/AddressableLED/include/Robot.hpp
          :language: c++
-         :lines: 27-36
+         :lines: 26-36
          :lineno-match:
 
 Now that the rainbow pattern is defined, we only need to apply it.
@@ -260,7 +258,7 @@ Use commands. The command framework is specifically built for managing when acti
           // Set the default command to turn the strip off, otherwise the last colors written by
           // the last command to run will continue to be displayed.
           // Note: Other default patterns could be used instead!
-          setDefaultCommand(runPattern(LEDPattern.solid(Color.kBlack)).withName("Off"));
+          setDefaultCommand(runPattern(LEDPattern.solid(Color.BLACK)).withName("Off"));
         }
 
         @Override
@@ -286,7 +284,7 @@ Use commands. The command framework is specifically built for managing when acti
       Header:
 
       ```C++
-      class LEDSubsystem : public SubsystemBase {
+      class LEDSubsystem : public wpi::cmd::SubsystemBase {
        public:
         LEDSubsystem();
         void Periodic() override;
@@ -298,7 +296,7 @@ Use commands. The command framework is specifically built for managing when acti
         static constexpr int kLength = 120;
         wpi::AddressableLED m_led{kPort};
         std::array<wpi::AddressableLED::LEDData, kLength> m_ledBuffer;
-      }
+      };
       ```
 
       ```C++
@@ -308,10 +306,10 @@ Use commands. The command framework is specifically built for managing when acti
         // Set the default command to turn the strip off, otherwise the last colors written by
         // the last command to run will continue to be displayed.
         // Note: Other default patterns could be used instead!
-        SetDefaultCommand(RunPattern(wpi::LEDPattern::Solid(wpi::util::Color::kBlack)).WithName("Off"));
+        SetDefaultCommand(RunPattern(wpi::LEDPattern::Solid(wpi::util::Color::BLACK)).WithName("Off"));
       }
 
-      LEDSubsystem::Periodic() {
+      void LEDSubsystem::Periodic() {
         // Periodically send the latest LED color data to the LED strip for it to display
         m_led.SetData(m_ledBuffer);
       }
@@ -319,7 +317,7 @@ Use commands. The command framework is specifically built for managing when acti
       wpi::cmd::CommandPtr LEDSubsystem::RunPattern(wpi::LEDPattern pattern) {
         // std::move is necessary for inline pattern declarations to work
         // Otherwise we could have a use-after-free!
-        return Run([this, pattern = std::move(pattern)] { pattern.ApplyTo(m_buffer); });
+        return Run([this, pattern = std::move(pattern)] { pattern.ApplyTo(m_ledBuffer); });
       }
       ```
 
@@ -343,7 +341,7 @@ The solid color pattern sets the target LED buffer to a single solid color.
 
       ```Java
       // Create an LED pattern that sets the entire strip to solid red
-      LEDPattern red = LEDPattern.solid(Color.kRed);
+      LEDPattern red = LEDPattern.solid(Color.RED);
 
       // Apply the LED pattern to the data buffer
       red.applyTo(m_ledBuffer);
@@ -357,7 +355,7 @@ The solid color pattern sets the target LED buffer to a single solid color.
 
       ```C++
       // Create an LED pattern that sets the entire strip to solid red
-      LEDPattern red = LEDPattern.Solid(Color::kRed);
+      LEDPattern red = LEDPattern::Solid(Color::RED);
 
       // Apply the LED pattern to the data buffer
       red.ApplyTo(m_ledBuffer);
@@ -383,7 +381,7 @@ The gradient pattern sets the target buffer to display a smooth gradient between
       // Create an LED pattern that displays a red-to-blue gradient.
       // The LED strip will be red at both ends and blue in the center,
       // with smooth gradients between
-      LEDPattern gradient = LEDPattern.gradient(LEDPattern.GradientType.kContinuous, Color.kRed, Color.kBlue);
+      LEDPattern gradient = LEDPattern.gradient(LEDPattern.GradientType.CONTINUOUS, Color.RED, Color.BLUE);
 
       // Apply the LED pattern to the data buffer
       gradient.applyTo(m_ledBuffer);
@@ -399,8 +397,8 @@ The gradient pattern sets the target buffer to display a smooth gradient between
       // Create an LED pattern that displays a red-to-blue gradient.
       // The LED strip will be red at both ends and blue in the center,
       // with smooth gradients between
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern gradient = LEDPattern.Gradient(LEDPattern::GradientType::kContinuous, colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern gradient = LEDPattern::Gradient(LEDPattern::GradientType::CONTINUOUS, colors);
 
       // Apply the LED pattern to the data buffer
       gradient.ApplyTo(m_ledBuffer);
@@ -425,7 +423,7 @@ The gradient pattern sets the target buffer to display a smooth gradient between
       ```Java
       // Create an LED pattern that displays a red-to-blue gradient.
       // The LED strip will be red at one end and blue at the other.
-      LEDPattern gradient = LEDPattern.gradient(LEDPattern.GradientType.kDiscontinuous, Color.kRed, Color.kBlue);
+      LEDPattern gradient = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
 
       // Apply the LED pattern to the data buffer
       gradient.applyTo(m_ledBuffer);
@@ -440,8 +438,8 @@ The gradient pattern sets the target buffer to display a smooth gradient between
       ```C++
       // Create an LED pattern that displays a red-to-blue gradient.
       // The LED strip will be red at one end and blue at the other.
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern gradient = LEDPattern.Gradient(LEDPattern::GradientType::kDiscontinuous, colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern gradient = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
 
       // Apply the LED pattern to the data buffer
       gradient.ApplyTo(m_ledBuffer);
@@ -460,7 +458,7 @@ Displays segments of solid colors along the target buffer. This combines well wi
 
 Steps are specified as a combination of the *starting position* of that color, as a number between 0 (start of the buffer) and 1 (end of the buffer).
 
-.. note:: If the first step does not start at zero, every LED before that step starts will be set to black - effectively, as if there is a default step of ``(0, Color.kBlack)`` that can be overwritten.
+.. note:: If the first step does not start at zero, every LED before that step starts will be set to black - effectively, as if there is a default step of ``(0, Color.BLACK)`` that can be overwritten.
 
 .. tab-set::
 
@@ -470,7 +468,7 @@ Steps are specified as a combination of the *starting position* of that color, a
       ```Java
       // Create an LED pattern that displays the first half of a strip as solid red,
       // and the second half of the strip as solid blue.
-      LEDPattern steps = LEDPattern.steps(Map.of(0, Color.kRed, 0.5, Color.kBlue));
+      LEDPattern steps = LEDPattern.steps(Map.of(0, Color.RED, 0.5, Color.BLUE));
 
       // Apply the LED pattern to the data buffer
       steps.applyTo(m_ledBuffer);
@@ -485,9 +483,9 @@ Steps are specified as a combination of the *starting position* of that color, a
       ```C++
       // Create an LED pattern that displays the first half of a strip as solid red,
       // and the second half of the strip as solid blue.
-      std::array<std::pair<double, Color>, 2> colorSteps{std::pair{0.0, Color::kRed},
-                                                         std::pair{0.5, Color::kBlue}};
-      LEDPattern steps = LEDPattern.Steps(colorSteps);
+      std::array<std::pair<double, Color>, 2> colorSteps{std::pair{0.0, Color::RED},
+                                                         std::pair{0.5, Color::BLUE}};
+      LEDPattern steps = LEDPattern::Steps(colorSteps);
 
       // Apply the LED pattern to the data buffer
       steps.ApplyTo(m_ledBuffer);
@@ -568,7 +566,7 @@ Offsets can be used to bias patterns forward or backward by a certain number of 
 
       ```Java
       // Create an LED pattern that displays a red-to-blue gradient, offset 40 pixels forward.
-      LEDPattern base = LEDPattern.discontinuousGradient(Color.kRed, Color.kBlue);
+      LEDPattern base = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
       LEDPattern pattern = base.offsetBy(40);
       LEDPattern negative = base.offsetBy(-20); // Equivalent to the above when applied to a 60-LED buffer
 
@@ -584,8 +582,8 @@ Offsets can be used to bias patterns forward or backward by a certain number of 
 
       ```C++
       // Create an LED pattern that displays a red-to-blue gradient, offset 40 pixels forward.
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern base = LEDPattern::DiscontinuousGradient(colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern base = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
       LEDPattern pattern = base.OffsetBy(40);
       LEDPattern negative = base.OffsetBy(-20); // Equivalent to the above when applied to a 60-LED buffer
 
@@ -611,7 +609,7 @@ Patterns and animations can be reversed to flip the direction that patterns are 
 
       ```Java
       // Create an LED pattern that displays a red-to-blue gradient, then reverse it so it displays blue-to-red.
-      LEDPattern base = LEDPattern.discontinuousGradient(Color.kRed, Color.kBlue);
+      LEDPattern base = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
       LEDPattern pattern = base.reversed();
 
       // Apply the LED pattern to the data buffer
@@ -626,8 +624,8 @@ Patterns and animations can be reversed to flip the direction that patterns are 
 
       ```C++
       // Create an LED pattern that displays a red-to-blue gradient, then reverse it so it displays blue-to-red.
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern base = LEDPattern::DiscontinuousGradient(colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern base = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
       LEDPattern pattern = base.Reversed();
 
       // Apply the LED pattern to the data buffer
@@ -675,9 +673,9 @@ Scrolling can be controlled in two different ways: either at a speed as a functi
       // Create an LED pattern that displays a red-to-blue gradient, then scroll at one quarter of the LED strip's length per second.
       // For a half-meter length of a 120 LED-per-meter strip, this is equivalent to scrolling at 12.5 centimeters per second.
       Distance ledSpacing = Meters.of(1 / 120.0);
-      LEDPattern base = LEDPattern.discontinuousGradient(Color.kRed, Color.kBlue);
-      LEDPattern pattern = base.scrollAtRelativeSpeed(Percent.per(Second).of(25));
-      LEDPattern absolute = base.scrollAtAbsoluteSpeed(Centimeters.per(Second).of(12.5), ledSpacing);
+      LEDPattern base = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
+      LEDPattern pattern = base.scrollAtRelativeVelocity(Percent.per(Second).of(25));
+      LEDPattern absolute = base.scrollAtAbsoluteVelocity(Centimeters.per(Second).of(12.5), ledSpacing);
 
       // Apply the LED pattern to the data buffer
       pattern.applyTo(m_ledBuffer);
@@ -692,10 +690,10 @@ Scrolling can be controlled in two different ways: either at a speed as a functi
       ```C++
       // Create an LED pattern that displays a red-to-blue gradient, then scroll at one quarter of the LED strip's length per second.
       // For a half-meter length of a 120 LED-per-meter strip, this is equivalent to scrolling at 12.5 centimeters per second.
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern base = LEDPattern::DiscontinuousGradient(colors);
-      LEDPattern pattern = base.ScrollAtRelativeSpeed(wpi::units::hertz_t{0.25});
-      LEDPattern absolute = base.ScrollAtAbsoluteSpeed(0.125_mps, wpi::units::meter_t{1/120.0});
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern base = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
+      LEDPattern pattern = base.ScrollAtRelativeVelocity(wpi::units::hertz_t{0.25});
+      LEDPattern absolute = base.ScrollAtAbsoluteVelocity(0.125_mps, wpi::units::meter_t{1/120.0});
 
       // Apply the LED pattern to the data buffer
       pattern.ApplyTo(m_ledBuffer);
@@ -730,7 +728,7 @@ A breathing modifier will make the base pattern brighten and dim in a sinusoidal
 
       ```Java
       // Create an LED pattern that displays a red-to-blue gradient, breathing at a 2 second period (0.5 Hz)
-      LEDPattern base = LEDPattern.discontinuousGradient(Color.kRed, Color.kBlue);
+      LEDPattern base = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
       LEDPattern pattern = base.breathe(Seconds.of(2));
 
       // Apply the LED pattern to the data buffer
@@ -745,8 +743,8 @@ A breathing modifier will make the base pattern brighten and dim in a sinusoidal
 
       ```C++
       // Create an LED pattern that displays a red-to-blue gradient, breathing at a 2 second period (0.5 Hz)
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern base = LEDPattern::DiscontinuousGradient(colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern base = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
       LEDPattern pattern = base.Breathe(2_s);
 
       // Apply the LED pattern to the data buffer
@@ -788,7 +786,7 @@ Blinking can be done in one of three ways:
 
 1. Symmetrically, where an equal amount of time is spent in the "on" and "off" states per cycle
 2. Asymmetrically, where the time spent "on" can be configured independently from the time spent "off"
-3. Synchronously, where the time spent on and off is synchronized with an external source (for example, the state of the RSL)
+3. Synchronously, where the time spent on and off is synchronized with an external true/false signal, using ``synchronizedBlink()``
 
 .. tab-set::
 
@@ -797,16 +795,13 @@ Blinking can be done in one of three ways:
 
       ```Java
       // Create an LED pattern that displays a red-to-blue gradient, blinking at various rates.
-      LEDPattern base = LEDPattern.discontinuousGradient(Color.kRed, Color.kBlue);
+      LEDPattern base = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
 
       // 1.5 seconds on, 1.5 seconds off, for a total period of 3 seconds
       LEDPattern pattern = base.blink(Seconds.of(1.5));
 
       // 2 seconds on, 1 second off, for a total period of 3 seconds
       LEDPattern asymmetric = base.blink(Seconds.of(2), Seconds.of(1));
-
-      // Turn the base pattern on when the RSL is on, and off when the RSL is off
-      LEDPattern synced = base.synchronizedBlink(RobotController::getRSLState);
 
       // Apply the LED pattern to the data buffer
       pattern.applyTo(m_ledBuffer);
@@ -820,17 +815,14 @@ Blinking can be done in one of three ways:
 
       ```C++
       // Create an LED pattern that displays a red-to-blue gradient, blinking at various rates.
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern base = LEDPattern::DiscontinuousGradient(colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern base = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
 
       // 1.5 seconds on, 1.5 seconds off, for a total period of 3 seconds
       LEDPattern pattern = base.Blink(1.5_s);
 
       // 2 seconds on, 1 second off, for a total period of 3 seconds
       LEDPattern asymmetric = base.Blink(2_s, 1_s);
-
-      // Turn the base pattern on when the RSL is on, and off when the RSL is off
-      LEDPattern synced = base.SynchronizedBlink(wpi::RobotController::GetRSLState);
 
       // Apply the LED pattern to the data buffer
       pattern.ApplyTo(m_ledBuffer);
@@ -856,7 +848,7 @@ Patterns can be brightened and dimmed relative to their original brightness; a b
 
       ```Java
       // Create an LED pattern that displays a red-to-blue gradient at half brightness
-      LEDPattern base = LEDPattern.discontinuousGradient(Color.kRed, Color.kBlue);
+      LEDPattern base = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
       LEDPattern pattern = base.atBrightness(Percent.of(50));
 
       // Apply the LED pattern to the data buffer
@@ -871,8 +863,8 @@ Patterns can be brightened and dimmed relative to their original brightness; a b
 
       ```C++
       // Create an LED pattern that displays a red-to-blue gradient at half brightness
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern base = LEDPattern::DiscontinuousGradient(colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern base = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
       LEDPattern pattern = base.AtBrightness(0.5);
 
       // Apply the LED pattern to the data buffer
@@ -915,7 +907,7 @@ Masks work by combining the RGB values of two patterns and keeping only the valu
       // depending on the relative position of the elevator. The blue end of the gradient
       // will only be shown when the elevator gets close to its maximum height; otherwise,
       // that end will be solid black when the elevator is at lower heights.
-      LEDPattern base = LEDPattern.discontinuousGradient(Color.kRed, Color.kBlue);
+      LEDPattern base = LEDPattern.gradient(LEDPattern.GradientType.DISCONTINUOUS, Color.RED, Color.BLUE);
       LEDPattern mask = LEDPattern.progressMaskLayer(() -> m_elevator.getHeight() / m_elevator.getMaxHeight());
       LEDPattern heightDisplay = base.mask(mask);
 
@@ -934,8 +926,8 @@ Masks work by combining the RGB values of two patterns and keeping only the valu
       // depending on the relative position of the elevator. The blue end of the gradient
       // will only be shown when the elevator gets close to its maximum height; otherwise,
       // that end will be solid black when the elevator is at lower heights.
-      std::array<Color, 2> colors{Color::kRed, Color::kBlue};
-      LEDPattern base = LEDPattern::DiscontinuousGradient(colors);
+      std::array<Color, 2> colors{Color::RED, Color::BLUE};
+      LEDPattern base = LEDPattern::Gradient(LEDPattern::GradientType::DISCONTINUOUS, colors);
       LEDPattern mask = LEDPattern::ProgressMaskLayer([&]() { return m_elevator.GetHeight() / m_elevator.GetMaxHeight(); });
       LEDPattern heightDisplay = base.Mask(mask);
 
@@ -970,10 +962,10 @@ Masks can also be animated (see :ref:`progressMask <docs/software/hardware-apis/
       :sync: Java
 
       ```Java
-      Map<Double, Color> maskSteps = Map.of(0, Color.kWhite, 0.5, Color.kBlack);
+      Map<Double, Color> maskSteps = Map.of(0.0, Color.WHITE, 0.5, Color.BLACK);
       LEDPattern base = LEDPattern.rainbow(255, 255);
       LEDPattern mask =
-         LEDPattern.steps(maskSteps).scrollAtRelativeSpeed(Percent.per(Second).of(0.25));
+         LEDPattern.steps(maskSteps).scrollAtRelativeVelocity(Percent.per(Second).of(25));
 
       LEDPattern pattern = base.mask(mask);
 
@@ -988,11 +980,11 @@ Masks can also be animated (see :ref:`progressMask <docs/software/hardware-apis/
       :sync: C++
 
       ```C++
-      std::array<std::pair<double, Color>, 2> maskSteps{std::pair{0.0, Color::kWhite},
-                                                        std::pair{0.5, Color::kBlack}};
+      std::array<std::pair<double, Color>, 2> maskSteps{std::pair{0.0, Color::WHITE},
+                                                        std::pair{0.5, Color::BLACK}};
       LEDPattern base = LEDPattern::Rainbow(255, 255);
       LEDPattern mask =
-         LEDPattern::Steps(maskSteps).ScrollAtRelativeSpeed(wpi::units::hertz_t{0.25});
+         LEDPattern::Steps(maskSteps).ScrollAtRelativeVelocity(wpi::units::hertz_t{0.25});
 
       LEDPattern pattern = base.Mask(mask);
 
@@ -1005,7 +997,7 @@ Masks can also be animated (see :ref:`progressMask <docs/software/hardware-apis/
 
 #### Overlay
 
-Overlays can be used to "stack" patterns atop each other, where black pixels (set to ``Color.kBlack``, RGB value #000000) are treated as transparent and allow a lower layer to be displayed. Upper layers are typically combined with :ref:`masks <docs/software/hardware-apis/misc/addressable-leds:Mask>` to set transparent sections; recall that masking a pixel with ``Color.kBlack`` will *set* that pixel to black, which will then be treated by the overlay as transparent.
+Overlays can be used to "stack" patterns atop each other, where black pixels (set to ``Color.BLACK``, RGB value #000000) are treated as transparent and allow a lower layer to be displayed. Upper layers are typically combined with :ref:`masks <docs/software/hardware-apis/misc/addressable-leds:Mask>` to set transparent sections; recall that masking a pixel with ``Color.BLACK`` will *set* that pixel to black, which will then be treated by the overlay as transparent.
 
 #### Blend
 
@@ -1051,7 +1043,7 @@ These examples demonstrate setting an entire LED strip to solid red using the RG
       ```Java
       for (var i = 0; i < m_ledBuffer.getLength(); i++) {
          // Sets the specified LED to the HSV values for red
-         m_ledBuffer.setHSV(i, 0, 100, 100);
+         m_ledBuffer.setHSV(i, 0, 255, 255);
       }
       m_led.setData(m_ledBuffer);
       ```
@@ -1060,7 +1052,7 @@ These examples demonstrate setting an entire LED strip to solid red using the RG
 
       ```C++
       for (int i = 0; i < kLength; i++) {
-         m_ledBuffer[i].SetHSV(0, 100, 100);
+         m_ledBuffer[i].SetHSV(0, 255, 255);
       }
       m_led.SetData(m_ledBuffer);
       ```
