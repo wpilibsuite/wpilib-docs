@@ -52,8 +52,8 @@ The Status Pane of the Driver Station is located in the center of the display an
    - The "FMS" indicates whether or not the DS is communicating with the FMS. Builds without FMS support display :guilabel:`No FMS`.
    - The "DS" indicates whether the team number is set in the DS
    - The "Radio Ping" indicates whether or not the DS is communicating with the robot radio.
-   - The "Robot Ping" indicates whether or not the DS is communicating with the robot
-   - The "Connection Status (UDP/TCP)" indicator shows whether the DS is communicating with the Systemcore. It is orange when only UDP is connected and green when both UDP and TCP are connected.
+   - The "Robot Ping" indicator shows whether the DS has found the robot on the network. If it is off, check that the Systemcore is powered on and connected to the same network as the Driver Station PC.
+   - The "Connection Status (UDP/TCP)" indicator shows whether the DS is fully communicating with the Systemcore. It is orange when only UDP is connected and green when both UDP and TCP are connected. If "Robot Ping" is on but this indicator is off, check that the DS version matches the Systemcore image version. Also check for IP address conflicts and third-party firewalls that could block the connection.
    - The "Robot Code (Started/Running)" indicator turns orange when your robot code starts and green when it is ready.
    - The "Gamepad Connection Status" indicator shows how many gamepads are plugged in and recognized by the DS.
 
