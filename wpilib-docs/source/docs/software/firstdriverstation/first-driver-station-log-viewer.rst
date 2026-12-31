@@ -26,7 +26,7 @@ There is also a DS web server at ``http://localhost:6768`` that can be used to a
 .. image:: images/driver-station-log-viewer/advantage-scope.png
    :alt: Overview of the home AdvantageScope screen.
 
-The AdvantageScope contains a number of controls and displays to aid in the analysis of the Driver Station log files:
+The AdvantageScope Lite GUI contains a number of controls and displays to aid in the analysis of the Driver Station log files:
 
 1.  Menus Bar - This is where you can learn about the AdvantageScope, upload or export files, create new tabs, etc.
 2.  Sidebar - The sidebar lists the available tables and fields. You can also search for a field using the search box.

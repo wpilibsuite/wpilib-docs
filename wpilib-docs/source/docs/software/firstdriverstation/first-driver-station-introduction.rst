@@ -20,7 +20,6 @@ At startup, the FIRST Driver Station will prompt to press Spacebar to test the E
 * :kbd:`Spacebar` - E-Stops the robot. This only will take effect if the robot is enabled.
 * :kbd:`[` + :kbd:`]` + :kbd:`\\` - Enable the robot (the 3 keys above Enter on most keyboards). In match mode, this will start the match.
 * :kbd:`Enter` - Disable the Robot. If in match mode, will stop the match. Otherwise will just disable the robot.
-* :kbd:`Space` - Emergency Stop the robot.
 * :kbd:`Backspace` - A-Stops the robot. In match mode, this will disable the robot for the rest of autonomous. In auto mode, this will disable the robot.
 * :kbd:`Left_Control` - Will refresh the currently connected joystick lists. Newly connected joysticks are not enumerated unless the robot is disabled or the DS is on the gamepad screen. This is because enumerating a newly connected joystick can hang the joystick thread, which we don't want to occur while enabled. This shortcut allows you to force a reenumeration on any screen on the DS. If on the gamepad screen, enumeration will always occur.
 * :kbd:`Esc` + :kbd:`I` - When held for 1 second, will reset an E-Stop.
@@ -49,7 +48,7 @@ The Status Pane of the Driver Station is located in the center of the display an
 
 1. Status Indicators
 
-   - The "FMS" indicates whether or not the DS is communicating with the FMS. Builds without FMS support display :guilabel:`No FMS`.
+   - The "FMS" indicates whether or not the DS is communicating with the FMS. Builds without FMS support (macOS and Linux) display :guilabel:`No FMS`.
    - The "DS" indicates whether the team number is set in the DS
    - The "Radio Ping" indicates whether or not the DS is communicating with the robot radio.
    - The "Robot Ping" indicator shows whether the DS has found the robot on the network. If it is off, check that the Systemcore is powered on and connected to the same network as the Driver Station PC.
@@ -169,14 +168,14 @@ Match Mode Timing - Set the duration of each match period.
 
 1. :guilabel:`Team Number Required` - When true, the DS requires a team number to be set before it will attempt to connect to the robot.
 2. :guilabel:`Allow Joysticks in Auto` - When true, joystick input from the driver station is forwarded to the robot during the autonomous period.
-3. :guilabel:`Enable Gamepad Slot Shortcuts` - When true, the DS allows the use of gamepad shortcuts to select gamepad slots. Holding Start + a D-pad direction for one second will select the corresponding gamepad slot. The D-pad directions correspond to the following slots:
+3. :guilabel:`Enable Gamepad Slot Shortcuts` - When true, the DS allows the use of gamepad shortcuts to select gamepad slots. Holding Start + a D-pad direction for one second will select the corresponding gamepad slot. This can be useful for quickly ensuring that a gamepad is in the correct slot before or during a match. The D-pad directions correspond to the following slots:
 
    - Up = Slot 0
    - Right = Slot 1
    - Down = Slot 2
    - Left = Slot 3
 
-4. :guilabel:`Use WiFi Static Address` - When true, the DS uses a static IP address for the WiFi interface when connecting to the robot. When unchecked, the DS uses the default network configuration.
+4. :guilabel:`Use WiFi Static Address` - When true, the DS will include the WiFi fixed IP address (172.30.0.1) in the list of addressed to connect to. When false, the DS will include the 10.TE.AM.2 address that is assigned by the robot radio.
 
 .. image:: images/driver-station/settings-sound.png
    :alt: Sound Volume slider and separate font size controls for Display, Console and Alerts.
@@ -194,7 +193,7 @@ Match Mode Timing - Set the duration of each match period.
 1. :guilabel:`About FIRST Driver Station` - This button launches a window with information about the DS.
 2. :guilabel:`Keyboard Shortcuts` - This button launches a window with information about the DS keyboard shortcuts.
 3. :guilabel:`Show Debug Graph` - When true, the :doc:`debug graph <first-driver-station-debug-graph>` is visible on the Graph tab, showing debug info like loop times.
-4. :guilabel:`Open Log Viewer In Browser` - Opens AdvantageScope Lite in a browser tab.
+4. :guilabel:`Open Log Viewer In Browser` - Opens AdvantageScope Lite DS Log viewer in a browser tab.
 5. :guilabel:`Open Logs Folder` - Opens the folder where the :doc:`DS logs <first-driver-station-log-viewer>` are stored.
 
 Additionally, a link to the Driver Station web server and the API key needed for interacting with the DS web server are displayed in this section. To use English regardless of the system language, turn on :guilabel:`Display language (Force English)` and restart the DS.
