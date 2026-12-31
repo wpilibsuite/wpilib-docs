@@ -79,7 +79,7 @@ Tuning callbacks run on the thread that calls the registry update, normally the 
 
 ## Configuring Tunables
 
-Java's ``TunableConfig`` and ``TunableOption``, C++'s ``TunableConfig``, and Python keyword arguments can configure mutability, metadata, polling, and tuning callbacks. An immutable tunable rejects remote edits. A robust tunable uses separate request and accepted-value topics so dashboards can distinguish a requested change from the value accepted by the robot.
+Java's ``TunableConfig`` and ``TunableOption``, C++'s ``TunableConfig``, and Python keyword arguments can configure mutability, metadata, polling, and tuning callbacks. An immutable tunable rejects remote edits. Use one for a read-only value that belongs with editable ones in the same object, such as the list of options in a Selectable. Use Telemetry for other read-only values. A robust tunable uses separate request and accepted-value topics so dashboards can distinguish a requested change from the value accepted by the robot.
 
 Getters and setters can connect an existing field to a tunable. Java provides methods such as ``Tunables.publishDouble(name, getter, setter)``. C++ can publish a member through a ``ComplexTunable`` with ``table.Publish(name, this, &Class::member)``. Python provides ``table.publish_double(name, getter, setter)``. Getters, setters, and tuning callbacks should be short and must not throw exceptions.
 

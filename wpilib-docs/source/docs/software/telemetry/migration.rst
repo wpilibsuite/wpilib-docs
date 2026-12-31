@@ -2,6 +2,8 @@
 
 The SmartDashboard, Sendable, and SendableChooser APIs have been replaced by :doc:`telemetry`, :doc:`tunables`, and :doc:`selectable`. Choose the replacement based on whether data flows out of the robot or can be edited by a dashboard.
 
+.. important:: ``SmartDashboard.putData()`` was called once, and the object then updated in the background. Telemetry does not do this. Each ``log()`` call records a snapshot, so log the object again every cycle, usually in a periodic method. Objects published through Tunables still update automatically, so publish them only once.
+
 .. list-table:: API Replacements
    :header-rows: 1
    :widths: 30 35 35
@@ -15,6 +17,9 @@ The SmartDashboard, Sendable, and SendableChooser APIs have been replaced by :do
    * - ``SmartDashboard.getNumber()`` and other editable dashboard values
      - ``Tunables.addDouble()`` / ``wpi::tunables::Add<double>()`` / ``tunables.add_double()``, then read the returned tunable
      - Create once during initialization; read with ``get()`` / ``Get()`` periodically or as needed.
+   * - ``SmartDashboard.setPersistent()`` and other values that must survive a restart
+     - :doc:`Preferences </docs/software/basic-programming/robot-preferences>`
+     - Set the default once during initialization; read as needed.
    * - ``SmartDashboard.putData()`` for output, including ``Mechanism2d`` and read-only ``Field2d``
      - Log the object through Telemetry
      - Each periodic cycle, after updating the object.
@@ -37,9 +42,7 @@ For Selectable, replace ``addOption()`` / ``AddOption()`` with ``add()`` / ``Add
 
 ## Updating Dashboard Layouts
 
-The standard robot framework sends Telemetry to ``/Telemetry`` and Tunables to ``/Tunables``. For example, a displayed ``"Drive/speed"`` value moves from ``/SmartDashboard/Drive/speed`` to ``/Telemetry/Drive/speed``. An editable ``"Drive/maxOutput"`` value belongs under ``/Tunables/Drive/maxOutput``. Recreate dashboard layouts or update saved dashboard layouts to use the new paths.
-
-Do not replace a one-time ``putData()`` call with a one-time telemetry call for an object that changes. Telemetry records a snapshot; the object must be logged again to display later changes. Conversely, do not recreate tunables or publish the same object every cycle.
+The standard robot framework sends Telemetry to ``/Telemetry`` and Tunables to ``/Tunables``. For example, a displayed ``"Drive/speed"`` value moves from ``/SmartDashboard/Drive/speed`` to ``/Telemetry/Drive/speed``. An editable ``"Drive/maxOutput"`` value belongs under ``/Tunables/Drive/maxOutput``. Match information from the Driver Station moves from ``/FMSInfo`` to ``/DriverStation``. Recreate dashboard layouts or update saved dashboard layouts to use the new paths.
 
 Automatic LiveWindow publication is no longer provided. Explicitly log hardware and subsystem state, and publish objects that should be editable. See :doc:`/docs/software/dashboards/glass/command-based-widgets` for command and scheduler examples, and :doc:`custom-telemetry` for migrating user-defined Sendable classes.
 

@@ -91,7 +91,7 @@ Telemetry supports booleans, numbers, strings, raw bytes, arrays, and structured
    telemetry.log("Drive/pose", self.odometry.get_pose())
    ```
 
-Java discovers serializers for objects implementing ``StructSerializable`` or ``ProtobufSerializable``, and also accepts an explicit serializer such as ``Pose2d.struct``. C++ uses the type's struct or protobuf serialization support; include the appropriate serialization header. Python supports ``WPIStruct`` objects and protobuf messages, and requires an explicit ``element_type`` for sequences, for example ``telemetry.log("Drive/speeds", [1.0, 2.0], element_type=float)``.
+Java discovers serializers for objects implementing ``StructSerializable`` or ``ProtobufSerializable``, and also accepts an explicit serializer such as ``Pose2d.struct``. Java lists and other collections require a serializer or the element's class, for example ``Telemetry.log("Drive/poses", poses, Pose2d.struct)``. C++ uses the type's struct or protobuf serialization support; include the appropriate serialization header. Python supports ``WPIStruct`` objects and protobuf messages, and requires an explicit ``element_type`` for sequences, for example ``telemetry.log("Drive/speeds", [1.0, 2.0], element_type=float)``.
 
 Objects implementing ``TelemetryLoggable`` log multiple fields into a subtable. WPILib provides implementations for many library classes, including :doc:`Field2d </docs/software/dashboards/glass/field2d-widget>` and :doc:`Mechanism2d </docs/software/dashboards/glass/mech2d-widget>`. See :doc:`custom-telemetry` to add this behavior to your own classes.
 

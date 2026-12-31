@@ -142,6 +142,8 @@ For a :doc:`Commands v2 </docs/software/commandbased/commands-v2/index>` robot, 
 
 Read and save the selection when autonomous starts. This ensures a later dashboard selection change does not change which command is canceled when autonomous ends. Continue running the Commands v2 scheduler from the robot's periodic method as usual.
 
+In Java, :doc:`Commands v3 </docs/software/commandbased/commands-v3/index>` works the same way, except that you schedule the command with ``Scheduler.getDefault().schedule()`` and don't need to cancel it. The scheduler cancels the command when the robot changes to another mode. By default, it also cancels commands that require a mechanism when the robot is disabled.
+
 C++ ``Selectable<T>`` requires a copy-constructible, default-initializable value type. A ``CommandPtr`` owns its command and is not copyable, so retain the ``CommandPtr`` in robot code and add its ``.get()`` pointer to a ``Selectable<Command*>``. Do not add pointers to temporary commands. If the selectable stores ``std::shared_ptr<T>``, ``GetSelected()`` returns ``std::weak_ptr<T>``.
 
 For robots using :doc:`/docs/software/basic-programming/opmodes`, multiple autonomous opmodes can instead be selected directly through the Driver Station.
@@ -152,4 +154,4 @@ Use ``remove()`` / ``Remove()`` / ``remove()`` to remove an option, ``setDefault
 
 An optional ``onChange()`` / ``OnChange()`` / ``on_change()`` listener receives the name and value of the selected option when a dashboard selection change is applied. Only one listener can be registered; registering another replaces it. It runs during the tunable registry update, normally on the main robot thread. For autonomous routines, schedule the selected command when autonomous starts rather than from this callback.
 
-.. note:: Selectable uses a different dashboard protocol from SendableChooser. Use a dashboard version that supports Selectable; Elastic requires 2027 alpha 9 or newer. Existing chooser widgets and saved paths may need to be recreated for ``/Tunables``.
+.. note:: Selectable uses a different dashboard protocol from SendableChooser. Use a dashboard version that supports Selectable; Elastic requires 2027 alpha 9 or newer. A chooser widget in a saved dashboard layout won't find the new selectable. Delete the old widget and add the selectable from ``/Tunables``.
