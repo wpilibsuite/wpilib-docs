@@ -1,10 +1,53 @@
 # New to WPILib
 
+Ready to get your robot moving? Follow :doc:`Robot to Motion <index>` for wiring, setup, and your first drivetrain program. If you already write code, use the topics below to explore a WPILib project.
+
+## How the Pieces Fit Together
+
+.. grid:: 1 2 2 3
+   :gutter: 3
+
+   .. grid-item-card:: Robot Class
+      :link: /docs/software/commandbased/commands-v3/structuring-your-project
+      :link-type: doc
+
+      See how the Robot class organizes mechanisms and driver controls in Commands v3.
+
+   .. grid-item-card:: Mechanisms
+      :link: /docs/software/commandbased/commands-v3/mechanisms
+      :link-type: doc
+
+      Represent a drivetrain, elevator, or claw in code.
+
+   .. grid-item-card:: Commands
+      :link: /docs/software/commandbased/commands-v3/creating-commands
+      :link-type: doc
+
+      Define actions for your mechanisms.
+
+   .. grid-item-card:: OpModes
+      :link: /docs/software/basic-programming/opmodes
+      :link-type: doc
+
+      Explore autonomous, teleoperated, and utility modes.
+
+   .. grid-item-card:: Hardware APIs
+      :link: /docs/software/hardware-apis/index
+      :link-type: doc
+
+      Find motor controller and pneumatics interfaces.
+
+   .. grid-item-card:: Basic Programming
+      :link: /docs/software/basic-programming/index
+      :link-type: doc
+
+      Learn how to read stack traces and use other programming tools.
+
 ## New to Programming?
 
 These pages cover the specifics of the WPILib libraries and the FIRST Control System and do not describe the basics of using the supported programming languages. If you would like resources on learning the supported programming languages, check out the recommendations below:
 
-.. note:: You can continue with this Zero-to-Robot section to get a functioning basic robot without knowledge of the programming language. To go beyond that, you will need to be familiar with the language you choose to program in.
+.. note:: You can continue with :doc:`Robot to Motion <index>` to get a functioning basic robot without knowledge of the programming language. To go beyond that, you will need to be familiar with the language you choose to program in.
 
 ### Java
 
@@ -25,6 +68,26 @@ These pages cover the specifics of the WPILib libraries and the FIRST Control Sy
 
 -  [List of various guides to learn Python](http://docs.python-guide.org/en/latest/intro/learning/)
 
-.. seealso::
+## FRC and FTC Hardware
 
-   :doc:`/docs/software/basic-programming/index`
+.. grid:: 1 1 2 2
+   :gutter: 3
+
+   .. grid-item-card:: FRC
+      :link: frc-systemcore-wiring
+      :link-type: doc
+      :class-card: sw-card-frc
+
+      Find Systemcore and CAN motor controller wiring references.
+
+   .. grid-item-card:: FTC
+      :link: ftc-systemcore-wiring
+      :link-type: doc
+      :class-card: sw-card-ftc
+
+      Find Systemcore and Motioncore references.
+
+.. button-ref:: set-up-your-environment
+   :color: primary
+
+   Continue to Step 1: Set Up Your Environment →

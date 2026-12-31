@@ -15,8 +15,9 @@ Start here in **FRC Docs** to assemble your robot, mount the control system comp
 
       Assemble and wire your robot hardware.
 
-      +++
-      Start Building →
+      .. card-footer::
+
+         Start Building →
 
    .. grid-item-card:: Step 2: Robot to Motion
       :link: https://docs.wpilib.org/en/stable/docs/zero-to-motion/index.html
@@ -24,5 +25,6 @@ Start here in **FRC Docs** to assemble your robot, mount the control system comp
 
       Connect Systemcore and program your robot.
 
-      +++
-      Continue to WPILib Docs →
+      .. card-footer::
+
+         Continue to WPILib Docs →

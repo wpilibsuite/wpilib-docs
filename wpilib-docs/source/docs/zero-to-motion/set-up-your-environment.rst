@@ -13,8 +13,9 @@ Choose where you'll write robot code. If you're on an FRC team, also set up the 
 
       Write code in a browser. See what to prepare before configuring Systemcore.
 
-      +++
-      Prepare for OnBot →
+      .. card-footer::
+
+         Prepare for OnBot →
 
    .. grid-item-card:: Desktop
       :link: desktop-setup
@@ -22,8 +23,9 @@ Choose where you'll write robot code. If you're on an FRC team, also set up the 
 
       Install development tools on your computer for Java, C++, or Python.
 
-      +++
-      Choose your language →
+      .. card-footer::
+
+         Choose your language →
 
 .. _onbot-setup:
 
