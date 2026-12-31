@@ -22,17 +22,18 @@ Due to hardware limitations, the XRP is not compatible with the following:
 
 All classes listed here are supported by the XRP. If a class is not listed here, assume that it is not supported and *will not* work.
 
-- ``Encoder``
+- ``QuadratureEncoder``
 - ``AnalogInput``
 - ``DigitalInput``
 - ``DigitalOutput``
-- ``BuiltInAccelerometer``
+- ``OnboardIMU``
 
 .. note:: The PWM motor controller classes (e.g. ``Spark``) and ``Servo`` are not supported. The XRP requires use of specialized ``XRPMotor`` and ``XRPServo`` classes.
 
 The following classes are provided by the XRP Vendordep (built-in to WPILib).
 
-- ``XRPGyro``
 - ``XRPMotor``
 - ``XRPServo``
 - ``XRPOnBoardIO``
+- ``XRPRangefinder``
+- ``XRPReflectanceSensor``

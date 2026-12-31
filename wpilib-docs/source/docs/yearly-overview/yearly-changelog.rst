@@ -4,7 +4,7 @@
 
 The change from the roboRIO to Systemcore is the biggest control system update since the introduction of the cRIO. A number of improvements have been made to WPILib to take advantage of Systemcore. This article will describe and provide a brief overview of the new changes and features as well as a more complete changelog for Java/C++ WPILib changes. This document only includes the most relevant changes for end users, the full list of changes can be viewed on the various [WPILib](https://github.com/wpilibsuite/) GitHub repositories. There's more information about Systemcore in the :doc:`/docs/controls-overviews/systemcore-info/systemcore-introduction`.
 
-It's recommended to also review the list of :doc:`known issues <known-issues>`.
+It's recommended to also review the list of :doc:`known issues <known-issues>`. For help moving a robot from the roboRIO to Systemcore, see :external+frc:doc:`roboRIO to Systemcore Hardware Transition <docs/yearly-overview/roborio-to-systemcore-hardware>` and :external+frc:doc:`roboRIO to Systemcore Software Transition <docs/yearly-overview/roborio-to-systemcore-software>`.
 
 ## Importing Projects from Previous Years
 
@@ -25,15 +25,15 @@ In order to more closely track C++ compiler feature support, the supported Linux
 .. warning:: [Windows 10 support from Microsoft ended in October 2025](https://www.microsoft.com/en-us/windows/end-of-support). While we will not explicitly block Windows 10 from being used, future releases may inadvertently break compatibility with Windows 10. We will not postpone these changes in order to maintain Windows 10 compatibility, and Windows 10 support may break as a result.
 
 - Use Java 25 and C++ 23. Visual Studio 2026 on Windows and GCC 14.x on Linux are required for C++ teams for simulation.
-- 2027 Alpha 5: Add Commands v3 framework for Java. Documentation is in work. In the meantime, see the [Commands v3 Conference](https://www.chiefdelphi.com/t/wpilib-commands-v3-championship-conference/519702), [Design Document](https://github.com/wpilibsuite/allwpilib/blob/main/design-docs/commands-v3.md) and the port of the [Hatchbot example to Commands v3](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3).
-- 2027 Alpha 5: Add OpMode framework, similar to FTC. See :doc:`/docs/software/basic-programming/opmodes` for documentation.
+- 2027 Alpha 5: Add Commands v3 framework for Java. See the :doc:`Commands v3 documentation </docs/software/commandbased/commands-v3/index>`, [Commands v3 Conference](https://www.chiefdelphi.com/t/wpilib-commands-v3-championship-conference/519702), [Design Document](https://github.com/wpilibsuite/allwpilib/blob/main/design-docs/commands-v3.md) and the port of the [Hatchbot example to Commands v3](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3).
+- 2027 Alpha 5: Add OpMode framework, similar to *FIRST*\ |reg| Tech Challenge. See :doc:`/docs/software/basic-programming/opmodes` for documentation.
 - 2027 Alpha 6: Support for the [2027 FIRST Driver Station](https://wpilib.org/blog/the-2027-first-driver-station) bringing multi-platform support.
 - 2027 Alpha 5: Reorganize java packages from ``edu.wpi.first`` to ``org.wpilib`` and c++ namespaces from ``frc::`` to ``wpi::`` and create new subpackages for better organization. The :doc:`VS Code importer </docs/software/vscode-overview/importing-last-years-robot-code>` will attempt to update code for these changes as part of the import process.
 - 2027 Alpha 2: Systemcore has different hardware support. Support multiple CAN buses, Smart IO, onboard IMU, Expansion Hub. Removed relay, analog output, SPI and SPI IMUs (ADIS16448, ADIS16470, ADXL345, ADXRS450), analog gyro, DMA, built-in accelerometer, Digital Glitch Filter, interrupts, counter, ultrasonic, analog trigger, Nidec Brushless, Servo, Jaguar
 - 2027 Alpha 2: Removed Network Tables v3 support. See the :doc:`Network Tables v4 migration guide </docs/software/networktables/nt4-migration-guide>` for details on how to update your code from Network Tables v3 to v4. Users of pynetworktables will need to update to pyntcore.
 - 2027 Alpha 6: Python functions and variables have been renamed to use snake_case instead of camelCase for consistency with Python naming conventions.
 - 2027 Alpha 6: Many of the simple examples were moved to snippets to de-clutter the VS Code examples. The snippets are available here: [Java](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/snippets) / [C++](https://github.com/wpilibsuite/allwpilib/tree/main/wpilibcExamples/src/main/cpp/snippets). We're thinking of ways to make these easier to discover.
-- 2027 Alpha 7: SmartDashboard, SendableChooser, and Sendable APIs have been replaced with Telemetry and Tunables APIs.  The new version of SendableChooser is called Selectable.  While wpilib-docs has not yet been updated, API documentation and initial migration guides from the 2026 APIs are available for [telemetry](https://github.com/wpilibsuite/allwpilib/blob/main/telemetry/doc/telemetry.md#migration-from-wpilib-2026) and [tunables](https://github.com/wpilibsuite/allwpilib/blob/main/tunables/doc/tunables.md#migration-from-wpilib-2026)
+- 2027 Alpha 7: SmartDashboard, SendableChooser, and Sendable APIs have been replaced with Telemetry and Tunables APIs.  The new version of SendableChooser is called Selectable.  See :doc:`/docs/software/telemetry/migration` for the new APIs and related dashboard changes.
 - 2027 Alpha 7: All constants (including enumerated values) have been changed to ALL_CAPS style
 - 2027 Alpha 7: Catch2 is now the default test framework for C++ (instead of GoogleTest)
 - 2027 Alpha 7: The WPILib AprilTag and CameraServer libraries have been moved to vendordeps. ``AprilTagFields`` is now part of an integrated ``Fields`` class
@@ -66,7 +66,7 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027 Alpha 5: Rename constants to all caps style
 - 2027 Alpha 5: Fix HSV to RGB conversion off-by-one error
 - 2027 Alpha 5: Rename ``MotorController`` ``set()`` to ``setThrottle()``
-- 2027 Alpha 5: Add FTC fields
+- 2027 Alpha 5: Add *FIRST* Tech Challenge fields
 - 2027 Alpha 5: Make swerve and differential kinematics functions immutable
 - 2027 Alpha 5: Rename "Test" robot mode to "Utility" to emphasize that it can be used for more than just testing
 - 2027 Alpha 5: Split ``DriverStation`` into smaller classes, ``MatchState`` and ``RobotState`` primarily.

@@ -255,7 +255,6 @@ Community translations can be found in a variety of languages in the menu toward
    :hidden:
 
    docs/contributing/wpilib-docs/index
-   docs/contributing/wpilib/index
 
 .. toctree::
    :maxdepth: 1

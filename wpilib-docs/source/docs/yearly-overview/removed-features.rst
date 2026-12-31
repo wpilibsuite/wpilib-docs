@@ -27,6 +27,10 @@ Config for Systemcore will be handled via the web interface.
 ## WPILib Standalone Utility
 Removed because of low use.
 
+## Dashboard APIs
+
+The SmartDashboard, Sendable, and SendableChooser APIs have been replaced by Telemetry, Tunables, and Selectable. See :doc:`/docs/software/telemetry/migration` for replacements for logging, tuning, custom classes, and autonomous selection.
+
 ## Hardware
 
 ### Relay
@@ -56,13 +60,13 @@ Systemcore doesn't support Analog Triggers.
 Systemcore doesn't support DMA.
 
 ### Counter
-Systemcore doesn't support Counters.
+The ``Counter`` class was removed, but Systemcore can still count pulses on a single digital input. Use ``EdgeCounter`` to count rising or falling edges, or ``Tachometer`` to measure how fast they happen. The other ``Counter`` modes, such as measuring pulse length or counting up and down with two inputs, aren't supported.
 
 ### Servo
 Systemcore doesn't have the ability to give servos the power they demand.
 
 ### Ultrasonic
-Systemcore doesn't support Ultrasonic because it doesn't support Counters.
+Systemcore doesn't support Ultrasonic because it doesn't support the ``Counter`` mode that measured the length of the echo pulse.
 
 ### DigitalSource
 Digital IO works differently on Systemcore and DigitalSource was removed as part of the transition.

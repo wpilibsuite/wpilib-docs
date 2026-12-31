@@ -32,7 +32,7 @@ Community translations can be found in a variety of languages in the menu toward
          Browse FTC Docs →
 
    .. grid-item-card:: FRC Docs: Team, Hardware, and Vendor Resources
-      :link: https://frcdocs.readthedocs.io/
+      :link: https://frcdocs.wpilib.org/
       :link-type: url
       :class-card: sw-card-frc
 

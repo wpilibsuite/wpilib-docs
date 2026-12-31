@@ -16,7 +16,7 @@ The robot pose can be visualized on the Simulator GUI (during simulation) or on 
       :language: c++
       :lines: 105
 
-Finally, the pose from your odometry must be updated periodically into the ``Field2d`` object, which is then published to NetworkTables using the Telemetry API. Remember that this should be in a general ``periodic()`` method i.e. one that runs both during simulation and during real robot operation.
+Finally, the pose from your odometry must be updated periodically into the ``Field2d`` object, which is then published to NetworkTables using the :doc:`Telemetry API </docs/software/telemetry/telemetry>`. With the default backend, the field appears at ``/Telemetry/Field``. Remember that this should be in a general ``periodic()`` method i.e. one that runs both during simulation and during real robot operation.
 
 .. tab-set::
 

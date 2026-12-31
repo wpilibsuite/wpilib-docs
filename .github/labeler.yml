@@ -1,2 +1,13 @@
-'stable':
+stable:
 - base-branch: 'stable'
+"2026":
+- base-branch: '2026'
+wpilib-docs:
+- changed-files:
+  - any-glob-to-any-file: 'wpilib-docs/**'
+frc-docs:
+- changed-files:
+  - any-glob-to-any-file: 'frc-docs/**'
+config:
+- changed-files:
+  - any-glob-to-any-file: ['shared/**', '*']

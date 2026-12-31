@@ -8,6 +8,7 @@
    java-units
    joystick
    coordinate-system
+   field-layouts
    robot-preferences
    deploy-directory
    reading-stacktraces

@@ -63,7 +63,7 @@ The brownout and recovery voltages can be set in software. The brownout voltage 
   ```
 
   ```python
-  wpilib.RobotController.setBrownoutVoltages(7.0, 7.5)
+  wpilib.RobotController.set_brownout_voltages(7.0, 7.5)
   ```
 
 ## Measuring Current Draw using the PDP/PDH

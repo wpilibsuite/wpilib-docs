@@ -22,17 +22,21 @@ The XRP uses a Raspberry Pi Pico W as its main processor. A special firmware wil
 
 There are different firmware versions for each version of the XRP robot. Use [this link](https://docs.sparkfun.com/SparkFun_XRP_Controller/introduction/) to identify which one you have.
 
+.. important:: WPILib 2027 needs version 3.1.0 or later of the XRP firmware, which connects to your computer with Bluetooth. Earlier versions connect with WiFi and don't work with WPILib 2027.
+
 The XRP firmware must be downloaded and written to the Pico W. Click on ``Assets`` at the bottom of the description to see the available image files:
 
 [XRP-WPILib Firmware](https://github.com/wpilibsuite/xrp-wpilib-firmware/releases)
 
 Beta versions of the XRP have 'Beta' in the name of the file. V1 releases do not. If you choose the wrong one it will simply not be installed, just return and download the correct one.
 
+If the file you downloaded is a ``.zip`` file, extract the ``.uf2`` file from it.
+
 ### Imaging
 
 To image the XRP, perform the following steps:
 
-1. Plug the XRP into your computer with a Micro-USB cable. You should see a red power LED that lights up.
+1. Plug the XRP into your computer with a USB cable. You should see a red power LED that lights up.
 
 2. While holding the ``BOOTSEL`` button (the white button on the green Pico W, near the USB connector), quickly press the reset button (circled below), and then release the ``BOOTSEL`` button.
 
@@ -56,10 +60,6 @@ Perform the following steps to get your XRP ready for use:
 .. image:: images/hardware-and-imaging/xrp-power-switch.png
    :alt: XRP Power switch
 
-3. Using your computer, connect to the XRP WiFi network using the SSID ``XRP-<IDENT>`` (where ``<IDENT>`` is based on the unique ID of the Pico W) with the WPA2 passphrase ``xrp-wpilib``.
+3. Wait for the green LED to stop blinking. The XRP is now ready for a computer to connect.
 
-.. note:: If powering on the XRP in an environment with multiple other XRPs, the SSID can also be found by connecting the XRP to a computer, navigating to the USB storage device (``PICODISK``) that appears and opening the ``xrp-status.txt`` file.
-
-4. Open a web browser and connect to the web UI at ``http://192.168.42.1:5000``. If the page loads, you have established connectivity with the XRP.
-
-.. note:: More information about the Web UI and configuration can be found in the :doc:`Web UI section</docs/xrp-robot/web-ui>`.
+To check that your computer can connect to the XRP, create and run an :doc:`XRP program <programming-xrp>`, then follow the steps in :doc:`connecting-to-xrp`.
