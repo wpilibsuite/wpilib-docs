@@ -21,7 +21,7 @@ Users may add any feedforward they like to the output of the controller before s
 
   ```c++
   // Adds a feedforward to the loop output before sending it to the motor
-  motor.SetVoltage(pid.Calculate(encoder.GetDistance(), setpoint) + feedforward);
+  motor.SetVoltage(wpi::units::volt_t{pid.Calculate(encoder.GetDistance(), setpoint)} + feedforward);
   ```
 
   ```python
@@ -52,9 +52,9 @@ What might a more complete example of combined feedforward/PID control look like
   void TankDriveWithFeedforwardPID(wpi::units::meters_per_second_t leftVelocitySetpoint,
                                    wpi::units::meters_per_second_t rightVelocitySetpoint) {
     leftMotor.SetVoltage(feedforward.Calculate(leftVelocitySetpoint)
-        + leftPID.Calculate(leftEncoder.getRate(), leftVelocitySetpoint.value()));
+        + wpi::units::volt_t{leftPID.Calculate(leftEncoder.GetRate(), leftVelocitySetpoint.value())});
     rightMotor.SetVoltage(feedforward.Calculate(rightVelocitySetpoint)
-        + rightPID.Calculate(rightEncoder.getRate(), rightVelocitySetpoint.value()));
+        + wpi::units::volt_t{rightPID.Calculate(rightEncoder.GetRate(), rightVelocitySetpoint.value())});
   }
   ```
 
