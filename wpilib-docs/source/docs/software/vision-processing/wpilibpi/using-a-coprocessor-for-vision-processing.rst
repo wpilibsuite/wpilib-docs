@@ -1,6 +1,7 @@
 .. include:: <isonum.txt>
 
 # Using a Coprocessor for vision processing
+
 Vision processing using libraries like OpenCV for recognizing field targets or game pieces can often be a CPU intensive process.
 Often the load isn't too significant and the processing can easily be handled by Systemcore. In cases where there are more camera
 streams or the image processing is complex, it is desirable to off-load Systemcore by putting the code and the camera connection
@@ -9,6 +10,7 @@ intel-based Kangaroo, the LimeLight for the ultimate in simplicity, or for more 
 one of the nVidia Jetson models.
 
 ## Strategy
+
 Generally the idea is to set up the coprocessor with the required software that generally includes:
 
 -   OpenCV - the open source computer vision library
@@ -26,6 +28,7 @@ by the robot program for steering and aiming.
    :alt: Network diagram with the coprocessor and Systemcore on the same network.
 
 ## Streaming camera data to the dashboard
+
 It is often desirable to simply stream the camera data to the dashboard over the robot network. In this case one or more camera
 connections can be sent to the network and viewed on a dashboard such as Elastic or a web browser. Using Elastic has
 the advantage of having easy controls to set the camera resolution, frame rate, and quality as well as integrating the camera streams with

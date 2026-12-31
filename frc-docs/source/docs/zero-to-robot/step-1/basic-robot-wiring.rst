@@ -9,6 +9,7 @@
    Some images shown in this section reflect the setup for a Robot Control System using SPARK or SPARK MAX Motor Controllers. Wiring diagram and layout should be similar for other motor controllers. Where appropriate, two sets of images are provided to show connections using controllers with and without integrated wires.
 
 ## Overview
+
 .. warning:: The video shown below contains the OM5P radio used through the 2024 season. Teams outside China and Chinese Taipei should see :ref:`docs/zero-to-robot/step-1/basic-robot-wiring:Radio Power` for wiring info for the VH-109 radio used this season.
 
 .. youtube:: lGgIhxYuSHM
@@ -68,6 +69,7 @@ Locate the following control system components and tools
 For a test board, cut a piece of 1/4" or 1/2" (6-12 mm) material (wood or plastic) approximately 24" x 16" (60 x 40 cm). For a Robot Quick Build control board see the supporting documentation for the proper size board for the chosen chassis configuration.
 
 ## Lay out the Core Control System Components
+
 .. tab-set::
 
    .. tab-item:: REV
@@ -279,6 +281,7 @@ After making the connection check to be sure that it is clean and secure:
 - Tug on the wire to verify that it is seated fully. If the wire comes out and is the correct gauge it needs to be inserted further and/or stripped back further. Occasionally the terminal may remain stuck open with the wire inserted and the button released even if the wire is stripped and inserted properly; in these cases wiggling the wire in and out a small amount will often allow the connector to latch shut and grip the wire.
 
 ## roboRIO Power
+
 .. tab-set::
 
    .. tab-item:: REV

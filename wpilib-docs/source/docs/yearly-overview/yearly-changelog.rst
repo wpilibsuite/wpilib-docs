@@ -288,12 +288,14 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027.1-1.0-beta: Improve numerical routines by using EJML for matrix exponential, DARE solving, and related operations
 
 #### Telemetry/Tunable
+
 - 2027 Alpha 7: Add Telemetry and Tunable APIs
 - 2027 Alpha 8: Add getTuneRevision to Tunable API
 - 2027 Alpha 8: Add backwards compatibility shim for Selectable. This will be removed before the kickoff release.
 - 2027.1-1.0-beta: Remove the Selectable backwards compatibility shim; Selectable is no longer compatible with 2026 dashboards.
 
 #### AprilTag/Fields
+
 - 2027 Alpha 7: [fields] Split images, change to generation, merge AprilTags content
 - 2027 Alpha 7: [apriltag] Convert to vendordep
 - 2027 Alpha 8: Upgrade apriltag to master from 2026-08-07
@@ -361,6 +363,7 @@ In order to more closely track C++ compiler feature support, the supported Linux
 - 2027.1-1.0-beta: Add protobuf support for Python and struct support for ``Color`` and ``Color8Bit``
 
 ### Javac Plugin
+
 - 2027 Alpha 7: Add compiler check for integer division in floating-point contexts
 - 2027 Alpha 8: Add annotation processor to validate correct usage of opmode annotations
 - 2027 Alpha 8: Show provenance and suppression instructions in compile-time errors

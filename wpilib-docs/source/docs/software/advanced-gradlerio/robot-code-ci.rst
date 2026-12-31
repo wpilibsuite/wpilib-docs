@@ -7,6 +7,7 @@ An important aspect of working in a team environment is being able to test code 
 .. note:: This tutorial assumes that your team's robot code is being hosted on GitHub. For an introduction to Git and GitHub, please see this :doc:`introduction guide </docs/software/basic-programming/git-getting-started>`.
 
 ## Creating the Action
+
 The instructions for carrying out the CI process are stored in a YAML file. To create this, click on the "Actions" tab at the top of your repository. Then click on the "set up a workflow yourself" hyperlink.
 
 .. image:: images/robot-ci/setup.png
@@ -59,6 +60,7 @@ GitHub will now automatically run a build whenever a commit is pushed to main or
   :alt: View of the actions tab
 
 ## A Breakdown of the Actions YAML File
+
 Here is a breakdown of the YAML file above. Although a strict understanding of each line is not required, some level of understanding will help you add more features and debug potential issues that may arise.
 
 ```yaml
@@ -107,6 +109,7 @@ steps:
 Each job has certain steps that will be executed. This job has four steps. The first step involves checking out the repository to access the robot code. The second step is a workaround for a [GitHub Actions issue](https://github.com/actions/runner/issues/2033). The third step involves giving the virtual machine permission to execute gradle tasks using ``./gradlew``. The final step runs ``./gradlew build`` to compile robot code and run any unit tests.
 
 ## Adding a Build Status Badge to a README.md File
+
 It is helpful to add a CI status badge to the top of your repository's README file to quickly check the status of the latest build on main. To do this, click on the "Actions" tab at the top of the screen and select the "CI" tab on the left side of the screen. Then, click on the "Create status badge" button on the top right and copy the status badge Markdown code.
 
 .. image:: images/robot-ci/badge.png

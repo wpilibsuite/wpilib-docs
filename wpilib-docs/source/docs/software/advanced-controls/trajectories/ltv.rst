@@ -26,6 +26,7 @@ The code example below initializes the LTV Unicycle Controller with `qelems` of 
    ```
 
 ## Getting Velocity Commands
+
 The LTV Unicycle controller returns linear and angular velocity commands which, if followed, will make the robot accurately reach a goal state consisting of a desired pose, desired linear velocity, and desired angular velocity.
 
 .. note:: The "reference pose" represents the position that the robot should be at a particular timestep when tracking the trajectory. It does NOT represent the final endpoint of the trajectory, which is the goal.
@@ -52,6 +53,7 @@ The controller can be updated using the ``Calculate`` (C++) / ``calculate`` (Jav
 These calculations should be performed at every loop iteration, with an updated robot position and reference.
 
 ## Using the Velocity Commands
+
 The velocity commands are of type ``ChassisVelocities``, which contains a ``vx`` (linear velocity in the forward direction), a ``vy`` (linear velocity in the sideways direction), and an ``omega`` (angular velocity around the center of the robot frame).
 
 The returned adjusted speeds can be converted to usable speeds using the kinematics classes for your drivetrain type. For example, the adjusted velocities can be converted to left and right velocities for a differential drive using a ``DifferentialDriveKinematics`` object.

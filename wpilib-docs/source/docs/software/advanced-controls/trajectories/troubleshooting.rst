@@ -1,6 +1,7 @@
 # Troubleshooting
 
 ## Troubleshooting Complete Failures
+
 There are a number of things that can cause your robot to do completely the wrong thing. The below checklist covers some common mistakes.
 
 * My robot doesn't move.
@@ -50,6 +51,7 @@ Because it can be so hard to locate the layer of the trajectory generator and fo
 .. note:: The below examples put diagnostic values onto :term:`NetworkTables`. The easiest way to graph these values is to :doc:`use AdvantageScope's graphing capabilities </docs/software/dashboards/advantagescope>`.
 
 ### Verify Odometry
+
 If your odometry is bad, then your LTV controller may misbehave, because it modifies your robot's target velocities based on where your odometry thinks the robot is.
 
 .. note:: :doc:`Sending your robot pose and trajectory to field2d </docs/software/dashboards/glass/field2d-widget>` can help verify that your robot is driving correctly relative to the robot trajectory.
@@ -159,6 +161,7 @@ The code below is based on the SimpleDifferentialDriveSimulation example ([Java]
 5. If the desired and actual are off by *a lot* then you should check if the wheel diameter and ``encoderEPR`` you used for system identification were correct. If you've verified that your units and conversions are correct, then you should try recharacterizing on the same floor that you're testing on to see if you can get better data.
 
 ### Verify P Gain
+
 If you completed the previous step and the problem went away then your problem can probably be found in one of the next steps. In this step we're going to verify that your wheel P controllers are well-tuned. We still want the LTV controller turned off so that we can just view our PF controllers on their own.
 
 1. You must reuse all the code from the previous step that logs actual vs. desired velocity (and the code that disables the LTV controller), except that **the P gain must be set back to its previous nonzero value.**
@@ -166,6 +169,7 @@ If you completed the previous step and the problem went away then your problem c
 3. If the graphs do not look good (i.e. the actual velocity is very different from the desired) then you should try tuning your P gain and rerunning your test trajectories.
 
 ### Check Constraints
+
 .. note:: Make sure that your P gain is nonzero for this step and that you still have the logging code added in the previous steps. You should also remove the code that disables the LTV controller.
 
 If your accuracy issue persisted through all of the previous steps then you might have an issue with your constraints. Below are a list of symptoms that the different available constraints will exhibit when poorly tuned.
@@ -186,4 +190,5 @@ Test one constraint at a time! Remove the other constraints, tune your one remai
   - If your robot ends up at the wrong heading then this could be the culprit. If your robot doesn't seem to turn enough then you should increase the max centripetal acceleration, but if it seems to go around tight turns to quickly then you should decrease the maximum centripetal acceleration.
 
 ### Check Trajectory Waypoints
+
 It is possible that your trajectory itself is not very driveable. Try moving waypoints (and headings at the waypoints, if applicable) to reduce sharp turns.

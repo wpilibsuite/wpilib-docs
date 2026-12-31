@@ -17,7 +17,6 @@ Alert states are often expressed most easily as a conditional, such as whether t
 
 .. tab-set-code::
    ```java
-
       Class Robot {
         Alert alert = new Alert("somethingWrong", "Something went wrong", Alert.Level.MEDIUM);
       
@@ -28,7 +27,6 @@ Alert states are often expressed most easily as a conditional, such as whether t
    ```
 
    ```c++
-
       class Robot {
         wpi::util::Alert alert{"Something went wrong",
                                wpi::util::Alert::Level::MEDIUM};
@@ -40,7 +38,6 @@ Alert states are often expressed most easily as a conditional, such as whether t
    ```
 
    ```python
-
       self.alert = Alert("Something went wrong", Alert.Level.MEDIUM)
 
       def periodic() {
