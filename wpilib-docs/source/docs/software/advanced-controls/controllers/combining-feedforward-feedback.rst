@@ -29,7 +29,7 @@ Users may add any feedforward they like to the output of the controller before s
   motor.set_voltage(pid.calculate(encoder.get_distance(), setpoint) + feedforward)
   ```
 
-Moreover, feedforward is a separate feature entirely from feedback, and thus has no reason to be handled in the same controller object, as this violates separation of concerns.  WPILib comes with several helper classes to compute accurate feedforward voltages for common FRC\ |reg| mechanisms - for more information, see :ref:`docs/software/advanced-controls/controllers/feedforward:Feedforward Control in WPILib`.
+Moreover, feedforward is a separate feature entirely from feedback, and thus has no reason to be handled in the same controller object, as this violates separation of concerns.  WPILib comes with several helper classes to compute accurate feedforward voltages for common *FIRST*\ |reg| mechanisms - for more information, see :ref:`docs/software/advanced-controls/controllers/feedforward:Feedforward Control in WPILib`.
 
 ## Using Feedforward Components with PID
 
@@ -49,8 +49,8 @@ What might a more complete example of combined feedforward/PID control look like
   ```
 
   ```c++
-  void TankDriveWithFeedforwardPID(units::meters_per_second_t leftVelocitySetpoint,
-                                   units::meters_per_second_t rightVelocitySetpoint) {
+  void TankDriveWithFeedforwardPID(wpi::units::meters_per_second_t leftVelocitySetpoint,
+                                   wpi::units::meters_per_second_t rightVelocitySetpoint) {
     leftMotor.SetVoltage(feedforward.Calculate(leftVelocitySetpoint)
         + leftPID.Calculate(leftEncoder.getRate(), leftVelocitySetpoint.value()));
     rightMotor.SetVoltage(feedforward.Calculate(rightVelocitySetpoint)
