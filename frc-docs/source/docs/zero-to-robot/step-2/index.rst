@@ -1,4 +1,4 @@
-# Step 2: Installing Software
+# Software Installation
 
 .. toctree::
    :maxdepth: 1

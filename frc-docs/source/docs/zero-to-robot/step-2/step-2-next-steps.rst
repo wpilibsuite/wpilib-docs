@@ -1,6 +1,6 @@
 # Next Steps
 
-Congratulations! You have completed step 2 and should now have a working software development environment! Step 3 of this tutorial covers updating the hardware so that you can program it, while Step 4 showcases programming a robot in the VS Code Integrated Development Environment (IDE). For further information you can read through the :external+wpilib:doc:`VS Code section <docs/software/vscode-overview/index>` to familiarize yourself with the IDE.
+Continue to [Robot to Motion](https://docs.wpilib.org/en/stable/docs/zero-to-motion/index.html) for control system configuration and programming. For further information you can read through the :external+wpilib:doc:`VS Code section <docs/software/vscode-overview/index>` to familiarize yourself with the IDE.
 
 Specific articles that are advised to be read are:
 

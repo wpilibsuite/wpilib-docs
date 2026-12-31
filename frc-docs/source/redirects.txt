@@ -223,3 +223,6 @@
 "docs/zero-to-robot/step-2/wpilib-setup.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/wpilib-setup.html"
 "docs/zero-to-robot/step-3/openmesh.rst" "docs/zero-to-robot/step-3/radio-programming.rst"
 "docs/contributing/wpilib/index.rst" "https://docs.wpilib.org/en/stable/docs/contributing/wpilib/index.html"
+"docs/zero-to-robot/step-4/index.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/write-and-drive/index.html"
+"docs/zero-to-robot/step-4/running-test-program.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/write-and-drive/running-test-program.html"
+"docs/zero-to-robot/step-4/creating-test-drivetrain-program-cpp-java-python.rst" "https://docs.wpilib.org/en/stable/docs/zero-to-motion/write-and-drive/creating-test-drivetrain-program-cpp-java-python.html"

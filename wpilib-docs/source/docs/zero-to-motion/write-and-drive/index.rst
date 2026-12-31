@@ -1,4 +1,4 @@
-# Step 4: Programming your Robot
+# Step 3: Write and Drive
 
 .. toctree::
     :maxdepth: 1
