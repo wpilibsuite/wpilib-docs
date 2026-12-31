@@ -35,40 +35,35 @@ To send your robot's position (usually obtained by :ref:`odometry <docs/software
 
 ## Sending Trajectories to Field2d
 
-Visualizing your trajectory is a great debugging step for verifying that your trajectories are created as intended. Trajectories can be easily visualized in :ref:`Field2d <docs/software/dashboards/glass/field2d-widget:The Field2d Widget>` using the ``setTrajectory()``/``SetTrajectory()`` functions.
+Visualizing your trajectory is a great debugging step for verifying that your trajectories are created as intended. Trajectories can be easily visualized in :ref:`Field2d <docs/software/dashboards/glass/field2d-widget:The Field2d Widget>` using the ``setTrajectory()`` (Java) / ``SetTrajectory()`` (C++) / ``set_trajectory()`` (Python) method.
 
 .. tab-set-code::
 
-   .. rli:: https://github.com/wpilibsuite/allwpilib/raw/v2024.3.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/ramsetecontroller/Robot.java
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/fed4da067ccf7efff1e17a7b1c488caf76c7adef/wpilibjExamples/src/main/java/org/wpilib/snippets/field2dtrajectory/Robot.java
       :language: java
-      :lines: 44-61
-      :lineno-match:
+      :lines: 23-44
 
-   .. rli:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2024.3.2/wpilibcExamples/src/main/cpp/examples/RamseteController/cpp/Robot.cpp
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/fed4da067ccf7efff1e17a7b1c488caf76c7adef/wpilibcExamples/src/main/cpp/snippets/Field2dTrajectory/cpp/Robot.cpp
       :language: c++
-      :lines: 18-30
-      :lineno-match:
+      :lines: 24-46
 
-   .. rli:: https://raw.githubusercontent.com/robotpy/examples/2024.0.0b4/RamseteController/robot.py
+   .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/fed4da067ccf7efff1e17a7b1c488caf76c7adef/robotpyExamples/snippets/Field2dTrajectory/robot.py
       :language: python
-      :lines: 19,26-39,46-53
-
-.. todo:: The snippets above are pinned to older examples. ``robotInit()`` / ``robotInit`` was removed in 2027. Use the ``Robot()`` constructor (``__init__`` in Python) for one-time initialization. ``AutonomousInit()`` hook was renamed to ``AutonomousStart()`` in 2027;
+      :lines: 21-40
 
 ## Viewing Trajectories with Glass
 
-The sent trajectory can be viewed with :ref:`Glass <docs/software/dashboards/glass/index:Glass>` through the dropdown :guilabel:`NetworkTables` -> :guilabel:`SmartDashboard` -> :guilabel:`Field2d`.
+The sent trajectory can be viewed with :ref:`Glass <docs/software/dashboards/glass/index:Glass>` through the dropdown :guilabel:`NetworkTables` -> :guilabel:`Telemetry` -> :guilabel:`Field`.
 
 .. image:: images/sent-trajectory.png
    :alt: Picture containing Field2d and the generated trajectory
-
-.. note:: The above example which uses the RamseteController ([Java](https://github.com/wpilibsuite/allwpilib/blob/a610379965680a8f9214d5f0db3a8e1bc20d4712/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/ramsetecontroller/Robot.java) / [C++](https://github.com/wpilibsuite/allwpilib/blob/a610379965680a8f9214d5f0db3a8e1bc20d4712/wpilibcExamples/src/main/cpp/examples/RamseteController/cpp/Robot.cpp) / [Python](https://github.com/robotpy/examples/tree/2024.0.0b4/RamseteController)) will not show the sent trajectory until autonomous is enabled at least once.
 
 ## Viewing the Robot Pose in Glass
 
 After sending the ``Field2d`` instance over NetworkTables, the :guilabel:`Field2d` widget can be added to Glass by selecting :guilabel:`NetworkTables` in the menu bar, choosing the table name that the instance was sent over, and then clicking on the :guilabel:`Field` button.
 
 .. image:: images/select-field2d.png
+   :alt: The Glass NetworkTables menu, open to Telemetry and then Field.
 
 Once the widget appears, you can resize and place it on the Glass workspace as you desire. Right-clicking the top of the widget will allow you to customize the name of the widget, select a custom field image, select a custom robot image, and choose the dimensions of the field and robot.
 
@@ -82,7 +77,7 @@ You can choose from an existing field layout using the :guilabel:`Image` drop-do
 
 ## Modifying Pose Style
 
-Poses can be customized in a plethora of ways by right clicking on the Field2d menu bar. Examples of customization are: line width, line weight, style, arrow width, arrow weight, color, etc.
+Poses can be customized in a plethora of ways by right clicking on the Field2d menu bar. Examples of customization are: line width, line weight, style, arrow size, arrow weight, color, etc.
 
 .. image:: images/line-options.png
    :alt: Showcases the right click menu of field2d customization options
