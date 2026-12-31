@@ -156,9 +156,9 @@ Several arguments for methods in new features of WPILib (ex. :ref:`kinematics <d
 ```c++
 // Sample the trajectory at 1.2 seconds. This represents where the robot
 // should be after 1.2 seconds of traversal.
-Trajectory::State point = trajectory.Sample(1.2_s);
+wpi::math::DrivetrainSplineSample point = trajectory.SampleAt(1.2_s);
 // Since units of time are implicitly convertible, this is exactly equivalent to the above code
-Trajectory::State point = trajectory.Sample(1200_ms);
+wpi::math::DrivetrainSplineSample point = trajectory.SampleAt(1200_ms);
 ```
 
 Some WPILib classes represent objects that could naturally work with multiple choices of unit types - for example, a motion profile might operate on either linear distance (e.g. meters) or angular distance (e.g. radians).  For such classes, the unit type is required as a template parameter:
