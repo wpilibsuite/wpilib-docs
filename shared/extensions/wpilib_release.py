@@ -116,8 +116,9 @@ class WpilibRelease(SphinxDirective):
             else f"\n\n.. dropdown:: Release Notes\n\n   .. raw:: html\n\n{indent(notes_html, '      ', lambda _: True)}"
         )
         grid_rst = indent(
-            ".. grid:: 1 1 3 3\n   :gutter: 2\n\n" + indent("\n\n".join(cols), "   "),
-            "      ",
+            ".. grid:: 1 1 3 3\n   :gutter: 2\n   :padding: 0\n   :margin: 0\n\n"
+            + indent("\n\n".join(cols), "   "),
+            "         ",
         )
         rst = (
             ".. card::\n"
@@ -128,7 +129,11 @@ class WpilibRelease(SphinxDirective):
             "   .. container:: wpilibrelease-mirror-note sd-d-none sd-text-muted sd-fs-6\n\n"
             "      Using the WPI Artifactory mirror because packages.wpilib.org could not be reached.\n\n"
             "   .. card-footer::\n\n"
-            f"      **Downloads**\n\n{grid_rst}{gh_rst}{notes_rst}\n"
+            "      .. dropdown:: Show all downloads\n"
+            "         :open:\n"
+            "         :class-container: wpilibrelease-all\n"
+            "         :class-body: sd-px-1 sd-py-2\n\n"
+            f"{grid_rst}{gh_rst}{notes_rst}\n"
         )
 
         sl = StringList()

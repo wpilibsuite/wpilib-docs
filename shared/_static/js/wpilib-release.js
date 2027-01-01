@@ -43,28 +43,39 @@
     return [];
   }
 
-  function highlightSuggested(card, ids) {
-    ids.forEach((id) => {
-      const btn = card.querySelector(`.wpilibrelease-id-${id}`);
-      if (!btn) return;
+  function applySuggestion(card, ids) {
+    const dropdown = card.querySelector("details.wpilibrelease-all");
+    const matched = ids
+      .map((id) => dropdown?.querySelector(`.wpilibrelease-id-${id}`))
+      .filter(Boolean);
+    if (!dropdown || !matched.length) return;
+
+    matched.forEach((btn) => {
       btn.classList.replace("sd-btn-outline-primary", "sd-btn-primary");
       btn.classList.replace("sd-btn-outline-warning", "sd-btn-warning");
       btn.title = "Suggested for this device";
-      const heading = btn.closest(".sd-col")?.querySelector("strong");
-      if (heading && !heading.textContent.includes("(Recommended)")) {
-        heading.textContent += " (Recommended)";
-      }
     });
+
+    const wrap = document.createElement("div");
+    wrap.className = "sd-mb-2";
+    wrap.style.marginInline = "0.5em";
+    matched.forEach((btn) => {
+      const p = document.createElement("p");
+      p.className = "sd-card-text";
+      p.appendChild((btn.closest(".sd-d-grid") || btn).cloneNode(true));
+      wrap.appendChild(p);
+    });
+    dropdown.before(wrap);
+    dropdown.open = false;
   }
 
   async function applyMirrorFallback(card) {
-    const buttons = [...card.querySelectorAll("a.wpilibrelease-btn")];
-    const first = buttons[0]?.href || "";
+    const first = card.querySelector("a.wpilibrelease-btn")?.href || "";
     if (!first.startsWith(CF_PREFIX)) return;
     try {
       await fetch(first.slice(0, first.lastIndexOf("/") + 1), { mode: "no-cors" });
     } catch {
-      buttons.forEach((btn) => {
+      card.querySelectorAll("a.wpilibrelease-btn").forEach((btn) => {
         if (btn.href.startsWith(CF_PREFIX)) {
           btn.href = FALLBACK_PREFIX + btn.href.slice(CF_PREFIX.length);
         }
@@ -76,7 +87,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     const cards = [...document.querySelectorAll(".wpilibrelease")];
     if (!cards.length) return;
-    detectTargets().then((ids) => cards.forEach((card) => highlightSuggested(card, ids)));
+    detectTargets().then((ids) => cards.forEach((card) => applySuggestion(card, ids)));
     cards.forEach(applyMirrorFallback);
   });
 })();
