@@ -15,7 +15,8 @@ You can select an autonomous, teleop, or utility opmode directly on the DS, or u
 Here's an example of what opmode selection looks like on the Driver Station:
 
 .. image:: images/opmodes/opmodes.png
-   :alt: OpMode selection drop-downs in the Driver Station.
+   :alt: Match mode with Leave selected for autonomous and Drive selected for teleop.
+   :width: 845
 
 ## The Robot Class
 

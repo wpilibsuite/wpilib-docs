@@ -29,6 +29,6 @@ If the Dashboard does not connect to the Robot (after the Driver Station has con
 
 1. Restart the Dashboard (there is no need to restart the Driver Station software)
 
-2. If that doesn't work, restart the Robot Code using the Restart Robot Code button on the Diagnostics tab of the Driver Station
+2. If that doesn't work, restart the Robot Code using the Restart Robot Code button under :guilabel:`Settings` > :guilabel:`General` of the Driver Station
 
 3. If it still doesn't connect, verify that the Team Number / Server is set properly in the Dashboard and that your Robot Code writes a value during initialization or while disabled

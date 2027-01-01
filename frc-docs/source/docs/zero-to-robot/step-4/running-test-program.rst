@@ -23,10 +23,11 @@ The FIRST Driver Station can be launched by double-clicking the icon on the Desk
 
 ## Setting Up the Driver Station
 
-.. image:: /docs/software/firstdriverstation/images/driver-station/settings-tab(1).png
-    :alt: Using the 3rd tab with the gear of the Driver Station to set the team number.
+.. image:: /docs/software/firstdriverstation/images/driver-station/ds-setup.png
+   :alt: The gear icon and Team Number field highlighted in the General section of Settings.
+   :width: 480
 
-The DS must be set to your team number in order to connect to your robot. In order to do this click the Setup tab then enter your team number in the team number box. Press return or click outside the box for the setting to take effect.
+The DS must be set to your team number in order to connect to your robot. Click the :guilabel:`Settings` tab (gear icon), select :guilabel:`General` and enter your team number in the :guilabel:`Team Number` box. Press Enter or click outside the box for the setting to take effect. You can also use the drop-down to select a robot the DS has discovered on the network.
 
 PCs will typically have the correct network settings for the DS to connect to the robot already, but if not, make sure your Network adapter is set to :external+wpilib:term:`DHCP`.
 
@@ -41,15 +42,16 @@ In the :external+wpilib:doc:`Status Pane <docs/software/firstdriverstation/first
 ## Operate the Robot
 
 .. image:: images/run-test-program/run-robot.png
-    :alt: The Driver Station Operation tab with the battery voltage, status indicators, Tele mode, Enable and Disable buttons numbered 1 to 5.
+   :alt: Battery voltage (1), status indicators (2), Tele mode (3), Enable (4) and the disable control (5) on the Operation tab.
+   :width: 845
 
-Click the Operation Tab
+Click the Operation tab (rocket icon).
 
-1. Confirm that battery voltage is displayed
-2. Robot Ping, Connection Status, Robot Code, and Gamepad Connection Status indicators are green.
-3. Put the robot in Teleop Mode
+1. Confirm that battery voltage is displayed.
+2. Check that the Robot Ping, Connection Status, Robot Code, and Gamepad Connection Status indicators are green.
+3. Put the robot in Teleop mode by selecting :guilabel:`Tele` and choose your test program from the :guilabel:`TeleOperated` drop-down.
 4. Click Enable. Move the joysticks and observe how the robot responds.
-5. Click Disable
+5. Click :guilabel:`Tap To Disable`. The button will return to :guilabel:`Disabled` as shown above.
 
 ## Wireless Operation
 

@@ -94,10 +94,10 @@ Items in this section require internet connectivity and should be done prior to 
 #. Fasten your laptop with hook-and-loop tape to the player station shelf. You never know when your alliance partner will have an autonomous programming issue and blast the wall.
 #. Ensure joysticks and controllers are functioning.
 
-   a. In the USB tab in the FIRST Driver Station application, drag and drop to assign joysticks as needed.
+   a. On the Gamepad tab in the FIRST Driver Station application, select a joystick and use the up or down arrow to change its slot.
    #. Verify that buttons are working and joysticks return to zero position.
-   #. Use the rescan button (F1) if joysticks / controllers do not appear green.
-   #. Use the rescan button (F1) during competition if joystick or controllers become unplugged and then are plugged back in or otherwise turn gray during competition.
+   #. Press :kbd:`Left_Control` if joysticks / controllers do not appear in the list.
+   #. During competition, press :kbd:`Left_Control` after reconnecting a joystick or controller.
 
 #. Ensure your :doc:`Dashboard is connected to the robot </docs/software/dashboards/troubleshooting-dashboard-connectivity>` after your driver station laptop connects to the robot.
 #. Ensure FIRST Driver Station application is fully visible and in focus during the match to avoid Windows depriortizing it, and to ease troubleshooting.

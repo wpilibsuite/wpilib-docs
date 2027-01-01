@@ -16,10 +16,20 @@ The alliance will be provided as a single character representing the color of th
 
 ## Testing Game Specific Data
 
-You can test your Game Specific Data code without :external+wpilib:term:`FMS` by using the Driver Station. Click on the Settings tab of the Driver Station, then enter the desired test string into the :guilabel:`Game Data` text field. The data will be transmitted to the robot in one of two conditions: Enable the robot in Teleop mode, or when the DS reaches the End Game time in a Practice Match (times are configurable on the Settings tab). It is recommended to run at least one match using the Practice functionality to verify that your code works correctly in a full match flow.
+You can test your Game Specific Data code without :external+wpilib:term:`FMS` by using the Driver Station. Open :guilabel:`Settings` > :guilabel:`General` and enter the desired test string in the :guilabel:`Game Data` text field. For example, enter ``R`` to test what happens when the red alliance's goal goes inactive first, or ``B`` for the blue alliance. In :guilabel:`Tele` mode, the Driver Station sends the data to the robot as you enter it.
 
 .. image:: images/2020-Game-Data/ds-game-data.png
-  :alt: Game Data text box on the Driver Station.
+   :alt: The Game Data field on the General tab containing the example value R.
+   :width: 480
+
+We recommend running at least one full match to verify that your code handles both the start of the match, when no data is available, and the arrival of game data after Auto.
+
+1. Clear the :guilabel:`Game Data` field. Under :guilabel:`Settings` > :guilabel:`Match & Timing`, turn off :guilabel:`Automatically Enable Teleop In Match Mode` so you have time to enter the data after Auto.
+2. On the Operation tab, select :guilabel:`Match`, choose your autonomous and teleoperated OpModes and click :guilabel:`Enable`. Check that your code handles the absence of game data during Auto.
+3. When Auto ends and the robot is disabled, return to :guilabel:`Settings` > :guilabel:`General` and enter ``R`` or ``B`` in :guilabel:`Game Data`.
+4. On the Operation tab, click :guilabel:`Enable Tele`. The Driver Station sends the new value when Teleop begins. Check that your code identifies the correct alliance.
+
+After the match, clear the test data and restore your original automatic Teleop setting.
 
 ## Accessing the Data
 
