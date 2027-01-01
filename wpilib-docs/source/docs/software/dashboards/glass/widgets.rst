@@ -1,6 +1,6 @@
 # Glass Widgets
 
-Specialized widgets are available for certain types that exist in robot code. These include objects that are manually sent over NetworkTables such as ``Selectable`` instances.
+Specialized widgets are available for certain types that exist in robot code. These include objects logged through :doc:`Telemetry </docs/software/telemetry/telemetry>` or published through :doc:`Tunables </docs/software/telemetry/tunables>`, such as ``Selectable`` instances.
 
 .. note:: Widget support in Glass is still in its infancy -- therefore, there are only a handful of widgets available. This list will grow as development work continues.
 
@@ -8,7 +8,7 @@ Specialized widgets are available for certain types that exist in robot code. Th
 
 ## Hardware Widgets
 
-Widgets for specific hardware (such as motor controllers) are available when the hardware object is logged with ``Telemetry``:
+Widgets for specific hardware (such as motor controllers) are available when the hardware object is logged with ``Telemetry``. Hardware is no longer published automatically through LiveWindow, so log each object periodically:
 
 .. tab-set-code::
    ```java
@@ -30,14 +30,20 @@ The list of hardware that has widgets is below:
 
 - ``DigitalInput``
 - ``DigitalOutput``
+- ``OnboardIMU``
 - PWM motor controllers
 
 .. image:: images/hardware-widgets.png
    :alt: Glass widgets for a PWM motor controller showing its output and a DigitalInput showing its state.
 
+The ``OnboardIMU`` widget shows the yaw angle in degrees. Counterclockwise is positive.
+
+.. image:: images/gyro.png
+   :alt: Glass gyro widget with a text box and a dial. Both show the yaw angle as 30 degrees, to the left of zero.
+
 ## Selectable Widget
 
-The :guilabel:`Selectable` widget represents a ``Selectable`` instance from robot code. It is often used to select autonomous modes. Your ``Selectable`` instance needs to be published with ``Tunables``:
+The :guilabel:`Selectable` widget represents a :doc:`Selectable </docs/software/telemetry/selectable>` instance from robot code. It is often used to select autonomous modes. Add named options and a default, then publish the ``Selectable`` instance with ``Tunables`` once during initialization:
 
 .. tab-set-code::
    ```java
@@ -58,9 +64,11 @@ The :guilabel:`Selectable` widget will appear in the :guilabel:`NetworkTables` m
 .. image:: images/sendable-chooser.png
    :alt: The NetworkTables menu open to Tunables, Auto Selector, with the Auto Selector widget showing "Simple Auto".
 
+.. note:: See :doc:`/docs/software/telemetry/selectable` for how to add options, set a default, and read the selected option in robot code.
+
 ## PID Controller Widget
 
-The :guilabel:`PID Controller` widget allows you to quickly tune PID values for a certain controller. A ``PIDController`` instance must be published with ``Tunables``:
+The :guilabel:`PID Controller` widget allows you to quickly tune PID values for a certain controller. Publish the ``PIDController`` instance through Tunables once during initialization:
 
 .. tab-set-code::
    ```java
@@ -73,10 +81,11 @@ The :guilabel:`PID Controller` widget allows you to quickly tune PID values for 
 
    ```python
    import tunables
-   tunables.publish("Elevator PID Controller", elevatorPIDController)
+
+   tunables.publish("Elevator PID Controller", self.elevator_pid_controller)
    ```
 
-This allows you to quickly tune P, I, and D values for various setpoints.
+Open the controller under :guilabel:`NetworkTables` -> :guilabel:`Tunables` to tune P, I, and D values for various setpoints. To display controller state without allowing edits, log the controller periodically through Telemetry instead.
 
 .. image:: images/pid.png
    :alt: PID widget for the Elevator PID Controller. P = 3.0, I = 0.001, D = 0.050, Setpoint = 0.0.

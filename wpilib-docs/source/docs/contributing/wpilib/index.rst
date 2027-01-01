@@ -2,7 +2,7 @@
 
 # Developing with allwpilib
 
-.. important:: This document contains information for developers *of* WPILib. This is not for programming FRC\ |reg| or FTC\ |reg| robots.
+.. important:: This document contains information for developers *of* WPILib. This is not for programming *FIRST*\ |reg| robots.
 
 This is a list of links to the various documentation for the [allwpilib](https://github.com/wpilibsuite/allwpilib) repository.
 
@@ -16,6 +16,7 @@ Below is a list of instructions that guide you through cloning, building, publis
 * [Update your robot project's](https://github.com/wpilibsuite/allwpilib/blob/main/DevelopmentBuilds.md) ``build.gradle`` [to use the artifacts](https://github.com/wpilibsuite/allwpilib/blob/main/DevelopmentBuilds.md)
 
 ## Core Repository
+
 .. toctree::
    :maxdepth: 1
 

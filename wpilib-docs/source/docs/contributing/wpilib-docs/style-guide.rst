@@ -36,7 +36,13 @@ Use ``.. math::`` for standalone equations and ``:math:`` for inline equations. 
 
 Use literals for filenames, function, and variable names.
 
-Use of the registered trademarks *FIRST*\ |reg|, FRC\ |reg| and FTC\ |reg| should follow the Policy from [this page](https://www.firstinspires.org/about/brand). Specifically, where possible (i.e. not nested inside other markup or in a document title), the first use of the trademarks should have the |reg| symbol and all instances of *FIRST* should be italicized. The |reg| symbol can be added by using ``.. include:: <isonum.txt>`` at the top of the document and then using ``*FIRST*\ |reg|`` or ``FRC\ |reg|``.
+Use of the registered trademark *FIRST*\ |reg| should follow the Policy from [this page](https://www.firstinspires.org/about/brand). Specifically, where possible (i.e. not nested inside other markup or in a document title), the first use of the trademark should have the |reg| symbol and all instances of *FIRST* should be italicized. The |reg| symbol can be added by using ``.. include:: <isonum.txt>`` at the top of the document and then using ``*FIRST*\ |reg|``.
+
+Do not use the abbreviations FRC or FTC in text:
+
+- If the text applies to both programs, use *FIRST* or leave out the program name.
+- If the text applies to only one program, write out the name: *FIRST* Robotics Competition or *FIRST* Tech Challenge.
+- Code, URLs, and exact names, such as FTC Docs or the text on a button, can keep the abbreviation.
 
 Commonly used terms should be added to the :ref:`docs/software/frc-glossary:FRC Glossary`.  You can reference items in the glossary by using ``:term:`deprecated```.
 
@@ -123,6 +129,7 @@ Make sure to link to the raw version of the file on GitHub. There is a handy ``R
 .. note:: RLIs should use a tag instead of main to ensure the documentation isn't broken the next time there is a change to the RLIed code. If a tag hasn't been created, use the full (40 character) commit hash.
 
 ## Tabs
+
 To create code tabs in an article, you can use the ``.. tab-set-code::`` directive.  You can use md style \`\`\` codeblocks and ``rli`` directives inside. The format is:
 
 ````ReST

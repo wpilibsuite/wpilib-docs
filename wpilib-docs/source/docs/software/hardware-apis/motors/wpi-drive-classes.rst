@@ -7,6 +7,7 @@ WPILib includes many classes to help make your robot get driving faster.
 ## Standard drivetrains
 
 ### Differential Drive Robots
+
 .. image:: images/drive-classes/control-system-layout.jpg
    :alt: The wiring of a simple differential drive robot.
    :width: 600
@@ -14,6 +15,7 @@ WPILib includes many classes to help make your robot get driving faster.
 These drive bases typically have two or more in-line traction or omni  wheels per side (e.g., 6WD or 8WD) and may also be known as  "skid-steer", "tank drive", or "West Coast Drive". The Kit of Parts  drivetrain is an example of a differential drive. These drivetrains are capable of driving forward/backward and can turn by driving the two sides in opposite directions causing the wheels to skid sideways. These drivetrains are not capable of sideways translational movement.
 
 ### Mecanum Drive
+
 .. image:: images/am-14u4-6in-mecanum-upgrade.png
    :alt: A four wheel Mecanum robot using the KOP chassis.
    :width: 600
@@ -229,6 +231,7 @@ MecanumDrive is a method provided for the control of holonomic drivetrains with 
       :lines: 21-25, 28-45
 
 ### Mecanum Drive Modes
+
 .. note::
     The drive axis conventions are different from common joystick axis conventions. See the `Axis Conventions`_ above for more information.
 

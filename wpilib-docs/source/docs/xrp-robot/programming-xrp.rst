@@ -2,7 +2,7 @@
 
 # Programming the XRP
 
-Writing a program for the XRP is very similar to writing a program for a regular FRC\ |reg| or FTC\ |reg| robot. In fact, all the same tools (Visual Studio Code, Driver Station, SmartDashboard, etc) can be used with the XRP.
+Writing a program for the XRP is very similar to writing a program for a regular *FIRST*\ |reg| robot. In fact, all the same tools (Visual Studio Code, Driver Station, Elastic, etc) can be used with the XRP.
 
 ## Creating an XRP Program
 
@@ -36,20 +36,12 @@ Fill out the rest of the fields in the "New Project Creator" and click "Generate
 
 Once the robot project is generated, it is essentially ready to run. The project has a pre-built ``Drivetrain`` class and associated default command that lets you drive the XRP around using a joystick.
 
-One aspect where an XRP project differs from a regular FRC or FTC robot project is that the code is not deployed directly to the XRP. Instead, an XRP project runs on your development computer and leverages the WPILib simulation framework to communicate with the XRP.
+One aspect where an XRP project differs from a regular *FIRST* robot project is that the code is not deployed directly to the XRP. Instead, an XRP project runs on your development computer and leverages the WPILib simulation framework to communicate with the XRP.
 
-To run an XRP program, first, ensure that your XRP is powered on. Next, connect to the ``XRP-<IDENT>`` WiFi network broadcast by the XRP. If you changed the XRP network settings (for example, to connect it to your own network), you may change the IP address that your program uses to connect to the XRP. To do this, open the ``build.gradle`` file and update the ``wpi.sim.envVar`` line to the appropriate IP address.
-
-.. rli:: https://raw.githubusercontent.com/wpilibsuite/vscode-wpilib/v2027.1.1-beta-1/vscode-wpilib/resources/gradle/javaxrp/build.gradle
-   :language: groovy
-   :lines: 42-44
-   :lineno-match:
-   :emphasize-lines: 2
-
-Now to start your XRP robot code, open the WPILib Command Palette (type :kbd:`Ctrl+Shift+P`) and select "Simulate Robot Code", or press :kbd:`F5`.
+To run an XRP program, first, ensure that your XRP is powered on. Next, open the WPILib Command Palette (type :kbd:`Ctrl+Shift+P`) and select "Simulate Robot Code", or press :kbd:`F5`.
 
 .. image:: images/programming-xrp/xrp-vscode-simulate.png
 
-If all goes well, you should see the simulation GUI pop up and see the gyro and accelerometer values updating.
+The simulation GUI will open. To connect it to your XRP, follow the steps in :doc:`connecting-to-xrp`. If all goes well, you should see the gyro and accelerometer values updating in the :guilabel:`XRP Status` window.
 
 Your XRP code is now running!

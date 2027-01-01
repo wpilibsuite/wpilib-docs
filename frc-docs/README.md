@@ -6,7 +6,7 @@
 
 FRC Docs covers robot hardware, wiring, and team resources for FIRST Robotics Competition. The documentation is licensed under Creative Commons, with assets such as the *FIRST* logo under trademark and copyright of [FIRST](https://www.firstinspires.org/).
 
-The FRC Docs site will be available at [frcdocs.wpilib.org](https://frcdocs.wpilib.org/) after the transition.
+The FRC Docs site is available at [frcdocs.wpilib.org](https://frcdocs.wpilib.org/).
 
 # WPILib Mission
 The WPILib Mission is to enable FIRST Robotics Competition (FRC) and FIRST Tech Challenge (FTC) teams to focus on writing game-specific software rather than focusing on hardware details - "raise the floor, don't lower the ceiling". We work to enable teams with limited programming knowledge and/or mentor experience to be as successful as possible, while not hampering the abilities of teams with more advanced programming capabilities. We support the FRC Kit of Parts/FTC control system components directly in the library. We also strive to keep parity between major features of each language (Java, C++, and Python), so that teams aren't at a disadvantage for choosing a specific programming language. WPILib is an open source project, licensed under the BSD 3-clause license. You can find a copy of the license [here](https://github.com/wpilibsuite/allwpilib/blob/main/LICENSE.md).

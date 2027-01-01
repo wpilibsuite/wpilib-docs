@@ -264,7 +264,7 @@ To print a string and ending immediately, the library offers the ``Commands.prin
 
 Waiting for a certain condition to happen or adding a delay can be useful to synchronize between different commands in a command composition or between other robot actions.
 
-To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::cmd::Wait(units::second_t)``/``commands2.cmd.wait(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
+To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::cmd::Wait(wpi::units::second_t)``/``commands2.cmd.wait(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
 
 .. tab-set-code::
 

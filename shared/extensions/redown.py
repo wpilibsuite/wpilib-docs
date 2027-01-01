@@ -60,7 +60,7 @@ def redown(text: str) -> str:
         btindent = match.group("btindent")
         lang = match.group("lang")
         cindent = match.group("cindent")
-        code = match.group("code")
+        code = re.sub(r"[ \t]+\Z", "", match.group("code"))
         end = match.group("end")
 
         ret = ""
@@ -135,7 +135,7 @@ def redown(text: str) -> str:
 
         "redown, redown, redown, redown"
         heading = lambda prefix, underfix: re.sub(
-            rf"(^|\n){prefix} +(.+?)(?:$|\n|\Z)",
+            rf"((?m:^)){prefix} +(.+?)(?:\n[ \t]*\n|$|\n|\Z)",
             lambda m: f"{m.group(1)}{m.group(2)}\n{underfix * len(m.group(2))}\n",
             text,
         )

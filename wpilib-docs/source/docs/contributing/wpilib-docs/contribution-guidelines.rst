@@ -14,7 +14,7 @@ These docs serve to provide a learning ground for all *FIRST* teams. Contributio
 
 - Community-led documentation. Documentation sources are hosted publicly and the community is able to make contributions
 - Structured, well-formatted, clean documentation. Documentation should be clean and easy to read, from both a source and release standpoint
-- Relevant. Documentation should be focused on WPILib, FRC\ |reg| or FTC\ |reg|.
+- Relevant. Documentation should be focused on WPILib, *FIRST* Robotics Competition, or *FIRST* Tech Challenge.
 
 Please see the :ref:`docs/contributing/wpilib-docs/style-guide:Style Guide` for information on styling your documentation.
 

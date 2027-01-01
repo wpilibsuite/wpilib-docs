@@ -1,9 +1,11 @@
 # Differential Drive Odometry
+
 A user can use the differential drive kinematics classes in order to perform :ref:`odometry <docs/software/kinematics-and-odometry/intro-and-chassis-velocities:What is odometry?>`. WPILib contains a ``DifferentialDriveOdometry`` class that can be used to track the position of a differential drive robot on the field.
 
 .. note:: Because this method only uses encoders and a gyro, the estimate of the robot's position on the field will drift over time, especially as your robot comes into contact with other robots during gameplay. However, odometry is usually very accurate during the autonomous period.
 
 ## Creating the Odometry Object
+
 The ``DifferentialDriveOdometry`` class constructor requires three mandatory arguments and one optional argument. The mandatory arguments are:
 
 * The angle reported by your gyroscope (as a ``Rotation2d``)
@@ -48,6 +50,7 @@ The optional argument is the starting pose of your robot on the field (as a ``Po
    ```
 
 ## Updating the Robot Pose
+
 The ``update`` method can be used to update the robot's position on the field. This method must be called periodically, preferably in the ``periodic()`` method of a :ref:`Subsystem <docs/software/commandbased/commands-v2/subsystems:Subsystems>`. The ``update`` method returns the new updated pose of the robot. This method takes in the gyro angle of the robot, along with the left encoder distance and right encoder distance.
 
 .. note:: If the robot is moving forward in a straight line, **both** distances (left and right) must be increasing positively -- the rate of change must be positive.
@@ -88,6 +91,7 @@ The ``update`` method can be used to update the robot's position on the field. T
    ```
 
 ## Resetting the Robot Pose
+
 The robot pose can be reset via the ``resetPosition`` (Java) / ``reset_position`` (Python) / ``ResetPosition`` (C++) method. This method accepts four arguments: the current gyro angle, the left and right wheel positions, and the new field-relative pose.
 
 .. important:: If at any time, you decide to reset your gyroscope or encoders, the ``resetPosition`` method MUST be called with the new gyro angle and wheel distances.

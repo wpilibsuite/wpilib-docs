@@ -2,6 +2,8 @@
 
 .. note:: CameraServer is provided as a WPILib vendordep. In Java and C++, install the ``CameraServer`` vendordep with the :doc:`Dependency Manager </docs/software/vscode-overview/3rd-party-libraries>`, then call ``CameraServer.initialize()`` (Java) / ``wpi::CameraServer::Initialize()`` (C++) once in the ``Robot`` constructor before using CameraServer. In Python, add ``cscore`` to the ``components`` list in ``pyproject.toml``.
 
+.. important:: Systemcore runs Limelight vision on USB cameras by default. Before you use a camera with CameraServer, disable the vision instance for its USB port on the :ref:`Configure & Update <docs/software/systemcore-info/systemcore-web-dashboard:Configure & Update>` page of the web dashboard.
+
 ## Simple CameraServer Program
 
 The following program starts automatic capture of a USB camera like the Microsoft LifeCam that is connected to Systemcore. In this mode, the camera will capture frames and send them to the dashboard. To view the images in :doc:`Elastic </docs/software/dashboards/elastic>`, click :guilabel:`Add Widget`, open the :guilabel:`Cameras` tab, and drag the camera onto the dashboard. The images are unprocessed and just forwarded from the camera to the dashboard.

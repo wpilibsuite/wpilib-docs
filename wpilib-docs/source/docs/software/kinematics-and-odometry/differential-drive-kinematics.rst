@@ -1,12 +1,15 @@
 # Differential Drive Kinematics
+
 The ``DifferentialDriveKinematics`` class is a useful tool that converts between a ``ChassisVelocities`` object and a ``DifferentialDriveWheelVelocities`` object, which contains velocities for the left and right sides of a differential drive robot.
 
 ## Constructing the Kinematics Object
+
 The ``DifferentialDriveKinematics`` object accepts one constructor argument, which is the track width of the robot. This represents the distance between the two sets of wheels on a differential drive.
 
 .. note:: In Java and Python, the track width must be in meters. In C++, the units library can be used to pass in the track width using any length unit.
 
 ## Converting Chassis Velocities to Wheel Velocities
+
 The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_wheel_velocities(chassis_velocities)`` (Python) / ``ToWheelVelocities(ChassisVelocities chassisVelocities)`` (C++) method should be used to convert a ``ChassisVelocities`` object to a ``DifferentialDriveWheelVelocities`` object. This is useful in situations where you have to convert a linear velocity (``vx``) and an angular velocity (``omega``) to left and right wheel velocities.
 
 .. tab-set-code::
@@ -55,6 +58,7 @@ The ``toWheelVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_whe
    ```
 
 ## Converting Wheel Velocities to Chassis Velocities
+
 One can also use the kinematics object to convert individual wheel velocities (left and right) to a singular ``ChassisVelocities`` object. The ``toChassisVelocities(DifferentialDriveWheelVelocities wheelVelocities)`` (Java) / ``to_chassis_velocities(wheel_velocities)`` (Python) / ``ToChassisVelocities(DifferentialDriveWheelVelocities wheelVelocities)`` (C++) method should be used to achieve this.
 
 .. tab-set-code::
