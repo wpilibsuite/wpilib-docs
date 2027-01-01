@@ -175,7 +175,7 @@ Match Mode Timing - Set the duration of each match period.
    - Down = Slot 2
    - Left = Slot 3
 
-4. :guilabel:`Use WiFi Static Address` - When true, the DS will include the WiFi fixed IP address (172.30.0.1) in the list of addressed to connect to. When false, the DS will include the 10.TE.AM.2 address that is assigned by the robot radio.
+4. :guilabel:`Use WiFi Static Address` - When true, the DS will include the WiFi fixed IP address (172.30.0.1) in the list of addresses to connect to. When false, the DS will include the 10.TE.AM.2 address that is assigned by the robot radio.
 
 .. image:: images/driver-station/settings-sound.png
    :alt: Sound Volume slider and separate font size controls for Display, Console and Alerts.
