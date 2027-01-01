@@ -99,11 +99,11 @@ There are three types of parallel compositions, differing based on when the comp
 
    ```c++
    // Will be a parallel command composition that ends after three seconds with all three commands running their full duration.
-   button.OnTrue(wpi::cmd::cmd::Parallel(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
+   button.OnTrue(wpi::cmd::Parallel(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
    // Will be a parallel race composition that ends after one second with the two and three second commands getting interrupted.
-   button.OnTrue(wpi::cmd::cmd::Race(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
+   button.OnTrue(wpi::cmd::Race(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
    // Will be a parallel deadline composition that ends after two seconds (the deadline) with the three second command getting interrupted (one second command already finished).
-   button.OnTrue(wpi::cmd::cmd::Deadline(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
+   button.OnTrue(wpi::cmd::Deadline(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
    ```
 
    ```python
@@ -251,7 +251,7 @@ Command compositions inherit the union of their components' requirements and req
 
    ```c++
    // composition requirements are indexer and shooter, intake still reserved during its command but not afterwards
-   wpi::cmd::cmd::Sequence(
+   wpi::cmd::Sequence(
       intake.IntakeGamePiece().AsProxy(), // we want to let the intake intake another game piece while we are processing this one
       indexer.ProcessGamePiece(),
       shooter.AimAndShoot()
@@ -279,8 +279,8 @@ For cases that don't need to track the proxied command, ``ScheduleCommand`` ([Ja
 
    ```c++
    // ScheduleCommand ends immediately, so the sequence continues
-   wpi::cmd::ScheduleCommand(wpi::cmd::cmd::Wait(5.0_s))
-      .AndThen(wpi::cmd::cmd::Print("This will be printed immediately!"))
+   wpi::cmd::ScheduleCommand(wpi::cmd::Wait(5.0_s))
+      .AndThen(wpi::cmd::Print("This will be printed immediately!"))
    ```
 
    ```python

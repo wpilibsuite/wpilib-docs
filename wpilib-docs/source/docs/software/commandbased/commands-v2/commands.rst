@@ -39,7 +39,7 @@ Declaring requirements is done by overriding the ``getRequirements()`` method in
   ```
 
   ```c++
-  wpi::cmd::cmd::Run([&intake] { intake.Activate(); }, {&intake});
+  wpi::cmd::Run([&intake] { intake.Activate(); }, {&intake});
   ```
 
   ```python
@@ -63,7 +63,7 @@ This property can be set either by overriding the ``runsWhenDisabled()`` method 
   ```
 
   ```c++
-  wpi::cmd::CommandPtr mayRunDuringDisabled = wpi::cmd::cmd::Run([] { UpdateTelemetry(); }).IgnoringDisable(true);
+  wpi::cmd::CommandPtr mayRunDuringDisabled = wpi::cmd::Run([] { UpdateTelemetry(); }).IgnoringDisable(true);
   ```
 
   ```python
@@ -87,7 +87,7 @@ This property can be set either by overriding the ``getInterruptionBehavior`` me
   ```
 
   ```c++
-  wpi::cmd::CommandPtr noninterruptible = wpi::cmd::cmd::Run([&intake] { intake.Activate(); }, {&intake}).WithInterruptBehavior(Command::InterruptBehavior::kCancelIncoming);
+  wpi::cmd::CommandPtr noninterruptible = wpi::cmd::Run([&intake] { intake.Activate(); }, {&intake}).WithInterruptBehavior(wpi::cmd::Command::InterruptionBehavior::CANCEL_INCOMING);
   ```
 
   ```python
@@ -98,7 +98,7 @@ As a rule, command compositions are ``kCancelIncoming`` if all their components 
 
 ## Included Command Types
 
-The command-based library includes many pre-written command types. Through the use of :ref:`lambdas <docs/software/commandbased/commands-v2/index:Lambda Expressions (Java)>`, these commands can cover almost all use cases and teams should rarely need to write custom command classes. Many of these commands are provided via static factory functions in the ``Commands`` utility class (Java), in the ``wpi::cmd::cmd`` namespace defined in the ``Commands.h`` header (C++), or in the ``commands2.cmd`` namespace (Python). In Java and C++, classes inheriting from ``Subsystem`` also have instance methods that implicitly require ``this``.
+The command-based library includes many pre-written command types. Through the use of :ref:`lambdas <docs/software/commandbased/commands-v2/index:Lambda Expressions (Java)>`, these commands can cover almost all use cases and teams should rarely need to write custom command classes. Many of these commands are provided via static factory functions in the ``Commands`` utility class (Java), in the ``wpi::cmd`` namespace defined in the ``Commands.hpp`` header (C++), or in the ``commands2.cmd`` namespace (Python). In Java and C++, classes inheriting from ``Subsystem`` also have instance methods that implicitly require ``this``.
 
 ### Running Actions
 
@@ -190,7 +190,7 @@ The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://gith
   ```
 
   ```c++
-  wpi::cmd::cmd::StartEnd(
+  wpi::cmd::StartEnd(
     // Start a flywheel spinning at 50% power
     [this] { m_shooter.shooterSpeed(0.5); },
     // Stop the flywheel at the end of the command
@@ -258,13 +258,13 @@ The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://gith
       robot_drive)
   ```
 
-To print a string and ending immediately, the library offers the ``Commands.print(String)``/``wpi::cmd::cmd::Print(std::string_view)``/``commands2.cmd.print(String)`` factory, backed by the ``PrintCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/PrintCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_print_command.html), :external:py:class:`Python <commands2.PrintCommand>`) subclass of ``InstantCommand``.
+To print a string and ending immediately, the library offers the ``Commands.print(String)``/``wpi::cmd::Print(std::string_view)``/``commands2.cmd.print_(str)`` factory, backed by the ``PrintCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/PrintCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_print_command.html), :external:py:class:`Python <commands2.PrintCommand>`) subclass of ``InstantCommand``.
 
 ### Waiting
 
 Waiting for a certain condition to happen or adding a delay can be useful to synchronize between different commands in a command composition or between other robot actions.
 
-To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::cmd::Wait(wpi::units::second_t)``/``commands2.cmd.wait(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
+To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::Wait(wpi::units::second_t)``/``commands2.cmd.wait_seconds(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
 
 .. tab-set-code::
 
@@ -283,7 +283,7 @@ To wait and end after a specified period of time elapses, the library offers the
   commands2.cmd.wait(5.0)
   ```
 
-To wait until a certain condition becomes ``true``, the library offers the ``Commands.waitUntil(BooleanSupplier)``/``wpi::cmd::cmd::WaitUntil(std::function<bool()>)`` factory, backed by the ``WaitUntilCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitUntilCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_until_command.html), :external:py:class:`Python <commands2.WaitUntilCommand>`).
+To wait until a certain condition becomes ``true``, the library offers the ``Commands.waitUntil(BooleanSupplier)``/``wpi::cmd::WaitUntil(std::function<bool()>)`` factory, backed by the ``WaitUntilCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitUntilCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_until_command.html), :external:py:class:`Python <commands2.WaitUntilCommand>`).
 
 .. tab-set-code::
 

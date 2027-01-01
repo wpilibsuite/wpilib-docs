@@ -34,7 +34,7 @@ The easiest and most expressive way to do this is with a ``StartEndCommand``:
   ```
 
   ```c++
-  wpi::cmd::CommandPtr runIntake = wpi::cmd::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake});
+  wpi::cmd::CommandPtr runIntake = wpi::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake});
   ```
 
 This is sufficient for commands that are only used once. However, for a command like this that might get used in many different autonomous routines and button bindings, inline commands everywhere means a lot of repetitive code:
@@ -54,13 +54,13 @@ This is sufficient for commands that are only used once. However, for a command 
   ```
 
   ```c++
-  intakeButton.WhileTrue(wpi::cmd::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake}));
-  wpi::cmd::CommandPtr intakeAndShoot = wpi::cmd::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake})
+  intakeButton.WhileTrue(wpi::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake}));
+  wpi::cmd::CommandPtr intakeAndShoot = wpi::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake})
       .AlongWith(RunShooter(&shooter).ToPtr());
-  wpi::cmd::CommandPtr autonomousCommand = wpi::cmd::cmd::Sequence(
-    wpi::cmd::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake}).WithTimeout(5.0_s),
-    wpi::cmd::cmd::Wait(3.0_s),
-    wpi::cmd::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake}).WithTimeout(5.0_s)
+  wpi::cmd::CommandPtr autonomousCommand = wpi::cmd::Sequence(
+    wpi::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake}).WithTimeout(5.0_s),
+    wpi::cmd::Wait(3.0_s),
+    wpi::cmd::StartEnd([&intake] { intake.Set(1.0); }, [&intake] { intake.Set(0.0); }, {&intake}).WithTimeout(5.0_s)
   );
   ```
 
@@ -115,9 +115,9 @@ Using this new factory method in command groups and button bindings is highly ex
   ```c++
   intakeButton.WhileTrue(intake.RunIntakeCommand());
   wpi::cmd::CommandPtr intakeAndShoot = intake.RunIntakeCommand().AlongWith(RunShooter(&shooter).ToPtr());
-  wpi::cmd::CommandPtr autonomousCommand = wpi::cmd::cmd::Sequence(
+  wpi::cmd::CommandPtr autonomousCommand = wpi::cmd::Sequence(
     intake.RunIntakeCommand().WithTimeout(5.0_s),
-    wpi::cmd::cmd::Wait(3.0_s),
+    wpi::cmd::Wait(3.0_s),
     intake.RunIntakeCommand().WithTimeout(5.0_s)
   );
   ```
@@ -151,7 +151,7 @@ For instance, this code creates a command group that runs the intake forwards fo
 
   ```c++
   wpi::cmd::CommandPtr intakeRunSequence = intake.RunIntakeCommand(1.0).WithTimeout(2.0_s)
-      .AndThen(wpi::cmd::cmd::Wait(2.0_s))
+      .AndThen(wpi::cmd::Wait(2.0_s))
       .AndThen(intake.RunIntakeCommand(-1.0).WithTimeout(5.0_s));
     ```
 

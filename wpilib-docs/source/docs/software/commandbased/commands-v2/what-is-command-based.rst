@@ -13,7 +13,7 @@ The command-based paradigm is also an example of :term:`declarative programming`
   ```
 
   ```c++
-  Trigger([&condition] { return condition.Get(); }).OnTrue(wpi::cmd::cmd::RunOnce([&piston] { piston.Set(wpi::DoubleSolenoid::kForward); }));
+  wpi::cmd::Trigger([&condition] { return condition.Get(); }).OnTrue(wpi::cmd::RunOnce([&piston] { piston.Set(wpi::DoubleSolenoid::FORWARD); }));
   ```
 
   ```python
