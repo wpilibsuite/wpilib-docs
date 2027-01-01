@@ -2,7 +2,7 @@
 
 # Status Light Quick Reference
 
-Many of the components of the FRC\ |reg| Control System have indicator lights that can be used to quickly diagnose problems with your robot. This guide shows each of the hardware components and describes the meaning of the indicators. Photos and information from various sources, including Limelight and Cross the Road Electronics.
+Many of the components of the robot control system have indicator lights that can be used to quickly diagnose problems with your robot. This guide shows each of the hardware components and describes the meaning of the indicators. Photos and information from various sources, including Limelight and Cross the Road Electronics.
 
 A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Status-Light-Reference.pdf>`_ is available.
 
@@ -26,7 +26,7 @@ A compact and printable `Status Light Quick Reference <https://wpilib.org/s/Stat
   :alt: Systemcore status lights highlighted.
   :width: 600
 
-Systemcore has three status LEDs next to its display. The display shows Systemcore's IP addresses, IO status, and CAN status.
+Systemcore has three status LEDs next to its display.
 
 +------------+------------------------+------------------------------------------------------------------------------------------------+
 | **Power**  | Solid Green            | Power is good                                                                                  |
@@ -45,6 +45,57 @@ Systemcore has three status LEDs next to its display. The display shows Systemco
 |            +------------------------+------------------------------------------------------------------------------------------------+
 |            | Off                    | No faults                                                                                      |
 +------------+------------------------+------------------------------------------------------------------------------------------------+
+
+### Systemcore Display
+
+.. image:: images/status-lights/systemcore-display-wifi-password.svg
+  :alt: The Systemcore display showing battery voltage, Wi-Fi password, three IP addresses, CAN status, IO status and three heartbeat squares.
+  :width: 408
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 85
+
+   * - Line
+     - What it shows
+   * - ``12.3V``
+     - Input voltage
+   * - ``P:a1b2c3d4``
+     - ``P:`` followed by the Wi-Fi password, ``a1b2c3d4`` in this example. After you set your own Wi-Fi password, this shows the team number instead.
+   * - ``WiFi``
+     - IP address of Systemcore's own Wi-Fi network
+   * - ``Eth``
+     - IP address of the Ethernet port, such as ``10.TE.AM.2`` when connected to the robot radio. Shows ``...`` when nothing is connected.
+   * - ``USB0``
+     - IP addresses of the USB-C LINK port. The display alternates between ``172.26.0.1`` (for Windows) and ``172.27.0.1`` (for Linux and macOS), even when no computer is connected.
+   * - ``CAN``
+     - ``OK``, or ``X`` if any CAN bus has a fault. The squares are buses S0-S4, from left to right. Each square blinks unless its bus has a fault.
+   * - ``IO``
+     - ``OK``, or ``X`` if any Smart I/O or I2C port has a fault. The marks are Smart I/O ports 0-5, from left to right, and show the state of each port in real time. A flat line is low (0) and a raised block is high (1).
+   * - Right side
+     - Three heartbeats, which should blink continuously. If they don't, reboot Systemcore. If it keeps happening, collect a :external+wpilib:ref:`Support Bundle <docs/software/systemcore-info/systemcore-web-dashboard:Support Bundle>` and report it to [Limelight](https://limelightvision.io/pages/contact-us).
+
+These examples show how the display changes:
+
+.. list-table::
+   :widths: 45 55
+
+   * - .. image:: images/status-lights/systemcore-display.svg
+          :alt: The Systemcore display with a team number in place of the Wi-Fi password.
+          :width: 272
+     - **Wi-Fi password set:** The top line shows the team number, ``01234`` in this example.
+   * - .. image:: images/status-lights/systemcore-display-can-fault.svg
+          :alt: The Systemcore display with an X on the CAN line and the second CAN square different from the others.
+          :width: 272
+     - **CAN bus fault:** ``CAN`` shows ``X``, and the square for bus S1 has stopped blinking.
+   * - .. image:: images/status-lights/systemcore-display-io-fault.svg
+          :alt: The Systemcore display with an X on the IO line.
+          :width: 272
+     - **IO fault:** ``IO`` shows ``X``. The marks still show whether each port is low or high, not which port has the fault.
+   * - .. image:: images/status-lights/systemcore-display-io-high.svg
+          :alt: The Systemcore display with OK on the IO line and the fourth IO mark raised.
+          :width: 272
+     - **IO port high:** Smart I/O port 3 is high and the other ports are low.
 
 ## Vivid-Hosting VH-109 Radio
 
