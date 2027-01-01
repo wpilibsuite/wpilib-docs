@@ -16,6 +16,7 @@ Below is a list of instructions that guide you through cloning, building, publis
 * [Update your robot project's](https://github.com/wpilibsuite/allwpilib/blob/main/DevelopmentBuilds.md) ``build.gradle`` [to use the artifacts](https://github.com/wpilibsuite/allwpilib/blob/main/DevelopmentBuilds.md)
 
 ## Core Repository
+
 .. toctree::
    :maxdepth: 1
 

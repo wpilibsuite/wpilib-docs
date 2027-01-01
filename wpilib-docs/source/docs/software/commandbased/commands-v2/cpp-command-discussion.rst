@@ -1,4 +1,5 @@
 # A Technical Discussion on C++ Commands
+
 .. note:: This article assumes that you have a fair understanding of advanced C++ concepts, including templates, smart pointers, inheritance, rvalue references, copy semantics, move semantics, and CRTP.  You do not need to understand the information within this article to use the command-based framework in your robot code.
 
 This article will help you understand the reasoning behind some of the decisions made in the 2020 command-based framework (such as the use of ``std::unique_ptr``, CRTP in the form of ``CommandHelper<Base, Derived>``, etc.).  You do not need to understand the information within this article to use the command-based framework in your robot code.
@@ -6,6 +7,7 @@ This article will help you understand the reasoning behind some of the decisions
 .. note:: The model was further changed in 2023, as described :ref:`below <docs/software/commandbased/commands-v2/cpp-command-discussion:2023 Updates>`.
 
 ## Ownership Model
+
 The old command-based framework employed the use of raw pointers, meaning that users had to use ``new`` (resulting in manual heap allocations) in their robot code. Since there was no clear indication on who owned the commands (the scheduler, the command groups, or the user themselves), it was not apparent who was supposed to take care of freeing the memory.
 
 Several examples in the old command-based framework involved code like this:
@@ -28,6 +30,7 @@ This glaring problem was one of the reasons for the rewrite of the framework. A 
 Default commands are owned by the command scheduler whereas component commands of command compositions are owned by the command composition. Other commands are owned by whatever the user decides they should be owned by (e.g. a subsystem instance or a ``Robot`` instance). This means that the ownership of the memory allocated by any commands or command compositions is clearly defined.
 
 ### ``std::unique_ptr`` vs. ``std::shared_ptr``
+
 Using ``std::unique_ptr`` allows us to clearly determine who owns the object. Because an ``std::unique_ptr`` cannot be copied, there will never be more than one instance of a ``std::unique_ptr`` that points to the same block of memory on the heap. For example, a constructor for ``SequentialCommandGroup`` takes in a ``std::vector<std::unique_ptr<Command>>&&``. This means that it requires an rvalue reference to a vector of ``std::unique_ptr<Command>``. Let's go through some example code step-by-step to understand this better:
 
 ```c++
@@ -51,9 +54,11 @@ auto group = SequentialCommandGroup(std::move(commands));
 With ``std::shared_ptr``, there is no clear ownership model because there can be multiple instances of a ``std::shared_ptr`` that point to the same block of memory. If commands were in ``std::shared_ptr`` instances, a command group or the command scheduler cannot take ownership and free the memory once the command has finished executing because the user might still unknowingly still have a ``std::shared_ptr`` instance pointing to that block of memory somewhere in scope.
 
 ## Use of CRTP
+
 You may have noticed that in order to create a new command, you must extend ``CommandHelper``, providing the base class (usually ``wpi::cmd::Command``) and the class that you just created. Let's take a look at the reasoning behind this:
 
 ### Command Decorators
+
 The new command-based framework includes a feature known as "command decorators", which allows the user to do something like this:
 
 ```c++
@@ -121,9 +126,11 @@ temp.emplace_back(std::move(*this).TransferOwnership());
 ```
 
 ## Lack of Advanced Decorators
+
 Most of the C++ decorators take in ``std::function<void()>`` instead of actual commands themselves. The idea of taking in actual commands in decorators such as ``AndThen()``, ``BeforeStarting()``, etc. was considered but then abandoned due to a variety of reasons.
 
 ### Templating Decorators
+
 Because we need to know the types of the commands that we are adding to a command group at compile-time, we will need to use templates (variadic for multiple commands). However, this might not seem like a big deal. The constructors for command groups do this anyway:
 
 ```c++
@@ -159,6 +166,7 @@ class Command { ... };
 And then we include ``SequentialCommandGroup.hpp`` in ``Command.cpp``. If these decorator functions were templated however, we cannot write definitions in the ``.cpp`` files, resulting in a circular dependency.
 
 ### Java vs C++ Syntax
+
 These decorators usually save more verbosity in Java (because Java requires raw ``new`` calls) than in C++, so in general, it does not make much of a syntactic difference in C++ if you create the command group manually in user code.
 
 ## 2023 Updates

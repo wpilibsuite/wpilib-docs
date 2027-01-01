@@ -1,15 +1,18 @@
 # Swerve Drive Kinematics
+
 The ``SwerveDriveKinematics`` class is a useful tool that converts between a ``ChassisVelocities`` object and several ``SwerveModuleVelocity`` objects, which contain velocities and angles for each swerve module of a swerve drive robot.
 
 .. note:: Swerve drive kinematics uses a common coordinate system. You may wish to reference the :doc:`/docs/software/basic-programming/coordinate-system` section for details.
 
 ## The swerve module velocity class
+
 The ``SwerveModuleVelocity`` class contains information about the velocity and angle of a singular module of a swerve drive. The constructor for a ``SwerveModuleVelocity`` takes in two arguments, the velocity of the wheel on the module, and the angle of the module.
 
 .. note:: In Java / Python, the velocity of the wheel must be in meters per second. In C++, the units library can be used to provide the velocity using any linear velocity unit.
 .. note:: An angle of 0 corresponds to the modules facing forward.
 
 ## Constructing the kinematics object
+
 The ``SwerveDriveKinematics`` class accepts a variable number of constructor arguments, with each argument being the location of a swerve module relative to the robot center (as a ``Translation2d``). The number of constructor arguments corresponds to the number of swerve modules.
 
 .. note:: A swerve drive must have 2 or more modules.
@@ -59,6 +62,7 @@ The locations for the modules must be relative to the center of the robot. Posit
    ```
 
 ## Converting chassis velocities to module velocities
+
 The ``toSwerveModuleVelocities(ChassisVelocities chassisVelocities)`` (Java) / ``to_swerve_module_velocities(chassis_velocities)`` (Python) / ``ToSwerveModuleVelocities(ChassisVelocities chassisVelocities)`` (C++) method should be used to convert a ``ChassisVelocities`` object to an array of ``SwerveModuleVelocity`` objects. This is useful in situations where you have to convert a forward velocity, sideways velocity, and an angular velocity into individual module velocities.
 
 The elements in the array that is returned by this method are the same order in which the kinematics object was constructed. For example, if the kinematics object was constructed with the front left module location, front right module location, back left module location, and the back right module location in that order, the elements in the array would be the front left module velocity, front right module velocity, back left module velocity, and back right module velocity in that order.
@@ -104,6 +108,7 @@ The elements in the array that is returned by this method are the same order in 
    ```
 
 ### Module angle optimization
+
 The ``SwerveModuleVelocity`` class contains an ``optimize()`` (Java / Python) / ``Optimize()`` (C++) method that is used to "optimize" the velocity and angle setpoint of a given ``SwerveModuleVelocity`` to minimize the change in heading. For example, if the angular setpoint of a certain module from inverse kinematics is 90 degrees, but your current angle is -89 degrees, this method will automatically negate the velocity of the module setpoint and make the angular setpoint -90 degrees to reduce the distance the module has to travel.
 
 Call this method on the desired module velocity (usually from the ``toSwerveModuleVelocities`` method) and pass in the current angle. It returns a new, optimized ``SwerveModuleVelocity`` which you can use as the setpoint in your feedback control loop. The original object is not changed, so be sure to use the returned value.
@@ -126,6 +131,7 @@ Call this method on the desired module velocity (usually from the ``toSwerveModu
    ```
 
 ### Cosine compensation
+
 Cosine compensation is a technique that reduces the velocity of a module when it is not pointing in the desired direction. This is done by multiplying the desired velocity of the module by the cosine of the angle error.
 
 - If the wheel is pointing straight in the desired direction, then the velocity remains unchanged as :math:`\cos(0^\circ) = 1`.
@@ -152,6 +158,7 @@ Cosine compensation has been shown to reduce the amount of "skew" a swerve drive
    ```
 
 ### Field-oriented drive
+
 :ref:`Recall <docs/software/kinematics-and-odometry/intro-and-chassis-velocities:Creating a Robot-Relative ChassisVelocities Object from Field-Relative Velocities>` that a robot-relative ``ChassisVelocities`` object can be created from a set of desired field-oriented velocities. This feature can be used to get module velocities from a set of desired field-oriented velocities.
 
 .. tab-set-code::
@@ -197,6 +204,7 @@ Cosine compensation has been shown to reduce the amount of "skew" a swerve drive
    ```
 
 ### Using custom centers of rotation
+
 Sometimes, rotating around one specific corner might be desirable for certain evasive maneuvers. This type of behavior is also supported by the WPILib classes. The same ``toSwerveModuleVelocities()`` (Java) / ``to_swerve_module_velocities()`` (Python) / ``ToSwerveModuleVelocities()`` (C++) method accepts a second parameter for the center of rotation (as a ``Translation2d``). Just like the wheel locations, the ``Translation2d`` representing the center of rotation should be relative to the robot center.
 
 .. note:: Because all robots are a rigid frame, the provided ``vx`` and ``vy`` velocities from the ``ChassisVelocities`` object will still apply for the entirety of the robot. However, the ``omega`` from the ``ChassisVelocities`` object will be measured from the center of rotation.
@@ -204,6 +212,7 @@ Sometimes, rotating around one specific corner might be desirable for certain ev
 For example, one can set the center of rotation on a certain module and if the provided ``ChassisVelocities`` object has a ``vx`` and ``vy`` of zero and a non-zero ``omega``, the robot will appear to rotate around that particular swerve module.
 
 ## Converting module velocities to chassis velocities
+
 One can also use the kinematics object to convert an array of ``SwerveModuleVelocity`` objects to a singular ``ChassisVelocities`` object. The ``toChassisVelocities(SwerveModuleVelocity... moduleVelocities)`` (Java) / ``to_chassis_velocities(module_velocities)`` (Python) / ``ToChassisVelocities(SwerveModuleVelocity... moduleVelocities)`` (C++) method can be used to achieve this.
 
 .. tab-set-code::
@@ -253,6 +262,7 @@ One can also use the kinematics object to convert an array of ``SwerveModuleVelo
    ```
 
 ## Module velocity visualization with AdvantageScope
+
 By recording a set of swerve module velocities using :ref:`NetworkTables <docs/software/networktables/networktables-intro:What is NetworkTables>` or :ref:`WPILib data logs <docs/software/telemetry/datalog:On-Robot Telemetry Recording Into Data Logs>`, :ref:`AdvantageScope <docs/software/dashboards/advantagescope:AdvantageScope>` can be used to visualize the state of a swerve drive. The code below shows how a set of ``SwerveModuleVelocity`` objects can be logged with the telemetry API, which publishes them to NetworkTables as ``/Telemetry/SwerveStates``.
 
 .. tab-set-code::

@@ -173,6 +173,7 @@ These packets are forwarded over Motioncore to all Motioncore buses.
 This packet is always sent as a CAN 2.0 frame, it is never sent as an FD frame.
 
 ## Requirements for FIRST CAN Nodes
+
 For CAN Nodes to be accepted for use in the FIRST System, they must:
 
 -  Communicate using Arbitration IDs which match the prescribed FIRST

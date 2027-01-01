@@ -14,6 +14,7 @@ The units library has a number of features:
 - Support for displaying quantities with units in a human-readable format.
 
 ## Terminology
+
 Dimension
   Dimensions represent the nature of a physical quantity, such as length, time, or mass. They are independent of any specific unit system. For example, the dimension of meters is length, regardless of whether the length is expressed in meters, millimeters, or inches.
 

@@ -38,18 +38,21 @@ In the example of a slapdown intake, there could be three classes:
 3. ``Intake``, which combines both the rollers and the wrist
 
 ### ``IntakeRoller.java``
+
 .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/rebuiltcmdv3/mechanisms/IntakeRoller.java
   :language: java
   :lines: 15-
   :lineno-match:
 
 ### ``IntakeWrist.java``
+
 .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/rebuiltcmdv3/mechanisms/IntakeWrist.java
   :language: java
   :lines: 17-
   :lineno-match:
 
 ### ``Intake.java``
+
 .. remoteliteralinclude:: https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2027.1-1.0-beta/wpilibjExamples/src/main/java/org/wpilib/examples/rebuiltcmdv3/mechanisms/Intake.java
   :language: java
   :lines: 12-

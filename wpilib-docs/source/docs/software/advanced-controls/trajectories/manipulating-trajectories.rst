@@ -1,7 +1,9 @@
 # Manipulating Trajectories
+
 Once a trajectory has been generated, you can retrieve information from it using certain methods. These methods will be useful when writing code to follow these trajectories.
 
 ## Getting the total duration of the trajectory
+
 Because all trajectories have timestamps at each point, the amount of time it should take for a robot to traverse the entire trajectory is pre-determined. The ``Duration()`` (C++) / ``duration()`` (Java/Python) method can be used to determine the time it takes to traverse the trajectory.
 
 
@@ -23,6 +25,7 @@ Because all trajectories have timestamps at each point, the amount of time it sh
    ```
 
 ## Sampling the trajectory
+
 The trajectory can be sampled at various timesteps to get the pose, velocity, and acceleration at that point. The ``SampleAt(wpi::units::second_t time)`` (C++) / ``sampleAt(double time)`` (Java) / ``sample_at(time)`` (Python) method can be used to sample the trajectory at any timestep. The parameter refers to the amount of time passed since 0 seconds (the starting point of the trajectory). This method returns a ``Trajectory::Sample`` with information about that sample point.
 
 .. tab-set-code::
@@ -56,4 +59,5 @@ The ``DrivetrainSplineSample`` class has several pieces of information about the
 The ``forwardVelocity()`` (Java) / ``ForwardVelocity()`` (C++) / ``forward_velocity()`` (Python) and matching ``forwardAcceleration()`` methods return the velocity and acceleration along the path.
 
 ## Getting all states of the trajectory (advanced)
+
 A more advanced user can get a list of all samples of the trajectory by calling the ``Samples()`` (C++) / ``getSamples()`` (Java) / ``samples()`` (Python) method. Each sample represents a point on the trajectory. :ref:`When the trajectory is created <docs/software/advanced-controls/trajectories/trajectory-generation:Generating the trajectory>` using the ``DrivetrainSplineTrajectoryGenerator::Generate(...)`` method, a list of trajectory samples is created. When the user samples the trajectory at a particular timestep, a new sample point is interpolated between two existing samples in the list.

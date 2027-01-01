@@ -7,6 +7,7 @@ This is not a problem unique to WPILib, and in fact, good organization only beco
 This article discusses various facets of command-based robot program design that advanced WPILib programmers may want to be aware of when writing code. It is not a prescriptive tutorial, though it presents some recommended best practices. If this level of choice seems daunting, however, many teams have been highly successful while sticking closely to WPILib's example code and guidelines. However, this discussion may be of interest to intermediate and advanced programmers who want to make their code not only effective, but flexible, easily changeable, and sometimes even beautiful.
 
 ## Why Care About Organization?
+
 Good code organization will rarely make or break a team's competitive ability—but it does mean easier debugging, faster modifications, nicer-looking code, and happier programmers. While it's impossible to define "good" organization by way of what the code looks like from the inside, it's easier to define in terms of what the robot's software looks like from the outside.
 
 ### What Good Organization Looks Like
@@ -189,6 +190,7 @@ Instance factory methods work great for single-subsystem commands.  However, com
 .. todo:: implement C++ version of the above code
 
 #### Non-Static Command Factories
+
 If we want to avoid the verbosity of adding required subsystems as parameters to our factory methods, we can instead construct an instance of our ``AutoRoutines`` class and inject our subsystems through the constructor:
 
 .. tab-set-code::
