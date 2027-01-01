@@ -190,6 +190,9 @@
    PCM
       Pneumatic Control Module - provides an easy all-in-one interface for pneumatic components.
 
+   PD
+      Power Distribution - a generic term encompassing the various power distribution devices including the REV PDH, CTRE PDP, and others.
+
    PDH
       REV Power Distribution Hub - latest evolution in power distribution for FRC.  With 20 high-current (40A max) channels, 3 low-current (15A max), and 1 switchable low-current channel, the PDH gives teams more flexibility for overall power delivery.
 
