@@ -74,7 +74,7 @@ As a rule, command compositions may run when disabled if all their component com
 
 ### getInterruptionBehavior
 
-The ``getInterruptionBehavior()`` method ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/Command.html#getInterruptionBehavior()), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command.html#aad3c4611e89a022a0806fa76240aeccb), :external:py:meth:`Python <commands2.Command.get_interruption_behavior>`) defines what happens if another command sharing a requirement is scheduled while this one is running. In the default behavior, ``kCancelSelf``, the current command will be canceled and the incoming command will be scheduled successfully. If ``kCancelIncoming`` is returned, the incoming command's scheduling will be aborted and this command will continue running. Note that ``getInterruptionBehavior`` only affects resolution of requirement conflicts: all commands can be canceled, regardless of ``getInterruptionBehavior``.
+The ``getInterruptionBehavior()`` method ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/Command.html#getInterruptionBehavior()), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command.html#aad3c4611e89a022a0806fa76240aeccb), :external:py:meth:`Python <commands2.Command.get_interruption_behavior>`) defines what happens if another command sharing a requirement is scheduled while this one is running. In the default behavior, ``CANCEL_SELF``, the current command will be canceled and the incoming command will be scheduled successfully. If ``CANCEL_INCOMING`` is returned, the incoming command's scheduling will be aborted and this command will continue running. Note that ``getInterruptionBehavior`` only affects resolution of requirement conflicts: all commands can be canceled, regardless of ``getInterruptionBehavior``.
 
 .. note:: This was previously controlled by the ``interruptible`` parameter passed when scheduling a command, and is now a property of the command object.
 
@@ -83,7 +83,7 @@ This property can be set either by overriding the ``getInterruptionBehavior`` me
 .. tab-set-code::
 
   ```java
-  Command noninteruptible = Commands.run(intake::activate, intake).withInterruptBehavior(Command.InterruptBehavior.kCancelIncoming);
+  Command noninteruptible = Commands.run(intake::activate, intake).withInterruptBehavior(Command.InterruptionBehavior.CANCEL_INCOMING);
   ```
 
   ```c++
@@ -91,10 +91,10 @@ This property can be set either by overriding the ``getInterruptionBehavior`` me
   ```
 
   ```python
-  non_interruptible = commands2.cmd.run(intake.activate, intake).with_interrupt_behavior(Command.InterruptBehavior.CANCEL_INCOMING)
+  non_interruptible = commands2.cmd.run(intake.activate, intake).with_interrupt_behavior(Command.InterruptionBehavior.CANCEL_INCOMING)
   ```
 
-As a rule, command compositions are ``kCancelIncoming`` if all their components are ``kCancelIncoming`` as well.
+As a rule, command compositions are ``CANCEL_INCOMING`` if all their components are ``CANCEL_INCOMING`` as well.
 
 ## Included Command Types
 
@@ -280,7 +280,7 @@ To wait and end after a specified period of time elapses, the library offers the
 
   ```python
   # Ends 5 seconds after being scheduled
-  commands2.cmd.wait(5.0)
+  commands2.cmd.wait_seconds(5.0)
   ```
 
 To wait until a certain condition becomes ``true``, the library offers the ``Commands.waitUntil(BooleanSupplier)``/``wpi::cmd::WaitUntil(std::function<bool()>)`` factory, backed by the ``WaitUntilCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitUntilCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_until_command.html), :external:py:class:`Python <commands2.WaitUntilCommand>`).

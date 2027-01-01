@@ -9,7 +9,7 @@ The command-based paradigm is also an example of :term:`declarative programming`
 .. tab-set-code::
 
   ```java
-  new Trigger(condition::get).onTrue(Commands.runOnce(() -> piston.set(DoubleSolenoid.Value.kForward)));
+  new Trigger(condition::get).onTrue(Commands.runOnce(() -> piston.set(DoubleSolenoid.Value.FORWARD)));
   ```
 
   ```c++
@@ -27,7 +27,7 @@ In contrast, without using command-based, the user would need to check the butto
   ```java
   if(condition.get()) {
     if(!pressed) {
-      piston.set(DoubleSolenoid.Value.kForward);
+      piston.set(DoubleSolenoid.Value.FORWARD);
       pressed = true;
     }
   } else {
@@ -38,7 +38,7 @@ In contrast, without using command-based, the user would need to check the butto
   ```c++
   if(condition.Get()) {
     if(!pressed) {
-      piston.Set(wpi::DoubleSolenoid::kForward);
+      piston.Set(wpi::DoubleSolenoid::FORWARD);
       pressed = true;
     }
   } else {
