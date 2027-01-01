@@ -468,7 +468,7 @@ The brownout setting now has two values: the voltage where the robot enters a br
    wpilib.RobotController.set_brownout_voltages(6.0, 7.0)
    ```
 
-See :external+wpilib:ref:`docs/software/systemcore-info/systemcore-brownouts:Settable Brownout` for the allowed values and the defaults.
+See :external+wpilib:ref:`docs/controls-overviews/systemcore-info/systemcore-brownouts:Settable Brownout` for the allowed values and the defaults.
 
 Other methods changed because the hardware is different:
 
@@ -617,9 +617,9 @@ If you have a custom layout file, convert it or make a new one. The file format 
 
 The AprilTag detection and CameraServer libraries are now separate :external+wpilib:doc:`vendor libraries <docs/software/vscode-overview/3rd-party-libraries>`. The importer does not add them, so install them if your code still uses them.
 
-If your code uses these libraries with a camera plugged into Systemcore, you also need to turn off the built-in Limelight vision software for that USB port. Open the :external+wpilib:ref:`Configure & Update page <docs/software/systemcore-info/systemcore-web-dashboard:Configure & Update>` of the web dashboard and disable the vision instance for the port.
+If your code uses these libraries with a camera plugged into Systemcore, you also need to turn off the built-in Limelight vision software for that USB port. Open the :external+wpilib:ref:`Configure & Update page <docs/controls-overviews/systemcore-info/systemcore-web-dashboard:Configure & Update>` of the web dashboard and disable the vision instance for the port.
 
-Instead of processing images in your robot code, consider the Limelight vision software built into Systemcore. It works with cameras plugged into Systemcore's USB ports, and you can view and configure them on the :external+wpilib:ref:`Cameras page <docs/software/systemcore-info/systemcore-web-dashboard:Cameras>` of the web dashboard. Your robot code reads the results, including AprilTag pose estimates, with the ``Limelight`` class. The same class works with separate Limelight cameras.
+Instead of processing images in your robot code, consider the Limelight vision software built into Systemcore. It works with cameras plugged into Systemcore's USB ports, and you can view and configure them on the :external+wpilib:ref:`Cameras page <docs/controls-overviews/systemcore-info/systemcore-web-dashboard:Cameras>` of the web dashboard. Your robot code reads the results, including AprilTag pose estimates, with the ``Limelight`` class. The same class works with separate Limelight cameras.
 
 The class is part of WPILib, so no vendor library is needed:
 
@@ -673,4 +673,4 @@ Everything in this article applies to Python, but the names need to be updated b
 
 Only the :external+wpilib:doc:`2027 FIRST Driver Station <docs/software/firstdriverstation/first-driver-station-introduction>` works with Systemcore. The NI Driver Station used in 2026 does not.
 
-The :external+wpilib:doc:`Systemcore web dashboard <docs/software/systemcore-info/systemcore-web-dashboard>` takes the place of the roboRIO web dashboard. Open it at ``http://robot.local`` to check the status of Systemcore, change its settings, and update it.
+The :external+wpilib:doc:`Systemcore web dashboard <docs/controls-overviews/systemcore-info/systemcore-web-dashboard>` takes the place of the roboRIO web dashboard. Open it at ``http://robot.local`` to check the status of Systemcore, change its settings, and update it.

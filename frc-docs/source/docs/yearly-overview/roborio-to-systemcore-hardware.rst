@@ -221,4 +221,4 @@ The :external+wpilib:doc:`IMU in Systemcore <docs/software/hardware-apis/sensors
 ## Mounting and Brownouts
 
 - Systemcore is smaller than the roboRIO, so the mounting holes don't line up. See the [Systemcore datasheet](https://downloads.limelightvision.io/documents/systemcore_datasheet.pdf) for dimensions and mounting examples.
-- The default brownout voltage is 6.75V, the same as the roboRIO 2. The roboRIO 1 used 6.3V. See :external+wpilib:doc:`docs/software/systemcore-info/systemcore-brownouts`.
+- The default brownout voltage is 6.75V, the same as the roboRIO 2. The roboRIO 1 used 6.3V. See :external+wpilib:doc:`docs/controls-overviews/systemcore-info/systemcore-brownouts`.
