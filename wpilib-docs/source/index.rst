@@ -99,7 +99,7 @@ Community translations can be found in a variety of languages in the menu toward
 
       .. card-header::
 
-         **Zero to Motion**
+         **Robot to Motion**
 
       Set up Systemcore and prepare it to run robot code.
 
@@ -112,7 +112,7 @@ Community translations can be found in a variety of languages in the menu toward
             :expand:
             :outline:
 
-            Zero to Motion
+            Robot to Motion
 
 .. grid:: 1 2 2 2
    :gutter: 3
@@ -308,10 +308,13 @@ Community translations can be found in a variety of languages in the menu toward
 .. toctree::
    :maxdepth: 1
    :titlesonly:
-   :caption: Zero to Motion
+   :caption: Robot to Motion
    :hidden:
 
    docs/zero-to-motion/index
+   docs/zero-to-motion/new-to-wpilib
+   Returning This Season <docs/yearly-overview/returning-quickstart>
+   FRC Build and Wiring <https://frcdocs.wpilib.org/en/stable/docs/zero-to-robot/step-1/index.html>
 
 .. toctree::
    :maxdepth: 1

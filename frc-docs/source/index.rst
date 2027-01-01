@@ -105,7 +105,7 @@ Community translations can be found in a variety of languages in the menu toward
 
          **New Teams**
 
-      The Zero-to-Robot tutorial will guide you through preparation, wiring, and programming a basic robot!
+      Assemble and wire your robot, then continue to Robot to Motion in WPILib Docs.
 
       .. card-footer::
 
@@ -220,9 +220,7 @@ Community translations can be found in a variety of languages in the menu toward
 
    docs/zero-to-robot/introduction
    docs/zero-to-robot/step-1/index
-   docs/zero-to-robot/step-2/index
-   docs/zero-to-robot/step-3/index
-   docs/zero-to-robot/step-4/index
+   Step 2: Robot to Motion <https://docs.wpilib.org/en/stable/docs/zero-to-motion/index.html>
 
 .. toctree::
    :maxdepth: 1
@@ -240,6 +238,14 @@ Community translations can be found in a variety of languages in the menu toward
    docs/hardware/hardware-basics/index
    docs/hardware/hardware-tutorials/index
    docs/hardware/sensors/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Control System References
+   :hidden:
+
+   docs/zero-to-robot/step-2/index
+   docs/zero-to-robot/step-3/index
 
 .. toctree::
    :maxdepth: 1

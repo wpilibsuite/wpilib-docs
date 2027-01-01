@@ -341,5 +341,8 @@ Before moving on, if using SPARK MAX controllers, there is one more configuratio
 
 .. tip:: For more information on the SPARK MAX motor controllers, including how to test your motors/controllers without writing any code by using the REV Hardware Client, see the [SPARK MAX Quickstart guide](https://docs.revrobotics.com/brushless/spark-max/gs).
 
-From here, you should continue on to install software and configure your radio and roboRIO, then load up the provided KitBot code.
+.. button-link:: https://docs.wpilib.org/en/stable/docs/zero-to-motion/index.html
+   :color: primary
+
+   Step 2: Continue to Robot to Motion →
 

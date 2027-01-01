@@ -6,7 +6,7 @@
 
 You should create and download a Test Program as described for your programming language:
 
-:doc:`C++/Java/Python </docs/zero-to-robot/step-4/creating-test-drivetrain-program-cpp-java-python>`
+:doc:`C++/Java/Python </docs/zero-to-motion/write-and-drive/creating-test-drivetrain-program-cpp-java-python>`
 
 ## Tethered Operation
 
@@ -28,7 +28,7 @@ The FIRST Driver Station can be launched by double-clicking the icon on the Desk
 
 The DS must be set to your team number in order to connect to your robot. In order to do this click the Setup tab then enter your team number in the team number box. Press return or click outside the box for the setting to take effect.
 
-PCs will typically have the correct network settings for the DS to connect to the robot already, but if not, make sure your Network adapter is set to :external+wpilib:term:`DHCP`.
+PCs will typically have the correct network settings for the DS to connect to the robot already, but if not, make sure your Network adapter is set to :term:`DHCP`.
 
 
 ## Confirm Connectivity
@@ -36,7 +36,7 @@ PCs will typically have the correct network settings for the DS to connect to th
 .. image:: images/run-test-program/confirm-connectivity.png
     :alt: The Driver Station status pane with the DS, Radio Ping, Robot Ping, Connection Status and Robot Code indicators green.
 
-In the :external+wpilib:doc:`Status Pane <docs/software/firstdriverstation/first-driver-station-introduction>` of the Driver Station, confirm that the Robot Ping and Connection Status indicators (and Radio Ping, if operating wirelessly) are green.
+In the :doc:`Status Pane </docs/software/firstdriverstation/first-driver-station-introduction>` of the Driver Station, confirm that the Robot Ping and Connection Status indicators (and Radio Ping, if operating wirelessly) are green.
 
 ## Operate the Robot
 
@@ -57,7 +57,7 @@ Before attempting wireless operation, tethered operation should have been confir
 
 ### Configuring the Access Point
 
-See the article :ref:`Programming your radio <docs/zero-to-robot/step-3/radio-programming:Programming your Radio>` for details on configuring the second VH-109 for use as an access point.
+See the article `Programming your radio <https://frcdocs.wpilib.org/en/stable/docs/zero-to-robot/step-3/radio-programming.html>`_ for details on configuring the second VH-109 for use as an access point.
 
 After configuring the access point, connect the driver station via Ethernet to the VH-109 AP radio.
 

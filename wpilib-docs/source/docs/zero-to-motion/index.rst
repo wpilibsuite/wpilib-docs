@@ -1,12 +1,13 @@
-# Zero to Motion
+# Robot to Motion
+
+.. note:: **Before you start**, assemble your robot and mount the hardware. FRC teams can follow [Zero to Robot in FRC Docs](https://frcdocs.wpilib.org/en/stable/docs/zero-to-robot/introduction.html) for assembly and wiring instructions.
 
 Install the WPILib software, set up your Systemcore, and prepare it to run robot code.
 
 .. toctree::
    :maxdepth: 1
 
-   offline-installation-preparations
-   wpilib-setup
-   python-setup
-   imaging-your-systemcore
-   robotpy-systemcore
+   systemcore-wiring
+   set-up-your-environment
+   configure-your-control-system
+   write-and-drive/index
