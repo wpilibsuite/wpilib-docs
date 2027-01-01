@@ -42,18 +42,13 @@ WPILib is designed to install to different folders for different years, so that 
 
 ## Downloading
 
+Select the button for your operating system and architecture below to download the WPILib installer. When detected, the recommended option for your device is highlighted.
+
 .. only:: not prbuild
 
    .. wpilibrelease:: v2027.1-1.0-beta
 
-[You can download the latest release of the installer from GitHub](https://github.com/wpilibsuite/allwpilib/releases/).
-
-Once on the GitHub releases page, scroll to the Downloads section.
-
-.. image:: images/installer-download/github-release.png
-   :alt: Latest WPILib release page on GitHub
-
-Then click on the correct binary for your OS and architecture to begin the download.
+.. note:: Older releases are also available on the [WPILib GitHub releases page](https://github.com/wpilibsuite/allwpilib/releases/).
 
 ## Extracting the Installer
 
