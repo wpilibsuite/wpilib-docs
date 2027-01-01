@@ -6,6 +6,8 @@ The CTRE Power Distribution Panel (:term:`PDP`) and Rev Power Distribution Hub (
 
 To use either Power Distribution module, create an instance of the :code:`PowerDistribution` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/power/PowerDistribution.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_power_distribution.html), :external:py:class:`Python <wpilib.PowerDistribution>`). The first argument is a ``CANPort`` value (``CAN_S0`` through ``CAN_S4``) that selects which of Systemcore's CAN buses the module is connected to. With only the CAN bus argument, the Power Distribution object will be detected, and must use CAN ID of 0 for CTRE or 1 for REV. If the CAN ID is non-default, additional constructors are available to specify the CAN ID and type.
 
+.. note:: The Driver Station automatically logs current only when the PDP or PDH is wired to ``CAN_S0``. Your robot code can read current on any of Systemcore's five CAN buses by passing the matching ``CANPort`` to ``PowerDistribution``.
+
 .. tab-set-code::
 
     ```java
