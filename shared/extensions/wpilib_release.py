@@ -1,154 +1,146 @@
-import textwrap
 from datetime import datetime
-from typing import Any, Dict, Iterable, List
+from textwrap import indent
+from urllib.parse import quote, unquote
 
 import markdown2
 from bs4 import BeautifulSoup
 from docutils import nodes
 from docutils.parsers.rst import directives
 from docutils.statemachine import StringList
-from sphinx.application import Sphinx
 from sphinx.errors import ExtensionError
 from sphinx.util import requests
 from sphinx.util.docutils import SphinxDirective, switch_source_input
+
+PLATFORMS = {
+    "Windows": [
+        ("windows-x64", ("Windows", "x64"), "Windows (x64)"),
+        ("windows-arm64", ("Windows", "Arm64"), "Windows (Arm64)"),
+    ],
+    "macOS": [
+        ("macos-arm64", ("macOS", "Arm"), "macOS (Apple Silicon)"),
+        ("macos-intel", ("macOS", "Intel"), "macOS (Intel)"),
+    ],
+    "Linux": [
+        ("linux-x64", ("Linux", "x64"), "Linux (x64)"),
+        ("linux-arm64", ("Linux", "Arm64"), "Linux (Arm64)"),
+    ],
+}
+
+
+def _fetch_listing(url):
+    resp = requests.get(url)
+    resp.raise_for_status()
+    rows = []
+    for tr in BeautifulSoup(resp.text, "html.parser").find_all("tr"):
+        tds = tr.find_all("td")
+        if len(tds) < 3:
+            continue
+        a = tds[0].find("a")
+        name = (
+            unquote(a["href"]).removeprefix("./").lstrip("/")
+            if a and a.get("href")
+            else tds[0].get_text(strip=True)
+        )
+        if (
+            name
+            and not name.startswith("..")
+            and not name.endswith("/")
+            and "?" not in name
+        ):
+            rows.append((name, tds[2].get_text(strip=True)))
+    return rows
 
 
 class WpilibRelease(SphinxDirective):
     has_content = True
     required_arguments = 1
-    optional_arguments = 0
     final_argument_whitespace = True
+    option_spec = {
+        "no-release-notes": directives.flag,
+        "no-github-link": directives.flag,
+    }
 
-    def run(self) -> List[nodes.Node]:
-        version: str = self.arguments[0]
-
-        release_url = f"https://api.github.com/repos/wpilibsuite/allwpilib/releases/tags/{version}"
-        release_json = requests.get(release_url)
-        release_json.raise_for_status()
-        release: Dict = release_json.json()
+    def run(self):
+        version = self.arguments[0]
+        release = requests.get(
+            f"https://api.github.com/repos/wpilibsuite/allwpilib/releases/tags/{version}"
+        )
+        release.raise_for_status()
+        data = release.json()
 
         cf_folder = f"https://packages.wpilib.org/installer/{version}"
-        artifactory_folder = (
-            f"https://frcmaven.wpi.edu/api/download/installer/{version}"
-        )
+        entries = _fetch_listing(f"{cf_folder}/")
 
-        def fetch_listing(url):
-            release_data = requests.get(url)
-            release_data.raise_for_status()
-            soup = BeautifulSoup(release_data.text, "html.parser")
-            entries = []
-            for row in soup.find_all("tr"):
-                cells = row.find_all("td")
-                if len(cells) < 3:
+        cols = []
+        for os_name, specs in PLATFORMS.items():
+            btns = []
+            for pid, tokens, label in specs:
+                match = next(
+                    ((f, s) for f, s in entries if all(t in f for t in tokens)), None
+                )
+                if not match:
+                    if pid != "windows-arm64":
+                        raise ExtensionError(f"No installer for {pid} in {cf_folder}/")
                     continue
-                file = cells[0].get_text(strip=True)
-                size = cells[2].get_text(strip=True)
-                if file and file != "../":
-                    entries.append((file, size))
-            return entries
+                btns.append(
+                    f".. button-link:: {cf_folder}/{quote(match[0], safe='')}\n"
+                    f"   :color: primary\n   :shadow:\n   :align: center\n"
+                    f"   :expand:\n   :outline:\n"
+                    f"   :class: sd-mb-1 wpilibrelease-btn wpilibrelease-id-{pid}\n\n"
+                    f"   {label} - {match[1]}"
+                )
+            if btns:
+                cols.append(
+                    f".. grid-item::\n\n   **{os_name}**\n\n"
+                    + indent("\n\n".join(btns), "   ")
+                )
 
-        root_entries = fetch_listing(f"{cf_folder}/")
-
-        def get_url_size(osname):
-            tokens = {
-                "Win64": ("Windows", "x64"),
-                "macOS": ("macOS", "Intel"),
-                "macOSArm": ("macOS", "Arm"),
-            }[osname]
-
-            for file, size in root_entries:
-                if file.endswith("/"):
-                    continue
-                if all(token in file for token in tokens):
-                    return f"/{file}", size
-            raise ExtensionError(
-                f"No installer file for {osname} in listing of "
-                f"{cf_folder}/ for {version}"
-            )
-
-        win_download_url_part, win_size = get_url_size("Win64")
-        mac_intel_download_url_part, mac_intel_size = get_url_size("macOS")
-        mac_arm_download_url_part, mac_arm_size = get_url_size("macOSArm")
-
-        # There's something weird going where the hashes are all printed on one line.
-        # This works around that.
-        release_notes = release["body"].replace("\r", "")
-
-        r2 = release_notes.split("```")
-        for i in range(1, len(r2), 2):
-            r2[i] = r2[i].strip("\n").replace("\n", r"<br>")
-
-        release_notes: str = markdown2.markdown("```".join(r2)).replace(
+        published = datetime.strptime(
+            data["published_at"], "%Y-%m-%dT%H:%M:%SZ"
+        ).strftime("%B %d, %Y")
+        chunks = (data.get("body") or "").replace("\r", "").split("```")
+        for i in range(1, len(chunks), 2):
+            chunks[i] = chunks[i].strip("\n").replace("\n", "<br>")
+        notes_html = markdown2.markdown("```".join(chunks)).replace(
             "&lt;br&gt;", "<br>"
         )
 
-        generated_rst = f"""
-.. card:: {release["name"]} - {datetime.strptime(release['published_at'], '%Y-%m-%dT%H:%M:%SZ').strftime('%B %d, %Y')}
-
-   .. card-header::
-
-      WPILib Installer
-
-   .. button-link:: {release["html_url"]}
-      :color: primary
-      :shadow:
-      :expand:
-      :class: wpilibrelease-dl-button
-
-      Downloads
-
-   `Downloads for other platforms <{release["html_url"]}>`_
-
-   .. dropdown:: Release Notes
-      
-      .. raw:: html
-
-         {textwrap.indent(release_notes, " " * 9, predicate=lambda line: True)}
-
-   .. raw:: html
-
-      <script>
-        addEventListener('DOMContentLoaded', async (event) => {{
-            let dlbutton = document.getElementsByClassName("wpilibrelease-dl-button")[0];
-            let ua = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'mobile', 'platform', 'platformVersion']);
-            let baseUrl;
-            try {{
-                await fetch("{cf_folder}/", {{ mode: "no-cors" }});
-                baseUrl = "{cf_folder}";
-            }} catch (e) {{
-                baseUrl = "{artifactory_folder}";
-            }}
-            if (ua['platform'] == 'Windows') {{
-                dlbutton.href = `${{baseUrl}}{win_download_url_part}`;
-                dlbutton.text = 'Download for Windows - {win_size}';
-            }} else if (ua['platform'] == 'macOS') {{
-                if (ua['architecture'] == 'x86') {{
-                    dlbutton.href = `${{baseUrl}}{mac_intel_download_url_part}`;
-                    dlbutton.text = 'Download for macOS Intel - {mac_intel_size}';
-                }} else if (ua['architecture'].includes('arm')) {{
-                    dlbutton.href = `${{baseUrl}}{mac_arm_download_url_part}`;
-                    dlbutton.text = 'Download for macOS Arm | Apple Silicon - {mac_arm_size}';
-                }}
-            }}
-        }});
-      </script>
-"""
+        gh_rst = (
+            ""
+            if "no-github-link" in self.options
+            else f"\n\n      `Release on GitHub <{data['html_url']}>`_"
+        )
+        notes_rst = (
+            ""
+            if "no-release-notes" in self.options
+            else f"\n\n.. dropdown:: Release Notes\n\n   .. raw:: html\n\n{indent(notes_html, '      ', lambda _: True)}"
+        )
+        grid_rst = indent(
+            ".. grid:: 1 1 3 3\n   :gutter: 2\n\n" + indent("\n\n".join(cols), "   "),
+            "      ",
+        )
+        rst = (
+            ".. card::\n"
+            "   :class-header: sd-bg-info sd-text-white\n"
+            "   :class-card: wpilibrelease\n\n"
+            f"   .. card-header::\n\n      **WPILib Installer — {data['name']}**\n\n"
+            f"   Released {published}. Download directly for your platform below.\n\n"
+            "   .. container:: wpilibrelease-mirror-note sd-d-none sd-text-muted sd-fs-6\n\n"
+            "      Using the WPI Artifactory mirror because packages.wpilib.org could not be reached.\n\n"
+            "   .. card-footer::\n\n"
+            f"      **Downloads**\n\n{grid_rst}{gh_rst}{notes_rst}\n"
+        )
 
         sl = StringList()
-
-        for line_num, line in enumerate(generated_rst.splitlines()):
-            sl.append(line, "wpilibrelease_auto_generated.rst", line_num)
-
+        for i, line in enumerate(rst.splitlines()):
+            sl.append(line, "wpilibrelease_auto_generated.rst", i)
         with switch_source_input(self.state, sl):
             node = nodes.section(sl)
             self.state.nested_parse(sl, 0, node)
             return node.children
 
 
-def setup(app: Sphinx) -> Dict[str, Any]:
+def setup(app):
     directives.register_directive("wpilibrelease", WpilibRelease)
-
-    return {
-        "parallel_read_safe": True,
-        "parallel_write_safe": False,
-    }
+    app.add_js_file("js/wpilib-release.js")
+    return {"parallel_read_safe": True, "parallel_write_safe": False}
