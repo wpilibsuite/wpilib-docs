@@ -20,8 +20,14 @@ CAN wiring from the PCM to the PDP.
 
 ## Termination
 
-If you only use a single CAN bus, it is recommended that the wiring starts at Systemcore and ends at a PD because the CAN network is required to be terminated by 120 :math:`\Omega` resistors and these are built into these two devices. Systemcore has a built-in terminating resistor on each of its CAN buses.  The PDP and PDH ship with the CAN bus terminating resistor jumper in the "ON" position. It is recommended to leave the jumper in this position and place any additional CAN nodes between Systemcore and the PD (leaving the PD as the end of the bus). If you wish to place the PD in the middle of the bus (utilizing both pairs of PD CAN terminals) move the jumper to the "OFF" position and place your own 120 :math:`\Omega` terminating resistor at the end of your CAN bus chain.
+Every CAN bus must be terminated with a 120 :math:`\Omega` on each end of the bus. Systemcore has a built-in terminating resistor on each of its CAN busses.
+
+If you are using a CAN-enabled PD that provides a built-in terminating resistor, it is recommended that the wiring starts at Systemcore and ends at the PD utilizing the built-in resistors. If using the PDP or PDH, those devices ship with the CAN bus terminating resistor jumper in the "ON" position. It is recommended to leave the jumper in this position and place any additional CAN nodes between Systemcore and the PD (leaving the PD as the end of the bus). If you wish to place the PD in the middle of the bus (utilizing both pairs of PD CAN terminals) move the jumper to the "OFF" position and place your own 120 :math:`\Omega` terminating resistor at the end of your CAN bus chain.
+
+If you are using a CAN-enabled PD that does not provide a built-in terminating resistor, such as the Thrifty PowerHub, you may place it at any point in the bus, but a separate 120 :math:`\Omega` terminating resistor will need to be installed at the end of the bus.
 
 If you use more than one Systemcore CAN bus, only one bus can end at the PDP/PDH. Each other bus needs your own 120 :math:`\Omega` terminating resistor at the far end of its chain.
+
+.. warning:: Each CAN bus on the Systemcore must remain independent from the other CAN busses to work properly. Do not connect any CAN busses on the Systemcore to any other bus. Do not connect any devices on a CAN bus to any other CAN bus.
 
 .. warning:: The CAN pins on Systemcore's PWR/BRIDGE port and the S0 port are the same CAN bus. Use only one of the two for CAN. If you connect devices to both, Systemcore and its built-in terminating resistor are in the middle of the bus instead of at the end.
