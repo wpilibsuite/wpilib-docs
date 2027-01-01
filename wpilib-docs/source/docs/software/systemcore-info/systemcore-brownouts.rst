@@ -70,6 +70,8 @@ The brownout and recovery voltages can be set in software. The brownout voltage 
 
 The FIRST\ |reg| Driver Station works in conjunction with Systemcore and the PDP/PDH to extract logged data from the PDP/PDH and log it on your DS PC which is visible in the :doc:`Log Viewer </docs/software/firstdriverstation/first-driver-station-log-viewer>`
 
+.. note:: The Driver Station automatically logs current draw only when the PDP or PDH is connected to Systemcore's S0 bus (``CAN_S0``). You can still read current in robot code with ``PowerDistribution`` on any Systemcore CAN bus.
+
 In the meantime, teams can use their robot code and manual logging or AdvantageScope to visualize current draw on their robot as mechanisms are developed. For C++ and Java teams, use the PowerDistribution class as described in the :doc:`Power Distribution </docs/software/can-devices/power-distribution-module>` article. Plotting this information over time (easiest with AdvantageScope's Line Graph tab) can provide information to compare against and update your power budget or can locate mechanisms which do not seem to be performing as expected (due to incorrect load calculation, incorrect efficiency assumptions, or mechanism issues such as binding).
 
 .. note:: Only the CTRE PDP and Rev PDH have built-in current logging. The CTRE PDP 2.0 and AndyMark AMPD do not have current measurement capabilities, and teams would need to implement their own method of :doc:`logging </docs/software/telemetry/index>` the current draw. Most CAN motor controllers have current sensors that can be used for this.

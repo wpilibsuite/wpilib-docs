@@ -2,6 +2,8 @@
 
 :external+wpilib:term:`CAN` is a two wire network that is designed to facilitate communication between multiple devices on your robot. It is recommended that CAN on your robot follow a "daisy-chain" topology. This means that the CAN wiring should usually start at your Systemcore and go into and out of each device successively until finally ending at a terminator. If using the :external+wpilib:term:`PDP` or :external+wpilib:term:`PDH`, one bus can terminate at the PD. Any additional buses would need to be terminated with an explicit 120 :math:`\Omega` terminating resistor.
 
+.. note:: For automatic current logging in the Driver Station, connect the CTRE PDP or REV PDH to Systemcore's S0 bus (``CAN_S0``). If you use another bus, you can still read current in robot code with :external+wpilib:doc:`PowerDistribution <docs/software/can-devices/power-distribution-module>`.
+
 .. image:: images/can-wiring-basics/daisychain.png
 
 ## Standard Wiring
