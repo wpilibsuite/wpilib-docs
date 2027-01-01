@@ -8,7 +8,7 @@ The kinematics suite contains classes for differential drive, swerve drive, and 
 
 ## What is odometry?
 
-Odometry involves using sensors on the robot to create an estimate of the position of the robot on the field. In FRC, these sensors are typically several encoders (the exact number depends on the drive type) and a gyroscope to measure robot angle. The odometry classes utilize the kinematics classes along with periodic user inputs about velocities (and angles in the case of swerve) to create an estimate of the robot's location on the field.
+Odometry involves using sensors on the robot to create an estimate of the position of the robot on the field. These sensors are typically several encoders (the exact number depends on the drive type) and a gyroscope to measure robot angle. The odometry classes utilize the kinematics classes along with periodic user inputs about velocities (and angles in the case of swerve) to create an estimate of the robot's location on the field.
 
 ## The ChassisVelocities Class
 
@@ -58,7 +58,7 @@ The ``toRobotRelative`` (Java) / ``to_robot_relative`` (Python) / ``ToRobotRelat
 
    ```java
    // The desired field relative velocity here is 2 meters per second
-   // toward the opponent's alliance station wall, and 2 meters per
+   // toward the blue alliance wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
@@ -68,7 +68,7 @@ The ``toRobotRelative`` (Java) / ``to_robot_relative`` (Python) / ``ToRobotRelat
 
    ```c++
    // The desired field relative velocity here is 2 meters per second
-   // toward the opponent's alliance station wall, and 2 meters per
+   // toward the blue alliance wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
@@ -81,12 +81,14 @@ The ``toRobotRelative`` (Java) / ``to_robot_relative`` (Python) / ``ToRobotRelat
    import math
    from wpimath import ChassisVelocities, Rotation2d
    # The desired field relative velocity here is 2 meters per second
-   # toward the opponent's alliance station wall, and 2 meters per
+   # toward the blue alliance wall, and 2 meters per
    # second toward the left field boundary. The desired rotation
    # is a quarter of a rotation per second counterclockwise. The current
    # robot angle is 45 degrees.
    velocities = ChassisVelocities(2.0, 2.0, math.pi / 2.0)
    velocities = velocities.to_robot_relative(Rotation2d.from_degrees(45.0))
    ```
+
+.. note:: When driving from a joystick, pushing forward should move the robot away from the driver. That is +X on the red alliance but -X on the blue alliance, so X and Y need to be inverted on the blue alliance. See :ref:`docs/software/basic-programming/coordinate-system:Dealing with red or blue alliance` for example code.
 
 .. note:: The angular velocity is not explicitly stated to be "relative to the field" because the angular velocity is the same as measured from a field perspective or a robot perspective.

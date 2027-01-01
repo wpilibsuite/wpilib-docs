@@ -165,7 +165,7 @@ Cosine compensation has been shown to reduce the amount of "skew" a swerve drive
 
    ```java
    // The desired field relative velocity here is 2 meters per second
-   // toward the opponent's alliance station wall, and 2 meters per
+   // toward the blue alliance wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
@@ -177,7 +177,7 @@ Cosine compensation has been shown to reduce the amount of "skew" a swerve drive
 
    ```c++
    // The desired field relative velocity here is 2 meters per second
-   // toward the opponent's alliance station wall, and 2 meters per
+   // toward the blue alliance wall, and 2 meters per
    // second toward the left field boundary. The desired rotation
    // is a quarter of a rotation per second counterclockwise. The current
    // robot angle is 45 degrees.
@@ -193,7 +193,7 @@ Cosine compensation has been shown to reduce the amount of "skew" a swerve drive
    import math
    from wpimath import ChassisVelocities, Rotation2d
    # The desired field relative velocity here is 2 meters per second
-   # toward the opponent's alliance station wall, and 2 meters per
+   # toward the blue alliance wall, and 2 meters per
    # second toward the left field boundary. The desired rotation
    # is a quarter of a rotation per second counterclockwise. The current
    # robot angle is 45 degrees.
@@ -202,6 +202,8 @@ Cosine compensation has been shown to reduce the amount of "skew" a swerve drive
    # Now use this in our kinematics
    self.module_velocities = self.kinematics.to_swerve_module_velocities(velocities)
    ```
+
+When driving from a joystick, the inputs also need to account for your alliance. See :ref:`docs/software/basic-programming/coordinate-system:Dealing with red or blue alliance`.
 
 ### Using custom centers of rotation
 

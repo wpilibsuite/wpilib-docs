@@ -1,6 +1,6 @@
 # WPIcal
 
-WPIcal (inspired by `cowlibration from FRC 1538 <https://github.com/TheHolyCows/cowlibration-field>`_) is a cross-platform utility that can be used to empirically measure the position and orientation of Apriltags. The primary use case for WPIcal is to make sure robots can perform as they would on an event field, but on a practice field that may have imperfect Apriltags setup.
+WPIcal (inspired by `cowlibration <https://github.com/TheHolyCows/cowlibration-field>`_ from Team 1538, The Holy Cows) is a cross-platform utility that can be used to empirically measure the position and orientation of Apriltags. The primary use case for WPIcal is to make sure robots can perform as they would on an event field, but on a practice field that may have imperfect Apriltags setup.
 
 .. image:: images/WPIcal.png
     :alt: default WPIcal image with no calibration.
@@ -11,7 +11,7 @@ In Visual Studio Code, press :kbd:`Ctrl+Shift+P` and type ``WPILib`` or click th
 
 ## Overview
 
-Conceptually, if you know how far tags are away from each other, and you know the field-relative coordinates of one of the tags, (the "pinned" tag) you can figure out the field-relative coordinates of the other tags. WPIcal achieves this by running an optimization on frames from videos that the user takes of the field. WPIcal is field-agnostic, meaning it will work with any FRC apriltag layout, as well as custom apriltag layouts.
+Conceptually, if you know how far tags are away from each other, and you know the field-relative coordinates of one of the tags, (the "pinned" tag) you can figure out the field-relative coordinates of the other tags. WPIcal achieves this by running an optimization on frames from videos that the user takes of the field. WPIcal is field-agnostic, meaning it will work with any *FIRST* Robotics Competition apriltag layout, as well as custom apriltag layouts.
 
 ## Video Capture
 
@@ -175,7 +175,7 @@ In order to get a good field calibration, it is important to follow these tips:
 
 WPIcal uses an "ideal" field map JSON as an initial guess point for the optimization. It is recommended to upload the json file included with WPILib, which can be found here: `Field JSON <https://github.com/wpilibsuite/allwpilib/tree/main/fields/src/main/native/resources/org/wpilib/fields>`_. If using a custom map, it must follow these rules:
 
-* Translation components (in meters) are measured relative to the blue alliance origin.
+* Poses use the :ref:`field-centered origin <docs/software/basic-programming/coordinate-system:Field-centered origin>`, with translation components in meters.
 * Rotations are represented as Quaternions.
 
 Example:
@@ -185,16 +185,16 @@ Example:
         "ID": 1,
         "pose": {
             "translation": {
-                "x": 15.079471999999997,
-                "y": 0.24587199999999998,
+                "x": -6.808971999999997,
+                "y": 3.8596280000000003,
                 "z": 1.355852
             },
             "rotation": {
                 "quaternion": {
-                    "W": 0.5000000000000001,
+                    "W": -0.8660254037844386,
                     "X": 0.0,
                     "Y": 0.0,
-                    "Z": 0.8660254037844386
+                    "Z": 0.5000000000000001
                 }
             },
         },

@@ -137,7 +137,7 @@ DifferentialDrive is a method provided for the control of "skid-steer" or "West 
 
 ### Multi-Motor DifferentialDrive
 
-Many FRC\ |reg| drivetrains have more than 1 motor on each side. Classes derived from ``PWMMotorController`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/motor/PWMMotorController.html) / [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_p_w_m_motor_controller.html) / :external:py:class:`Python <wpilib.PWMMotorController>`) have an ``addFollower`` method so that multiple follower motor controllers can be updated when the leader motor controller is commanded. CAN motor controllers have similar features, review the vendor's documentation to see how to use them. The examples below show a 4 motor (2 per side) drivetrain. To extend to more motors, simply create the additional controllers and use additional ``addFollower`` calls.
+Many *FIRST*\ |reg| robots have more than 1 drive motor on each side. Classes derived from ``PWMMotorController`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.core/org/wpilib/hardware/motor/PWMMotorController.html) / [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1_p_w_m_motor_controller.html) / :external:py:class:`Python <wpilib.PWMMotorController>`) have an ``addFollower`` method so that multiple follower motor controllers can be updated when the leader motor controller is commanded. CAN motor controllers have similar features, review the vendor's documentation to see how to use them. The examples below show a 4 motor (2 per side) drivetrain. To extend to more motors, simply create the additional controllers and use additional ``addFollower`` calls.
 
 .. tab-set::
 
@@ -268,6 +268,8 @@ A 4th parameter can be supplied to the ``driveCartesian(double xVelocity, double
 The use of field-oriented driving often makes the robot much easier to drive, especially compared to a "robot-oriented" drive system where the controls are reversed when the robot is facing the drivers.
 
 Just remember to get the gyro angle each time ``driveCartesian()`` is called.
+
+If the gyro angle uses WPILib's field coordinates, the joystick inputs also need to be inverted on the blue alliance. See :ref:`docs/software/basic-programming/coordinate-system:Dealing with red or blue alliance`.
 
 .. note:: Many teams also like to ramp the joysticks inputs over time to promote a smooth acceleration and reduce jerk.  This can be accomplished with a :ref:`Slew Rate Limiter <docs/software/advanced-controls/filters/slew-rate-limiter:Slew Rate Limiter>`.
 

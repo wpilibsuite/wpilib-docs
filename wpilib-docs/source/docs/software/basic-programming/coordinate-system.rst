@@ -1,6 +1,8 @@
+.. include:: <isonum.txt>
+
 # Coordinate System
 
-Coordinate systems are used in FRC and FTC programming in several places. A few of the common places are: robot movement, joystick input, :term:`pose` estimation, AprilTags, and path planning.
+Coordinate systems are used in *FIRST*\ |reg| robot programming in several places. A few of the common places are: robot movement, joystick input, :term:`pose` estimation, AprilTags, and path planning.
 
 It is important to understand the basics of the coordinate system used throughout WPILib and other common tools for programming a robot, such as PathPlanner. Many teams intuitively  think of a coordinate system that is different from what is used in WPILib, and this leads to problems that need to be tracked down throughout the season. It is worthwhile to take a few minutes to understand the coordinate system, and come back here as a reference when programming. It's not very difficult to get robot movement with a joystick working without getting the coordinate system right, but it will be much more difficult to build on code using a different coordinate system to add :term:`pose estimation` with :term:`AprilTags` and path planning for autonomous.
 
@@ -36,7 +38,7 @@ The figure above shows the unit circle with common angles labeled in degrees (°
 
 .. note:: The range is (-180, 180], meaning it is exclusive of -180° and inclusive of 180°.
 
-There are some places you may choose to use a different range, such as 0° to 360° or 0 to 1 rotation, but be aware that many core WPILib classes and FRC tools are built with the unit circle above.
+There are some places you may choose to use a different range, such as 0° to 360° or 0 to 1 rotation, but be aware that many core WPILib classes and other tools are built with the unit circle above.
 
 .. warning:: Some :term:`gyroscope` and :term:`IMU` models use CW positive rotation, such as the NavX IMU. Care must be taken to handle rotation properly, sensor values may need to be inverted. Read the documentation and verify that rotation is CCW positive.
 
@@ -201,7 +203,7 @@ The field coordinate system (or global coordinate system) is an absolute coordin
 
 ### Field-centered origin
 
-Starting with 2027, WPILib uses a single field coordinate system for all field-relative poses (``Pose2d`` and ``Pose3d``) in both FIRST Robotics Competition (FRC) and FIRST Tech Challenge (FTC), regardless of your alliance color:
+Starting with 2027, WPILib uses a single field coordinate system for all field-relative poses (``Pose2d`` and ``Pose3d``) in both *FIRST* Robotics Competition and *FIRST* Tech Challenge, regardless of your alliance color:
 
 - The origin is at the center of the field, on the floor.
 - The positive X axis points toward the blue alliance wall.
@@ -209,28 +211,28 @@ Starting with 2027, WPILib uses a single field coordinate system for all field-r
 - The positive Z axis points up.
 - A rotation of 0° faces positive X, and positive rotation is counter-clockwise (CCW) when viewed from above.
 
-For a field of length L (alliance wall to alliance wall) and width W, X ranges from -L/2 to L/2, and Y ranges from -W/2 to W/2. Field images in tools such as Glass show the blue alliance wall on the right and the red alliance wall on the left, so positive X points to the right and positive Y points up on the screen. The figures below show the same coordinate system on an FRC field and an FTC field.
+For a field of length L (alliance wall to alliance wall) and width W, X ranges from -L/2 to L/2, and Y ranges from -W/2 to W/2. Field images in tools such as Glass show the blue alliance wall on the right and the red alliance wall on the left, so positive X points to the right and positive Y points up on the screen. The figures below show the same coordinate system on a field from each program.
 
 .. figure:: images/coordinate-system/rebuilt-field-coordinates.jpg
    :alt: REBUILT field with the origin at the center, +X toward the blue alliance wall, and +Y toward the top
    :width: 600
 
-   WPILib field coordinate system, shown on the FRC 2026 REBUILT field
+   WPILib field coordinate system, shown on the 2026 *FIRST* Robotics Competition field, REBUILT
 
 .. figure:: images/coordinate-system/biobuzz-field-coordinates.jpg
    :alt: BIOBUZZ field with the origin at the center, +X toward the blue alliance wall, and +Y toward the top
    :width: 600
 
-   WPILib field coordinate system, shown on the FTC 2026-2027 BIOBUZZ field
+   WPILib field coordinate system, shown on the 2026-2027 *FIRST* Tech Challenge field, BIOBUZZ
 
-The built-in field and AprilTag layouts provided by WPILib, for both FRC and FTC, use this coordinate system. This includes the layouts from prior seasons; the field images, field JSON files, and AprilTag layouts for previous games were adjusted in WPILib itself to match the new convention, so you can use them the same way as the current season's layouts without converting them.
+The built-in field and AprilTag layouts provided by WPILib, for both programs, use this coordinate system. This includes the layouts from prior seasons; the field images, field JSON files, and AprilTag layouts for previous games were adjusted in WPILib itself to match the new convention, so you can use them the same way as the current season's layouts without converting them.
 
 .. note:: Only the copies of the layouts that ship with WPILib were adjusted. AprilTag layouts, field dimensions, and coordinates from other sources, such as official field layout CSVs or game manuals for previous seasons, third-party libraries, and your own saved poses and paths, still use the convention from their original season and need to be converted as described below.
 
 .. warning:: This is a change from earlier conventions in both programs. Poses published to NetworkTables or logged to a DataLog do not record which coordinate system they use, so dashboards, tools, and code that were written for earlier seasons need to be updated.
 
-   - **FRC (2026 and prior seasons):** The origin was at the right-hand corner of the blue alliance wall (when facing the field) and the positive X axis pointed away from the blue alliance wall. Field-relative X and Y values and headings are rotated 180° from the new convention.
-   - **FTC (2026-2027 and prior seasons):** The origin was already at the center of the field, but the axes were defined relative to the Red Wall. Positive Y ran away from the Red Wall (toward the blue alliance in a square field), and positive X ran parallel to the Red Wall, increasing to the right when viewed from the Red Wall. Field-relative values are rotated 90° from the new convention.
+   - **FIRST Robotics Competition (2026 and prior seasons):** The origin was at the right-hand corner of the blue alliance wall (when facing the field) and the positive X axis pointed away from the blue alliance wall. Field-relative X and Y values and headings are rotated 180° from the new convention.
+   - **FIRST Tech Challenge (2026-2027 and prior seasons):** The origin was already at the center of the field, but the axes were defined relative to the Red Wall. Positive Y ran away from the Red Wall (toward the blue alliance in a square field), and positive X ran parallel to the Red Wall, increasing to the right when viewed from the Red Wall. Field-relative values are rotated 90° from the new convention.
 
 When initializing a pose estimator or odometry, the initial pose must be in this coordinate system. This is especially important when using AprilTag vision-based pose estimators, as the AprilTag layouts also use this system.
 
@@ -238,52 +240,52 @@ When initializing a pose estimator or odometry, the initial pose must be in this
 
 To convert a field-relative pose from the previous convention to the new convention:
 
-- **FRC**, with field length L and field width W: ``x = L/2 - oldX``, ``y = W/2 - oldY``, and ``heading = oldHeading + 180°``.
-- **FTC**: ``x = oldY``, ``y = -oldX``, and ``heading = oldHeading - 90°``.
+- **FIRST Robotics Competition**, with field length L and field width W: ``x = L/2 - oldX``, ``y = W/2 - oldY``, and ``heading = oldHeading + 180°``.
+- **FIRST Tech Challenge**: ``x = oldY``, ``y = -oldX``, and ``heading = oldHeading - 90°``.
 
 Field-relative velocities and accelerations are converted the same way as positions (without the offsets), and angular velocity is unchanged. Robot-relative geometry, such as the translations from the center of the robot to the wheels or the transform from the robot to a camera, does not change.
 
 ### Mirrored field vs. rotated field
 
-Historically, FRC and FTC have used two types of field layouts in relation to the red and blue alliance.
+Historically, *FIRST* Robotics Competition and *FIRST* Tech Challenge have used two types of field layouts in relation to the red and blue alliance.
 
-Games such as FRC Rapid React in 2022 and FTC Into The Deep in 2024-2025 used a rotated layout. A rotated layout means that, from your perspective from behind your alliance wall, your field elements and your opponent's elements are in the same location. Notice in the Rapid React field layout diagram below, whether you are on the red or blue alliance, your human player station is on your right and your hanger is on your left.
+Games such as Rapid React in 2022 and Into The Deep in 2024-2025 used a rotated layout. A rotated layout means that, from your perspective from behind your alliance wall, your field elements and your opponent's elements are in the same location. Notice in the Rapid React field layout diagram below, whether you are on the red or blue alliance, your human player station is on your right and your hanger is on your left.
 
 .. figure:: images/coordinate-system/rapid-react-field.jpg
    :alt: Rotated Rapid React field from 2022
 
-   Rotated field from FRC RAPID REACT in 2022
+   Rotated field from RAPID REACT in 2022
 
-The FTC INTO THE DEEP field below is also rotated. Rotating the field 180° about its center swaps the red and blue alliance elements.
+The INTO THE DEEP field below is also rotated. Rotating the field 180° about its center swaps the red and blue alliance elements.
 
 .. figure:: images/coordinate-system/into-the-deep-field.jpg
    :alt: Rotated Into The Deep field from 2024-2025
    :width: 400
 
-   Rotated field from FTC INTO THE DEEP in 2024-2025. This image was rotated 180° from the original, as it is in WPILib, so the blue alliance area is on the right. During the INTO THE DEEP season, the red alliance area was on the right when looking at the field from the audience.
+   Rotated field from INTO THE DEEP in 2024-2025. This image was rotated 180° from the original, as it is in WPILib, so the blue alliance area is on the right. During the INTO THE DEEP season, the red alliance area was on the right when looking at the field from the audience.
 
-Games such as FRC CHARGED UP in 2023 and CRESCENDO in 2024 and FTC DECODE in 2025-2026 used a mirrored layout. A mirrored layout means that the red and blue alliance layout are mirrored across the centerpoint of the field. Refer to the CHARGED UP field diagram below. When you are standing behind the blue alliance wall, the charge station is on the right side of the field from your perspective. However, standing behind the red alliance wall, the charge station is on the left side of the field from your perspective.
+Games such as CHARGED UP in 2023, CRESCENDO in 2024 and DECODE in 2025-2026 used a mirrored layout. A mirrored layout means that the red and blue alliance layout are mirrored across the centerpoint of the field. Refer to the CHARGED UP field diagram below. When you are standing behind the blue alliance wall, the charge station is on the right side of the field from your perspective. However, standing behind the red alliance wall, the charge station is on the left side of the field from your perspective.
 
 .. figure:: images/coordinate-system/charged-up-field.jpg
    :alt: Mirrored CHARGED UP field from 2023
 
-   Mirrored field from FRC CHARGED UP in 2023
+   Mirrored field from CHARGED UP in 2023
 
-The FTC DECODE field below is also mirrored. The red and blue alliance goals and zones are reflections of each other across the center line of the field.
+The DECODE field below is also mirrored. The red and blue alliance goals and zones are reflections of each other across the center line of the field.
 
 .. figure:: images/coordinate-system/decode-field.jpg
    :alt: Mirrored DECODE field from 2025-2026
    :width: 400
 
-   Mirrored field from FTC DECODE in 2025-2026
+   Mirrored field from DECODE in 2025-2026
 
 ### Dealing with red or blue alliance
 
-Because the field coordinate system doesn't change with your alliance, AprilTags and other field elements are always at the same coordinates, and pose estimation needs no special logic for your alliance. Many of the tools and libraries used in FRC, such as Glass and the Field2d widget, use the same convention.
+Because the field coordinate system doesn't change with your alliance, AprilTags and other field elements are always at the same coordinates, and pose estimation needs no special logic for your alliance. Many tools and libraries, such as Glass and the Field2d widget, use the same convention.
 
-.. warning:: There are cases where your alliance may change (or appear to change) after the code is initialized. When you are not connected to the :term:`FMS` at an FRC competition, you can change your alliance station in the Driver Station application at any time. At an FRC competition, your robot will usually initialize before you connect to the FMS, so the alliance state will not load until FMS is connected.
+.. warning:: There are cases where your alliance may change (or appear to change) after the code is initialized. When you are not connected to the :term:`FMS` at a *FIRST* Robotics Competition event, you can change your alliance station in the Driver Station application at any time. At an event, your robot will usually initialize before you connect to the FMS, so the alliance state will not load until FMS is connected.
 
-.. note:: At FRC competition events, the FMS will automatically report your Team Station and alliance color. When you are not connected to an FMS, you can choose your Team Station and alliance color on the Driver Station :ref:`docs/software/firstdriverstation/first-driver-station-introduction:Settings Tab`.
+.. note:: At *FIRST* Robotics Competition events, the FMS will automatically report your Team Station and alliance color. When you are not connected to an FMS, you can choose your Team Station and alliance color on the Driver Station :ref:`docs/software/firstdriverstation/first-driver-station-introduction:Settings Tab`.
 
 Field oriented driving needs to consider the alliance color, because the driver's perspective changes. The blue alliance wall is at positive X. When your alliance is red and the driver is standing behind the red alliance wall, they will want the robot to move downfield toward the blue alliance wall, which is the positive X direction. However, when your alliance is blue, the driver will want the robot to go downfield toward the red alliance wall, which is the negative X direction.
 
@@ -325,6 +327,7 @@ Swerve:
         wpi::units::meters_per_second_t{xSpeed * invert},
         wpi::units::meters_per_second_t{ySpeed * invert},
         wpi::units::radians_per_second_t{zRotation}};
+    chassisVelocities = chassisVelocities.ToRobotRelative(gyroAngle);
    ```
 
    ```python
