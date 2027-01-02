@@ -23,7 +23,7 @@ Most importantly, however, command compositions are themselves commands - they e
    button.on_true(fooCommand.and_then(barCommand.race_with(bazCommand)))
    ```
 
-As a rule, command compositions require all subsystems their components require, may run when disabled if all their component set ``runsWhenDisabled`` as ``true``, and are ``kCancelIncoming`` if all their components are ``kCancelIncoming`` as well.
+As a rule, command compositions require all subsystems their components require, may run when disabled if all their component set ``runsWhenDisabled`` as ``true``, and are ``CANCEL_INCOMING`` if all their components are ``CANCEL_INCOMING`` as well.
 
 Command instances that have been passed to a command composition cannot be independently scheduled or passed to a second command composition. Attempting to do so will throw an exception and crash the user program. This is because composition members are run through their encapsulating command composition, and errors could occur if those same command instances were independently scheduled at the same time as the composition - the command would be being run from multiple places at once, and thus could end up with inconsistent internal state, causing unexpected and hard-to-diagnose behavior. The C++ command-based library uses ``CommandPtr``, a class with move-only semantics, so this type of mistake is easier to avoid.
 
@@ -99,11 +99,11 @@ There are three types of parallel compositions, differing based on when the comp
 
    ```c++
    // Will be a parallel command composition that ends after three seconds with all three commands running their full duration.
-   button.OnTrue(wpi::cmd::cmd::Parallel(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
+   button.OnTrue(wpi::cmd::Parallel(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
    // Will be a parallel race composition that ends after one second with the two and three second commands getting interrupted.
-   button.OnTrue(wpi::cmd::cmd::Race(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
+   button.OnTrue(wpi::cmd::Race(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
    // Will be a parallel deadline composition that ends after two seconds (the deadline) with the three second command getting interrupted (one second command already finished).
-   button.OnTrue(wpi::cmd::cmd::Deadline(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
+   button.OnTrue(wpi::cmd::Deadline(std::move(twoSecCommand), std::move(oneSecCommand), std::move(threeSecCommand)));
    ```
 
    ```python
@@ -251,7 +251,7 @@ Command compositions inherit the union of their components' requirements and req
 
    ```c++
    // composition requirements are indexer and shooter, intake still reserved during its command but not afterwards
-   wpi::cmd::cmd::Sequence(
+   wpi::cmd::Sequence(
       intake.IntakeGamePiece().AsProxy(), // we want to let the intake intake another game piece while we are processing this one
       indexer.ProcessGamePiece(),
       shooter.AimAndShoot()
@@ -278,15 +278,18 @@ For cases that don't need to track the proxied command, ``ScheduleCommand`` ([Ja
    ```
 
    ```c++
+   // ScheduleCommand doesn't own the command it schedules, so store that command as a class member
+   wpi::cmd::CommandPtr m_waitCommand = wpi::cmd::Wait(5.0_s);
+
    // ScheduleCommand ends immediately, so the sequence continues
-   wpi::cmd::ScheduleCommand(wpi::cmd::cmd::Wait(5.0_s))
-      .AndThen(wpi::cmd::cmd::Print("This will be printed immediately!"))
+   wpi::cmd::ScheduleCommand(m_waitCommand.get())
+      .AndThen(wpi::cmd::Print("This will be printed immediately!"))
    ```
 
    ```python
    # ScheduleCommand ends immediately, so the sequence continues
    ScheduleCommand(commands2.cmd.wait_seconds(5.0))
-      .and_then(commands2.cmd.print("This will be printed immediately!"))
+      .and_then(commands2.cmd.print_("This will be printed immediately!"))
    ```
 
 ## Subclassing Compositions

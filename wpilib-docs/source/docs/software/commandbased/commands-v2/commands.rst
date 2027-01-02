@@ -39,7 +39,7 @@ Declaring requirements is done by overriding the ``getRequirements()`` method in
   ```
 
   ```c++
-  wpi::cmd::cmd::Run([&intake] { intake.Activate(); }, {&intake});
+  wpi::cmd::Run([&intake] { intake.Activate(); }, {&intake});
   ```
 
   ```python
@@ -63,7 +63,7 @@ This property can be set either by overriding the ``runsWhenDisabled()`` method 
   ```
 
   ```c++
-  wpi::cmd::CommandPtr mayRunDuringDisabled = wpi::cmd::cmd::Run([] { UpdateTelemetry(); }).IgnoringDisable(true);
+  wpi::cmd::CommandPtr mayRunDuringDisabled = wpi::cmd::Run([] { UpdateTelemetry(); }).IgnoringDisable(true);
   ```
 
   ```python
@@ -74,7 +74,7 @@ As a rule, command compositions may run when disabled if all their component com
 
 ### getInterruptionBehavior
 
-The ``getInterruptionBehavior()`` method ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/Command.html#getInterruptionBehavior()), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command.html#aad3c4611e89a022a0806fa76240aeccb), :external:py:meth:`Python <commands2.Command.get_interruption_behavior>`) defines what happens if another command sharing a requirement is scheduled while this one is running. In the default behavior, ``kCancelSelf``, the current command will be canceled and the incoming command will be scheduled successfully. If ``kCancelIncoming`` is returned, the incoming command's scheduling will be aborted and this command will continue running. Note that ``getInterruptionBehavior`` only affects resolution of requirement conflicts: all commands can be canceled, regardless of ``getInterruptionBehavior``.
+The ``getInterruptionBehavior()`` method ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/Command.html#getInterruptionBehavior()), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_command.html#aad3c4611e89a022a0806fa76240aeccb), :external:py:meth:`Python <commands2.Command.get_interruption_behavior>`) defines what happens if another command sharing a requirement is scheduled while this one is running. In the default behavior, ``CANCEL_SELF``, the current command will be canceled and the incoming command will be scheduled successfully. If ``CANCEL_INCOMING`` is returned, the incoming command's scheduling will be aborted and this command will continue running. Note that ``getInterruptionBehavior`` only affects resolution of requirement conflicts: all commands can be canceled, regardless of ``getInterruptionBehavior``.
 
 .. note:: This was previously controlled by the ``interruptible`` parameter passed when scheduling a command, and is now a property of the command object.
 
@@ -83,22 +83,22 @@ This property can be set either by overriding the ``getInterruptionBehavior`` me
 .. tab-set-code::
 
   ```java
-  Command noninteruptible = Commands.run(intake::activate, intake).withInterruptBehavior(Command.InterruptBehavior.kCancelIncoming);
+  Command noninterruptible = Commands.run(intake::activate, intake).withInterruptBehavior(Command.InterruptionBehavior.CANCEL_INCOMING);
   ```
 
   ```c++
-  wpi::cmd::CommandPtr noninterruptible = wpi::cmd::cmd::Run([&intake] { intake.Activate(); }, {&intake}).WithInterruptBehavior(Command::InterruptBehavior::kCancelIncoming);
+  wpi::cmd::CommandPtr noninterruptible = wpi::cmd::Run([&intake] { intake.Activate(); }, {&intake}).WithInterruptBehavior(wpi::cmd::Command::InterruptionBehavior::CANCEL_INCOMING);
   ```
 
   ```python
-  non_interruptible = commands2.cmd.run(intake.activate, intake).with_interrupt_behavior(Command.InterruptBehavior.CANCEL_INCOMING)
+  non_interruptible = commands2.cmd.run(intake.activate, intake).with_interrupt_behavior(Command.InterruptionBehavior.CANCEL_INCOMING)
   ```
 
-As a rule, command compositions are ``kCancelIncoming`` if all their components are ``kCancelIncoming`` as well.
+As a rule, command compositions are ``CANCEL_INCOMING`` if all their components are ``CANCEL_INCOMING`` as well.
 
 ## Included Command Types
 
-The command-based library includes many pre-written command types. Through the use of :ref:`lambdas <docs/software/commandbased/commands-v2/index:Lambda Expressions (Java)>`, these commands can cover almost all use cases and teams should rarely need to write custom command classes. Many of these commands are provided via static factory functions in the ``Commands`` utility class (Java), in the ``wpi::cmd::cmd`` namespace defined in the ``Commands.h`` header (C++), or in the ``commands2.cmd`` namespace (Python). In Java and C++, classes inheriting from ``Subsystem`` also have instance methods that implicitly require ``this``.
+The command-based library includes many pre-written command types. Through the use of :ref:`lambdas <docs/software/commandbased/commands-v2/index:Lambda Expressions (Java)>`, these commands can cover almost all use cases and teams should rarely need to write custom command classes. Many of these commands are provided via static factory functions in the ``Commands`` utility class (Java), in the ``wpi::cmd`` namespace defined in the ``Commands.hpp`` header (C++), or in the ``commands2.cmd`` namespace (Python). In Java and C++, classes inheriting from ``Subsystem`` also have instance methods that implicitly require ``this``.
 
 ### Running Actions
 
@@ -190,7 +190,7 @@ The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://gith
   ```
 
   ```c++
-  wpi::cmd::cmd::StartEnd(
+  wpi::cmd::StartEnd(
     // Start a flywheel spinning at 50% power
     [this] { m_shooter.shooterSpeed(0.5); },
     // Stop the flywheel at the end of the command
@@ -258,13 +258,13 @@ The ``startEnd`` factory, backed by the ``StartEndCommand`` ([Java](https://gith
       robot_drive)
   ```
 
-To print a string and ending immediately, the library offers the ``Commands.print(String)``/``wpi::cmd::cmd::Print(std::string_view)``/``commands2.cmd.print(String)`` factory, backed by the ``PrintCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/PrintCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_print_command.html), :external:py:class:`Python <commands2.PrintCommand>`) subclass of ``InstantCommand``.
+To print a string and ending immediately, the library offers the ``Commands.print(String)``/``wpi::cmd::Print(std::string_view)``/``commands2.cmd.print_(str)`` factory, backed by the ``PrintCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/PrintCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_print_command.html), :external:py:class:`Python <commands2.PrintCommand>`) subclass of ``InstantCommand``.
 
 ### Waiting
 
 Waiting for a certain condition to happen or adding a delay can be useful to synchronize between different commands in a command composition or between other robot actions.
 
-To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::cmd::Wait(wpi::units::second_t)``/``commands2.cmd.wait(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
+To wait and end after a specified period of time elapses, the library offers the ``Commands.waitSeconds(double)``/``wpi::cmd::Wait(wpi::units::second_t)``/``commands2.cmd.wait_seconds(float)`` factory, backed by the ``WaitCommand`` ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_command.html), :external:py:class:`Python <commands2.WaitCommand>`) class.
 
 .. tab-set-code::
 
@@ -280,10 +280,10 @@ To wait and end after a specified period of time elapses, the library offers the
 
   ```python
   # Ends 5 seconds after being scheduled
-  commands2.cmd.wait(5.0)
+  commands2.cmd.wait_seconds(5.0)
   ```
 
-To wait until a certain condition becomes ``true``, the library offers the ``Commands.waitUntil(BooleanSupplier)``/``wpi::cmd::cmd::WaitUntil(std::function<bool()>)`` factory, backed by the ``WaitUntilCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitUntilCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_until_command.html), :external:py:class:`Python <commands2.WaitUntilCommand>`).
+To wait until a certain condition becomes ``true``, the library offers the ``Commands.waitUntil(BooleanSupplier)``/``wpi::cmd::WaitUntil(std::function<bool()>)`` factory, backed by the ``WaitUntilCommand`` class ([Java](https://github.wpilib.org/allwpilib/docs/2027/java/wpilib.command2/org/wpilib/command2/WaitUntilCommand.html), [C++](https://github.wpilib.org/allwpilib/docs/2027/cpp/classwpi_1_1cmd_1_1_wait_until_command.html), :external:py:class:`Python <commands2.WaitUntilCommand>`).
 
 .. tab-set-code::
 

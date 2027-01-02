@@ -191,7 +191,7 @@ In addition to decorators, ``CommandPtr`` instances also define utility methods 
 
 There are multiple ways to get a ``CommandPtr`` instance:
 
-- ``CommandPtr``-returning factories are present in the ``wpi::cmd::cmd`` namespace in the ``Commands.hpp`` header for almost all command types. For multi-command compositions, there is a vector-taking overload as well as a variadic-templated overload for multiple ``CommandPtr`` instances.
+- ``CommandPtr``-returning factories are present in the ``wpi::cmd`` namespace in the ``Commands.hpp`` header for almost all command types. For multi-command compositions, there is a vector-taking overload as well as a variadic-templated overload for multiple ``CommandPtr`` instances.
 
 - All decorators, including those defined on ``Command``, return ``CommandPtr``. This has allowed defining almost all decorators on ``Command``, so a decorator chain can start from a ``Command``.
 
