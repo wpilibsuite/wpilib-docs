@@ -122,11 +122,6 @@ aside.sidebar-drawer  {
     width: revert;
 }
 
-.present svg {
-    height: 1.25rem;
-    width: 1.25rem;
-}
-
 /*
 * Widen the article body
 */
