@@ -83,7 +83,7 @@ This property can be set either by overriding the ``getInterruptionBehavior`` me
 .. tab-set-code::
 
   ```java
-  Command noninteruptible = Commands.run(intake::activate, intake).withInterruptBehavior(Command.InterruptionBehavior.CANCEL_INCOMING);
+  Command noninterruptible = Commands.run(intake::activate, intake).withInterruptBehavior(Command.InterruptionBehavior.CANCEL_INCOMING);
   ```
 
   ```c++
