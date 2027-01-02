@@ -181,7 +181,7 @@ Reading mechanism state can still be public. Direct actuator control should usua
 
 ## Priorities
 
-v2 had a simple priority system: a command can either always be interrupted by a conflicting command (via ``kCancelSelf``, which was the default setting), or could always ignore a conflicting command (via ``kCancelIncoming``). In effect, a command would either have the absolute *minimum* priority, always interruptible by other commands, or the absolute *maximum* priority, never interruptible by other commands.
+v2 had a simple priority system: a command can either always be interrupted by a conflicting command (via ``CANCEL_SELF``, which was the default setting), or could always ignore a conflicting command (via ``CANCEL_INCOMING``). In effect, a command would either have the absolute *minimum* priority, always interruptible by other commands, or the absolute *maximum* priority, never interruptible by other commands.
 
 Commands v3 an integer-based priority system, using the full range of integer values. The default priority is 0, but can be specified in the full 32-bit integer range of -2^31 through 2^31-1. If two commands conflict:
 
@@ -199,11 +199,11 @@ Commands in a v3 composition inherit the priority of their parent if it's higher
     :sync: v2
 
     ```java
-    // kCancelIncoming means this command can never be interrupted.
+    // CANCEL_INCOMING means this command can never be interrupted.
     // It only stops if it's deliberately canceled or ends on its own.
     Command highest =
       arm.run(...)
-        .withInterruptBehavior(kCancelIncoming)
+        .withInterruptBehavior(CANCEL_INCOMING)
         .withName("Not Interruptible");
 
     // The default v2 behavior means this command can always be interrupted.
@@ -310,7 +310,7 @@ The differences worth remembering are:
       public Drive(CommandGamepad controller) {
         setDefaultCommand(
           run(() -> arcadeDrive(controller.getLeftY(), controller.getRightX()))
-            .withInterruptBehavior(kCancelSelf)
+            .withInterruptBehavior(CANCEL_SELF)
             .withName("Teleop Drive"));
       }
     }
@@ -454,7 +454,7 @@ The coroutine API is often a better migration target for complex routines becaus
 
 ### Handling Fork Failures
 
-In v2, a proxy command in a command group may fail to be scheduled without any feedback to the group; the group would just continue as if the proxy command was successful. This can be problematic if a sequence of proxied commands relies on earlier commands succeeding; for example, a sequence like ``sequence(elevator.moveToScoringHeight().asProxy(), claw.open())`` is a fairly standard pattern that allows the elevator's default command - typically holding the last setpoint - to run after the elevator gets to the scoring position. However, if an elevator command with the ``kCancelIncoming`` interrupt behavior is already running when the sequence starts, the elevator *will not move at all* and the sequence skips straight to opening the claw - which may damage the claw or something else on the robot if the elevator isn't in position where it's safe to open the claw.
+In v2, a proxy command in a command group may fail to be scheduled without any feedback to the group; the group would just continue as if the proxy command was successful. This can be problematic if a sequence of proxied commands relies on earlier commands succeeding; for example, a sequence like ``sequence(elevator.moveToScoringHeight().asProxy(), claw.open())`` is a fairly standard pattern that allows the elevator's default command - typically holding the last setpoint - to run after the elevator gets to the scoring position. However, if an elevator command with the ``CANCEL_INCOMING`` interrupt behavior is already running when the sequence starts, the elevator *will not move at all* and the sequence skips straight to opening the claw - which may damage the claw or something else on the robot if the elevator isn't in position where it's safe to open the claw.
 
 There is no way in v2 to detect and recover from these types of failures.
 
@@ -469,7 +469,7 @@ In v3, an inner command scheduled via with a coroutine's ``fork``, ``await``, ``
     Command homeElevator =
       elevator.run(() -> ...)
         .until(elevator::isHomed)
-        .withInterruptBehavior(kCancelIncoming)
+        .withInterruptBehavior(CANCEL_INCOMING)
         .withName("Home Elevator");
 
     Command moveToScoringHeight =
