@@ -269,6 +269,9 @@ def setup(app):
     # Add 2014 archive link to rtd versions menu
     app.add_js_file("js/version-2014.js")
 
+    # Hover tooltip for Furo's light/dark/auto theme toggle
+    app.add_js_file("js/theme-toggle-tooltip.js")
+
     if on_pr():
         app.tags.add("prbuild")
 
