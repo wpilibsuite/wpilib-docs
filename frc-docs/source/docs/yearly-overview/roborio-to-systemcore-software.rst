@@ -48,6 +48,7 @@ These changes do not cause an error. Check each one that applies to your robot b
 - `Raw button and axis numbers`_ changed.
 - Controller classes apply a `default deadband`_ to sticks and triggers.
 - `MecanumDrive directions`_ are reversed for strafing and rotation.
+- `MecanumDrive motor order`_ is swapped; front-right and rear-left motors are swapped.
 - The `field coordinate system`_ has a new origin and new axis directions. This also reverses field-oriented driving code that depends on your alliance.
 - Dashboard values are published to `new NetworkTables paths`_.
 - ``Rotation2d`` angles wrap, and integer timestamps, including NetworkTables timestamps, are in nanoseconds. See `Angles and Timestamps`_.
@@ -341,6 +342,36 @@ These changes apply to WPILib classes. Check your vendor's documentation for cha
 
    ```python
    self.robot_drive.drive_cartesian(-self.stick.get_y(), -self.stick.get_x(), -self.stick.get_z())
+   ```
+
+### MecanumDrive motor order
+
+**Silent change:** In 2026, the ``MecanumDrive`` constructor took in motors in front-left, rear-left, front-right, rear-right order. This was slightly different than several other mecanum classes. In 2027, it matches the rest of the mecanum classes: the constructor now takes motors in front-left, front-right, rear-left, rear-right order.
+
+.. tab-set-code::
+
+   ```java
+   new MecanumDrive(m_frontLeft, m_frontRight, m_rearLeft, m_rearRight); // For MotorController objects
+   new MecanumDrive(
+     output -> m_frontLeft.setThrottle(output),
+     output -> m_frontRight.setThrottle(output),
+     output -> m_rearLeft.setThrottle(output),
+     output -> m_rearRight.setThrottle(output)
+   ); // For Consumer objects
+   ```
+
+   ```c++
+   wpi::MecanumDrive{m_frontLeft, m_frontRight, m_rearLeft, m_rearRight}; // For MotorController objects
+   wpi::MecanumDrive{
+       [&](double output) { m_frontLeft.SetThrottle(output); },
+       [&](double output) { m_frontRight.SetThrottle(output); },
+       [&](double output) { m_rearLeft.SetThrottle(output); },
+       [&](double output) { m_rearRight.SetThrottle(output); }};
+   ```
+
+   ```python
+   wpilib.MecanumDrive(self.front_left, self.front_right, self.rear_left, self.rear_right)
+   wpilib.MecanumDrive(self.front_left.set_throttle, self.front_right.set_throttle, self.rear_left.set_throttle, self.rear_right.set_throttle)
    ```
 
 ### Swerve and Kinematics Methods
